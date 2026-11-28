@@ -159,7 +159,7 @@ Repository-specific payloads remain domain-scoped. Audio measurements from Ventu
 
 ## 6. Current auto-merge and CI migration finding
 
-The current verified-auto-merge workflows in the principal language repositories still invoke legacy runtimes and scripts. The main auto-merge rulesets visible in Pytyliki, Reaper and VentuSample are disabled, while an active all-branches ruleset has no required rules and allows repository-role bypass. This is not the desired final protection model.
+The current verified-auto-merge workflows in the principal language repositories still invoke legacy runtimes and scripts. In all six inspected repositories, the active all-branches ruleset has an empty rules array and permits repository-role bypass. Mainline auto-merge rulesets are disabled in Pytyliki, Reaper, VentuSample and DAK; no separate mainline auto-merge ruleset was present in the inspected OPlague or Kaskad lists. Branch-protection endpoint reads were unavailable to this integration, so verify any separate protection layer in repository settings rather than inferring it. This is not the desired final protection model.
 
 Before ecosystem-wide auto-merge activation, replace legacy validation and auto-merge logic with the native Reaper/Pytyliki gate and establish an enforced mainline ruleset with required status checks, review requirements, resolved threads, stale-head rejection and no unrestricted bypass.
 
