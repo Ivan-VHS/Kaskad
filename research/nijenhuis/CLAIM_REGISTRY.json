@@ -1,7 +1,7 @@
 {
   "schema": "kaskad.external-math-research-claims.v1",
   "research_track": "nijenhuis-poisson-symbolic-bench",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "reference_date": "2026-11-28",
   "scope": {
     "coefficient_domain": "rational functions over Q in finitely many commuting symbols",
@@ -83,13 +83,14 @@
     {
       "id": "NJB-IMPL-001",
       "kind": "implementation",
-      "statement": "The prototype decides zero identities for rational functions over Q in finitely many commuting symbols by exact numerator polynomial testing.",
-      "evidence": "19 automated test cases pass on the recorded branch revision; CI executes the exact suite and validates the claim register.",
+      "statement": "The prototype decides exact zero identities for rational functions over Q in finitely many commuting symbols and computes local Nijenhuis, Haantjes and Poisson-tensor components.",
+      "evidence": "22 automated test cases cover exact torsion identities, independent Lie-bracket cross-checks, nonlinear coordinate change, mixed compatibility examples, Haantjes/Nijenhuis separation, and Poisson Jacobi identities; CI validates the suite and register.",
       "status": "prototype",
       "limitations": [
         "not a general simplifier",
         "poles and pointwise domains are not classified",
-        "floating point rejected"
+        "floating point rejected",
+        "no general normal-form classification or formal proof of the 2026 Haantjes results"
       ]
     },
     {
@@ -165,6 +166,59 @@
       "limitations": [
         "local algebraic examples do not establish global Stäckel integrability",
         "Segre transitions require more than characteristic discriminants"
+      ]
+    },
+    {
+      "id": "HT-DEF-001",
+      "kind": "definition",
+      "statement": "The local Haantjes tensor is computed from the Nijenhuis tensor by H_L(X,Y)=L^2N_L(X,Y)+N_L(LX,LY)-L N_L(LX,Y)-L N_L(X,LY).",
+      "evidence": "formula encoded in symbolic.py and covered by exact finite-dimensional examples",
+      "status": "implemented_in_prototype",
+      "limitations": [
+        "finite-dimensional local matrix fields only",
+        "not a proof of the cited general normal-form theorems"
+      ]
+    },
+    {
+      "id": "HT-EX-001",
+      "kind": "exact_example",
+      "statement": "On R^2, L=diag(y,0) has nonzero Nijenhuis torsion but zero Haantjes torsion; thus H_L=0 does not imply N_L=0 in general.",
+      "evidence": "exact symbolic calculation and regression test",
+      "status": "verified_exact_example",
+      "limitations": [
+        "a separating example, not a classification of Haantjes operators"
+      ]
+    },
+    {
+      "id": "HT-CTR-001",
+      "kind": "counterexample",
+      "statement": "The three-dimensional polynomial operator [[x,y,0],[0,y,z],[z,0,0]] has a nonzero Haantjes component H^1_12=-x*z^2.",
+      "evidence": "exact symbolic calculation and regression test",
+      "status": "verified_exact_example",
+      "limitations": [
+        "counterexample to automatic Haantjes property only"
+      ]
+    },
+    {
+      "id": "HT-OPEN-001",
+      "kind": "open_problem",
+      "statement": "Extend exact computational checks and mathematical classification beyond gl-regular Haantjes operators to changing Segre type, complex spectra and generalized Nijenhuis torsion levels.",
+      "evidence": "Bolsinov-Konyaev-Matveev 2026 preprint arXiv:2606.04985; research roadmap",
+      "status": "open",
+      "limitations": [
+        "the gl-regular local classification is already claimed in the preprint",
+        "no new theorem or proof of the preprint is claimed"
+      ]
+    },
+    {
+      "id": "OF-OPEN-001",
+      "kind": "open_problem",
+      "statement": "Analyze the hypotheses, degenerations and extensions of duality for operator Frobenius algebras and its application to the non-diagonal Eisenhart-Stäckel problem.",
+      "evidence": "Bolsinov-Konyaev-Matveev 2026 preprint arXiv:2604.03195; research roadmap",
+      "status": "open",
+      "limitations": [
+        "the preprint already claims a solution for arbitrary Segre characteristic and dimension under its stated assumptions",
+        "the current symbolic prototype does not implement this theorem"
       ]
     }
   ]
