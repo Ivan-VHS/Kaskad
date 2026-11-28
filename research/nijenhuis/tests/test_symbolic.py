@@ -10,6 +10,7 @@ from symbolic import (
     is_poisson,
     mixed_nijenhuis_torsion,
     nijenhuis_torsion,
+    nijenhuis_torsion_from_brackets,
     poisson_jacobiator,
     poisson_pencil_obstruction,
 )
@@ -59,6 +60,32 @@ class NijenhuisTests(unittest.TestCase):
         mixed = mixed_nijenhuis_torsion(left, right, self.coords)
         self.assertTrue(exact_zero(mixed[(1, 0, 1)] - 1, self.coords))
         self.assertFalse(is_nijenhuis(left + right, self.coords))
+
+    def test_coordinate_formula_matches_independent_lie_bracket_expansion(self):
+        z = sp.Symbol("z")
+        coords = (self.x, self.y, z)
+        field = sp.Matrix(
+            [
+                [self.x + self.y, self.x * self.y, self.y**2],
+                [self.y, self.x**2, self.x + self.y],
+                [self.x * self.y, self.x, self.x - self.y + z],
+            ]
+        )
+        coordinate = nijenhuis_torsion(field, coords)
+        bracket = nijenhuis_torsion_from_brackets(field, coords)
+        self.assertEqual(coordinate.keys(), bracket.keys())
+        self.assertTrue(
+            all(
+                exact_zero(coordinate[key] - bracket[key], coords)
+                for key in coordinate
+            )
+        )
+
+    def test_compatible_operator_pencil_for_symbolic_parameter(self):
+        parameter = sp.Symbol("parameter")
+        left = sp.diag(self.x, 0)
+        right = sp.diag(0, self.y)
+        self.assertTrue(is_nijenhuis(left + parameter * right, self.coords))
 
     def test_separable_diagonal_pencil_is_compatible(self):
         left = sp.diag(self.x, 0)
