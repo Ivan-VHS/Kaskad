@@ -61,6 +61,21 @@ class NijenhuisTests(unittest.TestCase):
         self.assertTrue(exact_zero(mixed[(1, 0, 1)] - 1, self.coords))
         self.assertFalse(is_nijenhuis(left + right, self.coords))
 
+    def test_torsion_vanishes_after_nonlinear_coordinate_change(self):
+        # x=u, y=v+u^2; for q=(u,v), the tensor matrix is J^{-1} L J.
+        u, v = sp.symbols("u v")
+        jacobian = sp.Matrix([[1, 0], [2 * u, 1]])
+        old_field = sp.diag(u, v + u**2)
+        transformed = sp.simplify(jacobian.inv() * old_field * jacobian)
+        self.assertTrue(is_nijenhuis(old_field, (u, v)))
+        self.assertTrue(is_nijenhuis(transformed, (u, v)))
+        self.assertTrue(
+            all(
+                exact_zero(value, (u, v))
+                for value in nijenhuis_torsion(transformed, (u, v)).values()
+            )
+        )
+
     def test_coordinate_formula_matches_independent_lie_bracket_expansion(self):
         z = sp.Symbol("z")
         coords = (self.x, self.y, z)
