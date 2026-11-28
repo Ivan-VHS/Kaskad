@@ -12,7 +12,7 @@ function assert(condition, message) {
 const validStatuses = new Set([
   "DIRECT", "CONDITIONAL", "METHOD", "ANALOGY", "NO_DIRECT_BRIDGE"
 ]);
-const familyIds = new Set(registry.konyaev_research_families.map((item) => item.id));
+const familyIds = new Set();
 const bridgeIds = new Set();
 const documentPaths = new Set();
 
@@ -57,7 +57,7 @@ assert(fs.existsSync(path.join(root, "docs/KASKAD_KONYAEV_MATHEMATICAL_SYNTHESIS
   "Missing mathematical synthesis document");
 assert(fs.existsSync(path.join(root, "schemas/kaskad-konyaev-crosswalk.v1.schema.json")),
   "Missing JSON schema");
-assert(registry.bridges.length >= 20, "Expected at least 20 bridges");
+assert(registry.bridges.length >= 22, "Expected at least 22 bridges");
 assert(registry.konyaev_research_families.length >= 16, "Expected at least 16 research families");
 
 console.log(`OK: ${documentPaths.size} Kaskad documentation files, ${bridgeIds.size} bridges, ${familyIds.size} Konyaev research families.`);
