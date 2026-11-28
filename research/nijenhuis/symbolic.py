@@ -107,6 +107,50 @@ def nijenhuis_torsion(
     return result
 
 
+def nijenhuis_torsion_from_brackets(
+    field: MatrixBase, coordinates: Sequence[Symbol]
+) -> dict[tuple[int, int, int], sp.Expr]:
+    """Compute coordinate-basis torsion directly from Lie brackets.
+
+    This deliberately separate implementation is useful as a cross-check of
+    the expanded coordinate formula. It uses
+    N_L(∂_i,∂_j)=[L∂_i,L∂_j]-L[L∂_i,∂_j]-L[∂_i,L∂_j].
+    """
+    coords = _validate_square_field(field, coordinates)
+    n = len(coords)
+
+    def bracket(left: list[sp.Expr], right: list[sp.Expr]) -> list[sp.Expr]:
+        return [
+            sp.cancel(
+                sp.expand(
+                    sum(
+                        left[p] * sp.diff(right[k], coords[p])
+                        - right[p] * sp.diff(left[k], coords[p])
+                        for p in range(n)
+                    )
+                )
+            )
+            for k in range(n)
+        ]
+
+    result: dict[tuple[int, int, int], sp.Expr] = {}
+    for i in range(n):
+        for j in range(i + 1, n):
+            left = [field[p, i] for p in range(n)]
+            right = [field[p, j] for p in range(n)]
+            basis_i = [sp.S.One if p == i else sp.S.Zero for p in range(n)]
+            basis_j = [sp.S.One if p == j else sp.S.Zero for p in range(n)]
+            first = bracket(left, right)
+            second = bracket(left, basis_j)
+            third = bracket(basis_i, right)
+            for k in range(n):
+                value = first[k] - sum(
+                    field[k, p] * (second[p] + third[p]) for p in range(n)
+                )
+                result[(k, i, j)] = sp.cancel(sp.expand(value))
+    return result
+
+
 def is_nijenhuis(field: MatrixBase, coordinates: Sequence[Symbol]) -> bool:
     """Return whether all computed torsion components vanish exactly."""
     coords = _validate_square_field(field, coordinates)
