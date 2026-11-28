@@ -1,4 +1,4 @@
-# Exact symbolic research bench for Nijenhuis and Poisson structures
+# Exact symbolic research bench for Nijenhuis, Haantjes and Poisson structures
 
 **Status:** independent computational research prototype, revision 0.1.0  
 **Scope:** exact local-coordinate identities for finite-dimensional matrix fields over rational-function domains  
@@ -68,6 +68,7 @@ If both endpoint bivectors are Poisson, the pencil is Poisson for every scalar p
 
 - `exact_zero`: exact zero testing in a rational-function field over `Q`;
 - `nijenhuis_torsion` and an independent Lie-bracket expansion `nijenhuis_torsion_from_brackets`;
+- `haantjes_torsion` and `is_haantjes`, computed from the Nijenhuis tensor by the defining Haantjes expression;
 - `is_nijenhuis`;
 - `mixed_nijenhuis_torsion` and `deformation_linearization`;
 - `poisson_jacobiator` and `is_poisson`;
@@ -77,7 +78,7 @@ The exact arithmetic boundary is intentionally strict. Floating-point coefficien
 
 ## Exact checks already included
 
-The test suite currently contains 19 automated test cases. The main coverage categories include:
+The test suite currently contains 22 automated test cases. The main coverage categories include:
 
 1. A diagonal Nijenhuis operator `diag(x,y)`.
 2. A scalar operator `f I` with nonconstant polynomial `f`.
@@ -100,6 +101,7 @@ The test suite currently contains 19 automated test cases. The main coverage cat
 13. A compatible Poisson pencil `P_1=z P_0`, where `z` is a Casimir of `P_0`.
 14. Exact rational-function simplification and rejection of floating-point input.
 15. Rejection of a non-skew bivector and expressions outside the supported rational-function domain.
+16. The implication from Nijenhuis to Haantjes, a diagonal Haantjes operator that is not Nijenhuis, and a three-dimensional operator with nonzero Haantjes torsion.
 
 These are finite symbolic checks on selected examples. They are not proofs of general classification statements.
 
@@ -119,6 +121,7 @@ The exact version of SymPy is pinned in `requirements.txt`. The GitHub Actions w
 - Finite-dimensional local coordinate charts only.
 - Coefficients restricted to rational functions over `Q` in finitely many commuting symbols.
 - No generic smooth-function oracle, transcendental simplifier, interval arithmetic, floating-point tolerance or numerical root solver.
+- Haantjes torsion is checked for finite-dimensional local matrix fields, but no general Haantjes normal-form classifier is implemented.
 - No full Schouten–Nijenhuis calculus for arbitrary multivectors.
 - No full Poisson–Nijenhuis compatibility checker, recursion-operator engine, Frobenius-pencil classifier, Lax-pair solver or PDE solver.
 - No claims about global manifolds, topology, completeness, global normal forms or classification of singular strata.
