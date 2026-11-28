@@ -36,7 +36,7 @@ The publication list is not claimed to be exhaustive. New work should cite the e
 
 ## Explicit open-problem and current-frontier references
 
-11. A. V. Bolsinov, A. Yu. Konyaev, V. S. Matveev, **Research problems on relations between Nijenhuis geometry and integrable systems** (2024). Public survey/preprint: https://www.mathnet.ru/eng/preprint/4630. This is a direct source for the intermediate singularity, global-geometric, F-manifold and BKM questions listed in the roadmap. The tasks are retained as open research questions, not represented as results.
+11. A. V. Bolsinov, A. Yu. Konyaev, V. S. Matveev, **Research problems on relations between Nijenhuis geometry and integrable systems** (2024 preprint; published in *2024 MATRIX Annals, Part I*, Springer Nature, 2026, pp. 229–268). arXiv:2410.04276, https://arxiv.org/abs/2410.04276; book chapter DOI: https://doi.org/10.1007/978-3-032-16202-1_8. This is a direct source for the intermediate singularity, global-geometric, F-manifold and BKM questions listed in the roadmap. The tasks are retained as open research questions, not represented as results.
 12. A. V. Bolsinov, A. Yu. Konyaev, V. S. Matveev, **Stäckel problem for non-diagonal Killing tensors: Yano–Patterson lifts, algebra of strong symmetries and quadratic in momenta integrals** (2025), arXiv:2512.17609. https://arxiv.org/abs/2512.17609. Relevant to non-diagonal self-adjoint Killing tensors, Jordan blocks, Segre-type changes, quadratic integrals and hydrodynamic-type systems.
 13. A. Yu. Konyaev, P. Topalov, **Classes of integrable metrics on Banach spaces** (2026), arXiv:2610.22235. https://arxiv.org/abs/2610.22235. Relevant to weak metrics on Hardy-type spaces, Hankel operators, Nijenhuis fields, conservation laws and coupling transforms.
 
