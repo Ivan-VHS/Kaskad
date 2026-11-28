@@ -61,7 +61,7 @@
       "id": "NJB-IMPL-001",
       "kind": "implementation",
       "statement": "The prototype decides zero identities for rational functions over Q in finitely many commuting symbols by exact numerator polynomial testing.",
-      "evidence": "15 unit tests pass on the recorded local revision; CI will reproduce on the PR branch",
+      "evidence": "17 unit tests pass on the recorded local revision; CI will reproduce on the PR branch",
       "status": "prototype",
       "limitations": ["not a general simplifier", "poles and pointwise domains are not classified", "floating point rejected"]
     },
