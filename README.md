@@ -290,6 +290,16 @@ node scripts/validate_book_edition.mjs --build
 - **Преподаватель или студент:** используйте канонический текст вместе с синтаксисом, словарём и контрпримерами; учебные материалы должны сохранять исходные математические оговорки.
 - **Разработчик:** рассматривайте реализацию как вспомогательный инструмент и сверяйтесь с [эталонными векторами](tests/vectors/k3-vectors.json) и спецификацией.
 
+### Полный индекс математических модулей
+
+**Научные основания и контроль:** [научная консолидация K3](docs/K3_SCIENTIFIC_CONSOLIDATION.md) · [формальная эпистемика и доказательства](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) · [реестр утверждений](docs/K3_CLAIM_REGISTRY.json) · [эталонные векторы](docs/K3_REFERENCE_VECTORS.json) · [схема векторов](schemas/k3-reference-vectors.v1.schema.json).
+
+**Формулы, структура и границы:** [исходные каскадные формулы](docs/K3_ORIGINAL_CASCADE_FORMULAS.md) · [двухканальная геометрия и переносы](docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md) · [архитектура репозитория](docs/REPOSITORY_ARCHITECTURE.md) · [контрпримеры и границы](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md) · [графо-категориально-семиотический синтез K3](docs/K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md).
+
+**Терминология и научное качество:** [математический словарь](docs/MATHEMATICAL_GLOSSARY.md) · [план внедрения научного качества](docs/SCIENTIFIC_QUALITY_IMPLEMENTATION_PLAN.md) · [журнал ошибок и исправлений](docs/ERRATA.md).
+
+**Слои документации:** [01 · основания](docs/01-foundations/README.md) · [02 · ядро](docs/02-core-theory/README.md) · [03 · доказательства и теоремы](docs/03-proofs-and-theorems/README.md) · [04 · алгебра и топология](docs/04-algebra-and-topology/README.md) · [05 · классические соответствия](docs/05-classical-crosswalk/README.md) · [06 · открытые задачи](docs/06-open-problems/README.md) · [07 · прикладные модели](docs/07-applied-models/README.md) · [08 · вычислительные свидетельства](docs/08-computational-evidence/README.md).
+
 ## Вычислительная проверка
 
 В репозитории присутствует вспомогательный пакет **src/kaskad_k3/**, тесты в **tests/** и эталонные данные в **tests/vectors/**. Пакет использует стандартную библиотеку Python; его назначение — поддерживать проверку конкретных операций и примеров, а не заменять каноническое математическое определение.
