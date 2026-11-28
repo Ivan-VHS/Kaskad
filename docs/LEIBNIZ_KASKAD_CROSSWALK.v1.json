@@ -329,7 +329,7 @@
       ],
       "kaskad": [
         "docs/VYUNENKO_GRAPH_THEORY.md",
-        "docs/K3_GRAPH_CATEGORY_SEMANTIC_SYNTHESIS.md",
+        "docs/K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md",
         "docs/K3_HIGHER_STRUCTURES_AND_SEMANTIC_LAYERS.md"
       ],
       "obligations": [
@@ -371,7 +371,7 @@
         "docs/VYUNENKO_PARSEC_QUANTIZATION.md",
         "docs/K3_STRATIFIED_MATHEMATICS.md",
         "docs/HYPERCOMPLEX_K3_MATHEMATICS.md",
-        "docs/K3_GRAPH_THEORY.md"
+        "docs/VYUNENKO_GRAPH_THEORY.md"
       ],
       "obligations": [
         "Define the carrier space, topology, metric and regularity.",
@@ -486,8 +486,7 @@
       ],
       "kaskad": [
         "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
-        "docs/KASKAD_KONYAEV_MATHEMATICAL_SYNTHESIS.md",
-        "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md"
+        "docs/KASKAD_KONYAEV_MATHEMATICAL_SYNTHESIS.md"
       ],
       "obligations": [
         "Keep the modern research lineage separate from Leibniz's own mathematical claims.",
