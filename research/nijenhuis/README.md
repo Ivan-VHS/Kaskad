@@ -85,23 +85,23 @@ The test suite currently contains 22 automated test cases. The main coverage cat
 3. A cross-coordinate example `diag(y,0)` with an explicitly nonzero torsion component.
 4. Invariance of a zero-torsion example under an explicit nonlinear coordinate change.
 5. Agreement of the expanded coordinate formula with a separate Lie-bracket computation on a non-diagonal three-dimensional polynomial matrix.
-5. A compatible Nijenhuis pencil checked with a symbolic parameter.
-6. The diagonal two-dimensional formula
+6. A compatible Nijenhuis pencil checked with a symbolic parameter.
+7. The diagonal two-dimensional formula
    \[
    N^1{}_{12}=(a-b)\partial_y a,
    \qquad
    N^2{}_{12}=(a-b)\partial_x b.
    \]
-7. A counterexample showing that two Nijenhuis operators need not be compatible: `L=x I` and `A=diag(1,0)` each have zero torsion, while the mixed component of `N_{L+A}` is exactly `1`.
-8. A compatible diagonal pair `diag(x,0)` and `diag(0,y)`.
-9. A scalar identity deformation with vanishing first variation.
-10. A constant rank-two Poisson bivector in dimension three.
-11. A skew bivector with an explicitly nonzero Jacobiator.
-12. A counterexample showing that two Poisson bivectors need not be compatible: both endpoints are Poisson, but their mixed Jacobi coefficient is exactly 1.
-13. A compatible Poisson pencil `P_1=z P_0`, where `z` is a Casimir of `P_0`.
-14. Exact rational-function simplification and rejection of floating-point input.
-15. Rejection of a non-skew bivector and expressions outside the supported rational-function domain.
-16. The implication from Nijenhuis to Haantjes, a diagonal Haantjes operator that is not Nijenhuis, and a three-dimensional operator with nonzero Haantjes torsion.
+8. A counterexample showing that two Nijenhuis operators need not be compatible: `L=x I` and `A=diag(1,0)` each have zero torsion, while the mixed component of `N_{L+A}` is exactly `1`.
+9. A compatible diagonal pair `diag(x,0)` and `diag(0,y)`.
+10. A scalar identity deformation with vanishing first variation.
+11. A constant rank-two Poisson bivector in dimension three.
+12. A skew bivector with an explicitly nonzero Jacobiator.
+13. A counterexample showing that two Poisson bivectors need not be compatible: both endpoints are Poisson, but their mixed Jacobi coefficient is exactly 1.
+14. A compatible Poisson pencil `P_1=z P_0`, where `z` is a Casimir of `P_0`.
+15. Exact rational-function simplification and rejection of floating-point input.
+16. Rejection of a non-skew bivector and expressions outside the supported rational-function domain.
+17. The implication from Nijenhuis to Haantjes, a diagonal Haantjes operator that is not Nijenhuis, and a three-dimensional operator with nonzero Haantjes torsion.
 
 These are finite symbolic checks on selected examples. They are not proofs of general classification statements.
 
