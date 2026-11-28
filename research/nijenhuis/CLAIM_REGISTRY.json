@@ -49,7 +49,8 @@
       "status": "verified_exact_example",
       "limitations": ["counterexample to automatic compatibility only"]
     },
-    "id": "PJB-DEF-001",
+    {
+      "id": "PJB-DEF-001",
       "kind": "definition",
       "statement": "The local Jacobiator coefficients of a skew bivector are computed using the documented cyclic coordinate formula.",
       "evidence": "formula encoded and tested on 3-dimensional examples",
