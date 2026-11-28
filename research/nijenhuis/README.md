@@ -67,7 +67,8 @@ If both endpoint bivectors are Poisson, the pencil is Poisson for every scalar p
 `symbolic.py` implements:
 
 - `exact_zero`: exact zero testing in a rational-function field over `Q`;
-- `nijenhuis_torsion` and `is_nijenhuis`;
+- `nijenhuis_torsion` and an independent Lie-bracket expansion `nijenhuis_torsion_from_brackets`;
+- `is_nijenhuis`;
 - `mixed_nijenhuis_torsion` and `deformation_linearization`;
 - `poisson_jacobiator` and `is_poisson`;
 - `poisson_pencil_obstruction`.
@@ -76,25 +77,27 @@ The exact arithmetic boundary is intentionally strict. Floating-point coefficien
 
 ## Exact checks already included
 
-The test suite currently covers 15 checks, including:
+The test suite currently covers 17 checks, including:
 
 1. A diagonal Nijenhuis operator `diag(x,y)`.
 2. A scalar operator `f I` with nonconstant polynomial `f`.
 3. A cross-coordinate example `diag(y,0)` with an explicitly nonzero torsion component.
-4. The diagonal two-dimensional formula
+4. Agreement of the expanded coordinate formula with a separate Lie-bracket computation on a non-diagonal three-dimensional polynomial matrix.
+5. A compatible Nijenhuis pencil checked with a symbolic parameter.
+6. The diagonal two-dimensional formula
    \[
    N^1{}_{12}=(a-b)\partial_y a,
    \qquad
    N^2{}_{12}=(a-b)\partial_x b.
    \]
-5. A counterexample showing that two Nijenhuis operators need not be compatible: `L=x I` and `A=diag(1,0)` each have zero torsion, while the mixed component of `N_{L+A}` is exactly `1`.
-6. A compatible diagonal pair `diag(x,0)` and `diag(0,y)`.
-7. A scalar identity deformation with vanishing first variation.
-8. A constant rank-two Poisson bivector in dimension three.
-9. A skew bivector with an explicitly nonzero Jacobiator.
-10. A compatible Poisson pencil `P_1=z P_0`, where `z` is a Casimir of `P_0`.
-11. Exact rational-function simplification and rejection of floating-point input.
-12. Rejection of a non-skew bivector and expressions outside the supported rational-function domain.
+7. A counterexample showing that two Nijenhuis operators need not be compatible: `L=x I` and `A=diag(1,0)` each have zero torsion, while the mixed component of `N_{L+A}` is exactly `1`.
+8. A compatible diagonal pair `diag(x,0)` and `diag(0,y)`.
+9. A scalar identity deformation with vanishing first variation.
+10. A constant rank-two Poisson bivector in dimension three.
+11. A skew bivector with an explicitly nonzero Jacobiator.
+12. A compatible Poisson pencil `P_1=z P_0`, where `z` is a Casimir of `P_0`.
+13. Exact rational-function simplification and rejection of floating-point input.
+14. Rejection of a non-skew bivector and expressions outside the supported rational-function domain.
 
 These are finite symbolic checks on selected examples. They are not proofs of general classification statements.
 
