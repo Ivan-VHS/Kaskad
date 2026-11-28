@@ -30,7 +30,7 @@
       "title": "Binary arithmetic and positional numeration",
       "scope": "Finite positional numerals, binary digits, powers of the radix, carries and exact conversion.",
       "references": [
-        "https://onepagepapers.com/leibniz-binary/read/",
+        "https://archive.org/details/histoiredelacad03laca",
         "https://old.maa.org/press/periodicals/convergence/russian-multiplication-microprocessors-and-leibniz"
       ]
     },
@@ -528,7 +528,8 @@
       ],
       "sources": [
         "docs/K3_CANONICAL_FOUNDATIONS_AND_ALGEBRA.md",
-        "docs/VYUNENKO_THEORY.md"
+        "docs/VYUNENKO_THEORY.md",
+        "docs/LEIBNIZ_KASKAD_MATHEMATICAL_SYNTHESIS.md"
       ],
       "note": "Classical positional uniqueness specialized to radix 1000; not a claim of novel arithmetic."
     },
@@ -541,7 +542,8 @@
       ],
       "sources": [
         "docs/K3_CANONICAL_FOUNDATIONS_AND_ALGEBRA.md",
-        "docs/K3_CANONICAL_SYNTAX.md"
+        "docs/K3_CANONICAL_SYNTAX.md",
+        "docs/LEIBNIZ_KASKAD_MATHEMATICAL_SYNTHESIS.md"
       ],
       "note": "Preserves the coefficient vector, not radix-1024 numerical place values."
     },
@@ -555,7 +557,8 @@
       ],
       "sources": [
         "docs/K3_COMPOSITE_RADIX_ARITHMETIC.md",
-        "docs/K3_CRT_IDEMPOTENTS_AND_INFINITE_CASCADES.md"
+        "docs/K3_CRT_IDEMPOTENTS_AND_INFINITE_CASCADES.md",
+        "docs/LEIBNIZ_KASKAD_MATHEMATICAL_SYNTHESIS.md"
       ],
       "note": "An exact specialization of classical CRT; the ring is not a field."
     },
@@ -568,7 +571,8 @@
       ],
       "sources": [
         "docs/K3_STRATIFIED_MATHEMATICS.md",
-        "docs/K3_TENSOR_SUM_AND_PERMUTATION_INVARIANTS.md"
+        "docs/K3_TENSOR_SUM_AND_PERMUTATION_INVARIANTS.md",
+        "docs/LEIBNIZ_KASKAD_MATHEMATICAL_SYNTHESIS.md"
       ],
       "note": "Depends on the declared preservation laws for K3 addition and multiplication."
     },
@@ -580,7 +584,8 @@
         "Pascal identity and telescoping"
       ],
       "sources": [
-        "docs/K3_STRATIFIED_MATHEMATICS.md"
+        "docs/K3_STRATIFIED_MATHEMATICS.md",
+        "docs/LEIBNIZ_KASKAD_MATHEMATICAL_SYNTHESIS.md"
       ],
       "note": "Exact finite-difference identity; not the continuous integral."
     },
@@ -593,7 +598,8 @@
       ],
       "sources": [
         "docs/K3_STRATIFIED_MATHEMATICS.md",
-        "docs/K3_CANONICAL_FOUNDATIONS_AND_ALGEBRA.md"
+        "docs/K3_CANONICAL_FOUNDATIONS_AND_ALGEBRA.md",
+        "docs/LEIBNIZ_KASKAD_MATHEMATICAL_SYNTHESIS.md"
       ],
       "note": "Uses ordinary formal power-series algebra; K3 is an exact integer coefficient encoding."
     },
@@ -606,7 +612,8 @@
       ],
       "sources": [
         "docs/K3_TENSOR_SUM_AND_PERMUTATION_INVARIANTS.md",
-        "docs/K3_CANONICAL_FOUNDATIONS_AND_ALGEBRA.md"
+        "docs/K3_CANONICAL_FOUNDATIONS_AND_ALGEBRA.md",
+        "docs/LEIBNIZ_KASKAD_MATHEMATICAL_SYNTHESIS.md"
       ],
       "note": "Requires the signed integer extension and exact ring-operation contracts."
     }
