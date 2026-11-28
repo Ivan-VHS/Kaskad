@@ -37,6 +37,7 @@ Kaskad/
 │   ├── K3_CANONICAL_SYNTAX.md
 │   ├── CHAPTER_II_CASCADE_BALANCE.md
 │   ├── K3_CLAIM_REGISTRY.json
+│   ├── K3_CLAIM_DEPENDENCY_GRAPH.v1.json
 │   ├── K3_PARADIGMATIC_EROSION_METATHEORY.md
 │   ├── K3_COUNTEREXAMPLES_AND_BOUNDARIES.md
 │   ├── K3_REFERENCE_VECTORS.json
@@ -44,6 +45,7 @@ Kaskad/
 ├── formal/README.md
 ├── schemas/
 │   ├── k3-claim-registry.v1.schema.json
+│   └── k3-claim-dependency-graph.v1.schema.json
 │   ├── k3-reference-vectors.v1.schema.json
 │   └── oplague-k3-model.v1.schema.json
 ├── src/kaskad_k3/
@@ -58,6 +60,7 @@ Kaskad/
 │   ├── validate-foundation.mjs
 │   ├── validate-k3-contract.mjs
 │   ├── sync_vyunenko_docs.mjs
+│   └── generate-k3-claim-dependency-graph.mjs
 │   └── README.md
 ├── assets/
 ├── CITATION.cff
@@ -115,3 +118,15 @@ Kaskad/
 - [Формальная эпистемика](FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
 - [Научный стандарт](SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)
 - [Контракт проекта](../project-contract.json)
+
+
+## 7. Книжный издательский слой
+
+Каталог `book/` содержит отдельную книжную идентичность Kaskad, редакционную политику, содержание томов, дорожную карту, машиночитаемый паспорт и схему паспорта. Он не является вторым хранилищем нормативной математики.
+
+- `book/edition.v1.json` выбирает канонические источники и режим включения.
+- `book/edition.v1.schema.json` описывает структуру паспорта.
+- `scripts/validate_book_edition.mjs` проверяет идентичности, права, ссылки на источники, режимы включения и собирает редакционную рукопись с provenance-манифестом.
+- `.github/workflows/book-preflight.yml` выполняет предварительную проверку при изменениях книжного слоя и прикладывает рукопись как временный артефакт.
+
+Канонические математические материалы остаются в `docs/`. Книжный выпуск имеет независимую редакционную версию и не повышает эпистемический статус теорем.
