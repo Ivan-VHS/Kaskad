@@ -265,7 +265,7 @@
     {
       "id": "GS-THM-001",
       "kind": "theorem",
-      "status": "proof_written",
+      "status": "proof_written_with_classical_dependencies",
       "statement": "Мягкое решение линейного уравнения структурной памяти единственно, неотрицательно и удовлетворяет указанной экспоненциальной L∞-оценке.",
       "source": "docs/GAUSS_SEA_THEORY.md#gs-t1-положительность-и-оценка-поля-памяти",
       "dependencies": [
