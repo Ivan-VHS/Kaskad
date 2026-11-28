@@ -57,8 +57,8 @@
       "id": "KNY-04",
       "title": "Maximal Nijenhuis pencils, symmetric matrices and multi-Hamiltonian structures",
       "references": [
-        "https://www.mathnet.ru/eng/sm9683",
-        "https://dfgm.math.msu.ru/English/people/Konyaev/publications.html"
+        "https://doi.org/10.4213/sm9862e",
+        "https://www.mathnet.ru/eng/sm9683"
       ]
     },
     {
@@ -89,7 +89,9 @@
       "references": [
         "https://doi.org/10.4310/DPDE.2023.v20.n1.a4",
         "https://doi.org/10.1134/S1061920822040100",
-        "https://www.sciencedirect.com/science/article/pii/S0167278926301405"
+        "https://doi.org/10.1088/1361-6544/ad6acc",
+        "https://doi.org/10.1016/j.physd.2026.135304",
+        "https://arxiv.org/abs/2602.18687"
       ]
     },
     {
@@ -97,6 +99,7 @@
       "title": "BKM hierarchy, Lax pairs and finite-band spectra",
       "references": [
         "https://doi.org/10.1111/sapm.70314",
+        "https://doi.org/10.1111/sapm.70100",
         "https://arxiv.org/abs/2610.22235"
       ]
     },
@@ -104,8 +107,9 @@
       "id": "KNY-10",
       "title": "Finite-dimensional reductions, finite-gap solutions and Riemannian invariants",
       "references": [
-        "https://dfgm.math.msu.ru/English/people/Konyaev/publications.html",
-        "https://arxiv.org/abs/2610.22235"
+        "https://doi.org/10.1111/sapm.70100",
+        "https://arxiv.org/abs/2602.18687",
+        "https://dfgm.math.msu.ru/English/people/Konyaev/publications.html"
       ]
     },
     {
