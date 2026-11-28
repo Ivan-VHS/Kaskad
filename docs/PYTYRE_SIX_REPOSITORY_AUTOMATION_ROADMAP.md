@@ -183,3 +183,24 @@ Before ecosystem-wide auto-merge activation, replace legacy validation and auto-
 - Stage 7: migration strategy defined; legacy validators and workflows remain in place pending parity.
 
 No production activation, universal proof automation or measured acceleration is claimed.
+
+
+## 9. Implementation issue tracker
+
+### Runtime and semantics
+- Reaper native runtime: [Reaper #435](https://github.com/Ivan-VHS/Reaper/issues/435)
+- Pytyliki evidence API: [Pytyliki #319](https://github.com/Ivan-VHS/Pytyliki/issues/319)
+- Theory IR: [Reaper #436](https://github.com/Ivan-VHS/Reaper/issues/436)
+- Claim/proof DAG: [Reaper #437](https://github.com/Ivan-VHS/Reaper/issues/437)
+- Improvement generation and PR coordinator: [Reaper #438](https://github.com/Ivan-VHS/Reaper/issues/438)
+- Cross-repository auto-merge controller: [Kaskad #114](https://github.com/Ivan-VHS/Kaskad/issues/114)
+
+### Legacy-check migration and domain evidence
+- Kaskad validators: [Kaskad #113](https://github.com/Ivan-VHS/Kaskad/issues/113)
+- Pytyliki checks: [Pytyliki #320](https://github.com/Ivan-VHS/Pytyliki/issues/320)
+- Reaper checks: [Reaper #439](https://github.com/Ivan-VHS/Reaper/issues/439)
+- DAK invariants: [DAK #242](https://github.com/Ivan-VHS/DAK/issues/242)
+- OPlague evidence: [OPlague #241](https://github.com/Ivan-VHS/OPlague/issues/241)
+- VentuSample signal/DSP evidence: [VentuSample #199](https://github.com/Ivan-VHS/VentuSample/issues/199)
+
+The central dependency and status ledger is [Kaskad #110](https://github.com/Ivan-VHS/Kaskad/issues/110).
