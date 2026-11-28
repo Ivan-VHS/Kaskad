@@ -33,3 +33,12 @@ This research track is an independent computational supplement. It does not clai
 Only formulas and mathematical facts needed to state the research problem are restated here in independent notation and exposition. No long passages, tables, figures or source files are copied from the cited publications or repositories. Before any future code reuse, the exact upstream revision and license must be reviewed and recorded, and all required copyright and license notices retained.
 
 The publication list is not claimed to be exhaustive. New work should cite the exact theorem, section or equation used and distinguish an author's individual results from collaborative results.
+
+## Explicit open-problem and current-frontier references
+
+11. A. V. Bolsinov, A. Yu. Konyaev, V. S. Matveev, **Research problems on relations between Nijenhuis geometry and integrable systems** (2024). Public survey/preprint: https://www.mathnet.ru/eng/preprint/4630. This is a direct source for the intermediate singularity, global-geometric, F-manifold and BKM questions listed in the roadmap. The tasks are retained as open research questions, not represented as results.
+12. A. V. Bolsinov, A. Yu. Konyaev, V. S. Matveev, **Stäckel problem for non-diagonal Killing tensors: Yano–Patterson lifts, algebra of strong symmetries and quadratic in momenta integrals** (2025), arXiv:2512.17609. https://arxiv.org/abs/2512.17609. Relevant to non-diagonal self-adjoint Killing tensors, Jordan blocks, Segre-type changes, quadratic integrals and hydrodynamic-type systems.
+13. A. Yu. Konyaev, P. Topalov, **Classes of integrable metrics on Banach spaces** (2026), arXiv:2610.22235. https://arxiv.org/abs/2610.22235. Relevant to weak metrics on Hardy-type spaces, Hankel operators, Nijenhuis fields, conservation laws and coupling transforms.
+
+These sources extend the earlier finite-dimensional picture. In particular, the Banach/Hardy/Hankel work requires functional-analytic hypotheses and operator-domain control that are outside the current symbolic prototype.
+
