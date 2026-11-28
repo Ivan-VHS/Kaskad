@@ -20,7 +20,7 @@
   "theory": {
     "id": "K3",
     "name": "Теория Вьюненко",
-    "specification_version": "0.7.0",
+    "specification_version": "0.8.0",
     "radix": 1000,
     "radix_factorization": {
       "2": 3,
@@ -62,7 +62,8 @@
       "typed_postfix_terminal_integral_operator_K3_TI",
       "typed_TOPK_total_system_annihilation_and_meta_level_hierarchy",
       "typed_right_zero_word_semigroup_operator",
-      "structured_catalogue_of_64_research_candidates_in_eight_categories"
+      "structured_catalogue_of_64_research_candidates_in_eight_categories",
+      "five_rule_meta_axiomatic_mathematical_cosmology_K3_MC5"
     ]
   },
   "scope": [
@@ -134,7 +135,8 @@
     "directed_plague_verdict_and_negative_trend_model",
     "typed_discriminant_gated_left_channel_erasure_and_recoverability_model",
     "typed_postfix_terminal_integral_operator_K3_TI",
-    "finite_measure_integral_to_exact_K3_sum_bridge"
+    "finite_measure_integral_to_exact_K3_sum_bridge",
+    "stratified_object_universes_typed_transformations_boundaries_crystallization_and_four_distinct_annihilation_projections"
   ],
   "epistemic_statuses": [
     "axiom",
@@ -256,7 +258,8 @@
     "docs/K3_RIGHT_ZERO_WORD_OPERATOR_THEORY.md",
     "docs/K3_SELF_CREATED_THEORIES_CATALOGUE.md",
     "docs/K3_SELF_CREATED_THEORIES.v1.json",
-    "schemas/k3-self-created-theories.v1.schema.json"
+    "schemas/k3-self-created-theories.v1.schema.json",
+    "docs/K3_FIVE_FUNDAMENTAL_RULES_MATHEMATICAL_COSMOLOGY.md"
   ],
   "implementation_state": {
     "status": "mathematical_documentation_and_research_methods",
@@ -294,7 +297,17 @@
     "information_privacy_claims_require_a_joint_probability_law",
     "operator_variants_do_not_inherit_laws_without_proof",
     "self_application_uses_explicit_types_and_domains",
-    "catalogue_has_exactly_eight_categories_and_eight_entries_per_category"
+    "catalogue_has_exactly_eight_categories_and_eight_entries_per_category",
+    "K3_MC5_object_universes_are_stratified_and_not_promoted_to_a_naive_universal_set",
+    "K3_MC5_transformations_declare_types_domains_preconditions_and_postconditions",
+    "K3_MC5_boundaries_distinguish_topological_operational_and_epistemic_statuses",
+    "K3_MC5_lyapunov_stability_is_not_mistaken_for_asymptotic_convergence",
+    "K3_MC5_crystallization_requires_a_declared_invariant_target_and_convergence_conditions",
+    "K3_MC5_symbolic_normal_forms_require_termination_and_confluence",
+    "K3_MC5_annihilation_distinguishes_TOPK_C_Omega_RZ_WORD_and_K3_RCR",
+    "K3_MC5_RZ_WORD_information_claims_retain_right_argument_distribution",
+    "K3_MC5_relative_meta_annihilation_does_not_assume_a_final_meta_level",
+    "K3_MC5_five_rule_derivability_remains_open_until_a_formal_calculus_is_given"
   ],
   "documentation_standard": {
     "edition": "Cascade Edition",
