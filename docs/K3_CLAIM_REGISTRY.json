@@ -2052,6 +2052,30 @@
         ],
         "boundary": "The current comparison theorem covers only the nondegenerate smooth locus and does not calculate these singular strata."
       }
+    },
+    {
+      "id": "K3-FN-THM-008",
+      "kind": "theorem",
+      "statement": "For a differentiable matrix family satisfying the Lax equation dot(A)=[P,A], every trace power tr(A^r) is constant; for a diagonal K3 profile these traces are the unweighted coefficient power sums and the first n determine the characteristic polynomial.",
+      "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
+      "proof_reference": "§8.2, Theorem 8.2, Corollary 8.2 and Newton identities (8.8)",
+      "dependencies": [
+        "K3-FN-DEF-003",
+        "K3-FN-THM-004"
+      ],
+      "evidence_status": "classical_specialization_pending_independent_review",
+      "independent_review": "not_recorded",
+      "classical_context": "The Lax equation and isospectral conservation are standard; see Konyaev and Matveev, Lax Pairs for BKM Hierarchy, Studies in Applied Mathematics 157(3), e70314 (2026), DOI 10.1111/sapm.70314.",
+      "scope": {
+        "domain": "Differentiable finite-dimensional matrix family A(t) satisfying dot(A)=[P(t),A(t)] on an interval, with K3 specialization A(0)=diag(a_0,...,a_(n-1))",
+        "assumptions": [
+          "A(t) and P(t) are square matrices of the same fixed finite size",
+          "A(t) is differentiable and satisfies the Lax equation",
+          "Trace is the ordinary matrix trace over a field of characteristic zero",
+          "The first n Newton identities are applied to an n-dimensional matrix"
+        ],
+        "boundary": "The trace invariants determine the spectral multiset/characteristic polynomial, not the labelled order of K3 positions; this statement does not establish a Lax pair or integrability for an arbitrary K3 or DSP system."
+      }
     }
   ],
   "schema": "schemas/k3-claim-registry.v1.schema.json"
