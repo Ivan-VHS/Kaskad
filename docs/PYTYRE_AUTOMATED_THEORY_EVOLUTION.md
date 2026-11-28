@@ -97,6 +97,8 @@ The current repository status vocabulary remains authoritative. CI success, fini
 
 ## Native-only migration gates
 
+The current Reaper AOT route emits C17 source and invokes a host C compiler. That generated-C route is also excluded from the production theory pipeline: Reaper must execute its required subset through its own bytecode/VM or a direct native backend, without translating pipeline logic into a third implementation language.
+
 Activation is blocked until all production jobs that touch theory-pipeline logic can run without Python, Node/JavaScript, or shell scripts:
 
 1. Reaper has a native execution path for the required typed collections, module boundaries, deterministic iteration, source spans, exact arithmetic, diagnostics, bounded file capabilities, and versioned serialization.
