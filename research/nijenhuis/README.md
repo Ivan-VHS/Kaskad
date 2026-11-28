@@ -151,3 +151,8 @@ The next steps, in order, are:
 8. Explore spectral-stratum computations and Groebner/CAD-based parameter classification for polynomial families.
 
 Every new feature must include exact domains, a formula-level reference, boundary tests, at least one negative example, a reproducible command and a declared evidence status.
+
+
+## Integration with the full Kaskad corpus
+
+The local symbolic module is now one narrow direct bridge in a broader research programme. See [the full Kaskad–Konyaev synthesis](../../docs/KASKAD_KONYAEV_MATHEMATICAL_SYNTHESIS.md) and the [121-file crosswalk registry](../../docs/KASKAD_KONYAEV_CROSSWALK.v1.json). The machine-readable register separates direct formula-level implementation from conditional geometric, cohomological, Hamiltonian and PDE bridges; no global theorem or equivalence is inferred from the local calculator.
