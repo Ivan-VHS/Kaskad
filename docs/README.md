@@ -26,6 +26,7 @@
 - [Когнитивные функции и типизированные операторы](VYUNENKO_COGNITIVE_FUNCTIONS.md)
 - [Комплекторная логика и псевдоосновы](COMPLECTOR_LOGIC_AND_PSEUDOFOUNDATIONS.md)
 - [Теория графов Вьюненко](VYUNENKO_GRAPH_THEORY.md)
+- [K3-MC5 — пять фундаментальных правил математической космологии](K3_FIVE_FUNDAMENTAL_RULES_MATHEMATICAL_COSMOLOGY.md) — метатеоретический слой, связанный с ТОПК, K3-RZ-WORD и K3-RCR
 - [Большие и расширенные числа](VYUNENKO_LARGE_AND_EXTENDED_NUMBERS.md)
 - [Гиперкомплексная математика K3](HYPERCOMPLEX_K3_MATHEMATICS.md)
 - [Обратный проклятый корень K3-RCR](K3_REVERSE_CURSED_ROOT.md) — дискриминантное стирание левого канала; универсальная гипотеза и визуальная аналогия отделены от доказанных результатов
