@@ -42,7 +42,15 @@
       "limitations": ["interpretation on eigenvalue-coincidence loci requires separate analysis"]
     },
     {
-      "id": "PJB-DEF-001",
+      {
+      "id": "PJB-CTR-001",
+      "kind": "counterexample",
+      "statement": "Two Poisson bivectors need not be compatible: on R^3, P0=partial_x wedge partial_y and P1=y partial_y wedge partial_z are individually Poisson, while their mixed Jacobi coefficient is J^123=1.",
+      "evidence": "exact symbolic computation and regression test",
+      "status": "verified_exact_example",
+      "limitations": ["counterexample to automatic compatibility only"]
+    },
+    "id": "PJB-DEF-001",
       "kind": "definition",
       "statement": "The local Jacobiator coefficients of a skew bivector are computed using the documented cyclic coordinate formula.",
       "evidence": "formula encoded and tested on 3-dimensional examples",
@@ -61,7 +69,7 @@
       "id": "NJB-IMPL-001",
       "kind": "implementation",
       "statement": "The prototype decides zero identities for rational functions over Q in finitely many commuting symbols by exact numerator polynomial testing.",
-      "evidence": "17 unit tests pass on the recorded local revision; CI will reproduce on the PR branch",
+      "evidence": "18 unit tests pass on the recorded local revision; CI will reproduce on the PR branch",
       "status": "prototype",
       "limitations": ["not a general simplifier", "poles and pointwise domains are not classified", "floating point rejected"]
     },
