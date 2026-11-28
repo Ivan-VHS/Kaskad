@@ -4330,12 +4330,12 @@ S_w=
 \quad
 D:\Omega\to\mathbb R_{\ge0},
 \quad
-\mathcal R:\Omega\to\mathbb R_{\ge0},
+\mathcal R:\Omega\to[0,1],
 \quad
 \kappa_s:\Omega\to\mathbb R.
 \]
 
-Пусть \(dV_g\) — объёмная мера, индуцированная метрикой \(g\). Тогда уточнённая форма имеет вид
+Здесь \(\mathcal R(x)\) означает нормированный резонанс \(r_{\mathrm{res}}(x)\) из D.5, поэтому \(0\le\mathcal R(x)\le1\). Пусть \(dV_g\) — объёмная мера, индуцированная метрикой \(g\). Тогда уточнённая форма имеет вид
 
 \[
 \boxed{
