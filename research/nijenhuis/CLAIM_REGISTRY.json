@@ -42,7 +42,6 @@
       "limitations": ["interpretation on eigenvalue-coincidence loci requires separate analysis"]
     },
     {
-      {
       "id": "PJB-CTR-001",
       "kind": "counterexample",
       "statement": "Two Poisson bivectors need not be compatible: on R^3, P0=partial_x wedge partial_y and P1=y partial_y wedge partial_z are individually Poisson, while their mixed Jacobi coefficient is J^123=1.",
