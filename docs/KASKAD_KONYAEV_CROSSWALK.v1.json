@@ -58,7 +58,7 @@
       "title": "Maximal Nijenhuis pencils, symmetric matrices and multi-Hamiltonian structures",
       "references": [
         "https://www.mathnet.ru/eng/sm9683",
-        "https://doi.org/10.1093/imrn/rnab180"
+        "https://dfgm.math.msu.ru/English/people/Konyaev/publications.html"
       ]
     },
     {
@@ -88,7 +88,8 @@
       "title": "Hydrodynamic-type systems, KdV, Camassa–Holm, Harry Dym and Hunter–Saxton",
       "references": [
         "https://doi.org/10.4310/DPDE.2023.v20.n1.a4",
-        "https://doi.org/10.1134/S1061920822040100"
+        "https://doi.org/10.1134/S1061920822040100",
+        "https://www.sciencedirect.com/science/article/pii/S0167278926301405"
       ]
     },
     {
@@ -579,6 +580,43 @@
         "Prove differential identities and chain-map properties.",
         "Treat nondegenerate and singular logarithmic cases separately."
       ]
+    },
+    {
+      "id": "B-21",
+      "title": "Kaskad exact Nijenhuis/Haantjes formula engine → source-level local calculus",
+      "status": "DIRECT",
+      "kaskad": [
+        "research/nijenhuis/symbolic.py",
+        "research/nijenhuis/tests/test_symbolic.py",
+        "research/nijenhuis/README.md"
+      ],
+      "konyaev": [
+        "KNY-01",
+        "KNY-02"
+      ],
+      "obligations": [
+        "The direct bridge is limited to implemented coordinate formulas on finite-dimensional local matrix fields over rational functions over Q.",
+        "Retain independent Lie-bracket cross-checks, exact coordinate-change tests and negative examples.",
+        "Do not claim a formal proof of the published gl-regular normal-form theorems or a global classification."
+      ]
+    },
+    {
+      "id": "B-22",
+      "title": "Kaskad exact Poisson/Jacobi engine → local Poisson pencil identities",
+      "status": "DIRECT",
+      "kaskad": [
+        "research/nijenhuis/symbolic.py",
+        "research/nijenhuis/tests/test_symbolic.py",
+        "research/nijenhuis/README.md"
+      ],
+      "konyaev": [
+        "KNY-03"
+      ],
+      "obligations": [
+        "Direct implementation covers skew bivector Jacobiator components and the mixed coefficient for a linear pencil in the declared rational-function domain.",
+        "Keep endpoint Poissonity and mixed pencil compatibility as separate checks.",
+        "Do not claim a full Schouten–Nijenhuis calculus or a complete Poisson–Nijenhuis structure classifier."
+      ]
     }
   ],
   "kaskad_document_inventory": [
@@ -853,7 +891,9 @@
       "path": "docs/INDEX.md",
       "role": "navigation",
       "bridge_ids": [
-        "B-19"
+        "B-19",
+        "B-21",
+        "B-22"
       ],
       "coverage": "indexed_and_classified",
       "note": "Classification is by document scope and index description; claim status remains governed by the source document and claim registry."
@@ -1436,7 +1476,9 @@
       "path": "docs/README.md",
       "role": "navigation",
       "bridge_ids": [
-        "B-19"
+        "B-19",
+        "B-21",
+        "B-22"
       ],
       "coverage": "indexed_and_classified",
       "note": "Classification is by document scope and index description; claim status remains governed by the source document and claim registry."
