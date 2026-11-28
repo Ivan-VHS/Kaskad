@@ -37,10 +37,11 @@
     {
       "id": "LBN-02",
       "title": "Other radices and arithmetic",
-      "scope": "Dyadic and duodecimal systems, base comparison, number-theoretic properties of numeral systems.",
+      "scope": "Dyadic, duodecimal and hexadecimal numeration, conversion between radices, positional arithmetic and number-theoretic investigations.",
       "references": [
-        "https://www.leibnizedition.de/en/series/series-vii/",
-        "https://doi.org/10.1093/oxfordhb/9780199744725.013.005"
+        "https://doi.org/10.1007/978-3-031-40846-5_90",
+        "https://doi.org/10.1016/j.hm.2025.07.002",
+        "https://www.leibnizedition.de/en/series/series-vii/"
       ]
     },
     {
@@ -107,9 +108,11 @@
     },
     {
       "id": "LBN-10",
-      "title": "Probability and combinatorial probability",
-      "scope": "Finite outcome counts, probability ratios and combinatorial approaches to games and chance.",
+      "title": "Probabilistic reasoning, the probable and uncertainty",
+      "scope": "Leibniz's mathematical-philosophical and logical approaches to the probable, combinatorial reasoning, games of chance and estimates of uncertainty; this is not a claim that he created the modern mathematical calculus of probability.",
       "references": [
+        "https://doi.org/10.1093/oxfordhb/9780199744725.013.011",
+        "https://doi.org/10.2298/THEO2504006O",
         "https://doi.org/10.1016/0315-0860(74)90032-9"
       ]
     },
@@ -192,7 +195,7 @@
     },
     {
       "id": "LK-04",
-      "title": "General radix conversion ↔ dyadic and duodecimal systems",
+      "title": "General radix conversion ↔ dyadic, duodecimal and hexadecimal systems",
       "status": "CONDITIONAL",
       "leibniz": [
         "LBN-01",
@@ -381,7 +384,7 @@
     },
     {
       "id": "LK-14",
-      "title": "Exact counts and statistical models ↔ probability",
+      "title": "Exact combinatorial counts ↔ Leibniz's reasoning about probability and the probable",
       "status": "CONDITIONAL",
       "leibniz": [
         "LBN-06",
@@ -393,9 +396,9 @@
         "docs/EXPERIMENTAL_EMPIRICAL_METHOD.md"
       ],
       "obligations": [
-        "Define the finite sample space and probability measure.",
-        "Keep combinatorial counts separate from probability values.",
-        "Document sampling, independence and uncertainty assumptions."
+        "Define the finite sample space and probability measure when a modern probability model is intended.",
+        "Separate combinatorial counting and Leibniz's logical treatment of the probable from later measure-theoretic probability.",
+        "Document sampling, independence and uncertainty assumptions; do not project modern axioms onto historical texts without an explicit reconstruction."
       ]
     },
     {
