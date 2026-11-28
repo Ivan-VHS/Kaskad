@@ -17,6 +17,7 @@
 
 - [Конструктивная исследовательская программа](CONSTRUCTIVE_RESEARCH_ROADMAP.md)
 - [Правила разработки математической теории](THEORY_DEVELOPMENT_RULES.md)
+- [Программа взаимного усиления и полной сквозной проверки](KASKAD_RECIPROCAL_STRENGTHENING_PROGRAM.md)
 - [Справочник математических оснований](MATHEMATICAL_FOUNDATIONS_REFERENCE.md)
 - [Научная ориентация и исследовательские направления](SWISS_RESEARCH_ALIGNMENT.md)
 
