@@ -77,7 +77,7 @@ The exact arithmetic boundary is intentionally strict. Floating-point coefficien
 
 ## Exact checks already included
 
-The test suite currently covers 17 checks, including:
+The test suite currently covers 18 checks, including:
 
 1. A diagonal Nijenhuis operator `diag(x,y)`.
 2. A scalar operator `f I` with nonconstant polynomial `f`.
@@ -95,9 +95,10 @@ The test suite currently covers 17 checks, including:
 9. A scalar identity deformation with vanishing first variation.
 10. A constant rank-two Poisson bivector in dimension three.
 11. A skew bivector with an explicitly nonzero Jacobiator.
-12. A compatible Poisson pencil `P_1=z P_0`, where `z` is a Casimir of `P_0`.
-13. Exact rational-function simplification and rejection of floating-point input.
-14. Rejection of a non-skew bivector and expressions outside the supported rational-function domain.
+12. A counterexample showing that two Poisson bivectors need not be compatible: both endpoints are Poisson, but their mixed Jacobi coefficient is exactly 1.
+13. A compatible Poisson pencil `P_1=z P_0`, where `z` is a Casimir of `P_0`.
+14. Exact rational-function simplification and rejection of floating-point input.
+15. Rejection of a non-skew bivector and expressions outside the supported rational-function domain.
 
 These are finite symbolic checks on selected examples. They are not proofs of general classification statements.
 
