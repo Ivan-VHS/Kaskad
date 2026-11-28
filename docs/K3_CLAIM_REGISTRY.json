@@ -1737,7 +1737,16 @@
       ],
       "evidence_status": "counterexample",
       "independent_review": "not_recorded",
-      "witness": "For every initial state, the solution of xdot=-y, ydot=x is (x(t),y(t))=(x0 cos t-y0 sin t, x0 sin t+y0 cos t), so x(t)^2+y(t)^2=x0^2+y0^2. The origin is Lyapunov-stable; every nonzero trajectory is periodic and does not converge to the origin."
+      "witness": "For every initial state, the solution of xdot=-y, ydot=x is (x(t),y(t))=(x0 cos t-y0 sin t, x0 sin t+y0 cos t), so x(t)^2+y(t)^2=x0^2+y0^2. The origin is Lyapunov-stable; every nonzero trajectory is periodic and does not converge to the origin.",
+      "scope": {
+        "domain": "The autonomous planar linear ODE on R^2 given by xdot=-y and ydot=x, with Euclidean metric",
+        "assumptions": [
+          "The vector field is continuous and globally defined on R^2",
+          "The squared Euclidean norm x(t)^2+y(t)^2 is constant along every trajectory",
+          "Lyapunov stability is evaluated with respect to the Euclidean norm at the origin"
+        ],
+        "boundary": "The origin is Lyapunov-stable but not attractive; every nonzero trajectory is periodic and does not converge to the origin. This refutes only the unconditional implication from Lyapunov stability to convergence."
+      }
     },
     {
       "id": "K3-MC5-HYP-001",
