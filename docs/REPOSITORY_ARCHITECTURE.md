@@ -37,6 +37,7 @@ Kaskad/
 │   ├── K3_CANONICAL_SYNTAX.md
 │   ├── CHAPTER_II_CASCADE_BALANCE.md
 │   ├── K3_CLAIM_REGISTRY.json
+│   ├── K3_CLAIM_DEPENDENCY_GRAPH.v1.json
 │   ├── K3_PARADIGMATIC_EROSION_METATHEORY.md
 │   ├── K3_COUNTEREXAMPLES_AND_BOUNDARIES.md
 │   ├── K3_REFERENCE_VECTORS.json
@@ -44,6 +45,7 @@ Kaskad/
 ├── formal/README.md
 ├── schemas/
 │   ├── k3-claim-registry.v1.schema.json
+│   └── k3-claim-dependency-graph.v1.schema.json
 │   ├── k3-reference-vectors.v1.schema.json
 │   └── oplague-k3-model.v1.schema.json
 ├── src/kaskad_k3/
@@ -58,6 +60,7 @@ Kaskad/
 │   ├── validate-foundation.mjs
 │   ├── validate-k3-contract.mjs
 │   ├── sync_vyunenko_docs.mjs
+│   └── generate-k3-claim-dependency-graph.mjs
 │   └── README.md
 ├── assets/
 ├── CITATION.cff
