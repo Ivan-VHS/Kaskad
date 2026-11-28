@@ -15,6 +15,17 @@ The goal of K3 is to define this notation precisely, describe operations on it, 
 | Original language | Russian. Short README editions are available in [English](README.en.md), [Ukrainian](README.uk.md), and [Chinese](README.zh-CN.md). |
 | Theory translation | The main K3 theory document is currently maintained in Russian. See the [language register](docs/LANGUAGE_REGISTER.md) for translation status. |
 
+## Two Kaskad identities
+
+Kaskad maintains two connected but distinct identities:
+
+- **Kaskad Institute of Self-Developing Mathematics** — the repository-native research organization for research programs, proofs, verification, review, and preservation of scientific history. See the [Institute charter](docs/KASKAD_INSTITUTE_CHARTER.md).
+- **Mathematical Library Kaskad** — an author-published mathematical book series. Its first editorial volume is **Vyunenko Theory K3**; see the [book publishing workspace](book/README.md).
+
+The Institute governs the research process and claim statuses. The book series governs reader editions, volume composition, and publication releases. A book release does not replace canonical source documents or upgrade the mathematical status of a result. Both identities retain the shared Kaskad name and the repository's author attribution, Ivan-VHS.
+
+These are repository-native and author-publishing models. No legal registration, academic accreditation, or separate legal publisher status is claimed. The first volume has no assigned ISBN or DOI; the current build is an editorial manuscript, not a public book release. The primary book manuscript is currently Russian.
+
 ## K3 in one minute
 
 In ordinary decimal notation, the number 50,000,007 is written as **50 000 007**. K3 can write it in groups of three digits:
