@@ -23,7 +23,8 @@ assert(registry.kaskad_snapshot.documentation_files === registry.kaskad_document
 
 for (const family of registry.konyaev_research_families) {
   assert(/^KNY-\d{2}$/.test(family.id), `Invalid research-family ID: ${family.id}`);
-  assert(!familyIds.has(`duplicate:${family.id}`), `Duplicate research-family ID: ${family.id}`);
+  assert(!familyIds.has(family.id), `Duplicate research-family ID: ${family.id}`);
+  familyIds.add(family.id);
   assert(family.references.length > 0, `No reference URLs for ${family.id}`);
   for (const url of family.references) {
     assert(/^https?:\/\//.test(url), `Invalid reference URL in ${family.id}: ${url}`);
