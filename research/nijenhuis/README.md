@@ -77,7 +77,7 @@ The exact arithmetic boundary is intentionally strict. Floating-point coefficien
 
 ## Exact checks already included
 
-The test suite currently covers 18 checks, including:
+The test suite currently contains 18 automated test cases. The main coverage categories include:
 
 1. A diagonal Nijenhuis operator `diag(x,y)`.
 2. A scalar operator `f I` with nonconstant polynomial `f`.
