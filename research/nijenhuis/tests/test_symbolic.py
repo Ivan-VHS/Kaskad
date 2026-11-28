@@ -5,6 +5,8 @@ import sympy as sp
 from symbolic import (
     GeometryInputError,
     deformation_linearization,
+    haantjes_torsion,
+    is_haantjes,
     exact_zero,
     is_nijenhuis,
     is_poisson,
@@ -75,6 +77,36 @@ class NijenhuisTests(unittest.TestCase):
                 for value in nijenhuis_torsion(transformed, (u, v)).values()
             )
         )
+
+    def test_nijenhuis_operator_is_haantjes(self):
+        field = sp.diag(self.x, self.y)
+        self.assertTrue(is_nijenhuis(field, self.coords))
+        self.assertTrue(is_haantjes(field, self.coords))
+
+    def test_diagonal_operator_can_be_haantjes_without_being_nijenhuis(self):
+        field = sp.diag(self.y, 0)
+        self.assertFalse(is_nijenhuis(field, self.coords))
+        self.assertTrue(is_haantjes(field, self.coords))
+        self.assertTrue(
+            all(
+                exact_zero(value, self.coords)
+                for value in haantjes_torsion(field, self.coords).values()
+            )
+        )
+
+    def test_non_haantjes_operator_is_detected_in_three_dimensions(self):
+        z = sp.Symbol("z")
+        coords = (self.x, self.y, z)
+        field = sp.Matrix(
+            [
+                [self.x, self.y, 0],
+                [0, self.y, z],
+                [z, 0, 0],
+            ]
+        )
+        torsion = haantjes_torsion(field, coords)
+        self.assertTrue(exact_zero(torsion[(0, 0, 1)] + self.x * z**2, coords))
+        self.assertFalse(is_haantjes(field, coords))
 
     def test_coordinate_formula_matches_independent_lie_bracket_expansion(self):
         z = sp.Symbol("z")
