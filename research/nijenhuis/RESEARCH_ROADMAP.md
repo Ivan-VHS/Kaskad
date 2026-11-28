@@ -1,0 +1,118 @@
+# Research roadmap: Nijenhuis geometry and integrable systems
+
+**Status:** proposed research programme; not a list of established results.  
+**Reference date:** 2026-11-28.
+
+## Research target
+
+Build an independent, reproducible computational and formal-verification layer for selected structures appearing in the published research of A. Yu. Konyaev and coauthors. The objective is to test explicit identities, find small counterexamples to over-strong conjectures, explore parameter strata, and prepare suitable lemmas for formal proof. The programme does not alter the definitions or authorship of the cited mathematics.
+
+## Work packages
+
+### WP-01 — Nijenhuis coordinate calculus
+
+- Derive the coordinate formula from the Lie-bracket definition in a fixed index convention.
+- Verify tensoriality under coordinate changes on explicit examples.
+- Add tests for dimension 1–4 and polynomial matrices with bounded degree.
+- Record exact counterexamples as permanent regression fixtures.
+
+### WP-02 — Compatible operator pencils
+
+- Compute the mixed torsion `N_(L+M)-N_L-N_M`.
+- Check polynomial pencils `L_t=L_0+tL_1` coefficient by coefficient.
+- Separate individual Nijenhuis conditions from pairwise compatibility.
+- Search bounded coefficient families for minimal counterexamples and classify only after a proof of coverage.
+
+### WP-03 — Deformation theory
+
+- Verify the expansion `N_(L+εA)=N_L+εD_L(A)+ε²N_A`.
+- Specify the space of allowed variations and the coordinate-equivalence relation.
+- Define the first-order deformation quotient only after showing that coordinate variations lie in the kernel.
+- Derive second-order obstruction conditions and prove independence from choices.
+- Do not call the quotient a cohomology until a well-defined complex and differential identities have been established.
+
+### WP-04 — Poisson pencils
+
+- Compute the Schouten/Jacobi condition in exact local coordinates.
+- Check each endpoint bivector and the mixed coefficient separately.
+- Add rank and Casimir calculations as distinct modules.
+- Extend to general multivectors only with a documented Schouten sign convention.
+
+### WP-05 — Poisson–Nijenhuis compatibility
+
+- Define the exact compatibility contract for `(P,L)` from a cited mathematical source.
+- Check all required identities, not only `N_L=0` and Poissonity of `LP`.
+- Test both positive examples and negative examples.
+- Distinguish local nondegenerate assumptions from singular or variable-rank cases.
+
+### WP-06 — Frobenius pencils and algebraic strata
+
+- Represent finite-dimensional algebra products by structure constants.
+- Encode associativity, commutativity, unit and Frobenius-form constraints as polynomial equations.
+- Use Groebner bases or exact real-algebraic methods for explicitly bounded classification problems.
+- Reconcile every computational classification with a mathematical proof of completeness.
+
+### WP-07 — BKM and Lax identities
+
+- Represent differential operators as sparse formal operator polynomials.
+- Implement composition and commutator with explicit coefficient ordering.
+- Substitute the PDE and verify the Lax residual exactly.
+- Treat discovery of a candidate Lax pair separately from proof that it is equivalent to the PDE.
+- Record function spaces and boundary conditions for the spectral problem.
+
+### WP-08 — Finite-dimensional reductions
+
+- Encode the embedding of a finite-dimensional invariant family into the PDE state space.
+- Verify the tangency identity `Dι(z)·F(z)=𝓕(ι(z))` for each claimed reduction.
+- Establish existence, uniqueness and regularity assumptions separately.
+- Study whether a reduction is merely sufficient or complete for a declared class of solutions.
+
+### WP-09 — Spectral strata and singularities
+
+- Compute characteristic polynomials, discriminants and ranks of powers `(L-λI)^j`.
+- Use exact algebraic methods to partition parameter space in explicitly bounded polynomial families.
+- Do not infer Jordan form from the characteristic discriminant alone.
+- Relate a computed stratum to a geometric normal form only after proving the required theorem.
+
+### WP-10 — Formal proof track
+
+- Start from the tensor definition and coordinate lemma.
+- Formalize only statements with stable definitions and explicit hypotheses.
+- Use Lean/mathlib or TauCeti where their manifold and smoothness abstractions fit the intended generality.
+- A proof for almost-complex structures `J²=-I` must not be presented as proof for arbitrary Nijenhuis endomorphisms.
+
+## Computational evidence policy
+
+Every report records:
+
+- repository commit SHA;
+- Python and SymPy versions;
+- exact command;
+- input family and parameter bounds;
+- exact coefficient domain;
+- result and any counterexamples;
+- proof obligation not discharged by the computation.
+
+A finite parameter sweep establishes only the checked finite range. Symbolic simplification establishes an identity only in its declared expression domain. Numerical testing is evidence about the tested samples, not a proof of a universal statement.
+
+## Cross-repository integration map
+
+| Repository | Relevant role | Current decision |
+|---|---|---|
+| `Ivan-VHS/Kaskad` | Mathematical sources, claim provenance, open problems, exact symbolic research evidence | Host this independent, attributed research track; keep it outside K3 axioms |
+| `Ivan-VHS/Reaper` | Possible future typed front end and workflow for exact mathematical objects | No implementation claim; first needs exact rational, polynomial, sparse tensor and sound type contracts |
+| `Ivan-VHS/Pytyliki` | Optional bounded C11 numeric kernels after profiling | No change now; existing compute profile is not a symbolic CAS |
+| `Ivan-VHS/DAK` | Operating-system platform | No direct mathematical dependency identified; no change |
+| `Ivan-VHS/OPlague` | Driver/application tooling | No direct mathematical dependency identified; no change |
+| `Ivan-VHS/VentuSample` | Audio DSP | No direct mathematical dependency identified; no change |
+
+## Stop conditions
+
+Do not merge an extension if it:
+
+- changes K3's radix-1000 positional axioms;
+- implies that a cited theorem is authored by Kaskad or Ivan-VHS;
+- declares a finite experiment to prove a universal theorem;
+- treats a symbolic simplifier's zero result as a proof outside its declared domain;
+- silently imports or copies third-party code without preserving its license;
+- claims the full Nijenhuis theory or a complete CAS has been implemented.
