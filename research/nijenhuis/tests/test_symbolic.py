@@ -152,6 +152,28 @@ class PoissonTests(unittest.TestCase):
         lam = sp.Symbol("lam")
         self.assertTrue(is_poisson(p0 + lam * p1, self.coords))
 
+    def test_two_poisson_bivectors_need_not_be_compatible(self):
+        p0 = sp.Matrix(
+            [
+                [0, 1, 0],
+                [-1, 0, 0],
+                [0, 0, 0],
+            ]
+        )
+        p1 = sp.Matrix(
+            [
+                [0, 0, 0],
+                [0, 0, self.y],
+                [0, -self.y, 0],
+            ]
+        )
+        self.assertTrue(is_poisson(p0, self.coords))
+        self.assertTrue(is_poisson(p1, self.coords))
+        obstruction = poisson_pencil_obstruction(p0, p1, self.coords)
+        self.assertTrue(exact_zero(obstruction[(0, 1, 2)] - 1, self.coords))
+        lam = sp.Symbol("lam")
+        self.assertFalse(is_poisson(p0 + lam * p1, self.coords))
+
     def test_poisson_nijenhuis_candidate_for_casimir_scaling(self):
         p0 = sp.Matrix(
             [
