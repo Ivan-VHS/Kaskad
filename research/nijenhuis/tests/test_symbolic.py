@@ -64,12 +64,16 @@ class NijenhuisTests(unittest.TestCase):
         self.assertFalse(is_nijenhuis(left + right, self.coords))
 
     def test_torsion_vanishes_after_nonlinear_coordinate_change(self):
-        # x=u, y=v+u^2; for q=(u,v), the tensor matrix is J^{-1} L J.
+        # x=u, y=v+u^2. The source tensor is expressed in (x,y);
+        # its pullback matrix in (u,v) is J^{-1} L(x(u,v),y(u,v)) J.
         u, v = sp.symbols("u v")
         jacobian = sp.Matrix([[1, 0], [2 * u, 1]])
-        old_field = sp.diag(u, v + u**2)
-        transformed = sp.simplify(jacobian.inv() * old_field * jacobian)
-        self.assertTrue(is_nijenhuis(old_field, (u, v)))
+        source_field = sp.diag(self.x, self.y)
+        pulled_back = source_field.subs(
+            {self.x: u, self.y: v + u**2}
+        )
+        transformed = sp.simplify(jacobian.inv() * pulled_back * jacobian)
+        self.assertTrue(is_nijenhuis(source_field, (self.x, self.y)))
         self.assertTrue(is_nijenhuis(transformed, (u, v)))
         self.assertTrue(
             all(
