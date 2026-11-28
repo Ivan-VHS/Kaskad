@@ -151,6 +151,72 @@ def nijenhuis_torsion_from_brackets(
     return result
 
 
+
+def _torsion_component(
+    torsion: dict[tuple[int, int, int], sp.Expr],
+    output: int,
+    left: int,
+    right: int,
+) -> sp.Expr:
+    """Read an antisymmetric torsion component from the i < j storage."""
+    if left == right:
+        return sp.S.Zero
+    if left < right:
+        return torsion[(output, left, right)]
+    return -torsion[(output, right, left)]
+
+
+def haantjes_torsion(
+    field: MatrixBase, coordinates: Sequence[Symbol]
+) -> dict[tuple[int, int, int], sp.Expr]:
+    """Return H_L(∂_i,∂_j)^k for i < j.
+
+    The convention is
+        H_L(X,Y) = L² N_L(X,Y) + N_L(LX,LY)
+                   - L N_L(LX,Y) - L N_L(X,LY).
+
+    Since N_L is tensorial, its values on L∂_i and L∂_j are computed by
+    pointwise contraction of the Nijenhuis components. This routine is exact
+    over the same rational-function domain as nijenhuis_torsion.
+    """
+    coords = _validate_square_field(field, coordinates)
+    n = len(coords)
+    torsion = nijenhuis_torsion(field, coords)
+    result: dict[tuple[int, int, int], sp.Expr] = {}
+    for i in range(n):
+        for j in range(i + 1, n):
+            for k in range(n):
+                value = sp.S.Zero
+                for p in range(n):
+                    for q in range(n):
+                        value += (
+                            field[k, p] * field[p, q]
+                            * _torsion_component(torsion, q, i, j)
+                        )
+                        value += (
+                            field[p, i] * field[q, j]
+                            * _torsion_component(torsion, k, p, q)
+                        )
+                        value -= (
+                            field[k, p] * field[q, i]
+                            * _torsion_component(torsion, p, q, j)
+                        )
+                        value -= (
+                            field[k, p] * field[q, j]
+                            * _torsion_component(torsion, p, i, q)
+                        )
+                result[(k, i, j)] = sp.cancel(sp.expand(value))
+    return result
+
+
+def is_haantjes(field: MatrixBase, coordinates: Sequence[Symbol]) -> bool:
+    """Return whether all computed Haantjes torsion components vanish exactly."""
+    coords = _validate_square_field(field, coordinates)
+    return all(
+        exact_zero(value, coords)
+        for value in haantjes_torsion(field, coords).values()
+    )
+
 def is_nijenhuis(field: MatrixBase, coordinates: Sequence[Symbol]) -> bool:
     """Return whether all computed torsion components vanish exactly."""
     coords = _validate_square_field(field, coordinates)
