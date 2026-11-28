@@ -1,0 +1,179 @@
+import unittest
+
+import sympy as sp
+
+from symbolic import (
+    GeometryInputError,
+    deformation_linearization,
+    exact_zero,
+    is_nijenhuis,
+    is_poisson,
+    mixed_nijenhuis_torsion,
+    nijenhuis_torsion,
+    poisson_jacobiator,
+    poisson_pencil_obstruction,
+)
+
+
+class NijenhuisTests(unittest.TestCase):
+    def setUp(self):
+        self.x, self.y = sp.symbols("x y")
+        self.coords = (self.x, self.y)
+
+    def test_diagonal_operator_with_separated_eigenvalues_is_nijenhuis(self):
+        field = sp.diag(self.x, self.y)
+        self.assertTrue(is_nijenhuis(field, self.coords))
+
+    def test_scalar_operator_field_is_nijenhuis(self):
+        f = self.x**2 + self.x * self.y + 3 * self.y
+        self.assertTrue(is_nijenhuis(f * sp.eye(2), self.coords))
+
+    def test_cross_coordinate_dependence_gives_exact_nonzero_torsion(self):
+        field = sp.diag(self.y, 0)
+        torsion = nijenhuis_torsion(field, self.coords)
+        self.assertTrue(exact_zero(torsion[(0, 0, 1)] - self.y, self.coords))
+        self.assertFalse(is_nijenhuis(field, self.coords))
+
+    def test_diagonal_coordinate_formula(self):
+        a = sp.Function("a")(*self.coords)
+        b = sp.Function("b")(*self.coords)
+        torsion = nijenhuis_torsion(sp.diag(a, b), self.coords)
+        self.assertTrue(
+            exact_zero(
+                torsion[(0, 0, 1)] - (a - b) * sp.diff(a, self.y),
+                self.coords,
+            )
+        )
+        self.assertTrue(
+            exact_zero(
+                torsion[(1, 0, 1)] - (a - b) * sp.diff(b, self.x),
+                self.coords,
+            )
+        )
+
+    def test_two_nijenhuis_operators_need_not_be_compatible(self):
+        left = self.x * sp.eye(2)
+        right = sp.diag(1, 0)
+        self.assertTrue(is_nijenhuis(left, self.coords))
+        self.assertTrue(is_nijenhuis(right, self.coords))
+        mixed = mixed_nijenhuis_torsion(left, right, self.coords)
+        self.assertTrue(exact_zero(mixed[(1, 0, 1)] - 1, self.coords))
+        self.assertFalse(is_nijenhuis(left + right, self.coords))
+
+    def test_separable_diagonal_pencil_is_compatible(self):
+        left = sp.diag(self.x, 0)
+        right = sp.diag(0, self.y)
+        self.assertTrue(is_nijenhuis(left, self.coords))
+        self.assertTrue(is_nijenhuis(right, self.coords))
+        self.assertTrue(
+            all(
+                exact_zero(value, self.coords)
+                for value in mixed_nijenhuis_torsion(left, right, self.coords).values()
+            )
+        )
+        self.assertTrue(is_nijenhuis(left + right, self.coords))
+
+    def test_scalar_identity_deformation_has_zero_linearization(self):
+        left = self.x * sp.eye(2)
+        variation = self.y * sp.eye(2)
+        linear = deformation_linearization(left, variation, self.coords)
+        self.assertTrue(all(exact_zero(v, self.coords) for v in linear.values()))
+        eps = sp.Symbol("eps")
+        self.assertTrue(is_nijenhuis(left + eps * variation, self.coords))
+
+
+class PoissonTests(unittest.TestCase):
+    def setUp(self):
+        self.x, self.y, self.z = sp.symbols("x y z")
+        self.coords = (self.x, self.y, self.z)
+
+    def test_constant_rank_two_poisson_bivector(self):
+        p0 = sp.Matrix(
+            [
+                [0, 1, 0],
+                [-1, 0, 0],
+                [0, 0, 0],
+            ]
+        )
+        self.assertTrue(is_poisson(p0, self.coords))
+
+    def test_non_poisson_bivector_has_nonzero_jacobiator(self):
+        p = sp.Matrix(
+            [
+                [0, self.x, -self.z],
+                [-self.x, 0, 0],
+                [self.z, 0, 0],
+            ]
+        )
+        jacobiator = poisson_jacobiator(p, self.coords)
+        self.assertTrue(exact_zero(jacobiator[(0, 1, 2)] - self.z, self.coords))
+        self.assertFalse(is_poisson(p, self.coords))
+
+    def test_compatible_poisson_pencil(self):
+        p0 = sp.Matrix(
+            [
+                [0, 1, 0],
+                [-1, 0, 0],
+                [0, 0, 0],
+            ]
+        )
+        p1 = self.z * p0
+        self.assertTrue(is_poisson(p0, self.coords))
+        self.assertTrue(is_poisson(p1, self.coords))
+        obstruction = poisson_pencil_obstruction(p0, p1, self.coords)
+        self.assertTrue(all(exact_zero(v, self.coords) for v in obstruction.values()))
+        lam = sp.Symbol("lam")
+        self.assertTrue(is_poisson(p0 + lam * p1, self.coords))
+
+    def test_poisson_nijenhuis_candidate_for_casimir_scaling(self):
+        p0 = sp.Matrix(
+            [
+                [0, 1, 0],
+                [-1, 0, 0],
+                [0, 0, 0],
+            ]
+        )
+        field = self.z * sp.eye(3)
+        p1 = field * p0
+        self.assertTrue(is_nijenhuis(field, self.coords))
+        self.assertTrue(is_poisson(p0, self.coords))
+        self.assertTrue(is_poisson(p1, self.coords))
+        self.assertTrue(
+            all(
+                exact_zero(v, self.coords)
+                for v in poisson_pencil_obstruction(p0, p1, self.coords).values()
+            )
+        )
+
+
+class ExactDomainTests(unittest.TestCase):
+    def test_rational_function_identity_is_exact(self):
+        x = sp.Symbol("x")
+        self.assertTrue(exact_zero((x**2 - 1) / (x - 1) - (x + 1), (x,)))
+        self.assertFalse(exact_zero(1 / (x + 1), (x,)))
+
+    def test_float_coefficients_are_rejected(self):
+        x = sp.Symbol("x")
+        with self.assertRaises(GeometryInputError):
+            exact_zero(sp.Float("0.1") * x, (x,))
+
+    def test_non_rational_function_domain_is_rejected(self):
+        x = sp.Symbol("x")
+        with self.assertRaises(GeometryInputError):
+            exact_zero(sp.sin(x), (x,))
+
+    def test_non_skew_bivector_is_rejected(self):
+        x, y, z = sp.symbols("x y z")
+        invalid = sp.Matrix(
+            [
+                [0, 1, 0],
+                [1, 0, 0],
+                [0, 0, 0],
+            ]
+        )
+        with self.assertRaises(GeometryInputError):
+            poisson_jacobiator(invalid, (x, y, z))
+
+
+if __name__ == "__main__":
+    unittest.main()
