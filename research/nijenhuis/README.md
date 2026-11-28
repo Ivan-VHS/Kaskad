@@ -77,12 +77,13 @@ The exact arithmetic boundary is intentionally strict. Floating-point coefficien
 
 ## Exact checks already included
 
-The test suite currently contains 18 automated test cases. The main coverage categories include:
+The test suite currently contains 19 automated test cases. The main coverage categories include:
 
 1. A diagonal Nijenhuis operator `diag(x,y)`.
 2. A scalar operator `f I` with nonconstant polynomial `f`.
 3. A cross-coordinate example `diag(y,0)` with an explicitly nonzero torsion component.
-4. Agreement of the expanded coordinate formula with a separate Lie-bracket computation on a non-diagonal three-dimensional polynomial matrix.
+4. Invariance of a zero-torsion example under an explicit nonlinear coordinate change.
+5. Agreement of the expanded coordinate formula with a separate Lie-bracket computation on a non-diagonal three-dimensional polynomial matrix.
 5. A compatible Nijenhuis pencil checked with a symbolic parameter.
 6. The diagonal two-dimensional formula
    \[
