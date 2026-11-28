@@ -108,8 +108,8 @@ Kaskad содержит несколько самостоятельных тео
 
 Опорные работы:
 - *Applications of Nijenhuis geometry IV: Multicomponent KdV and Camassa–Holm equations* (2023), DOI: https://doi.org/10.4310/DPDE.2023.v20.n1.a4.
-- *Nijenhuis geometry IV: conservation laws, symmetries and integration of certain non-diagonalisable systems of hydrodynamic type in quadratures* (2024), Nonlinearity 37:10.
-- *Existence of Riemannian invariants for integrable systems of hydrodynamic type* (2026), Physica D 495, 135304.
+- *Nijenhuis geometry IV: conservation laws, symmetries and integration of certain non-diagonalisable systems of hydrodynamic type in quadratures* (2024), Nonlinearity 37:10, DOI: https://doi.org/10.1088/1361-6544/ad6acc.
+- *Existence of Riemannian invariants for integrable systems of hydrodynamic type* (2026), Physica D 495, 135304, DOI: https://doi.org/10.1016/j.physd.2026.135304; preprint: https://arxiv.org/abs/2602.18687.
 - *Geometry of Inhomogeneous Poisson Brackets, Multicomponent Harry Dym Hierarchies, and Multicomponent Hunter–Saxton Equations* (2022).
 
 Связь с Kaskad: K3-TI, дискретные каскады, K3-NT, K3-M, VYUNENKO_AUDIO_MATHEMATICS, VentuSample, вычислительная архитектура и Reaper. Важная граница: дискретная энергия, DSP-оператор или графовая динамика не являются интегрируемой PDE-системой без заданного пространства функций, эволюционного поля, интегралов движения, скобки, совместимости и аналитических условий.
@@ -412,6 +412,7 @@ K3-профиль может кодировать целые коэффицие�
 - Bolsinov, Konyaev, Matveev, *Nijenhuis geometry III: gl-regular Nijenhuis operators* (2023/2024): https://doi.org/10.4171/RMI/1416.
 - Antonov, Konyaev, *Nijenhuis operators with a unity and F-manifolds* (2024): https://doi.org/10.1112/jlms.12983.
 - Bolsinov, Konyaev, Matveev, *Frobenius Pencils and Compatible Non-homogeneous Poisson Structures* (2023): https://doi.org/10.1007/s12220-023-01237-6.
+- Konyaev, *Symmetric matrices and maximal Nijenhuis pencils* (2023): https://doi.org/10.4213/sm9862e.
 - Kogan, Konyaev, *Small Nijenhuis cohomologies and their properties* (2026): official record https://dfgm.math.msu.ru/English/people/Konyaev/publications.html.
 - Bolsinov, Konyaev, Matveev, *Local description of gl-regular Haantjes operators* (2026): https://arxiv.org/abs/2606.04985.
 - Bolsinov, Konyaev, Matveev, *Duality of operator Frobenius algebras and solution of Eisenhart–Stäckel problem in the non-diagonal case* (2026): https://arxiv.org/abs/2604.03195.
@@ -421,6 +422,8 @@ K3-профиль может кодировать целые коэффицие�
 - Konyaev, *Geometry of Inhomogeneous Poisson Brackets, Multicomponent Harry Dym Hierarchies, and Multicomponent Hunter–Saxton Equations* (2022): https://doi.org/10.1134/S1061920822040100.
 - Bolsinov, Konyaev, Matveev, *Finite-Dimensional Reductions and Finite-Gap-Type Solutions of Multicomponent Integrable PDEs* (2025), Studies in Applied Mathematics 155:2, e70100.
 - Konyaev, Matveev, *Lax Pairs for BKM Hierarchy* (2026), Studies in Applied Mathematics 157:3, https://doi.org/10.1111/sapm.70314.
+- Bolsinov, Konyaev, Matveev, *Nijenhuis geometry IV* (2024): https://doi.org/10.1088/1361-6544/ad6acc.
+- Bolsinov, Konyaev, Matveev, *Existence of Riemannian invariants for integrable systems of hydrodynamic type* (2026): https://doi.org/10.1016/j.physd.2026.135304.
 - Bolsinov, Konyaev, Matveev, *Stäckel problem for non-diagonal Killing tensors* (2025): https://arxiv.org/abs/2512.17609.
 - Konyaev, Topalov, *Classes of integrable metrics on Banach spaces* (2026): https://arxiv.org/abs/2610.22235.
 - Bolsinov, Konyaev, Matveev, *Research problems on relations between Nijenhuis geometry and integrable systems* (2024 preprint; published in 2024 MATRIX Annals, Part I, 2026, pp. 229–268): https://arxiv.org/abs/2410.04276; DOI https://doi.org/10.1007/978-3-032-16202-1_8.
