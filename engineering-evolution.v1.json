@@ -78,7 +78,8 @@
         "LaSalle convergence theorem scope and linear-center counterexample",
         "terminating-confluent rewrite unique-normal-form claim",
         "TOPK C_Omega K3-RZ-WORD and K3-RCR annihilation-signature crosswalk",
-        "relative meta-level terminality hypothesis record"
+        "relative meta-level terminality hypothesis record",
+        "TOPK C_Omega K3-RZ-WORD and K3-RCR four-signature crosswalk"
       ]
     },
     {
@@ -188,7 +189,8 @@
         "K3-MC5 typed partial transformations and boundary passports",
         "conditional invariant-set crystallization and LaSalle evidence",
         "four distinct annihilation and right-projection operator signatures",
-        "MC5 branch semantics and non-derivability boundary"
+        "MC5 branch semantics and non-derivability boundary",
+        "MC5 process branching and non-derivability boundary"
       ]
     }
   ],
