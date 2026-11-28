@@ -134,7 +134,7 @@ Bolsinov, Konyaev and Matveev's survey *Research problems on relations between N
 
 ### B. Non-diagonal Killing tensors and Jordan transitions
 
-The 2025 preprint by Bolsinov, Konyaev and Matveev on the Stäckel problem for non-diagonal Killing tensors studies integrable geodesic Hamiltonians with quadratic-in-momenta commuting integrals, including self-adjoint endomorphism fields with nontrivial Jordan blocks and changes of Segre type.
+The 2025 preprint by Bolsinov, Konyaev and Matveev on the Stäckel problem for non-diagonal Killing tensors studies integrable geodesic Hamiltonians with quadratic-in-momenta commuting integrals, including self-adjoint endomorphism fields with nontrivial Jordan blocks and changes of Segre type. A subsequent 2026 preprint, *Duality of operator Frobenius algebras and solution of Eisenhart–Stäckel problem in the non-diagonal case* (arXiv:2604.03195), claims a solution of the non-diagonal Eisenhart–Stäckel problem for arbitrary Segre characteristic and dimension under its stated assumptions. Accordingly, this roadmap does not treat that same classification as an untouched open problem; it targets independent verification, the exact scope of the hypotheses, singular/degenerate boundary cases and extensions beyond the stated commuting-operator setting.
 
 Add the following tasks:
 
@@ -178,8 +178,40 @@ The published Lax-pair construction for the BKM hierarchy provides a concrete ve
 4. Degenerate Poisson/Frobenius pencils and their algebraic strata.
 5. BKM Lax identities plus analytic domains and conservation-law verification.
 6. Non-diagonal Killing tensors, Jordan transitions and Stäckel integrability.
-7. Infinite-dimensional Banach/Hardy/Hankel geometry, with its own functional-analytic validation track.
-8. Global topology and completeness questions.
+7. Haantjes and higher-level Nijenhuis torsion, including complex spectra and non-gl-regular cases.
+8. Operator Frobenius duality and the exact hypotheses behind non-diagonal Eisenhart–Stäckel classification.
+9. Infinite-dimensional Banach/Hardy/Hankel geometry, with its own functional-analytic validation track.
+10. Global topology and completeness questions.
 
-The finite-dimensional symbolic prototype is only infrastructure for item 1 and parts of items 2–4. It does not implement or verify items 5–8.
+The finite-dimensional symbolic prototype currently supports exact local Nijenhuis, Haantjes and Poisson-tensor checks. It does not implement or verify the general classification theorems, the operator-Frobenius duality theorem, the BKM analytic theory, or the infinite-dimensional Banach/Hardy/Hankel results.
+
+### E. Haantjes operators and higher Nijenhuis torsion
+
+The June 2026 preprint by Bolsinov, Konyaev and Matveev, *Local description of gl-regular Haantjes operators* (arXiv:2606.04985), moves beyond the zero-Nijenhuis-torsion class to operators with vanishing Haantjes torsion. It reports a complete local description for gl-regular Haantjes operators, splitting results for general operators, treatment of generalized Nijenhuis torsion of arbitrary level, and a treatment of complex eigenvalues.
+
+This is a distinct extension, not a relabelling of Nijenhuis geometry. The relation (N_L=0\Rightarrow H_L=0) holds, while the converse is not generally valid. The research bench now implements the local Haantjes tensor formula separately from the Nijenhuis tensor and includes positive and negative examples.
+
+Next steps:
+
+1. Verify the Haantjes coordinate formula against its tensor definition by an independent Lie-bracket expansion.
+2. Build exact examples separating (N_L=0), (H_L=0), and (H_L\ne0).
+3. Study the relationship between gl-regular Haantjes normal forms and the polynomial representation (L=p(M)) by a suitable Nijenhuis operator, keeping all eigenvalue-separation and genericity conditions explicit.
+4. Extend beyond gl-regularity: splitting, repeated eigenvalues, changing Segre type and complex eigenvalues.
+5. Explore generalized Nijenhuis torsions of higher level as a hierarchy of tensorial constraints; define each level precisely and do not infer the vanishing of one level from another without proof.
+6. Determine which Haantjes structures induce compatible Poisson, Frobenius, or integrable-system constructions and state the additional hypotheses required.
+
+### F. Duality of operator Frobenius algebras and the Eisenhart–Stäckel problem
+
+The April 2026 preprint by Bolsinov, Konyaev and Matveev, arXiv:2604.03195, introduces a duality for Frobenius algebras of operator fields. Under the stated mutual-symmetry assumption, it proves transfer of mutual-symmetry properties to the dual operator Frobenius algebra and applies the construction to the non-diagonal Eisenhart–Stäckel problem for arbitrary Segre characteristic and dimension.
+
+The computational and mathematical programme should now focus on:
+
+1. Formalize the operator Frobenius algebra axioms, the duality map and the mutual-symmetry hypothesis as separate typed objects.
+2. Verify finite-dimensional structure-constant identities for exact rational examples, including degenerate and non-semisimple cases.
+3. Check which hypotheses are necessary, which are only sufficient, and whether the duality is involutive or admits a canonical inverse in the stated category.
+4. Independently verify the construction of quadratic first integrals and their Poisson commutativity from the exact tensor conditions.
+5. Explore singular and degenerate limits excluded by nondegeneracy assumptions.
+6. Track how the dual algebra produces hydrodynamic-type systems and identify the precise conditions for their integrability.
+7. Preserve the distinction between the 2026 preprint's claimed theorem and any new extensions not covered by it.
+
 
