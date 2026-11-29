@@ -1,5 +1,17 @@
 # Machine-checked formalization
 
+
+## 🧸 Kids’ Corner
+
+**What is this?** This folder is reserved for proofs that a computer proof tool can check step by step. The current project says that no proof-assistant project has been adopted here.
+
+**How do I use it?** Read the status note first. A human-written proof belongs in the theory documents; a machine-checked proof needs a real proof-assistant project and a recorded result.
+
+**Remember:** Do not call a theorem computer-verified just because it is written in a file or checked by a normal test.
+
+**Little dictionary:** proof assistant = a tool that checks proof steps; formalization = writing the proof in a form that tool can check.
+
+
 > Cascade Edition 1.0.0 · Status: no proof-assistant project has been adopted.
 
 This directory is reserved for machine-checkable formalizations. At this revision Kaskad has no Lean, Coq, Agda, Isabelle, or SMT proof project. No theorem in the claim registry is marked as proof-assistant verified.
