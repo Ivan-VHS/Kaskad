@@ -1,5 +1,17 @@
 # Machine-readable schemas
 
+
+## 🧸 Kids’ Corner
+
+**What is this?** These files are templates that describe how data should be shaped, like a form with named boxes.
+
+**How do I use it?** Read the schema before making a data file. Check that every required field has the right type and name.
+
+**Remember:** A file can fit the template and still contain a wrong idea or a false mathematical claim. A schema checks shape, not truth.
+
+**Little dictionary:** schema = a data form; field = one named box; validation = checking that the form is filled in correctly.
+
+
 Schemas define data shape and contract boundaries; they do not prove mathematical truth or algorithmic correctness.
 
 - k3-claim-registry.v1.schema.json describes claim IDs, kinds, dependencies, epistemic states, theorem scopes, and counterexample witnesses.

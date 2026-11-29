@@ -1,5 +1,17 @@
 # Exact symbolic research bench for Nijenhuis, Haantjes and Poisson structures
 
+
+## 🧸 Kids’ Corner
+
+**What is this?** This folder holds a separate computer-aided mathematics experiment about Nijenhuis, Haantjes and Poisson structures.
+
+**How do I use it?** Read its scope and sources first. Keep this research track separate from the Kaskad/K3 definitions unless a precise mathematical connection is proved.
+
+**Remember:** A research prototype is not a finished theorem library, and this work does not automatically become part of K3. Preserve the original authors of cited mathematics.
+
+**Little dictionary:** matrix = a table of numbers; symbolic calculation = exact algebra with letters; prototype = an early working model.
+
+
 **Status:** independent computational research prototype, revision 0.1.0  
 **Scope:** exact local-coordinate identities for finite-dimensional matrix fields over rational-function domains  
 **Relation to Kaskad/K3:** external-mathematics research track; not part of the K3 axioms and does not change the radix-1000 core  

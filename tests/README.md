@@ -1,5 +1,17 @@
 # Test layout
 
+
+## 🧸 Kids’ Corner
+
+**What is this?** These tests try selected examples to see whether the reference program gives the expected answer.
+
+**How do I use it?** Read which cases a test covers, then run the documented test command from the repository root.
+
+**Remember:** Passing tests means the checked examples passed. It does not prove a mathematical rule for every possible number.
+
+**Little dictionary:** test = a small check; test case = one example; reference vector = an example with a known expected answer.
+
+
 The test suite covers the finite exact-integer reference package. It is computational evidence, not a proof assistant.
 
 - test_core.py covers parsing, formatting, signed normalization, arithmetic, divisibility, shifts, and finite exhaustive ranges.
