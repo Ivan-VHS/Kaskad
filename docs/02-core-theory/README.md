@@ -3,6 +3,7 @@
 > Cascade Edition 1.0.0 · Навигационный слой.
 
 - [Каноническая теория K3](../VYUNENKO_THEORY.md) — единственный канонический трактат.
+- [Теорема Вьюненко о выделенном нуле](../VYUNENKO_ZERO_INTEGER_THEOREM.md) — знаковая целостность, нулевая запись и разбиение \(\mathbb Z\).
 - [Синтаксис K3](../K3_CANONICAL_SYNTAX.md) — строгий язык записи.
 - [Каскадный баланс](../CHAPTER_II_CASCADE_BALANCE.md) — переносы, заёмы и инвариант.
 - [Структурная семантика](../K3_STRUCTURAL_SEMANTICS_AND_ORDERED_SUMS.md) — режимы K3-PAD/K3-RAW, равенства и порядок.
