@@ -1,5 +1,7 @@
 # Research automation
 
+- validate-gauss-sea.mjs checks the independent Gauss Sea claim registry, typed statuses, source paths, dependency references and dependency-cycle absence. It does not certify the truth of the registered theorems or external scientific recognition.
+
 - validate-foundation.mjs checks project and quality contracts, notation, documentation standards, multilingual README markers, and base reference-vector arithmetic.
 - validate-k3-contract.mjs checks K3 claims and dependency cycles, reference data, catalogue integrity, and selected local links.
 - validate-scientific-review-gate.mjs checks the 60-point audit register, unique IDs, evidence-file paths, Markdown traceability and readiness-gate consistency; it does not certify mathematical truth or external review.
