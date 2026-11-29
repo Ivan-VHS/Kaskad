@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "graph_id": "KASKAD-K3-CLAIM-DEPENDENCY-GRAPH",
   "theory": "Vyunenko K3",
-  "theory_version": "0.8.0",
+  "theory_version": "0.8.1",
   "source_registry_path": "docs/K3_CLAIM_REGISTRY.json",
-  "source_registry_blob_sha": "81b870dac513e683ef6af838e7311ab0c82774ce",
+  "source_registry_blob_sha": "0efcd0a5520cca2bda1047fa21859b7c51eaa99a",
   "edge_convention": "from is the dependency; to is the dependent claim",
-  "node_count": 111,
-  "edge_count": 137,
+  "node_count": 113,
+  "edge_count": 140,
   "nodes": [
     {
       "id": "K3-DEF-001",
@@ -785,6 +785,20 @@
       "evidence_status": "classical_specialization_pending_independent_review",
       "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
       "proof_reference": "§8.2, Theorem 8.2, Corollary 8.2 and Newton identities (8.8)"
+    },
+    {
+      "id": "K3-DEF-005",
+      "kind": "definition",
+      "evidence_status": "definition",
+      "source": "docs/VYUNENKO_THEORY.md",
+      "proof_reference": "§14, signed K3 representation"
+    },
+    {
+      "id": "K3-THM-006",
+      "kind": "theorem",
+      "evidence_status": "proof_written_pending_independent_review",
+      "source": "docs/VYUNENKO_THEORY.md",
+      "proof_reference": "§14.1; full statement and proof in docs/VYUNENKO_ZERO_INTEGER_THEOREM.md"
     }
   ],
   "edges": [
@@ -1472,6 +1486,21 @@
       "from": "K3-FN-THM-004",
       "to": "K3-FN-THM-008",
       "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-DEF-002",
+      "to": "K3-DEF-005",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-DEF-005",
+      "to": "K3-THM-006",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-THM-001",
+      "to": "K3-THM-006",
+      "relation": "registry_dependency_reference"
     }
   ],
   "topological_order": [
@@ -1532,6 +1561,7 @@
     "K3-NS-DEF-001",
     "K3-RCR-DEF-001",
     "K3-FN-DEF-001",
+    "K3-DEF-005",
     "K3-THM-004",
     "K3-BP-THM-003",
     "K3-X-THM-001",
@@ -1563,6 +1593,7 @@
     "K3-RCR-HYP-001",
     "K3-MC5-DEF-005",
     "K3-FN-DEF-002",
+    "K3-THM-006",
     "K3-X-HYP-001",
     "K3-DESCENT-DEF-001",
     "K3-MC5-DEF-004",
@@ -1595,8 +1626,8 @@
     "missing_dependencies": [],
     "cycle_blocked_nodes": [],
     "status_counts": {
-      "definition": 33,
-      "proof_written_pending_independent_review": 39,
+      "definition": 34,
+      "proof_written_pending_independent_review": 40,
       "classical_specialization_pending_independent_review": 12,
       "catalogue_integrity_pending_ci": 2,
       "open_hypothesis": 16,
@@ -1610,7 +1641,7 @@
       },
       {
         "claim_id": "K3-DEF-002",
-        "dependent_count": 15
+        "dependent_count": 16
       },
       {
         "claim_id": "K3-GCS-DEF-001",
