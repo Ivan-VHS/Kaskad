@@ -1024,7 +1024,7 @@ u\otimes_{K3}v
 Для знакового канонического кодирования \(\operatorname{K3}:\mathbb Z\to\mathcal W_{K3}^{\pm}\) ноль имеет единственную запись \(0\), причём
 
 \[
-\operatorname{K3}(n)=0\quad\Longleftrightarrow\quad n=0.
+\operatorname{K3}(n)=\mathtt{0}\quad\Longleftrightarrow\quad n=0.
 \]
 
 Кроме того,
