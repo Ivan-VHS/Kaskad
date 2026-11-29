@@ -16,12 +16,15 @@
       "research/",
       "src/",
       "book/",
-      ".github/workflows/"
+      ".github/workflows/",
+      ".github/scripts/"
     ],
     "exact_paths": [
       "project-contract.json",
       "docs/SCIENTIFIC_REVIEW_GATE.v1.json",
-      "docs/K3_CLAIM_REGISTRY.json"
+      "docs/K3_CLAIM_REGISTRY.json",
+      "independent-review-policy.v1.json",
+      "schemas/independent-review-policy.v1.schema.json"
     ]
   }
 }
