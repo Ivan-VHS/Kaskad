@@ -2092,7 +2092,7 @@
     {
       "id": "K3-THM-006",
       "kind": "theorem",
-      "statement": "Under the signed canonical K3 encoding, zero has the unique canonical code 0; for every n in Z, K3(n)=0 iff n=0, and Z is the disjoint union of Z_<0, {0}, and Z_>0.",
+      "statement": "Under signed canonical K3 encoding, the unique zero code is the canonical word '0'; for every n in Z, K3(n) equals that word iff n=0, and Z is the disjoint union of Z_<0, {0}, and Z_>0.",
       "source": "docs/VYUNENKO_THEORY.md",
       "proof_reference": "§14.1; full statement and proof in docs/VYUNENKO_ZERO_INTEGER_THEOREM.md",
       "dependencies": [
@@ -2108,7 +2108,7 @@
           "The signed encoding is the one defined in §14: nonnegative magnitudes are encoded canonically and a minus sign is used exactly for negative values.",
           "Every nonnegative integer has a unique canonical K3 representation (Theorem 6.1)."
         ],
-        "boundary": "This does not claim every integer is positive. It concerns decoded values and canonical signed words, not arbitrary signed coefficient vectors whose terms may cancel."
+        "boundary": "This does not claim every integer is positive. It distinguishes encoded words from decoded integer values and concerns canonical signed words, not arbitrary signed coefficient vectors whose terms may cancel."
       },
       "classical_context": "Integer zero uniqueness, ring zero laws and order trichotomy are classical. The K3-specific result records their exact compatibility with the signed canonical encoding."
     }
