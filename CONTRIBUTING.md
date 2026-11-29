@@ -88,3 +88,7 @@ Use focused branches and Conventional Commit titles, for example:
 Describe the mathematical rule, implementation change (if any), evidence,
 tests, and remaining proof obligations. Do not present a software milestone as
 a mathematical theorem or as completion of the overall research programme.
+
+## Independent approval
+
+The [PNO independent approval protocol](docs/INDEPENDENT_APPROVAL_PROTOCOL.md) governs review attestations for repository changes. PNO is a workflow/procedure gate and does not update mathematical claim statuses. A GitHub pull-request review is not automatically academic peer review; proof review, formal proof checking, independent reproduction and external scientific recognition remain separate.
