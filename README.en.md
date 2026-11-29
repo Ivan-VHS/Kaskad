@@ -1,18 +1,14 @@
 <a id="top"></a>
 
-# Kaskad — positional numeral system with base 1000
+# Kaskad — passport to a mathematical universe
 
 
-## 🧸 Kids’ Corner
+<div align="center">
+  <img src="assets/kaskad-mathematical-universe.svg" alt="Kaskad mathematical universe atlas showing independent research tracks, shared infrastructure, typed bridges and evidence layers" width="100%" />
+  <p><strong>MATHEMATICS · RESEARCH · EDUCATION · BOOK SERIES</strong></p>
+</div>
 
-**What is this?** Kaskad is a mathematics research project. One part studies writing whole numbers in groups of three decimal digits, such as **123 456 789**.
-
-**How do I use it?** Start with the main theory and the document map. Learn the definitions first, then read the claim register to see the status of each statement.
-
-**Remember:** A hypothesis is an idea that still needs a proof or a counterexample. A computer test checks chosen examples; it does not prove a rule for every number.
-
-**Little dictionary:** definition = what a word means; theorem = a statement with a proof; hypothesis = an idea still being checked.
-
+Kaskad is a mathematical research ecosystem: independent theories and research programmes connected by shared documentation, provenance, verification and publication infrastructure. Shared infrastructure does not merge distinct axiom systems.
 
 **Kaskad** is a mathematical research project. Its main track, **Vyunenko Theory K3**, studies how integers can be written in groups of three decimal digits and what mathematical properties those representations have.
 
