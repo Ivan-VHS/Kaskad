@@ -35,6 +35,12 @@
 - [K3-MC5 — пять фундаментальных правил математической космологии](K3_FIVE_FUNDAMENTAL_RULES_MATHEMATICAL_COSMOLOGY.md) — метатеоретический синтез ТОПК, K3-RZ-WORD, CΩ и K3-RCR
 - [Расширяющие и рефракторные принципы](VYUNENKO_EXTENSION_PRINCIPLES.md)
 
+## Самостоятельные математические дисциплины
+
+- [Море Гаусса — фундаментальная теория событийного пространства](GAUSS_SEA_THEORY.md) — самостоятельная аксиоматическая модель событий, геометрии, точечных процессов, памяти, топологии и конденсации. Не входит в аксиоматику K3.
+- [Реестр утверждений GS](GAUSS_SEA_CLAIM_REGISTRY.v1.json) и [его JSON Schema](../schemas/gauss-sea-claim-registry.v1.schema.json) — типизированные статусы результатов и открытых обязательств.
+- [Валидатор GS](../scripts/validate-gauss-sea.mjs) и [workflow](../.github/workflows/gauss-sea-validation.yml) — автоматическая структурная проверка реестра и графа зависимостей.
+
 ## Математическая федерация
 
 - [Основания OPlague](OPLAGUE_MATHEMATICAL_FOUNDATIONS.md)

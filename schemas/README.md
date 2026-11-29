@@ -8,3 +8,4 @@ Schemas define data shape and contract boundaries; they do not prove mathematica
 - scientific-review-gate.v1.schema.json describes the auditable 60-criterion scientific-readiness register, its evidence references, statuses and readiness gates.
 
 - k3-self-created-theories.v1.schema.json describes the eight-category, 64-entry K3-SCT-01 research catalogue; schema validation checks data shape, not mathematical maturity.
+- gauss-sea-claim-registry.v1.schema.json describes the independent Gauss Sea discipline's typed axioms, definitions, theorem claims, classical imports, and open research problems; schema validation checks registry shape, not mathematical truth.
