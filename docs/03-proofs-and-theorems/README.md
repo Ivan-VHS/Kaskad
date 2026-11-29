@@ -3,6 +3,7 @@
 > Cascade Edition 1.0.0 · Доказательный слой.
 
 - [Трактат K3](../VYUNENKO_THEORY.md) — базовые доказательства.
+- [Теорема Вьюненко о выделенном нуле](../VYUNENKO_ZERO_INTEGER_THEOREM.md) — K3-THM-006; доказательство записано, независимая проверка не зарегистрирована.
 - [Глава каскадного баланса](../CHAPTER_II_CASCADE_BALANCE.md).
 - [Формальная эпистемика](../FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md).
 - [Реестр утверждений](../K3_CLAIM_REGISTRY.json).
