@@ -50,6 +50,10 @@
 - [Карта Pytyliki ↔ K3](PYTYLIKI_TO_K3_MATHEMATICAL_MAP.v1.json)
 - [Схема модели](../schemas/oplage-k3-model.v1.schema.json)
 
+## Вычислительная поддержка
+
+- [Граница миграции Reaper + Pytyliki](REAPER_PYTYLIKI_COMPUTATION_BOUNDARY.md) — перенос только вспомогательных вычислительных инструментов при сохранении математического корпуса, доказательств и обозначений.
+
 ## Чтение и проверка
 
 - [Каноническая запись KTP-1000](KTP_1000_NOTATION.md)
