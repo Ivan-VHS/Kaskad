@@ -1,5 +1,17 @@
 # Research automation
 
+
+## 🧸 Kids’ Corner
+
+**What is this?** This folder contains helper programs that check project files, lists and documentation. They are like careful little checkers.
+
+**How do I use it?** Read each script’s purpose and command before running it. Run it from the documented folder and look at its output.
+
+**Remember:** A green documentation check does not prove a mathematical theorem. Some scripts may prepare file changes, so inspect their instructions first.
+
+**Little dictionary:** script = a small helper program; validator = a checker; output = what the checker reports.
+
+
 - validate-gauss-sea.mjs checks the independent Gauss Sea claim registry, typed statuses, source paths, dependency references and dependency-cycle absence. It does not certify the truth of the registered theorems or external scientific recognition.
 
 - validate-foundation.mjs checks project and quality contracts, notation, documentation standards, multilingual README markers, and base reference-vector arithmetic.

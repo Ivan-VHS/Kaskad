@@ -2,6 +2,18 @@
 
 # Kaskad — positional numeral system with base 1000
 
+
+## 🧸 Kids’ Corner
+
+**What is this?** Kaskad is a mathematics research project. One part studies writing whole numbers in groups of three decimal digits, such as **123 456 789**.
+
+**How do I use it?** Start with the main theory and the document map. Learn the definitions first, then read the claim register to see the status of each statement.
+
+**Remember:** A hypothesis is an idea that still needs a proof or a counterexample. A computer test checks chosen examples; it does not prove a rule for every number.
+
+**Little dictionary:** definition = what a word means; theorem = a statement with a proof; hypothesis = an idea still being checked.
+
+
 **Kaskad** is a mathematical research project. Its main track, **Vyunenko Theory K3**, studies how integers can be written in groups of three decimal digits and what mathematical properties those representations have.
 
 The goal of K3 is to define this notation precisely, describe operations on it, and examine its properties without treating computation as proof.
