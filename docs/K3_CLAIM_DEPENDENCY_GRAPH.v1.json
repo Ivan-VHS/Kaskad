@@ -4,7 +4,7 @@
   "theory": "Vyunenko K3",
   "theory_version": "0.8.1",
   "source_registry_path": "docs/K3_CLAIM_REGISTRY.json",
-  "source_registry_blob_sha": "0efcd0a5520cca2bda1047fa21859b7c51eaa99a",
+  "source_registry_blob_sha": "46c84dfd5dbac234a5abbe8401b8a8a38565442d",
   "edge_convention": "from is the dependency; to is the dependent claim",
   "node_count": 113,
   "edge_count": 140,
