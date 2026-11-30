@@ -363,6 +363,7 @@ node scripts/validate_book_edition.mjs --build
 |---|---|
 | Быстро понять структуру проекта | [Карта всех документов](docs/INDEX.md) |
 | Изучить математическое ядро | [Теория Вьюненко](docs/VYUNENKO_THEORY.md) |
+| Изучить структурные инварианты и преобразования | [KASKAD-SIT](docs/STRUCTURAL_INVARIANTS_AND_TRANSFORMATIONS.md) |
 | Изучить знаковое расширение и выделенный нуль | [Теорема K3-THM-006](docs/VYUNENKO_ZERO_INTEGER_THEOREM.md) |
 | Изучить самостоятельную геометрию событий | [Море Гаусса](docs/GAUSS_SEA_THEORY.md) — отдельная аксиоматика событийного пространства, памяти, топологии и динамики; не часть K3 |
 | Разобраться в записи и разборе | [Канонический синтаксис K3](docs/K3_CANONICAL_SYNTAX.md) |
