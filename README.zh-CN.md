@@ -181,6 +181,7 @@ flowchart TD
 - [原始级联公式](docs/K3_ORIGINAL_CASCADE_FORMULAS.md) · [双通道几何与进位规则](docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md) · [仓库架构](docs/REPOSITORY_ARCHITECTURE.md)
 - [参考向量数据结构](schemas/k3-reference-vectors.v1.schema.json) · [数学术语表](docs/MATHEMATICAL_GLOSSARY.md) · [科学质量计划](docs/SCIENTIFIC_QUALITY_IMPLEMENTATION_PLAN.md)
 - [Cascade Edition 科学文档标准](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [Kaskad 研究院章程](docs/KASKAD_INSTITUTE_CHARTER.md)
+- [KFW 框架—工作数学体系](docs/FRAMEWORK_MATHEMATICS.md) · [KFW 术语注册表](docs/FRAMEWORK_SYSTEM.v1.json) — 独立的类型化数学体系，不改变 K3 公理。
 
 ## 检查参考实现
 

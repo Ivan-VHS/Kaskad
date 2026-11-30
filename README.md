@@ -408,6 +408,8 @@ node scripts/validate_book_edition.mjs --build
 
 **Терминология и научное качество:** [математический словарь](docs/MATHEMATICAL_GLOSSARY.md) · [план внедрения научного качества](docs/SCIENTIFIC_QUALITY_IMPLEMENTATION_PLAN.md) · [журнал ошибок и исправлений](docs/ERRATA.md).
 
+**Самостоятельная фрейм-ворк-система:** [KFW — спецификация](docs/FRAMEWORK_MATHEMATICS.md) · [машинный реестр терминов](docs/FRAMEWORK_SYSTEM.v1.json) · [JSON Schema](schemas/kaskad-framework-system.v1.schema.json).
+
 **Слои документации:** [01 · основания](docs/01-foundations/README.md) · [02 · ядро](docs/02-core-theory/README.md) · [03 · доказательства и теоремы](docs/03-proofs-and-theorems/README.md) · [04 · алгебра и топология](docs/04-algebra-and-topology/README.md) · [05 · классические соответствия](docs/05-classical-crosswalk/README.md) · [06 · открытые задачи](docs/06-open-problems/README.md) · [07 · прикладные модели](docs/07-applied-models/README.md) · [08 · вычислительные свидетельства](docs/08-computational-evidence/README.md).
 
 ## Вычислительная проверка

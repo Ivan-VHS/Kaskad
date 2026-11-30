@@ -181,6 +181,7 @@ flowchart TD
 - [Початкові каскадні формули](docs/K3_ORIGINAL_CASCADE_FORMULAS.md) · [Двоканальна геометрія та закон переносу](docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md) · [Архітектура репозиторію](docs/REPOSITORY_ARCHITECTURE.md)
 - [Схема еталонних векторів](schemas/k3-reference-vectors.v1.schema.json) · [Математичний словник](docs/MATHEMATICAL_GLOSSARY.md) · [План наукової якості](docs/SCIENTIFIC_QUALITY_IMPLEMENTATION_PLAN.md)
 - [Науковий стандарт документації Cascade Edition](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [Статут Інституту Kaskad](docs/KASKAD_INSTITUTE_CHARTER.md)
+- [Фрейм-ворк-математика KFW](docs/FRAMEWORK_MATHEMATICS.md) · [реєстр термінів KFW](docs/FRAMEWORK_SYSTEM.v1.json) — окрема типізована система, незалежна від аксіоматики K3.
 
 ## Перевірка обчислювальної реалізації
 

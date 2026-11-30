@@ -18,6 +18,7 @@
 Kaskad/
 ├── .github/workflows/
 │   ├── ci.yml
+│   ├── framework-mathematics-validation.yml
 │   ├── foundation-validation.yml
 │   ├── k3-contract-validation.yml
 │   └── vyunenko-ecosystem-sync.yml
@@ -92,6 +93,7 @@ Kaskad/
 ## 4. Источники истины
 
 - Теория: docs/VYUNENKO_THEORY.md.
+- KFW: docs/FRAMEWORK_MATHEMATICS.md; термины: docs/FRAMEWORK_SYSTEM.v1.json; контракт: schemas/kaskad-framework-system.v1.schema.json; проверка структуры: scripts/validate-framework-mathematics.mjs.
 - Графо-категориально-семиотическая модель локальных паспортов и эффектов: docs/K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md.
 - Синтаксис: docs/K3_CANONICAL_SYNTAX.md.
 - Статусы и зависимости: docs/K3_CLAIM_REGISTRY.json.

@@ -181,6 +181,7 @@ flowchart TD
 - [Original cascade formulas](docs/K3_ORIGINAL_CASCADE_FORMULAS.md) · [Two-channel geometry and carry law](docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md) · [Repository architecture](docs/REPOSITORY_ARCHITECTURE.md)
 - [Reference-vector schema](schemas/k3-reference-vectors.v1.schema.json) · [Mathematical glossary](docs/MATHEMATICAL_GLOSSARY.md) · [Scientific quality plan](docs/SCIENTIFIC_QUALITY_IMPLEMENTATION_PLAN.md)
 - [Cascade Edition scientific documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [Kaskad Institute Charter](docs/KASKAD_INSTITUTE_CHARTER.md)
+- [KFW Frame–Work Mathematics](docs/FRAMEWORK_MATHEMATICS.md) · [KFW term registry](docs/FRAMEWORK_SYSTEM.v1.json) — a standalone typed system, separate from K3 axioms.
 
 ## Checking the reference implementation
 

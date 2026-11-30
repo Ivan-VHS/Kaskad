@@ -15,7 +15,8 @@
     "computation_and_experiment_do_not_replace_proofs",
     "institute_is_a_repository_native_governance_model_not_a_legal_entity",
     "external_scientific_recognition_requires_verifiable_external_evidence",
-    "mathematical_computational_implementation_and_recognition_statuses_are_orthogonal"
+    "mathematical_computational_implementation_and_recognition_statuses_are_orthogonal",
+    "KFW_is_a_standalone_typed_mathematical_extension_not_a_new_software_product"
   ],
   "theory": {
     "id": "K3",
@@ -109,7 +110,8 @@
     "typed_total_annihilation_and_meta_level_formal_semantics",
     "formal_languages_and_word_algebras",
     "semigroup_theory",
-    "information_theory_and_privacy"
+    "information_theory_and_privacy",
+    "typed_frame_work_mathematics_as_an_independent_research_extension"
   ],
   "architecture_layers": [
     "1000_adic_inverse_limit_and_CRT_projectors",
@@ -136,7 +138,8 @@
     "typed_discriminant_gated_left_channel_erasure_and_recoverability_model",
     "typed_postfix_terminal_integral_operator_K3_TI",
     "finite_measure_integral_to_exact_K3_sum_bridge",
-    "stratified_object_universes_typed_transformations_boundaries_crystallization_and_four_distinct_annihilation_projections"
+    "stratified_object_universes_typed_transformations_boundaries_crystallization_and_four_distinct_annihilation_projections",
+    "typed_frame_work_category_process_and_composition_semantics"
   ],
   "epistemic_statuses": [
     "axiom",
@@ -259,7 +262,10 @@
     "docs/K3_SELF_CREATED_THEORIES_CATALOGUE.md",
     "docs/K3_SELF_CREATED_THEORIES.v1.json",
     "schemas/k3-self-created-theories.v1.schema.json",
-    "docs/K3_FIVE_FUNDAMENTAL_RULES_MATHEMATICAL_COSMOLOGY.md"
+    "docs/K3_FIVE_FUNDAMENTAL_RULES_MATHEMATICAL_COSMOLOGY.md",
+    "docs/FRAMEWORK_MATHEMATICS.md",
+    "docs/FRAMEWORK_SYSTEM.v1.json",
+    "schemas/kaskad-framework-system.v1.schema.json"
   ],
   "implementation_state": {
     "status": "mathematical_documentation_and_research_methods",
@@ -307,7 +313,13 @@
     "K3_MC5_annihilation_distinguishes_TOPK_C_Omega_RZ_WORD_and_K3_RCR",
     "K3_MC5_RZ_WORD_information_claims_retain_right_argument_distribution",
     "K3_MC5_relative_meta_annihilation_does_not_assume_a_final_meta_level",
-    "K3_MC5_five_rule_derivability_remains_open_until_a_formal_calculus_is_given"
+    "K3_MC5_five_rule_derivability_remains_open_until_a_formal_calculus_is_given",
+    "KFW_registry_covers_all_input_terms_without_duplicate_canonical_entries",
+    "KFW_frame_work_binding_is_type_preserving",
+    "KFW_interface_composition_requires_type_compatibility_and_satisfiable_constraints",
+    "KFW_hierarchy_does_not_postulate_an_absolute_universal_frame",
+    "KFW_remains_axiomatically_separate_from_K3",
+    "KFW_proof_obligations_remain_explicit"
   ],
   "documentation_standard": {
     "edition": "Cascade Edition",
