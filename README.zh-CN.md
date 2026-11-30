@@ -1,1 +1,59 @@
-![Kaskad 数学宇宙视觉图谱](assets/readme/visual-atlas.svg)
+# Kaskad
+
+**让数学可追溯：从最初的定义，到证明能够抵达的边界。**
+
+Kaskad 是一个数学研究环境，将理论、定义、猜想、证明、反例与计算证据组织为相互关联、可供检查的知识体系。它不只是公式展示页，而是一套数学知识架构：每个对象都有上下文，每项主张都有前提与状态，每条依赖关系都有可追溯的依据。
+
+知识体系以 V'yunenko Theory 与 K3 系统为核心，同时容纳独立数学研究方向、形式化研究工具、主张登记库和编辑出版体系。
+
+[Русский](README.md) · [English](README.en.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md)
+
+## 从思想走向数学结构
+
+- **理论核心。** K3 的规范定义、公式、公理基础与结构构造被组织为相互关联的数学系统。
+- **V'yunenko Theory。** 中央研究体系汇集公式、适用范围、经典对应关系与开放问题。
+- **独立研究方向。** Gauss Sea 建立关于事件空间、记忆、拓扑与动力学的独立公理体系，不与 K3 混为一体。
+- **主张登记库。** 定义、已撰写的证明、开放猜想、反例和应用模型拥有明确区分的状态。
+- **验证架构。** 对象、类型、维度、定义域、依赖、前提和反例都被视为数学主张的一部分，而不是公式之后的脚注。
+- **经典数学对照。** 专门的 crosswalk 资料指出某个构造何时对应已知数学、何时属于特殊化、何时引入了新定义。
+- **计算证据。** 参考向量、测试、有限范围检查和辅助实现帮助复现具体运算。
+- **数学文库。** 编辑出版层将规范来源整理成卷册，同时避免产生与原理论相竞争的版本。
+
+## 严谨性是设计的一部分
+
+Kaskad 区分数学证明、已撰写的证明文本、独立审查、有限计算实验和软件测试。测试通过不等于定理成立；开放猜想不会被伪装成结果；反例不会为了让叙事更漂亮而被删除。状态始终对应具体主张及其前提。
+
+这种纪律让知识体系不仅服务于理论作者，也适合希望准确理解主张内容及其依据的数学家、开发者、教师和研究人员。
+
+## 开始研究
+
+从[数学资料地图](docs/INDEX.md)开始，随后探索 [V'yunenko Theory](docs/VYUNENKO_THEORY.md)、[K3 规范语法](docs/K3_CANONICAL_SYNTAX.md)、[主张登记库](docs/K3_CLAIM_REGISTRY.json)以及[反例与适用边界](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)。
+
+独立研究方向请参阅 [Gauss Sea Theory](docs/GAUSS_SEA_THEORY.md)。与经典成果的比较见[经典数学对照表](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md)。研究流程与整体架构汇总于[文档索引](docs/README.md)。
+
+## 计算可复现性
+
+K3 辅助实现、测试和参考向量用于检查具体运算与示例。在项目根目录运行测试：
+
+~~~bash
+PYTHONPATH=src python -m unittest discover -s tests -v
+~~~
+
+计算检查只支持实际测试过的案例与范围。它们补充数学证明，但不能取代数学证明。
+
+## 研究与编辑文库
+
+Kaskad 汇集登记库、依赖图、数据模式、研究材料和图书出版层。规范数学内容保留在首要来源文档中；索引与编辑版本指向这些来源，而不会另行制造相互竞争的表述。
+
+- [完整资料索引](docs/INDEX.md)
+- [K3 科学整合](docs/K3_SCIENTIFIC_CONSOLIDATION.md)
+- [形式认识论与证明框架](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
+- [知识体系互相强化计划](docs/KASKAD_RECIPROCAL_STRENGTHENING_PROGRAM.md)
+- [数学文库](book/README.md)
+- [作者权利与署名](docs/ATTRIBUTION_AND_RIGHTS.md)
+
+## Kaskad 的原则
+
+基础精确。研究连贯。证明诚实。计算可复现。
+
+贡献前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。作者权利、引用与第三方材料由[署名政策](docs/ATTRIBUTION_AND_RIGHTS.md)约束。知识体系采用 [Apache-2.0 License](LICENSE)。
