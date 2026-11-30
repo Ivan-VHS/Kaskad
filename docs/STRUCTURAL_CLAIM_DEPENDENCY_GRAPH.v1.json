@@ -5,7 +5,7 @@
   "theory": "Структурные инварианты и преобразования Kaskad",
   "theory_version": "0.1.0",
   "source_registry_path": "docs/STRUCTURAL_CLAIM_REGISTRY.v1.json",
-  "source_registry_blob_sha": "6b180ee50fcc36ade6909330d4c27eb34ef10c57",
+  "source_registry_blob_sha": "ffa54786040112f1441e4caa6b74c49e57e132f2",
   "edge_convention": "from is the dependency; to is the dependent claim",
   "node_count": 33,
   "edge_count": 46,
