@@ -308,7 +308,7 @@
     {
       "id": "KSIT-THM-002",
       "kind": "theorem",
-      "statement": "Для конечных множеств X_i и X_j выполняется |X_i|-|X_j| = |Delta_ij|-|Delta_ji|.",
+      "statement": "Для конечных множеств X_i и X_j выполняется |X_i|-|X_j| = |Delta_ij|-|Delta_ji|, где Delta_ij и Delta_ji являются противоположно направленными разностями.",
       "source": "docs/STRUCTURAL_INVARIANTS_AND_TRANSFORMATIONS.md",
       "proof_reference": "§5.1; разбиение каждого множества на пересечение и направленную разность",
       "dependencies": [
