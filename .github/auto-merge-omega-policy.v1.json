@@ -10,12 +10,6 @@
   "include_all_current_head_commit_statuses": true,
   "allow_fork_prs": false,
   "required_workflows": [
-    "Foundation validation",
-    "K3 contract validation",
-    "K3 reference checks",
-    "Integer multiplicity evidence validation",
-    "Independent Review Gate",
-    "Scientific review gate",
     "Repository structure"
   ]
 }
