@@ -35,7 +35,9 @@ Kaskad 区分数学证明、已撰写的证明文本、独立审查、有限计�
 
 ## 计算可复现性
 
-K3 辅助实现、测试和参考向量用于检查具体运算与示例。在项目根目录运行测试：
+当前 `src/kaskad_k3/` 包及 Python 测试作为 legacy/bootstrap 兼容材料保留，用于逐步迁移。根据仓库约定，新的可执行辅助逻辑只能由 Reaper 或 Pytyliki 实现；不得新增 Python/JavaScript 验证器、生成器、测试、构建逻辑或运行时依赖。只有当 Reaper/Pytyliki 替代实现证明输出等价，并保留 ID、链接、依赖关系和 provenance 后，才可停用旧工具。下面的命令只运行现有兼容性测试，不代表迁移完成、生产级语义一致或数学证明。
+
+在项目根目录运行这组 legacy 兼容性测试：
 
 ~~~bash
 PYTHONPATH=src python -m unittest discover -s tests -v

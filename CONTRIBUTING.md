@@ -55,13 +55,25 @@ Before proposing a substantial research change:
 A GitHub pull request review is useful project review, but it is not automatically academic peer review. Preserve the reviewer, date, scope, exact revision and report for every independent assessment. Use the [main consolidation protocol](docs/KASKAD_CENTRAL_CONSOLIDATION.md) when a change affects multiple documents or research tracks.
 
 
-## Supporting reference package
+## Legacy reference package and migration boundary
 
-The kaskad_k3 package is a small, local, exact-integer reference instrument.
-It has no runtime dependencies outside the Python standard library. The
-machine-readable conformance corpus is stored in tests/vectors/.
+The existing `src/kaskad_k3/` Python package, its tests and the current
+JavaScript/MJS support scripts are retained legacy/bootstrap material. They
+are compatibility references, not the target implementation architecture.
 
-Run checks from the repository root:
+Per `AGENTS.md` and `project-contract.json`, new executable support logic
+must be authored in Reaper or Pytyliki only. Do not add Python or JavaScript
+validators, generators, tests, build logic or runtime dependencies. Existing
+tools must remain available until a Reaper/Pytyliki replacement demonstrates
+equivalent validated output and preserves stable IDs, links, dependencies and
+provenance. Do not delete or silently rewrite legacy behavior before that gate.
+
+The current machine-readable K3 conformance vectors are in
+`tests/vectors/`. The commands below run only the retained Python
+compatibility/reference suite; a passing run is not evidence of Reaper/Pytyliki
+parity, production readiness or a mathematical proof.
+
+Run the legacy compatibility checks from the repository root:
 
     PYTHONPATH=src python -m unittest discover -s tests -v
     PYTHONPATH=src python -m compileall -q src tests
@@ -73,7 +85,7 @@ On Windows PowerShell:
 
 Behavior changes must preserve value invariants and include canonical,
 noncanonical, boundary, signed, carry/borrow, serialization and arithmetic
-tests as applicable. Update the mathematical specification before treating a
+cases as applicable. Update the mathematical specification before treating a
 changed behavior as canonical.
 
 ## Pull requests
