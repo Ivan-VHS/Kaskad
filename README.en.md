@@ -8,6 +8,8 @@ The corpus is centered on the V'yunenko Theory and the K3 system, alongside inde
 
 [Русский](README.md) · [English](README.en.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md)
 
+[**Open the Kaskad mathematical atlas →**](site/index.html)
+
 ## From an idea to mathematical structure
 
 - **The theoretical core.** Canonical definitions, formulas, axiomatic foundations and structural constructions of K3 are organized as a connected mathematical system.
