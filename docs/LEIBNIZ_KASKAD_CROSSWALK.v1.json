@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "program_id": "KASKAD-LEIBNIZ-MATHEMATICAL-SYNTHESIS-1",
-  "reference_date": "2026-11-28",
+  "reference_date": "2026-12-01",
   "kaskad_snapshot": {
     "repository": "Ivan-VHS/Kaskad",
     "base_ref": "main",
