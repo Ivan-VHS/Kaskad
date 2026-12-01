@@ -14,7 +14,7 @@ CLAIM_STATUSES = [
 ]
 
 
-def claim_registry():
+def claim_claim_registry():
     return {
         "status_vocabulary": list(CLAIM_STATUSES),
         "claims": [
@@ -44,7 +44,7 @@ class ReviewFrontierTests(unittest.TestCase):
         self.assertIs(legacy_module_entry, build_review_frontier)
 
     def test_claims_with_closed_dependencies_enter_review_frontier(self):
-        report = build_review_frontier(claim_registry())
+        report = build_review_frontier(claim_claim_registry())
 
         self.assertEqual(report["schema"], "kaskad.proof-frontier.v1")
         self.assertEqual([item["id"] for item in report["frontier"]], ["B", "D"])
@@ -58,13 +58,13 @@ class ReviewFrontierTests(unittest.TestCase):
         )
 
     def test_unresolved_dependencies_remain_blocked(self):
-        report = build_proof_frontier(registry())
+        report = build_review_frontier(claim_registry())
 
         self.assertEqual([item["id"] for item in report["blocked"]], ["C"])
         self.assertEqual(report["blocked"][0]["unresolved_dependencies"], ["B"])
 
     def test_statuses_are_preserved_and_input_is_not_mutated(self):
-        source = claim_registry()
+        source = claim_claim_registry()
         before = repr(source)
 
         report = build_review_frontier(source)
@@ -81,32 +81,32 @@ class ReviewFrontierTests(unittest.TestCase):
         self.assertIn("does not prove claims", report["semantics"])
 
     def test_unknown_dependency_duplicate_id_and_cycle_are_rejected(self):
-        value = claim_registry()
+        value = claim_claim_registry()
         value["claims"][1]["dependencies"] = ["MISSING"]
         with self.assertRaisesRegex(ValueError, "unknown claim"):
             build_review_frontier(value)
 
-        value = registry()
+        value = claim_registry()
         value["claims"].append(dict(value["claims"][0]))
         with self.assertRaisesRegex(ValueError, "duplicate claim id"):
-            build_proof_frontier(value)
+            build_review_frontier(value)
 
-        value = registry()
+        value = claim_registry()
         value["claims"][1]["dependencies"] = ["C"]
         value["claims"][2]["dependencies"] = ["B"]
         with self.assertRaisesRegex(ValueError, "cycle"):
-            build_proof_frontier(value)
+            build_review_frontier(value)
 
     def test_unknown_status_and_repeated_dependency_are_rejected(self):
-        value = registry()
+        value = claim_registry()
         value["claims"][1]["evidence_status"] = "proved_by_magic"
         with self.assertRaisesRegex(ValueError, "unknown evidence status"):
-            build_proof_frontier(value)
+            build_review_frontier(value)
 
-        value = registry()
+        value = claim_registry()
         value["claims"][1]["dependencies"] = ["A", "A"]
         with self.assertRaisesRegex(ValueError, "repeats"):
-            build_proof_frontier(value)
+            build_review_frontier(value)
 
 
 if __name__ == "__main__":
