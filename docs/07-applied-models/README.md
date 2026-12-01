@@ -14,6 +14,7 @@
 
 > Cascade Edition 1.0.0 · Междоменные модели.
 
+- [Логарифмически-каскадная модель отклика Φ](../KASKAD_LOGARITHMIC_CASCADE_PHI_MODEL.md) — 10 статических, дифференциальных, стохастических, интегральных и векторных форм; 20 теоретических направлений и их доказательные границы.
 - [Сводный прикладной атлас](../VYUNENKO_APPLIED_MATHEMATICAL_ATLAS.md)
 - [DAK: математическая модель](../DAK_SYSTEM_MATHEMATICS.md) и [контракты](../DAK_FORMAL_CONTRACTS.md)
 - [Reaper: математические основания](../REAPER_MATHEMATICAL_FOUNDATIONS.md) и [мост K3](../REAPER_K3_INTEGRATION.md)
