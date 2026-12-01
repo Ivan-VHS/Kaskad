@@ -2,14 +2,14 @@
   "schema_version": "2.0.0",
   "inventory_id": "ivan-vhs-six-repository-full-formalization-inventory",
   "snapshot_date": "2026-12-02",
-  "scope": "All Git blob entries in the exact branch/tree snapshots recorded under repositories, except this inventory manifest itself in Kaskad to avoid a self-referential blob hash. Five peer repositories are pinned to their open mathematical-formalization PR branches.",
-  "completeness_note": "Every tree returned truncated=false. The Kaskad inventory manifest is intentionally excluded from the files array; the current Kaskad tracked_blob_count still counts it. This is complete tracked-path coverage, not line-by-line semantic extraction of every source file. Each included file has a formalization route or an explicit pending semantic classification.",
+  "scope": "All Git blob entries in the exact branch/tree snapshots recorded under repositories, except this inventory manifest itself in Kaskad to avoid a self-referential blob hash. Five peer repositories are pinned to their current mathematical-formalization PR branches.",
+  "completeness_note": "Every tree returned truncated=false. The Kaskad inventory manifest is intentionally excluded from the files array; the current Kaskad tracked_blob_count still counts it. This provides complete tracked-path coverage for all other entries, not line-by-line semantic extraction. Every included file has a formalization route or an explicit pending classification.",
   "repositories": [
     {
       "repository_full_name": "Ivan-VHS/Pytyliki",
       "branch": "research/full-math-formalization-2026-12",
-      "commit_sha": "1beb140946f5af8e015f18854b6176e1080bcde8",
-      "tree_sha": "1beb140946f5af8e015f18854b6176e1080bcde8",
+      "commit_sha": "70dd634a2c828dbbcdf73a7e65ad28bf25c438b9",
+      "tree_sha": "70dd634a2c828dbbcdf73a7e65ad28bf25c438b9",
       "tracked_blob_count": 660,
       "tree_truncated": false,
       "integration_status": "open_pr_pending_merge",
@@ -18,8 +18,8 @@
     {
       "repository_full_name": "Ivan-VHS/Reaper",
       "branch": "research/full-math-formalization-2026-12",
-      "commit_sha": "c2efd0c99ddabbbe1a8b0bea6433bbe627bba30b",
-      "tree_sha": "c2efd0c99ddabbbe1a8b0bea6433bbe627bba30b",
+      "commit_sha": "3fddb728c9697c9229c3afd712e9ebe49061042c",
+      "tree_sha": "3fddb728c9697c9229c3afd712e9ebe49061042c",
       "tracked_blob_count": 696,
       "tree_truncated": false,
       "integration_status": "open_pr_pending_merge",
@@ -28,8 +28,8 @@
     {
       "repository_full_name": "Ivan-VHS/OPlague",
       "branch": "research/full-math-formalization-2026-12",
-      "commit_sha": "a64bb2bdd2319e2a875d6ca2c2b10c9e285a8c14",
-      "tree_sha": "a64bb2bdd2319e2a875d6ca2c2b10c9e285a8c14",
+      "commit_sha": "9bb57f4d7dfce259b64c6de9c01e1e5a19238de3",
+      "tree_sha": "9bb57f4d7dfce259b64c6de9c01e1e5a19238de3",
       "tracked_blob_count": 374,
       "tree_truncated": false,
       "integration_status": "open_pr_pending_merge",
@@ -38,8 +38,8 @@
     {
       "repository_full_name": "Ivan-VHS/VentuSample",
       "branch": "research/full-math-formalization-2026-12",
-      "commit_sha": "64045140c91c240a7f17849865bc2b2ae6aba9e6",
-      "tree_sha": "64045140c91c240a7f17849865bc2b2ae6aba9e6",
+      "commit_sha": "82335c71c14ea18be4b3a0e8e24addeb4414b114",
+      "tree_sha": "82335c71c14ea18be4b3a0e8e24addeb4414b114",
       "tracked_blob_count": 378,
       "tree_truncated": false,
       "integration_status": "open_pr_pending_merge",
@@ -48,8 +48,8 @@
     {
       "repository_full_name": "Ivan-VHS/DAK",
       "branch": "research/full-math-formalization-2026-12",
-      "commit_sha": "c8e5d404cdf960bc643af8199de1e1e09b8dc22e",
-      "tree_sha": "c8e5d404cdf960bc643af8199de1e1e09b8dc22e",
+      "commit_sha": "a531c1035280ecb044f408855c1fbacb2078e007",
+      "tree_sha": "a531c1035280ecb044f408855c1fbacb2078e007",
       "tracked_blob_count": 427,
       "tree_truncated": false,
       "integration_status": "open_pr_pending_merge",
@@ -58,8 +58,8 @@
     {
       "repository_full_name": "Ivan-VHS/Kaskad",
       "branch": "research/full-ecosystem-mathematics-2026-12",
-      "commit_sha": "56dd17ec68c0791cb2e55900ddf7e5c2c84683d4",
-      "tree_sha": "27294ec5672e6d7c888f373931b815b701964873",
+      "commit_sha": "6b93903ceb6b5eb04e197e96524fb4fbba98b96c",
+      "tree_sha": "6b93903ceb6b5eb04e197e96524fb4fbba98b96c",
       "tracked_blob_count": 267,
       "tree_truncated": false,
       "integration_status": "current_change_branch",
@@ -2097,8 +2097,8 @@
     {
       "repository": "Ivan-VHS/Pytyliki",
       "path": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
-      "blob_sha": "c530614ec248b6f8a1eee326cfa7517184a1e4be",
-      "bytes": 8118,
+      "blob_sha": "bdc5f2766441544cd278388d2c313bd1e7f17a47",
+      "bytes": 8821,
       "artifact_role": "documentation-or-research",
       "formalization_route": [
         "exact arithmetic, partitioning and metrics"
@@ -8368,8 +8368,8 @@
     {
       "repository": "Ivan-VHS/Reaper",
       "path": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
-      "blob_sha": "de0688ef0491f47fa83e4300b32f0cf97a2d4144",
-      "bytes": 7048,
+      "blob_sha": "7e648ec96b9d82a25efcd0f45aca5f5671d67816",
+      "bytes": 7751,
       "artifact_role": "documentation-or-research",
       "formalization_route": [
         "math kernels and source-mapped structures"
@@ -15018,8 +15018,8 @@
     {
       "repository": "Ivan-VHS/OPlague",
       "path": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
-      "blob_sha": "159c5278dd30cafd2b9c50557f99a6bba4e07864",
-      "bytes": 7781,
+      "blob_sha": "b4aee6cc79441f7f12891605caefb55fdea15b7a",
+      "bytes": 8484,
       "artifact_role": "documentation-or-research",
       "formalization_route": [
         "project-specific artifact; semantic classification pending"
@@ -18488,8 +18488,8 @@
     {
       "repository": "Ivan-VHS/VentuSample",
       "path": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
-      "blob_sha": "69e0081d2dac9da2f88f58609d8ebb3ccb31b622",
-      "bytes": 7641,
+      "blob_sha": "d2373870fafa7141b132ed6a5eea081f4919a7c7",
+      "bytes": 8344,
       "artifact_role": "documentation-or-research",
       "formalization_route": [
         "project-specific artifact; semantic classification pending"
@@ -22464,8 +22464,8 @@
     {
       "repository": "Ivan-VHS/DAK",
       "path": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
-      "blob_sha": "32cb5a5f7e7b151e576be241b4fde272c6fc68e5",
-      "bytes": 9480,
+      "blob_sha": "e9621a3239b69d8a87e675e6cd1efb65dc328867",
+      "bytes": 10183,
       "artifact_role": "documentation-or-research",
       "formalization_route": [
         "project-specific artifact; semantic classification pending"
@@ -26248,7 +26248,7 @@
     {
       "repository": "Ivan-VHS/Kaskad",
       "path": "docs/ECOSYSTEM_FORMULA_CATALOGUE.v1.json",
-      "blob_sha": "52b9b347f69225dfc2a5a39665ca69b0f6214886",
+      "blob_sha": "5fc8b0e703777f2a5399a588de281df0eae09edf",
       "bytes": 36950,
       "artifact_role": "structured-data-or-configuration",
       "formalization_route": [
@@ -27726,8 +27726,8 @@
     {
       "repository": "Ivan-VHS/Kaskad",
       "path": "schemas/ecosystem-repository-inventory.v2.schema.json",
-      "blob_sha": "c659dd88882fb53f6e8c2f04f271b46fad054a49",
-      "bytes": 3780,
+      "blob_sha": "eb1ddf40d09f24d140b1472efa397a2ff6c6e538",
+      "bytes": 3931,
       "artifact_role": "formal-contract-or-schema",
       "formalization_route": [
         "cross-repository mathematical bridge",
