@@ -145,7 +145,14 @@
     "C_Omega_and_K3_RCR_are_distinct_annihilation_operators": true,
     "right_zero_word_operator_is_distinguished_from_TOPK_and_C_Omega": true,
     "right_zero_word_projection_does_not_imply_zero_mutual_information": true,
-    "relative_meta_annihilation_does_not_assume_a_final_meta_level": true
+    "relative_meta_annihilation_does_not_assume_a_final_meta_level": true,
+    "every_formula_has_stable_id_and_thirteen_layer_kfds13_passport": true,
+    "formula_deepening_preserves_source_semantics_or_declares_a_new_extension": true,
+    "all_thirteen_formula_layers_have_substantive_artifacts_or_justified_specialized_substitutes": true,
+    "formula_expansion_never_inflates_theorem_or_proof_status": true,
+    "every_formula_generalization_declares_specialization_and_recovery_conditions": true,
+    "every_formula_expansion_declares_boundary_and_degenerate_cases": true,
+    "formula_proof_status_and_computational_validation_status_remain_separate": true
   },
   "k3_constraints": {
     "radix": 1000,
@@ -333,6 +340,31 @@
     "no_unmeasured_benchmark_claims": true,
     "no_unexecuted_test_marked_pass": true,
     "no_unimplemented_algorithm_reported_as_implemented": true,
-    "multiplicity_evidence_standard": "K3-IME 1.0.0"
+    "multiplicity_evidence_standard": "K3-IME 1.0.0",
+    "formula_deepening_standard": "docs/KASKAD_FORMULA_DEEPENING_STANDARD_KFDS13.md"
+  },
+  "formula_deepening_standard": {
+    "id": "KASKAD-KFDS-13",
+    "version": "1.0.0",
+    "normative_document": "docs/KASKAD_FORMULA_DEEPENING_STANDARD_KFDS13.md",
+    "required_layers": [
+      "canonical_normal_form",
+      "typed_signature_and_carriers",
+      "domain_codomain_and_partiality",
+      "quantifiers_assumptions_and_axiomatic_context",
+      "parameterization_and_index_structure",
+      "internal_decomposition",
+      "operator_and_relational_forms",
+      "alternative_and_dual_representations",
+      "invariants_and_balance_laws",
+      "boundaries_and_degenerate_cases",
+      "generalization_specialization_and_transfer",
+      "proof_expansion_and_dependency_graph",
+      "KVA_verification_certificate"
+    ],
+    "semantic_equivalence_requires_proof": true,
+    "semantic_extensions_require_separate_claim_identity": true,
+    "finite_checks_do_not_replace_universal_proofs": true,
+    "rollout_requires_repository_wide_formula_inventory": true
   }
 }
