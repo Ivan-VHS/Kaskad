@@ -5,7 +5,6 @@ never proves a claim, upgrades an evidence status, or treats CI as a proof.
 """
 from __future__ import annotations
 
-from collections import deque
 from collections.abc import Mapping
 import heapq
 from typing import Any
