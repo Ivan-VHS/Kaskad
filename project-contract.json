@@ -5,7 +5,7 @@
     "name": "Kaskad",
     "mission": "Permanent mathematical research corpus for the Vyunenko Theory of K3 and rigorously defined extensions across mathematics.",
     "primary_language": "mathematical-documentation-first",
-    "implementation_policy": "Executable tools are optional supporting instruments for exact calculation, finite verification, reproducible mathematical experiments or formal proof. Kaskad is not an operating-system, programming-language, IDE, application or general-purpose software-product project. Cross-repository relations are mathematical only."
+    "implementation_policy": "Executable tools are optional supporting instruments for exact calculation, finite verification, reproducible mathematical experiments or formal proof. Kaskad is not an operating-system, programming-language, IDE, application or general-purpose software-product project. Cross-repository relations are mathematical only. Native implementation logic is restricted to Reaper and Pytyliki; Python and JavaScript are prohibited for Kaskad-owned source, tests, generators, validators, build logic and mandatory tools. Existing legacy files must be migrated with semantic and CI parity before deletion."
   },
   "scope_boundary": [
     "mathematics_is_the_permanent_primary_scope",
@@ -21,7 +21,7 @@
   "theory": {
     "id": "K3",
     "name": "Теория Вьюненко",
-    "specification_version": "0.8.0",
+    "specification_version": "0.8.1",
     "radix": 1000,
     "radix_factorization": {
       "2": 3,
@@ -139,7 +139,8 @@
     "typed_postfix_terminal_integral_operator_K3_TI",
     "finite_measure_integral_to_exact_K3_sum_bridge",
     "stratified_object_universes_typed_transformations_boundaries_crystallization_and_four_distinct_annihilation_projections",
-    "typed_frame_work_category_process_and_composition_semantics"
+    "typed_frame_work_category_process_and_composition_semantics",
+    "typed_structural_invariants_and_transformations"
   ],
   "epistemic_statuses": [
     "axiom",
@@ -265,7 +266,14 @@
     "docs/K3_FIVE_FUNDAMENTAL_RULES_MATHEMATICAL_COSMOLOGY.md",
     "docs/FRAMEWORK_MATHEMATICS.md",
     "docs/FRAMEWORK_SYSTEM.v1.json",
-    "schemas/kaskad-framework-system.v1.schema.json"
+    "schemas/kaskad-framework-system.v1.schema.json",
+    "docs/STRUCTURAL_INVARIANTS_AND_TRANSFORMATIONS.md",
+    "docs/STRUCTURAL_CLAIM_REGISTRY.v1.json",
+    "docs/STRUCTURAL_CLAIM_DEPENDENCY_GRAPH.v1.json",
+    "schemas/kaskad-structural-claim-registry.v1.schema.json",
+    "schemas/kaskad-structural-claim-dependency-graph.v1.schema.json",
+    "scripts/validate-structural-claims.mjs",
+    "scripts/generate-structural-claim-dependency-graph.mjs"
   ],
   "implementation_state": {
     "status": "mathematical_documentation_and_research_methods",
@@ -413,5 +421,41 @@
     "automated_checks_do_not_establish_mathematical_truth": true,
     "external_recognition_requires_verifiable_external_evidence": true,
     "status_changes_require_auditable_evidence": true
+  },
+  "native_language_policy": {
+    "policy_id": "KASKAD-NATIVE-LANGUAGES-1",
+    "version": "1.0.0",
+    "allowed_native_languages": [
+      "Reaper",
+      "Pytyliki"
+    ],
+    "forbidden_implementation_languages": [
+      "Python",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "policy_document": "docs/NATIVE_LANGUAGE_POLICY.md",
+    "status": "migration_required",
+    "baseline_inventory": {
+      "python_source_files": 12,
+      "javascript_module_files": 15,
+      "total_legacy_source_files": 27
+    },
+    "required_properties": {
+      "exact_semantics_preserved": true,
+      "reference_vectors_preserved": true,
+      "independent_native_verification_required": true,
+      "ci_runtime_must_not_require_forbidden_languages": true,
+      "repository_wide_legacy_source_count_at_completion": 0
+    },
+    "completion_gates": [
+      "native_reaper_runtime_and_exact_mathematics_ready",
+      "canonical_pytyliki_toolchain_contract_ready",
+      "k3_core_and_tests_migrated",
+      "all_validators_generators_and_review_integrations_migrated",
+      "ci_workflows_use_native_toolchains",
+      "legacy_manifests_and_sources_removed_after_parity",
+      "repository_wide_zero_legacy_audit_passes"
+    ]
   }
 }

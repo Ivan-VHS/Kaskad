@@ -5,12 +5,12 @@
   "kaskad_snapshot": {
     "repository": "Ivan-VHS/Kaskad",
     "base_ref": "main",
-    "commit": "f2661387e5b23ec382e8ab4c048d2bbf749727b3",
+    "commit": "ca62c04860653278912946f00e2dffc1ba8e74dc",
     "documentation_files": 141,
     "non_document_files": 93,
-    "tracked_blobs": 234,
+    "tracked_blobs": 239,
     "tree_paths": 266,
-    "coverage": "Complete tracked-tree inventory at the inspected main snapshot. All docs/ Markdown, JSON and YAML blobs and all non-doc tracked blobs are classified; the five generated crosswalk outputs are excluded from their own input inventory."
+    "coverage": "All docs/ Markdown, JSON and YAML blobs plus all non-doc tracked blobs in the inspected Git tree. The two generated crosswalk documents are excluded from their own input inventory."
   },
   "leibniz_corpus_basis": {
     "academic_edition": "https://www.leibnizedition.de/en/series/series-vii/",
@@ -921,41 +921,27 @@
     },
     {
       "path": "docs/FRAMEWORK_MATHEMATICS.md",
-      "role": "independent_mathematical_theory",
       "bridge_ids": [
-        "LK-19"
-      ],
-      "coverage": "indexed_and_classified",
-      "note": "KFW is a separate typed structural and process theory; no direct Leibniz equivalence is claimed. Bridge IDs are review routes only; they do not assert historical equivalence or promote a mathematical result."
+        "LK-20"
+      ]
     },
     {
       "path": "docs/FRAMEWORK_SYSTEM.v1.json",
-      "role": "machine_readable_contracts",
       "bridge_ids": [
-        "LK-18",
-        "LK-19"
-      ],
-      "coverage": "indexed_and_classified",
-      "note": "Machine-readable KFW specification; its validation is structural evidence, not a theorem. Bridge IDs are review routes only; they do not assert historical equivalence or promote a mathematical result."
+        "LK-20"
+      ]
     },
     {
       "path": "docs/GAUSS_SEA_CLAIM_REGISTRY.v1.json",
-      "role": "machine_evidence",
       "bridge_ids": [
-        "LK-18",
-        "LK-19"
-      ],
-      "coverage": "indexed_and_classified",
-      "note": "Independent Gauss Sea claim registry with explicit epistemic statuses and provenance. Bridge IDs are review routes only; they do not assert historical equivalence or promote a mathematical result."
+        "LK-20"
+      ]
     },
     {
       "path": "docs/GAUSS_SEA_THEORY.md",
-      "role": "independent_mathematical_theory",
       "bridge_ids": [
-        "LK-19"
-      ],
-      "coverage": "indexed_and_classified",
-      "note": "Gauss Sea is a separate axiomatic research direction; no direct Leibniz bridge is asserted. Bridge IDs are review routes only; they do not assert historical equivalence or promote a mathematical result."
+        "LK-20"
+      ]
     },
     {
       "path": "docs/HYPERCOMPLEX_K3_MATHEMATICS.md",
@@ -971,12 +957,9 @@
     },
     {
       "path": "docs/INDEPENDENT_APPROVAL_PROTOCOL.md",
-      "role": "methodology_governance",
       "bridge_ids": [
         "LK-20"
-      ],
-      "coverage": "indexed_and_classified",
-      "note": "Research governance protocol for independent approval; it is not mathematical proof evidence. Bridge IDs are review routes only; they do not assert historical equivalence or promote a mathematical result."
+      ]
     },
     {
       "path": "docs/INDEX.md",
@@ -1548,13 +1531,9 @@
     },
     {
       "path": "docs/KASKAD_3X_UPLIFT_v1.1.md",
-      "role": "methodology_governance",
       "bridge_ids": [
-        "LK-18",
         "LK-20"
-      ],
-      "coverage": "indexed_and_classified",
-      "note": "Three-pass corpus improvement methodology; implementation status remains separate from specification. Bridge IDs are review routes only; they do not assert historical equivalence or promote a mathematical result."
+      ]
     },
     {
       "path": "docs/KASKAD_CENTRAL_CONSOLIDATION.md",
@@ -1568,12 +1547,9 @@
     },
     {
       "path": "docs/KASKAD_FORMULA_DEEPENING_STANDARD_KFDS13.md",
-      "role": "methodology_governance",
       "bridge_ids": [
-        "LK-19"
-      ],
-      "coverage": "indexed_and_classified",
-      "note": "Formula-deepening methodology; no historical correspondence or theorem status is implied. Bridge IDs are review routes only; they do not assert historical equivalence or promote a mathematical result."
+        "LK-20"
+      ]
     },
     {
       "path": "docs/KASKAD_INSTITUTE_CHARTER.md",
@@ -1621,22 +1597,15 @@
     },
     {
       "path": "docs/KASKAD_REFLEXIVE_UNIFIED_ARCHITECTURE.md",
-      "role": "research_extension",
       "bridge_ids": [
-        "LK-18",
         "LK-20"
-      ],
-      "coverage": "indexed_and_classified",
-      "note": "Reflexive provenance-aware corpus architecture; graph links are traceability relations, not mathematical implications. Bridge IDs are review routes only; they do not assert historical equivalence or promote a mathematical result."
+      ]
     },
     {
       "path": "docs/KASKAD_SENIOR_FORMULA_SPEC_v1.0.md",
-      "role": "research_extension",
       "bridge_ids": [
-        "LK-19"
-      ],
-      "coverage": "indexed_and_classified",
-      "note": "Senior-formula specification remains a research proposal until its definitions and proof obligations are independently verified. Bridge IDs are review routes only; they do not assert historical equivalence or promote a mathematical result."
+        "LK-20"
+      ]
     },
     {
       "path": "docs/KTP_1000_NOTATION.md",
@@ -1666,13 +1635,9 @@
     },
     {
       "path": "docs/MATHEMATICAL_CLOSURE_PROTOCOL.md",
-      "role": "methodology_governance",
       "bridge_ids": [
-        "LK-19",
         "LK-20"
-      ],
-      "coverage": "indexed_and_classified",
-      "note": "Closure protocol is a research method and does not claim that its listed obligations are already discharged. Bridge IDs are review routes only; they do not assert historical equivalence or promote a mathematical result."
+      ]
     },
     {
       "path": "docs/MATHEMATICAL_DOMAIN_ARCHITECTURE.md",
@@ -1753,12 +1718,9 @@
     },
     {
       "path": "docs/PNO_GITHUB_ADMIN_SETUP.md",
-      "role": "ci_and_workflows",
       "bridge_ids": [
         "LK-20"
-      ],
-      "coverage": "indexed_and_classified",
-      "note": "Repository enforcement setup for independent review; workflow configuration is not mathematical evidence. Bridge IDs are review routes only; they do not assert historical equivalence or promote a mathematical result."
+      ]
     },
     {
       "path": "docs/PYTYLIKI_TO_K3_MATHEMATICAL_FOUNDATION.md",
@@ -1872,23 +1834,17 @@
     },
     {
       "path": "docs/REAPER_PYTYLIKI_COMPUTATION_BOUNDARY.md",
-      "role": "applied_compute",
       "bridge_ids": [
         "LK-18",
         "LK-20"
-      ],
-      "coverage": "indexed_and_classified",
-      "note": "Defines a boundary for auxiliary computational support while preserving the independent mathematical corpus. Bridge IDs are review routes only; they do not assert historical equivalence or promote a mathematical result."
+      ]
     },
     {
       "path": "docs/REAPER_PYTYLIKI_MIGRATION_2026-11.md",
-      "role": "applied_compute",
       "bridge_ids": [
         "LK-18",
         "LK-20"
-      ],
-      "coverage": "indexed_and_classified",
-      "note": "Scoped migration plan for computation tooling; does not transfer mathematical authority to software. Bridge IDs are review routes only; they do not assert historical equivalence or promote a mathematical result."
+      ]
     },
     {
       "path": "docs/REFERENCE_IMPLEMENTATION.md",
@@ -2382,49 +2338,32 @@
     },
     {
       "path": "docs/VYUNENKO_ZERO_INTEGER_THEOREM.md",
-      "role": "canonical_arithmetic",
       "bridge_ids": [
-        "LK-01"
-      ],
-      "coverage": "indexed_and_classified",
-      "note": "K3-THM-006; link is to the declared integer-representation bridge, not a claim of historical authorship. Bridge IDs are review routes only; they do not assert historical equivalence or promote a mathematical result."
+        "LK-01",
+        "LK-02"
+      ]
     }
   ],
   "support_artifact_inventory": [
     {
       "path": ".github/AUTO_MERGE_OMEGA.md",
-      "role": "root_governance_and_localization",
-      "bridge_ids": [
-        "LK-20"
-      ]
+      "bridge_ids": []
     },
     {
       "path": ".github/auto-merge-omega-policy.v1.json",
-      "role": "machine_readable_contracts",
-      "bridge_ids": [
-        "LK-20"
-      ]
+      "bridge_ids": []
     },
     {
       "path": ".github/auto-merge-omega.sh",
-      "role": "validation_and_automation",
-      "bridge_ids": [
-        "LK-20"
-      ]
+      "bridge_ids": []
     },
     {
       "path": ".github/scripts/pno-independent-review.mjs",
-      "role": "validation_and_automation",
-      "bridge_ids": [
-        "LK-20"
-      ]
+      "bridge_ids": []
     },
     {
       "path": ".github/scripts/pno-independent-review.test.mjs",
-      "role": "computational_evidence",
-      "bridge_ids": [
-        "LK-20"
-      ]
+      "bridge_ids": []
     },
     {
       "path": ".github/workflows/book-preflight.yml",
@@ -2452,26 +2391,15 @@
     },
     {
       "path": ".github/workflows/framework-mathematics-validation.yml",
-      "role": "ci_and_workflows",
-      "bridge_ids": [
-        "LK-18",
-        "LK-19"
-      ]
+      "bridge_ids": []
     },
     {
       "path": ".github/workflows/gauss-sea-validation.yml",
-      "role": "ci_and_workflows",
-      "bridge_ids": [
-        "LK-18",
-        "LK-19"
-      ]
+      "bridge_ids": []
     },
     {
       "path": ".github/workflows/independent-review-gate.yml",
-      "role": "ci_and_workflows",
-      "bridge_ids": [
-        "LK-20"
-      ]
+      "bridge_ids": []
     },
     {
       "path": ".github/workflows/integer-multiplicity-validation.yml",
@@ -2483,11 +2411,7 @@
     },
     {
       "path": ".github/workflows/k3-claim-graph.yml",
-      "role": "ci_and_workflows",
-      "bridge_ids": [
-        "LK-01",
-        "LK-18"
-      ]
+      "bridge_ids": []
     },
     {
       "path": ".github/workflows/k3-contract-validation.yml",
@@ -2539,10 +2463,7 @@
     },
     {
       "path": ".github/workflows/verified-auto-merge.yml",
-      "role": "ci_and_workflows",
-      "bridge_ids": [
-        "LK-20"
-      ]
+      "bridge_ids": []
     },
     {
       "path": ".github/workflows/vyunenko-ecosystem-sync.yml",
@@ -2566,10 +2487,7 @@
     },
     {
       "path": "assets/kaskad-mathematical-universe.svg",
-      "role": "visual_identity",
-      "bridge_ids": [
-        "LK-19"
-      ]
+      "bridge_ids": []
     },
     {
       "path": "AUTHORS.md",
@@ -2658,10 +2576,7 @@
     },
     {
       "path": "independent-review-policy.v1.json",
-      "role": "machine_readable_contracts",
-      "bridge_ids": [
-        "LK-20"
-      ]
+      "bridge_ids": []
     },
     {
       "path": "LICENSE",
@@ -2784,18 +2699,11 @@
     },
     {
       "path": "schemas/gauss-sea-claim-registry.v1.schema.json",
-      "role": "machine_readable_contracts",
-      "bridge_ids": [
-        "LK-18",
-        "LK-19"
-      ]
+      "bridge_ids": []
     },
     {
       "path": "schemas/independent-review-policy.v1.schema.json",
-      "role": "machine_readable_contracts",
-      "bridge_ids": [
-        "LK-20"
-      ]
+      "bridge_ids": []
     },
     {
       "path": "schemas/k3-claim-dependency-graph.v1.schema.json",
@@ -2839,11 +2747,7 @@
     },
     {
       "path": "schemas/kaskad-framework-system.v1.schema.json",
-      "role": "machine_readable_contracts",
-      "bridge_ids": [
-        "LK-18",
-        "LK-19"
-      ]
+      "bridge_ids": []
     },
     {
       "path": "schemas/kaskad-konyaev-crosswalk.v1.schema.json",
@@ -2915,9 +2819,8 @@
     },
     {
       "path": "scripts/validate_k3_claim_graph.py",
-      "role": "validation_and_automation",
       "bridge_ids": [
-        "LK-01",
+        "LK-12",
         "LK-18"
       ]
     },
@@ -2930,19 +2833,11 @@
     },
     {
       "path": "scripts/validate-framework-mathematics.mjs",
-      "role": "validation_and_automation",
-      "bridge_ids": [
-        "LK-18",
-        "LK-19"
-      ]
+      "bridge_ids": []
     },
     {
       "path": "scripts/validate-gauss-sea.mjs",
-      "role": "validation_and_automation",
-      "bridge_ids": [
-        "LK-18",
-        "LK-19"
-      ]
+      "bridge_ids": []
     },
     {
       "path": "scripts/validate-integer-multiplicity-evidence.mjs",
@@ -3027,11 +2922,7 @@
     },
     {
       "path": "tests/framework-mathematics.test.mjs",
-      "role": "computational_evidence",
-      "bridge_ids": [
-        "LK-18",
-        "LK-19"
-      ]
+      "bridge_ids": []
     },
     {
       "path": "tests/README.md",
@@ -3051,9 +2942,8 @@
     },
     {
       "path": "tests/test_k3_claim_graph.py",
-      "role": "computational_evidence",
       "bridge_ids": [
-        "LK-01",
+        "LK-12",
         "LK-18"
       ]
     },
