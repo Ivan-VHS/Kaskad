@@ -22,7 +22,9 @@
     "readiness",
     "boundaries",
     "open_obligations",
-    "references"
+    "references",
+    "foundation",
+    "evidence_kinds"
   ],
   "properties": {
     "schema_version": {
@@ -396,6 +398,49 @@
       "minItems": 1,
       "items": {
         "type": "string"
+      }
+    },
+    "foundation": {
+      "type": "object",
+      "required": [
+        "logic",
+        "set_theory",
+        "repository_snapshot",
+        "capability_semantics",
+        "dependency_semantics",
+        "evidence_semantics",
+        "scope"
+      ],
+      "properties": {
+        "logic": {
+          "type": "string"
+        },
+        "set_theory": {
+          "type": "string"
+        },
+        "repository_snapshot": {
+          "type": "string"
+        },
+        "capability_semantics": {
+          "type": "string"
+        },
+        "dependency_semantics": {
+          "type": "string"
+        },
+        "evidence_semantics": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence_kinds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
       }
     }
   }
