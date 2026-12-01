@@ -37,6 +37,7 @@ from .terminal import (
 )
 
 from .right_zero_words import Word, right_zero_word
+from .proof_frontier import build_proof_frontier
 
 __version__ = "0.2.0"
 
@@ -74,4 +75,5 @@ __all__ = [
     "terminal_integral_k3",
     "Word",
     "right_zero_word",
+    "build_proof_frontier",
 ]
