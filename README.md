@@ -31,6 +31,19 @@ Kaskad различает математическое доказательст�
 
 Для самостоятельного направления откройте [теорию Моря Гаусса](docs/GAUSS_SEA_THEORY.md). Для сравнения с классическими результатами используйте [карту соответствий](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md). Научные процедуры и исследовательская архитектура собраны в [индексе документации](docs/README.md).
 
+## Нормативные и проверочные материалы
+
+- [Нормативный стандарт научной документации — Cascade Edition 1.0.0](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)
+- [Устав Института Kaskad](docs/KASKAD_INSTITUTE_CHARTER.md)
+- [Эталонные векторы K3](docs/K3_REFERENCE_VECTORS.json)
+- [Исходные каскадные формулы K3](docs/K3_ORIGINAL_CASCADE_FORMULAS.md)
+- [Бипраймовая геометрия и закон переноса](docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md)
+- [Архитектура репозитория](docs/REPOSITORY_ARCHITECTURE.md)
+- [JSON Schema эталонных векторов](schemas/k3-reference-vectors.v1.schema.json)
+- [Математический глоссарий](docs/MATHEMATICAL_GLOSSARY.md)
+- [План реализации научного качества](docs/SCIENTIFIC_QUALITY_IMPLEMENTATION_PLAN.md)
+- [Журнал исправлений и errata](docs/ERRATA.md)
+
 ## Вычислительная воспроизводимость
 
 Вспомогательная реализация K3, тесты и эталонные векторы помогают проверять конкретные операции и примеры. Запуск тестов из корня проекта:
