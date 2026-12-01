@@ -21,7 +21,7 @@
   "theory": {
     "id": "K3",
     "name": "Теория Вьюненко",
-    "specification_version": "0.8.0",
+    "specification_version": "0.8.1",
     "radix": 1000,
     "radix_factorization": {
       "2": 3,
