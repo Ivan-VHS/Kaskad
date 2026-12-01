@@ -8,6 +8,8 @@ Kaskad 是一个数学研究环境，将理论、定义、猜想、证明、反�
 
 [Русский](README.md) · [English](README.en.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md)
 
+[**打开 Kaskad 数学图谱 →**](site/index.html)
+
 ## 从思想走向数学结构
 
 - **理论核心。** K3 的规范定义、公式、公理基础与结构构造被组织为相互关联的数学系统。
