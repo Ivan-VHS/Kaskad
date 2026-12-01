@@ -33,11 +33,7 @@ Kaskad 区分数学证明、已撰写的证明文本、独立审查、有限计�
 
 ## 计算可复现性
 
-K3 辅助实现、测试和参考向量用于检查具体运算与示例。在项目根目录运行测试：
-
-~~~bash
-PYTHONPATH=src python -m unittest discover -s tests -v
-~~~
+旧版参考实现、历史测试和参考向量用于支持对具体运算的有限检查。旧版 Python 测试命令不会作为受支持流程提供。Reaper/Pytyliki 原生验证路径仍属于未完成的迁移工作；在语义、证据和 CI 等价性得到证明之前，不声明已有原生测试命令。
 
 计算检查只支持实际测试过的案例与范围。它们补充数学证明，但不能取代数学证明。
 
@@ -51,6 +47,22 @@ Kaskad 汇集登记库、依赖图、数据模式、研究材料和图书出版�
 - [知识体系互相强化计划](docs/KASKAD_RECIPROCAL_STRENGTHENING_PROGRAM.md)
 - [数学文库](book/README.md)
 - [作者权利与署名](docs/ATTRIBUTION_AND_RIGHTS.md)
+
+## 项目范围与原生实现
+
+Kaskad 是数学研究仓库，不是操作系统、编程语言、IDE、应用程序或通用软件产品。DAK、Reaper、Pytyliki、OPlague 和 VentuSample 相关内容仅表示明确限定的数学对应关系，不表示共享代码或产品集成。
+
+Kaskad 自有实现逻辑仅允许使用 **Reaper** 与 **Pytyliki**。Reaper 负责规范数学语义；Pytyliki 支持原生验证与系统工具。Python、JavaScript 和 TypeScript 不得用于 Kaskad 自有源代码、测试、生成器、验证器、构建逻辑或必需工具。
+
+**迁移尚未完成。** 已记录的基线清单包含 27 个旧语言源文件（12 个 Python、15 个 JavaScript）及其 runtime/CI 依赖配置。在语义与证据等价、独立验证、CI 迁移以及干净 checkout 的可复现性得到证明之前，不得声称这些文件已迁移或删除。
+
+参见[项目契约](project-contract.json)、[数学质量契约](quality-mathematics.json)、[计算质量契约](quality-computation.json)、[原生语言政策](docs/NATIVE_LANGUAGE_POLICY.md)、[开发状态](docs/DEVELOPMENT_STATUS.md)和[仓库架构](docs/REPOSITORY_ARCHITECTURE.md)。
+
+## 当前证据快照
+
+K3 登记库包含 **113 项主张**，依赖图包含 **113 个节点和 140 条有向边**。这些数字不代表已证明定理的数量。当前登记库尚未记录对证明主张的独立数学审查。
+
+截至 2026 年 12 月 2 日，最近观察到的 **main** 修订为 **5f0c515cfd611eceec9f3250076e3605430894c9**。GitHub 对该 commit 未返回 combined status checks，因此该修订的 CI **尚未验证**。空状态列表既不表示通过，也不表示失败。
 
 ## Kaskad 的原则
 
