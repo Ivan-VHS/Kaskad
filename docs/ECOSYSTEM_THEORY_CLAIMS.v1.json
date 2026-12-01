@@ -1276,22 +1276,219 @@
         "acyclicity_validation_required"
       ],
       "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-PYT-THM-005",
+      "theory_id": "ECO-THEORY-002",
+      "kind": "theorem",
+      "status": "proof_written_pending_independent_review",
+      "statement": "Для фиксированных a∈Z и b∈Z\\{0} существует не более одной пара евклидова частного и остатка (q,r), удовлетворяющая a=bq+r и 0≤r<|b|.",
+      "assumptions": [
+        "Сравниваются пары в целых числах; b≠0."
+      ],
+      "proof_sketch": "Пусть a=bq₁+r₁=bq₂+r₂. Тогда b(q₁−q₂)=r₂−r₁. Поскольку |r₂−r₁|<|b|, кратное b может быть равно только нулю; следовательно q₁=q₂ и r₁=r₂.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/Pytyliki",
+          "path": "docs/DIVISION_ENGINE.md",
+          "anchor": "Arithmetic contract"
+        },
+        {
+          "repository": "Ivan-VHS/Reaper",
+          "path": "docs/DIVISION_ENGINE.md",
+          "anchor": "Numeric operations"
+        }
+      ],
+      "dependencies": [],
+      "limitations": [
+        "Физическая реализация signed machine division требует отдельно соблюдать диапазон и переполнение INT64_MIN / -1."
+      ],
+      "evidence_types": [
+        "written_mathematical_proof"
+      ],
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-DAK-THM-008",
+      "theory_id": "ECO-THEORY-004",
+      "kind": "theorem",
+      "status": "proof_written_pending_independent_review",
+      "statement": "Для x≥0 и положительного целого q функция align_q(x)=x, если q|x, иначе x+q−(x mod q), удовлетворяет align_q(x)≥x и align_q(x) mod q=0; среди чисел y≥x, кратных q, она минимальна.",
+      "assumptions": [
+        "q>0; математическая арифметика без переполнения; x≥0."
+      ],
+      "proof_sketch": "Пусть r=x mod q, 0≤r<q. Если r=0, значение равно x. Иначе прибавляется q−r∈(0,q), поэтому результат кратен q и не меньше x. Любое следующее кратное q не меньше результата, поскольку результат является первым кратным после x.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/DAK",
+          "path": "docs/KERNEL_SCIENCE_INVARIANTS_V1.md",
+          "anchor": "alignment and address bounds"
+        }
+      ],
+      "dependencies": [],
+      "limitations": [
+        "Для машинной реализации дополнительно требуется проверка переполнения x+q−r."
+      ],
+      "evidence_types": [
+        "written_mathematical_proof"
+      ],
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-DAK-THM-009",
+      "theory_id": "ECO-THEORY-004",
+      "kind": "theorem",
+      "status": "proof_written_pending_independent_review",
+      "statement": "Конечный ориентированный граф G ацикличен тогда и только тогда, когда его вершины допускают топологический линейный порядок, в котором каждое ребро направлено от более ранней вершины к более поздней.",
+      "assumptions": [
+        "Граф конечен; рассматривается именно направленный граф зависимостей."
+      ],
+      "proof_sketch": "Если топологический порядок существует, цикл потребовал бы строгого возрастания порядка по кругу, что невозможно. Обратно, в конечном DAG существует вершина с нулевой входящей степенью; иначе, идя по входящим рёбрам, в конечном числе шагов повторили бы вершину и получили цикл. Удаляя такую вершину и применяя индукцию, строим топологический порядок.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/DAK",
+          "path": "docs/KERNEL_SCIENCE_INVARIANTS_V1.md",
+          "anchor": "wait-for graph"
+        },
+        {
+          "repository": "Ivan-VHS/Kaskad",
+          "path": "docs/REAPER_MATHEMATICAL_FOUNDATIONS.md",
+          "anchor": "module dependency graph"
+        }
+      ],
+      "dependencies": [],
+      "limitations": [
+        "Отсутствие циклов в wait-for graph является достаточным только для модели, корректно представленной этим графом; starvation и fairness остаются отдельными вопросами."
+      ],
+      "evidence_types": [
+        "written_mathematical_proof"
+      ],
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-DAK-LEM-010",
+      "theory_id": "ECO-THEORY-004",
+      "kind": "lemma",
+      "status": "proof_written_pending_independent_review",
+      "statement": "Для b≤c≤e соседние полуоткрытые интервалы [b,c) и [c,e) не пересекаются, а их объединение равно [b,e).",
+      "assumptions": [
+        "Используется стандартная семантика полуоткрытого интервала: левая граница включена, правая исключена."
+      ],
+      "proof_sketch": "Любой x∈[b,c) удовлетворяет x<c, а любой y∈[c,e) удовлетворяет y≥c, поэтому общий элемент невозможен. Каждый z∈[b,e) либо z<c, либо z≥c; следовательно он принадлежит ровно одному из интервалов.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/DAK",
+          "path": "docs/KERNEL_SCIENCE_INVARIANTS_V1.md",
+          "anchor": "address and range checks"
+        },
+        {
+          "repository": "Ivan-VHS/Kaskad",
+          "path": "docs/DAK_SYSTEM_MATHEMATICS.md",
+          "anchor": "§3.1"
+        }
+      ],
+      "dependencies": [],
+      "limitations": [
+        "Реальная адресная арифметика требует проверки представимости границ и отсутствия переполнения."
+      ],
+      "evidence_types": [
+        "written_mathematical_proof"
+      ],
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-VNT-LEM-007",
+      "theory_id": "ECO-THEORY-006",
+      "kind": "lemma",
+      "status": "proof_written_pending_independent_review",
+      "statement": "Преобразование стереосигнала L,R в mid/side координаты M=(L+R)/2, S=(L−R)/2 обратимо, причём L=M+S и R=M−S.",
+      "assumptions": [
+        "L,R принадлежат одному линейному пространству; деление на 2 определено."
+      ],
+      "proof_sketch": "Подстановка даёт M+S=(L+R+L−R)/2=L и M−S=(L+R−L+R)/2=R.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/VentuSample",
+          "path": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+          "anchor": "Mid/side representation"
+        }
+      ],
+      "dependencies": [],
+      "limitations": [
+        "Точная обратимость в математической модели не гарантирует отсутствие округления в конечном PCM представлении."
+      ],
+      "evidence_types": [
+        "written_mathematical_proof"
+      ],
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-VNT-LEM-008",
+      "theory_id": "ECO-THEORY-006",
+      "kind": "lemma",
+      "status": "proof_written_pending_independent_review",
+      "statement": "При квантовании PCM16 q=round(32768x) без clipping, если round означает округление к ближайшему целому, то |x−q/32768|≤1/65536.",
+      "assumptions": [
+        "q остаётся в представимом диапазоне [-32768,32767]; вход не вызывает clipping; tie-breaking rounding mode объявлен."
+      ],
+      "proof_sketch": "Округление к ближайшему целому даёт |32768x−q|≤1/2. Деление на 32768 даёт требуемую границу.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/VentuSample",
+          "path": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+          "anchor": "PCM16 quantization"
+        }
+      ],
+      "dependencies": [],
+      "limitations": [
+        "Граница не действует при clipping; точное tie behavior зависит от объявленного режима округления."
+      ],
+      "evidence_types": [
+        "written_mathematical_proof"
+      ],
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-VNT-THM-009",
+      "theory_id": "ECO-THEORY-006",
+      "kind": "theorem",
+      "status": "proof_written_pending_independent_review",
+      "statement": "Для конечной последовательности x[0],…,x[N−1] и ненормированной DFT X[k]=Σ_n x[n]e^(−i2πkn/N) выполняется Σ_n|x[n]|²=(1/N)Σ_k|X[k]|².",
+      "assumptions": [
+        "N≥1; DFT рассматривается в комплексном поле; используется полный набор k=0,…,N−1."
+      ],
+      "proof_sketch": "Раскрытие Σ_k|X[k]|² даёт двойную сумму Σ_nΣ_m x[n]conj(x[m])Σ_k e^(−i2πk(n−m)/N). Внутренняя сумма равна N при n=m и 0 иначе по ортогональности корней единицы. Получаем NΣ_n|x[n]|²; деление на N завершает доказательство.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/VentuSample",
+          "path": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+          "anchor": "DFT"
+        }
+      ],
+      "dependencies": [],
+      "limitations": [
+        "Реальная FFT реализация требует отдельного контроля нормировочного соглашения, floating-point error и windowing."
+      ],
+      "evidence_types": [
+        "written_mathematical_proof"
+      ],
+      "independent_review": "not_recorded"
     }
   ],
   "totals": {
     "theory_count": 8,
-    "claim_count": 33,
+    "claim_count": 40,
     "by_status": {
-      "proof_written_pending_independent_review": 18,
+      "proof_written_pending_independent_review": 25,
       "contract_derived": 6,
       "implementation_checked_not_universal_proof": 6,
       "specification_only": 2,
       "inherited_from_core": 1
     },
     "by_kind": {
-      "theorem": 12,
+      "theorem": 16,
       "contract_invariant": 8,
-      "lemma": 6,
+      "lemma": 9,
       "contract_property": 3,
       "design_principle": 1,
       "epistemic_principle": 1,
