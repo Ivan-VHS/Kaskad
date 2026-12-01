@@ -152,7 +152,15 @@
     "formula_expansion_never_inflates_theorem_or_proof_status": true,
     "every_formula_generalization_declares_specialization_and_recovery_conditions": true,
     "every_formula_expansion_declares_boundary_and_degenerate_cases": true,
-    "formula_proof_status_and_computational_validation_status_remain_separate": true
+    "formula_proof_status_and_computational_validation_status_remain_separate": true,
+    "every_repository_capability_has_a_typed_signature_and_contract": true,
+    "repository_capabilities_declare_dependencies_authority_and_resource_budgets": true,
+    "repository_implementation_status_is_separate_from_documentation_and_mathematical_status": true,
+    "repository_test_evidence_is_scoped_to_executed_cases_and_revision": true,
+    "repository_completeness_is_vector_valued_by_default": true,
+    "repository_potential_is_not_counted_as_realized_functionality": true,
+    "repository_artifact_and_evidence_provenance_is_revision_scoped": true,
+    "repository_dependency_edges_have_explicit_relation_kinds": true
   },
   "k3_constraints": {
     "radix": 1000,
@@ -302,7 +310,13 @@
     "equate_semantic_annihilation_with_physical_storage_deletion": true,
     "conflate_TOPK_total_annihilation_with_C_Omega_right_residual_K3_RZ_WORD_projection_or_K3_RCR_left_erasure": true,
     "claim_absolute_annihilation_of_all_meta_levels_as_an_internal_theorem": true,
-    "claim_five_principles_alone_derive_all_mathematics_without_a_formal_calculus": true
+    "claim_five_principles_alone_derive_all_mathematics_without_a_formal_calculus": true,
+    "treating_repository_documentation_as_implementation_evidence": true,
+    "treating_a_planned_repository_capability_as_implemented": true,
+    "promoting_repository_test_success_to_mathematical_proof": true,
+    "publishing_a_single_repository_completeness_score_without_declared_weights": true,
+    "assuming_every_repository_reference_graph_must_be_acyclic": true,
+    "claiming_unmeasured_repository_capacity_or_performance": true
   },
   "review": {
     "mathematical_review_required": true,
@@ -318,7 +332,10 @@
     "threshold_calibration_review_required": true,
     "interpretive_claims_require_source_context_and_competing_readings_review_required": true,
     "cv_k3_m1_requires_independent_review_before_verified_status": true,
-    "cv_k3_m1_requires_independent_proof_review_before_verified_status": true
+    "cv_k3_m1_requires_independent_proof_review_before_verified_status": true,
+    "repository_functional_inventory_review_required": true,
+    "repository_capability_status_changes_require_revision_scoped_evidence": true,
+    "repository_completeness_dimensions_and_NA_exclusions_require_review": true
   },
   "documentation": {
     "standard": "Cascade Edition 1.0.0",
@@ -366,5 +383,14 @@
     "semantic_extensions_require_separate_claim_identity": true,
     "finite_checks_do_not_replace_universal_proofs": true,
     "rollout_requires_repository_wide_formula_inventory": true
+  },
+  "repository_functional_model": {
+    "id": "KASKAD-RFM",
+    "version": "0.1.0",
+    "normative_document": "docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md",
+    "machine_registry": "docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json",
+    "schema": "schemas/kaskad-repository-functional-model.v1.schema.json",
+    "scope": "repository capability model, independent from K3 and KFW axioms",
+    "completeness": "multidimensional vector; no default scalar aggregate"
   }
 }

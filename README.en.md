@@ -27,6 +27,12 @@ Kaskad distinguishes a mathematical proof, a written proof draft, independent re
 
 This discipline makes the corpus useful to theorists, mathematicians, developers, educators and researchers who need to understand exactly what is being asserted—and on what grounds.
 
+## A mathematical model of repository functionality
+
+KASKAD-RFM describes Kaskad through twenty functional coordinates: typed capabilities, dependencies, resource constraints, implementation states and a multidimensional completeness vector. All coordinates are currently PARTIAL; the parametric profile is UNASSESSED. This does not claim unverified functionality.
+
+[Mathematical specification](docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md) · [Machine-readable model](docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json) · [JSON Schema](schemas/kaskad-repository-functional-model.v1.schema.json)
+
 ## Begin the research
 
 Start with the [mathematical materials map](docs/INDEX.md), then explore [V'yunenko Theory](docs/VYUNENKO_THEORY.md), [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md), the [claim registry](docs/K3_CLAIM_REGISTRY.json) and [counterexamples and boundaries](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md).

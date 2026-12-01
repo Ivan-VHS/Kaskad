@@ -97,6 +97,7 @@ Kaskad/
 
 - Теория: docs/VYUNENKO_THEORY.md.
 - KFW: docs/FRAMEWORK_MATHEMATICS.md; термины: docs/FRAMEWORK_SYSTEM.v1.json; контракт: schemas/kaskad-framework-system.v1.schema.json; проверка структуры: scripts/validate-framework-mathematics.mjs.
+- KASKAD-RFM: docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md; машинная модель: docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json; схема: schemas/kaskad-repository-functional-model.v1.schema.json. Схема является нормативным машинным контрактом; исполняемая проверка реестра остаётся обязательством для нативного Reaper/Pytyliki-инструмента.
 - Графо-категориально-семиотическая модель локальных паспортов и эффектов: docs/K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md.
 - Синтаксис: docs/K3_CANONICAL_SYNTAX.md.
 - Статусы и зависимости: docs/K3_CLAIM_REGISTRY.json.
@@ -150,3 +151,17 @@ Kaskad/
 - `.github/workflows/book-preflight.yml` выполняет предварительную проверку при изменениях книжного слоя и прикладывает рукопись как временный артефакт.
 
 Канонические математические материалы остаются в `docs/`. Книжный выпуск имеет независимую редакционную версию и не повышает эпистемический статус теорем.
+
+## 9. Математическая модель функциональности репозитория
+
+KASKAD-RFM описывает снимок репозитория как типизированный набор версионированных артефактов, возможностей, зависимостей, инвариантов, ресурсных ограничений, свидетельств и provenance:
+
+\[\mathsf R_v=(A_v,\tau_v,\nu_v,\Delta_v,\mathcal C_v,\mathcal D_v,\mathcal I_v,\mathcal B_v,\mathcal E_v,\mathcal P_v).\]
+
+Нормативный источник — [математическая модель функциональности](REPOSITORY_FUNCTIONAL_MATHEMATICS.md); машиночитаемый реестр — [REPOSITORY_FUNCTIONAL_MODEL.v1.json](REPOSITORY_FUNCTIONAL_MODEL.v1.json); схема — [kaskad-repository-functional-model.v1.schema.json](../schemas/kaskad-repository-functional-model.v1.schema.json).
+
+Модель включает двадцать координат: инвентаризацию функций, характеристики, архитектуру, динамику, семейства функций, аксиомы, композицию, механизмы, программные и операционные возможности, компоненты, подсистемы, инструменты, параметры, workflow, полноту, потенциал, ограничения, refinement и свидетельства.
+
+Полнота задаётся восьмимерным вектором. Статусы DONE, PARTIAL, STUB, MISSING и DEPRECATED описывают реализацию, а UNASSESSED — состояние оценки. Документированная или запланированная функция не считается реализованной. Все двадцать координат текущей редакции имеют PARTIAL; параметрический профиль дополнительно UNASSESSED.
+
+KASKAD-RFM описывает сам научный репозиторий и не расширяет проект до продуктовой разработки. Аксиомы K3 и KFW остаются независимыми и неизменными.

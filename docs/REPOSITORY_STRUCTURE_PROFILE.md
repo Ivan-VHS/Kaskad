@@ -9,6 +9,7 @@ Kaskad применяет общий стандарт, сохраняя уже �
 | Область | Канонический путь | Назначение |
 |---|---|---|
 | Область и статус | `docs/status-and-scope.md`, `docs/DEVELOPMENT_STATUS.md`, `project-contract.json` | Границы, текущее состояние, область K3 и эпистемические статусы |
+| Функциональная математика | `docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md`, `docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json`, `schemas/kaskad-repository-functional-model.v1.schema.json` | Двадцать функциональных координат, контракты, зависимости, реализация и вектор полноты |
 | Основания | `docs/01-foundations/README.md`, `docs/K3_CANONICAL_FOUNDATIONS_AND_ALGEBRA.md`, `docs/K3_CANONICAL_SYNTAX.md` | Определения, нотация, постулаты, аксиоматика и границы |
 | Ядро теории | `docs/02-core-theory/README.md`, `docs/VYUNENKO_THEORY.md`, `docs/CHAPTER_II_CASCADE_BALANCE.md` | Каноническая теория, арифметика, структура, операции и инварианты |
 | Доказательства | `docs/03-proofs-and-theorems/README.md`, `docs/K3_CLAIM_REGISTRY.json`, `docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md` | Утверждения, доказательные ссылки, зависимости, статусы и контрпримеры |
