@@ -122,6 +122,14 @@ A claim of external review must identify the independent reviewer or venue, date
 The appropriate current description is: **an active mathematical research corpus with a formally specified K3 core, independent research tracks, proof texts and open obligations at mixed levels of maturity**. No blanket claim that the entire corpus is externally recognized or fully verified is made.
 
 
+### 4.8. Repository functional model
+
+KASKAD-RFM v0.1.0 is specified in `docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md` and registered in `docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json`. It contains twenty functional-theoretical coordinates, typed capability contracts, dependency semantics, implementation states, a multidimensional completeness vector and explicit proof/evidence boundaries.
+
+All twenty coordinates are conservatively marked `PARTIAL`: related documents, contracts, code, tests or workflows exist, but end-to-end completion is not established. The parametric capacity profile is additionally `UNASSESSED` because no reproducible measurement tied to a commit has been recorded. Full inventory and artifact-to-capability traceability remain open.
+
+This is a model of repository architecture and research governance; it does not claim that every described feature is implemented or change K3/KFW axioms.
+
 ## 5. Open engineering work
 
 1. Maintain traceability from functions and vectors to canonical definitions and theorem identifiers.
