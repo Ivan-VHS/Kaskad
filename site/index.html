@@ -9,7 +9,6 @@
   <meta property="og:description" content="A blueprint for deterministic signal and data processing, from raw input to reproducible evidence.">
   <title>KASKAD — Data does not rest. It flows.</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -29,16 +28,22 @@
         <span class="brand-meta">SIGNAL SYSTEMS</span>
       </a>
 
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
-        <span></span><span></span>
-      </button>
-
-      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <nav class="primary-nav" aria-label="Primary navigation">
         <a href="#vision">Vision</a>
         <a href="#architecture">Architecture</a>
         <a href="#experience">Preview</a>
         <a href="#roadmap">Roadmap</a>
       </nav>
+
+      <details class="mobile-navigation">
+        <summary class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span></summary>
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+          <a href="#vision">Vision</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#experience">Preview</a>
+          <a href="#roadmap">Roadmap</a>
+        </nav>
+      </details>
 
       <a class="header-action" href="https://github.com/Ivan-VHS/Kaskad" target="_blank" rel="noreferrer">
         <span>View repository</span><span class="arrow">↗</span>
@@ -193,36 +198,34 @@
         <div class="architecture-map reveal">
           <div class="map-topline"><span>REFERENCE PIPELINE / K-04</span><span>SELECT A NODE <span class="map-cross">✳</span></span></div>
           <div class="pipeline">
-            <svg class="pipeline-connectors" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M75 90H925" stroke="#263c49" stroke-width="1.2" fill="none"/>
-              <path d="M75 90H925" stroke="url(#pipeGradient)" stroke-width="1.8" stroke-dasharray="7 13" fill="none" class="pipe-dash"/>
-              <defs><linearGradient id="pipeGradient"><stop stop-color="#6acde5"/><stop offset=".5" stop-color="#a9a8e7"/><stop offset="1" stop-color="#76d8d8"/></linearGradient></defs>
-            </svg>
-            <button class="pipeline-node is-active" type="button" data-stage="vault" aria-pressed="true">
-              <span class="node-number">01</span><span class="node-orbit"><i></i><b></b></span>
-              <span class="node-name">Signal Vault</span><span class="node-role">INGEST</span>
-            </button>
-            <button class="pipeline-node" type="button" data-stage="weave" aria-pressed="false">
-              <span class="node-number">02</span><span class="node-orbit node-orbit-weave"><i></i><b></b></span>
-              <span class="node-name">Flow Weave</span><span class="node-role">PROCESS</span>
-            </button>
-            <button class="pipeline-node" type="button" data-stage="probe" aria-pressed="false">
-              <span class="node-number">03</span><span class="node-orbit node-orbit-probe"><i></i><b></b></span>
-              <span class="node-name">Iron Probe</span><span class="node-role">ADJUDICATE</span>
-            </button>
-            <button class="pipeline-node" type="button" data-stage="output" aria-pressed="false">
-              <span class="node-number">04</span><span class="node-orbit node-orbit-output"><i></i><b></b></span>
-              <span class="node-name">Output Core</span><span class="node-role">MANIFEST</span>
-            </button>
-          </div>
-
-          <div class="stage-detail" aria-live="polite">
-            <div class="stage-detail-index" id="stage-index">STAGE 01 <span>/</span> 04</div>
-            <div class="stage-detail-main">
-              <h3 id="stage-title">Signal Vault</h3>
-              <p id="stage-description">The planned ingress boundary for hardware-aligned capture, bounded buffering and source metadata. Preserve the signal before changing it.</p>
-            </div>
-            <div class="stage-detail-meta"><span>RESPONSIBILITY</span><strong id="stage-responsibility">Capture · Buffer · Timestamp</strong></div>
+            <details class="pipeline-node" open>
+              <summary class="pipeline-summary">
+                <span class="node-number">01</span><span class="node-orbit"><i></i><b></b></span>
+                <span class="node-name">Signal Vault</span><span class="node-role">INGEST</span>
+              </summary>
+              <p class="pipeline-description">Planned ingress boundary for hardware-aligned capture, bounded buffering and source metadata.</p>
+            </details>
+            <details class="pipeline-node">
+              <summary class="pipeline-summary">
+                <span class="node-number">02</span><span class="node-orbit node-orbit-weave"><i></i><b></b></span>
+                <span class="node-name">Flow Weave</span><span class="node-role">PROCESS</span>
+              </summary>
+              <p class="pipeline-description">Planned transformation layer for ordered, seed-deterministic operations and composable processing chains.</p>
+            </details>
+            <details class="pipeline-node">
+              <summary class="pipeline-summary">
+                <span class="node-number">03</span><span class="node-orbit node-orbit-probe"><i></i><b></b></span>
+                <span class="node-name">Iron Probe</span><span class="node-role">ADJUDICATE</span>
+              </summary>
+              <p class="pipeline-description">Planned validation boundary for contracts, workload constraints and machine-readable evidence.</p>
+            </details>
+            <details class="pipeline-node">
+              <summary class="pipeline-summary">
+                <span class="node-number">04</span><span class="node-orbit node-orbit-output"><i></i><b></b></span>
+                <span class="node-name">Output Core</span><span class="node-role">MANIFEST</span>
+              </summary>
+              <p class="pipeline-description">Planned release boundary that carries configuration, provenance and verification context with each result.</p>
+            </details>
           </div>
           <div class="map-legend"><span><i class="legend-dot"></i> DATA PATH</span><span><i class="legend-dot legend-dot-lilac"></i> VALIDATION PATH</span><span>ARROW DIRECTION →</span></div>
         </div>
@@ -294,9 +297,22 @@
             <div class="console-meta"><span>VISUAL MODEL</span><span>SEED LOCKED · 0x4B41534B</span></div>
           </div>
           <div class="console-main">
+            <div class="console-controls">
+              <div class="control-label">PIPELINE STAGE <span>SELECT VIEW</span></div>
+              <fieldset class="mode-fieldset">
+                <legend class="visually-hidden">Choose illustrative signal stage</legend>
+                <div class="stage-switch">
+                  <label class="mode-button"><input type="radio" name="signal-mode" id="mode-raw" checked><span>Raw</span></label>
+                  <label class="mode-button"><input type="radio" name="signal-mode" id="mode-weave"><span>Weave</span></label>
+                  <label class="mode-button"><input type="radio" name="signal-mode" id="mode-output"><span>Output</span></label>
+                </div>
+              </fieldset>
+              <div class="console-readout"><span>MODEL STATUS</span><strong class="model-status status-raw">RAW SIGNAL · UNALTERED</strong><strong class="model-status status-weave">FLOW WEAVE · TRANSFORMED</strong><strong class="model-status status-output">OUTPUT CORE · NORMALIZED</strong></div>
+              <div class="console-readout"><span>REPRODUCIBILITY</span><strong>FIXED SAMPLE <i>✓</i></strong></div>
+            </div>
             <div class="signal-chart">
               <div class="chart-axis"><span>+1.0</span><span>0.0</span><span>−1.0</span></div>
-              <svg class="signal-svg" viewBox="0 0 720 180" preserveAspectRatio="none" role="img" aria-label="Illustrative deterministic waveform preview">
+              <svg class="signal-svg" viewBox="0 0 720 180" preserveAspectRatio="none" role="img" aria-label="Three selectable illustrative waveform states">
                 <defs>
                   <linearGradient id="waveStroke" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#70d1e8"/><stop offset=".65" stop-color="#b1aaff"/><stop offset="1" stop-color="#8be1d6"/></linearGradient>
                   <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#80ddec" stop-opacity=".18"/><stop offset="1" stop-color="#80ddec" stop-opacity="0"/></linearGradient>
@@ -305,24 +321,11 @@
                   <path d="M0 30H720M0 75H720M0 90H720M0 135H720M0 170H720"/>
                   <path d="M90 0V180M180 0V180M270 0V180M360 0V180M450 0V180M540 0V180M630 0V180"/>
                 </g>
-                <path class="wave-area" id="wave-area" d="" fill="url(#waveFill)"/>
-                <path class="wave-path" id="wave-path" d="" fill="none" stroke="url(#waveStroke)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
-                <path class="wave-ghost" id="wave-ghost" d="" fill="none" stroke="#b8a9ff" stroke-width="1" opacity=".35" vector-effect="non-scaling-stroke"/>
+                <path class="wave-line wave-raw" d="M0 90 C22 22 42 148 66 76 S112 34 136 101 S177 149 202 65 S244 40 270 100 S310 150 336 79 S377 34 404 101 S444 146 470 65 S512 40 538 98 S578 151 604 77 S647 37 674 103 S700 133 720 84" fill="none" stroke="url(#waveStroke)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+                <path class="wave-line wave-weave" d="M0 90 C38 49 55 45 90 87 S145 130 180 89 S235 47 270 89 S325 130 360 90 S415 48 450 90 S505 130 540 90 S595 49 630 90 S685 127 720 90" fill="none" stroke="url(#waveStroke)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+                <path class="wave-line wave-output" d="M0 90 C55 53 83 53 120 90 S187 127 240 90 S307 53 360 90 S427 127 480 90 S547 53 600 90 S667 127 720 90" fill="none" stroke="url(#waveStroke)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
               </svg>
-              <div class="chart-footer"><span>TIME →</span><span>720 SAMPLES / ILLUSTRATIVE</span></div>
-            </div>
-            <div class="console-controls">
-              <div class="control-label">PIPELINE STAGE <span>01 / 03</span></div>
-              <div class="stage-switch" role="group" aria-label="Choose illustrative signal stage">
-                <button type="button" class="mode-button is-selected" data-mode="raw" aria-pressed="true">Raw</button>
-                <button type="button" class="mode-button" data-mode="weave" aria-pressed="false">Weave</button>
-                <button type="button" class="mode-button" data-mode="output" aria-pressed="false">Output</button>
-              </div>
-              <label class="range-label" for="transform-range"><span>TRANSFORM INTENSITY</span><output id="range-value" for="transform-range">42%</output></label>
-              <input id="transform-range" type="range" min="0" max="100" value="42">
-              <div class="range-scale"><span>LOW</span><span>HIGH</span></div>
-              <div class="console-readout"><span>MODEL STATUS</span><strong id="model-status">RAW SIGNAL · UNALTERED</strong></div>
-              <div class="console-readout"><span>REPRODUCIBILITY</span><strong>FIXED SEED <i>✓</i></strong></div>
+              <div class="chart-footer"><span>TIME →</span><span>FIXED ILLUSTRATIVE SAMPLE / 03 STATES</span></div>
             </div>
           </div>
           <div class="console-bottom"><span>SIMULATION / DETERMINISTIC VECTOR</span><span>NOT A PRODUCTION PROCESSOR</span><span>INPUT → TRANSFORM → OUTPUT</span></div>
