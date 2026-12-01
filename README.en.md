@@ -35,7 +35,7 @@ For the independent research program, see [Gauss Sea Theory](docs/GAUSS_SEA_THEO
 
 ## Computational reproducibility
 
-The supporting K3 implementation, tests and reference vectors help verify specific operations and examples. Run the tests from the project root:
+The existing `src/kaskad_k3/` package and Python tests are retained legacy/bootstrap reference material. Under the repository agreement, new executable support logic belongs in Reaper or Pytyliki; do not add Python or JavaScript validators, generators, tests, build logic or runtime dependencies. Existing tools may be retired only after a Reaper/Pytyliki replacement demonstrates equivalent validated output and preserves IDs, links, dependencies and provenance. The command below runs the existing compatibility suite only; it is not evidence of migration completion, production parity or mathematical proof.\n\nRun this legacy compatibility suite from the project root:
 
 ~~~bash
 PYTHONPATH=src python -m unittest discover -s tests -v
