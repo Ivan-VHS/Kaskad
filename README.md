@@ -50,7 +50,7 @@ KASKAD-RFM описывает функциональную структуру Ka
 
 ## Начните исследование
 
-Начните с [карты математических материалов](docs/INDEX.md), затем откройте [Теорию Вьюненко](docs/VYUNENKO_THEORY.md), [канонический синтаксис K3](docs/K3_CANONICAL_SYNTAX.md), [реестр утверждений](docs/K3_CLAIM_REGISTRY.json) и [контрпримеры и границы применимости](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md).
+Начните с [карты математических материалов](docs/INDEX.md), затем откройте [Теорию Вьюненко](docs/VYUNENKO_THEORY.md), [канонический синтаксис K3](docs/K3_CANONICAL_SYNTAX.md), [расширенный математический атлас](docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md), [реестр утверждений](docs/K3_CLAIM_REGISTRY.json) и [контрпримеры и границы применимости](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md).
 
 Для самостоятельного направления используйте [Теорию Моря Гаусса](docs/GAUSS_SEA_THEORY.md). Для сопоставления с классическими результатами — [карту классических математических соответствий](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md). Исследовательская архитектура, научное управление и навигация собраны в [индексе документации](docs/README.md) и [главной карте материалов](docs/INDEX.md).
 
