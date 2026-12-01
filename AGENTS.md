@@ -26,3 +26,7 @@ Kaskad is a mathematical research corpus. Its definitions, axioms, claims, theor
 - Distinguish proof evidence, finite exhaustive verification, computational observation and numerical approximation in every report.
 - Preserve authorship, upstream attribution, citations and licenses.
 - Keep PRs narrow and reviewable; report exact validation evidence and do not claim an unexecuted check.
+
+## Architectural naming
+
+Apply [Infernal Style naming standard](docs/INFERNAL_NAMING_STANDARD.md) to code and repository structure. For every candidate rename, record the A/B/C alternatives, selected name, rationale, compatibility impact and verification. Preserve established language conventions, public contracts and repository-specific boundaries; do not rename for decoration.
