@@ -15,6 +15,9 @@
 
 ## Исследовательская программа
 
+- [Научный стандарт математической документации](SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) — обязательные правила доказательств, предпосылок, нотации и статусов.
+- [NTSR / КНФ-20](https://github.com/Ivan-VHS/DAK/blob/main/docs/SCIENTIFIC_CORPUS_REVISION_STANDARD_V1.md) — двадцатистадийная ревизия полного корпуса и семантическая консолидация (зависит от слияния DAK #282).
+
 - [Конструктивная исследовательская программа](CONSTRUCTIVE_RESEARCH_ROADMAP.md)
 - [Правила разработки математической теории](THEORY_DEVELOPMENT_RULES.md)
 - [Программа взаимного усиления и полной сквозной проверки](KASKAD_RECIPROCAL_STRENGTHENING_PROGRAM.md)
