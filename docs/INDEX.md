@@ -61,6 +61,14 @@
 
 ---
 
+## Полная математическая формализация экосистемы
+
+- [Полный атлас формализации](ECOSYSTEM_FULL_FORMALIZATION_ATLAS.md) — единая модель всех пяти прикладных проектов и карта связей с K3.
+- [Каталог 69 формул и моделей](ECOSYSTEM_FORMULA_CATALOGUE.v1.json) — сводка математических моделей Pytyliki, Reaper, OPlague, VentuSample и DAK.
+- [Инвентаризация всех репозиториев](ECOSYSTEM_REPOSITORY_SOURCE_INVENTORY.v1.json) и [схема v2](../schemas/ecosystem-repository-inventory.v2.schema.json) — все деревья и blob-идентификаторы; [схема формульного каталога](../schemas/ecosystem-formula-catalogue.v1.schema.json) и [схема локальных coverage maps](../schemas/mathematical-formalization-coverage.v1.schema.json).
+- [Реестр экосистемных теорем и лемм](ECOSYSTEM_THEORY_CLAIMS.v1.json) — расширенный реестр с новыми доказательствами и статусами.
+- Локальные математические атласы и пофайловые карты размещаются в каждом исходном репозитории.
+
 ## Экосистемный корпус Ivan-VHS
 
 - [Атлас теорий и теорем шести репозиториев](ECOSYSTEM_THEORY_ATLAS.md) — восемь прикладных и метатеоретических направлений, область действия и границы переноса.
