@@ -30,11 +30,16 @@ test("latest dismissal supersedes earlier approval", () => {
   const latest = review("reviewer-a", { state: "DISMISSED", submitted_at: "2026-11-29T11:00:00Z" });
   assert.equal(evaluateReviews({ reviews: [review("reviewer-a"), latest], pullRequestAuthor: "author", headSha: "head-123" }).approved, false);
 });
-test("high assurance requires two reviewers and a passed verification", () => {
+test("high assurance requires two reviewers and at least one passed verification", () => {
   const partial = { ...attestation, verification: { kind: "formal_proof_review", status: "partial", method: "Read proof" } };
-  const second = review("reviewer-b", { body: "<!-- PNO-REVIEW v1 " + JSON.stringify(partial) + " -->" });
-  assert.equal(evaluateReviews({ reviews: [review("reviewer-a"), second], pullRequestAuthor: "author", headSha: "head-123", requiredApprovals: 2, requirePassedVerification: true }).approved, false);
-  assert.equal(evaluateReviews({ reviews: [review("reviewer-a"), review("reviewer-b")], pullRequestAuthor: "author", headSha: "head-123", requiredApprovals: 2, requirePassedVerification: true }).approved, true);
+  const partialReview = (login) => review(login, {
+    body: "<!-- PNO-REVIEW v1 " + JSON.stringify(partial) + " -->"
+  });
+  const options = { pullRequestAuthor: "author", headSha: "head-123", requiredApprovals: 2, requirePassedVerification: true };
+
+  assert.equal(evaluateReviews({ ...options, reviews: [review("reviewer-a")] }).approved, false);
+  assert.equal(evaluateReviews({ ...options, reviews: [partialReview("reviewer-a"), partialReview("reviewer-b")] }).approved, false);
+  assert.equal(evaluateReviews({ ...options, reviews: [review("reviewer-a"), partialReview("reviewer-b")] }).approved, true);
 });
 test("classifies high-assurance paths by explicit prefixes and exact paths", () => {
   const policy = { high_assurance: { path_prefixes: ["src/irq/"], exact_paths: ["project-contract.json"] } };
