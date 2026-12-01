@@ -424,6 +424,7 @@ G_P=(V_P,E_P),
 - [Экспериментальная и эмпирическая методология](EXPERIMENTAL_EMPIRICAL_METHOD.md) — протоколы, статистика и отрицательные результаты.
 - [Вычислительный фундамент исследования](RESEARCH_COMPUTATIONAL_FOUNDATION.md) — общая исследовательская последовательность K3.
 - [Шаблон научной исследовательской записи](RESEARCH_RECORD_TEMPLATE.md) — обязательные поля конкретной работы.
+- [Единая таксономия научного качества и доказательности](SCIENTIFIC_QUALITY_TAXONOMY_AND_EVIDENCE_STANDARD.md) — общий классификационный слой и правила выбора надлежащего свидетельства по типу утверждения.
 - [Главный контур консолидации](KASKAD_CENTRAL_CONSOLIDATION.md) — изменения, зависимости и reviewable PR.
 - [Единый прикладной математический атлас](VYUNENKO_APPLIED_MATHEMATICAL_ATLAS.md) — согласование доменов DAK, Reaper, Pytyliki, VentuSample и OPlague.
 
