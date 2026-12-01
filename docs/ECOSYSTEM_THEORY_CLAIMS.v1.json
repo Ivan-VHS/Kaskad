@@ -355,6 +355,45 @@
         "Математический статус, вычислительный статус, реализация и независимая оценка не сводятся в один рейтинг.",
         "Зелёный CI не доказывает универсальную теорему или аппаратное поведение."
       ]
+    },
+    {
+      "id": "ECO-THEORY-009",
+      "title": "Гибридная логарифмически-квадратичная модель потока с исключаемым множеством",
+      "kind": "самостоятельная прикладная математическая модель",
+      "scope": "Альтернативные аддитивный и дробный логарифмические отклики, квадратичное ограничение состояния, дискриминантная классификация исключаемых значений и условия допустимости непрерывных и дискретных переходов.",
+      "sources": [
+        "Ivan-VHS/Kaskad"
+      ],
+      "documents": [
+        "docs/KASKAD_HYBRID_LOGARITHMIC_QUADRATIC_MODEL.md",
+        "docs/KASKAD_LOGARITHMIC_CASCADE_PHI_MODEL.md"
+      ],
+      "objects": [
+        "безразмерное отношение энергии",
+        "аддитивный потоковый отклик",
+        "дробный потоковый отклик",
+        "квадратичная функция состояния",
+        "дискриминант",
+        "запрещённое множество",
+        "допустимая компонента",
+        "непрерывная траектория",
+        "дискретный переход"
+      ],
+      "relations": [
+        "альтернативная параметризация",
+        "исключение множества состояний",
+        "дискриминантная классификация",
+        "сохранение связной компоненты",
+        "проверка допустимости перехода",
+        "чувствительность корней к порогу"
+      ],
+      "boundaries": [
+        "Аддитивный и дробный потоковые варианты являются разными отображениями с разными областями определения и размерностными требованиями.",
+        "Условие Q≠0 исключает только точное равенство и само по себе не создаёт отталкивание, демпфирование или динамическую устойчивость.",
+        "При фиксированных параметрах непрерывная допустимая траектория не меняет связную компоненту вещественной прямой, не достигая исключаемого множества.",
+        "Квантовые, релятивистские, термодинамические и иные физические интерпретации не выводятся из исходных формул.",
+        "Модель является самостоятельным прикладным слоем и не изменяет аксиоматику K3."
+      ]
     }
   ],
   "claims": [
@@ -1473,27 +1512,288 @@
         "written_mathematical_proof"
       ],
       "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-HLQ-DEF-001",
+      "theory_id": "ECO-THEORY-009",
+      "kind": "model_definition",
+      "status": "specification_only",
+      "statement": "Гибридная модель задаётся двумя альтернативными потоковыми отображениями и квадратичным исключаемым множеством Q_{n,o}(x)=x²+F(n)x−P(o)+ln 3; допустимость определяется условием Q≠0.",
+      "assumptions": [
+        "E>0 и E0>0; логарифм применяется к безразмерному отношению E/E0.",
+        "Параметры, типы x, n, o, F, P и K заданы согласно сигнатуре документа.",
+        "Размерностные условия и область D_B≠0 проверяются отдельно для дробного потока."
+      ],
+      "proof_sketch": "Это определение семейства прикладных моделей, а не теорема о физическом процессе.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/Kaskad",
+          "path": "docs/KASKAD_HYBRID_LOGARITHMIC_QUADRATIC_MODEL.md",
+          "anchor": "§§2–4"
+        }
+      ],
+      "dependencies": [],
+      "limitations": [
+        "Физический смысл и эмпирическая применимость параметров не установлены.",
+        "Потоковые варианты A и B не являются взаимозаменяемыми."
+      ],
+      "evidence_types": [
+        "research_policy"
+      ],
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-HLQ-THM-001",
+      "theory_id": "ECO-THEORY-009",
+      "kind": "theorem",
+      "status": "proof_written_pending_independent_review",
+      "statement": "Для фиксированных n,o вещественные решения Q_{n,o}(x)=0 классифицируются дискриминантом Δ=F(n)²+4(P(o)−ln 3): при Δ<0 корней нет, при Δ=0 имеется один двойной корень, при Δ>0 имеются два различных вещественных корня.",
+      "assumptions": [
+        "x∈R.",
+        "n,o фиксированы, а F(n),P(o) конечны и вещественны."
+      ],
+      "proof_sketch": "Уравнение является квадратным по x с ведущим коэффициентом 1. Применение формулы корней даёт x±=(-F(n)±√Δ)/2 и стандартную классификацию по знаку дискриминанта.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/Kaskad",
+          "path": "docs/KASKAD_HYBRID_LOGARITHMIC_QUADRATIC_MODEL.md",
+          "anchor": "§5"
+        }
+      ],
+      "dependencies": [],
+      "limitations": [
+        "Классификация относится к вещественным x; комплексные корни в этой модели не являются запрещёнными вещественными состояниями."
+      ],
+      "evidence_types": [
+        "written_mathematical_proof"
+      ],
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-HLQ-THM-002",
+      "theory_id": "ECO-THEORY-009",
+      "kind": "theorem",
+      "status": "proof_written_pending_independent_review",
+      "statement": "При фиксированных n,o число связных компонент множества {x∈R:Q_{n,o}(x)≠0} равно 3 при Δ>0, 2 при Δ=0 и 1 при Δ<0.",
+      "assumptions": [
+        "Рассматривается стандартная топология вещественной прямой.",
+        "Запрещённое множество состоит только из вещественных корней Q."
+      ],
+      "proof_sketch": "При двух различных корнях удаление двух точек из R даёт три открытых интервала; при одном двойном корне удаляется одна точка и остаются две компоненты; при отсутствии вещественных корней вся R связна.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/Kaskad",
+          "path": "docs/KASKAD_HYBRID_LOGARITHMIC_QUADRATIC_MODEL.md",
+          "anchor": "§5"
+        }
+      ],
+      "dependencies": [
+        "ECO-HLQ-THM-001"
+      ],
+      "limitations": [
+        "Число компонент может измениться при изменении параметров n,o; утверждение фиксирует их значения."
+      ],
+      "evidence_types": [
+        "written_mathematical_proof"
+      ],
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-HLQ-THM-003",
+      "theory_id": "ECO-THEORY-009",
+      "kind": "theorem",
+      "status": "proof_written_pending_independent_review",
+      "statement": "Если n,o фиксированы, I связен, x:I→R непрерывна и Q_{n,o}(x(t))≠0 для всех t∈I, то образ x(I) целиком содержится в одной связной компоненте R\\{x:Q_{n,o}(x)=0}.",
+      "assumptions": [
+        "I — связный интервал.",
+        "Q_{n,o} непрерывна по x.",
+        "Траектория x непрерывна и остаётся в допустимом множестве."
+      ],
+      "proof_sketch": "Непрерывный образ связного множества связен. Он лежит в R без конечного множества запрещённых корней, поэтому целиком содержится в одной из связных компонент этого дополнения. Эквивалентное доказательство следует из теоремы о промежуточном значении.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/Kaskad",
+          "path": "docs/KASKAD_HYBRID_LOGARITHMIC_QUADRATIC_MODEL.md",
+          "anchor": "§6.1"
+        }
+      ],
+      "dependencies": [
+        "ECO-HLQ-THM-001",
+        "ECO-HLQ-THM-002"
+      ],
+      "limitations": [
+        "Не описывает скачки состояния или изменение параметров n,o."
+      ],
+      "evidence_types": [
+        "written_mathematical_proof"
+      ],
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-HLQ-LEM-004",
+      "theory_id": "ECO-THEORY-009",
+      "kind": "lemma",
+      "status": "proof_written_pending_independent_review",
+      "statement": "При Δ>0 и фиксированном F(n) корни x± зависят от q=P(o) по формуле ∂x±/∂q=±1/√Δ; если P дифференцируема, dx±/do=±P'(o)/√Δ.",
+      "assumptions": [
+        "Δ>0.",
+        "F(n) фиксирована при дифференцировании.",
+        "P дифференцируема по o для второй формулы."
+      ],
+      "proof_sketch": "Дифференцирование x±=(-F(n)±√(F(n)²+4q))/2 по q даёт ±(1/2)(4)/(2√Δ)=±1/√Δ; правило цепочки даёт производную по o.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/Kaskad",
+          "path": "docs/KASKAD_HYBRID_LOGARITHMIC_QUADRATIC_MODEL.md",
+          "anchor": "§7"
+        }
+      ],
+      "dependencies": [
+        "ECO-HLQ-THM-001"
+      ],
+      "limitations": [
+        "Формула не применима при Δ=0; расходимость чувствительности корней не равнозначна динамической неустойчивости."
+      ],
+      "evidence_types": [
+        "written_mathematical_proof"
+      ],
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-HLQ-CTR-005",
+      "theory_id": "ECO-THEORY-009",
+      "kind": "counterexample",
+      "status": "proof_written_pending_independent_review",
+      "statement": "Аддитивный потоковый вариант A и дробный потоковый вариант B не являются тождественными отображениями: при G=2, K=1, ln(E/E0)=1, H=2, Rr=1, Δx=0 значения равны соответственно −1/2 и 1.",
+      "assumptions": [
+        "Используется один и тот же набор вещественных числовых параметров.",
+        "Дробный знаменатель H−Rr+Δx не равен нулю."
+      ],
+      "proof_sketch": "Подстановка в A даёт (2/(2·2))−1=−1/2. Подстановка в B даёт ((1/2)·2)/(2−1)=1. Различие значений является контрпримером тождественности.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/Kaskad",
+          "path": "docs/KASKAD_HYBRID_LOGARITHMIC_QUADRATIC_MODEL.md",
+          "anchor": "§3.3"
+        }
+      ],
+      "dependencies": [],
+      "limitations": [
+        "Контрпример исключает тождественность формул; он не исключает возможность специально заданного отображения между отдельными режимами."
+      ],
+      "evidence_types": [
+        "written_mathematical_proof"
+      ],
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-HLQ-OPEN-006",
+      "theory_id": "ECO-THEORY-009",
+      "kind": "proof_obligation",
+      "status": "open",
+      "statement": "Для выбранного динамического закона требуется определить условия прямой инвариантности усиленной допустимой области |Q_{n,o}(x)|≥ε, включая все допустимые дискретные переключения параметров.",
+      "assumptions": [
+        "ε>0.",
+        "Заданы векторное поле, область существования решения и правила дискретных переключений."
+      ],
+      "proof_sketch": "Одного неравенства Q≠0 недостаточно; требуется проверить направленность векторного поля на границе области и отдельно проверить переходы.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/Kaskad",
+          "path": "docs/KASKAD_HYBRID_LOGARITHMIC_QUADRATIC_MODEL.md",
+          "anchor": "§6.3"
+        }
+      ],
+      "dependencies": [],
+      "limitations": [
+        "Универсальный закон динамики в спецификации не выбран."
+      ],
+      "evidence_types": [
+        "research_policy"
+      ],
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-HLQ-OPEN-007",
+      "theory_id": "ECO-THEORY-009",
+      "kind": "empirical_obligation",
+      "status": "open",
+      "statement": "Необходимо задать предметный смысл параметров, размерности, протокол измерения, погрешности и независимые данные для оценки эмпирической применимости потокового отклика.",
+      "assumptions": [
+        "Физическая интерпретация рассматривается только после операционального определения измеряемых величин."
+      ],
+      "proof_sketch": "Исходные выражения задают алгебраическую структуру, но не определяют измерительную процедуру или наблюдаемый физический процесс.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/Kaskad",
+          "path": "docs/KASKAD_HYBRID_LOGARITHMIC_QUADRATIC_MODEL.md",
+          "anchor": "§12"
+        }
+      ],
+      "dependencies": [],
+      "limitations": [
+        "Ни одна физическая интерпретация не объявляется подтверждённой."
+      ],
+      "evidence_types": [
+        "research_policy"
+      ],
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "ECO-HLQ-OPEN-008",
+      "theory_id": "ECO-THEORY-009",
+      "kind": "open_hypothesis",
+      "status": "open",
+      "statement": "Открыта задача установить, существует ли содержательная и проверяемая связь потокового отклика с параметром порога P(o), повышающая предсказательную ценность совместной модели относительно раздельных базовых моделей.",
+      "assumptions": [
+        "Параметры и данные определены независимо от подгонки проверяемой гипотезы.",
+        "Сравнение выполняется с заранее выбранными базовыми моделями."
+      ],
+      "proof_sketch": "Связь отсутствует в исходной алгебре и должна быть введена отдельным законом или отображением, а затем проверена аналитически и/или эмпирически.",
+      "source_refs": [
+        {
+          "repository": "Ivan-VHS/Kaskad",
+          "path": "docs/KASKAD_HYBRID_LOGARITHMIC_QUADRATIC_MODEL.md",
+          "anchor": "§12"
+        }
+      ],
+      "dependencies": [
+        "ECO-HLQ-DEF-001"
+      ],
+      "limitations": [
+        "Гипотеза не задаёт готовый закон связи."
+      ],
+      "evidence_types": [
+        "research_policy"
+      ],
+      "independent_review": "not_recorded"
     }
   ],
   "totals": {
-    "theory_count": 8,
-    "claim_count": 40,
+    "theory_count": 9,
+    "claim_count": 49,
     "by_status": {
-      "proof_written_pending_independent_review": 25,
+      "proof_written_pending_independent_review": 30,
       "contract_derived": 6,
       "implementation_checked_not_universal_proof": 6,
-      "specification_only": 2,
-      "inherited_from_core": 1
+      "specification_only": 3,
+      "inherited_from_core": 1,
+      "open": 3
     },
     "by_kind": {
-      "theorem": 16,
+      "theorem": 19,
       "contract_invariant": 8,
-      "lemma": 9,
+      "lemma": 10,
       "contract_property": 3,
       "design_principle": 1,
       "epistemic_principle": 1,
       "inherited_theorem_reference": 1,
-      "graph_invariant": 1
+      "graph_invariant": 1,
+      "counterexample": 1,
+      "model_definition": 1,
+      "proof_obligation": 1,
+      "empirical_obligation": 1,
+      "open_hypothesis": 1
     }
   },
   "limitations": [
@@ -1501,6 +1801,9 @@
     "Path-to-topic routing is heuristic; every file still requires domain-specific inspection before extracting claims.",
     "This registry consolidates existing documented mathematical results and does not assert new mathematical priority.",
     "No independent reviewer is recorded by this change.",
-    "No implementation is changed in peer repositories."
+    "No implementation is changed in peer repositories.",
+    "ECO-THEORY-009 formalizes a new applied model but does not establish physical interpretation or empirical validity.",
+    "The HLQ claims added in this revision have no independent reviewer recorded.",
+    "No executable implementation or runtime was changed for the hybrid model."
   ]
 }
