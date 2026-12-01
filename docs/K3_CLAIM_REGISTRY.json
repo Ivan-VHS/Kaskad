@@ -2111,6 +2111,169 @@
         "boundary": "This does not claim every integer is positive. It distinguishes encoded words from decoded integer values and concerns canonical signed words, not arbitrary signed coefficient vectors whose terms may cancel."
       },
       "classical_context": "Integer zero uniqueness, ring zero laws and order trichotomy are classical. The K3-specific result records their exact compatibility with the signed canonical encoding."
+    },
+    {
+      "id": "K3-MA-DEF-001",
+      "kind": "definition",
+      "statement": "For N aligned finite profiles of length D, the feature matrix A in R^(N x D) has positional Gram matrix G_pos=A^T A and row-similarity Gram matrix G_row=A A^T; the two matrices encode different pairings.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§1.1, definitions of positional and row Gram matrices",
+      "dependencies": [
+        "K3-DEF-002"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded",
+      "verification_note": "Alignment, orientation and preprocessing must be specified before forming A; this definition does not alter the canonical K3 tensor W."
+    },
+    {
+      "id": "K3-MA-THM-001",
+      "kind": "theorem",
+      "statement": "For every finite real matrix A, G=A^T A is symmetric positive semidefinite, tr(G)=||A||_F^2, and (P A)^T(P A)=A^T A for every row-permutation matrix P; hence its spectrum is invariant under row permutations.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§1.2, quadratic-form identity and permutation proof",
+      "dependencies": [
+        "K3-MA-DEF-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite matrices A in R^(N x D) and N x N permutation matrices P.",
+        "assumptions": [
+          "A has finite real entries.",
+          "P is an orthogonal permutation matrix, so P^T P=I."
+        ],
+        "boundary": "The Gram spectrum does not uniquely recover A and is not a covariance/correlation spectrum unless centering and normalization are separately applied."
+      },
+      "verification_note": "Proof follows from z^T A^T A z=||Az||^2 and P^T P=I; no implementation or numerical experiment is claimed."
+    },
+    {
+      "id": "K3-MA-THM-002",
+      "kind": "theorem",
+      "statement": "For the unnormalized length-L complex DFT a_hat_m=sum_n a_n exp(-2 pi i mn/L), Parseval's identity is sum_m |a_hat_m|^2=L sum_n |a_n|^2.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§4.2, orthogonality of characters and Parseval identity",
+      "dependencies": [],
+      "evidence_status": "classical_specialization_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite complex sequences of length L>=1 with indices in Z/LZ.",
+        "assumptions": [
+          "The forward transform is unnormalized as displayed.",
+          "The inverse transform uses the factor 1/L."
+        ],
+        "boundary": "Different DFT normalization conventions change the factor; the identity is not an assertion that high-frequency components are noise."
+      },
+      "classical_context": "Orthogonality of characters of the finite cyclic group Z/LZ.",
+      "verification_note": "The Fourier matrix F satisfies F*F=L I; therefore ||Fa||_2^2=L||a||_2^2."
+    },
+    {
+      "id": "K3-MA-DEF-002",
+      "kind": "definition",
+      "statement": "For samples a_i=f(ih) on a uniform grid with h>0, the atlas defines a central-difference graph-curvature estimator from D_h a_i and D_h^2 a_i.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§5.1, discrete curvature estimator",
+      "dependencies": [],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded",
+      "verification_note": "The estimator is scale-dependent and requires a geometric interpretation of both axes."
+    },
+    {
+      "id": "K3-MA-THM-003",
+      "kind": "theorem",
+      "statement": "If f is C^4 near an interior grid point, the central-difference estimator in §5.1 converges to the Euclidean graph curvature |f''|/(1+(f')^2)^(3/2) with error O(h^2) as h tends to zero.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§5.1, Taylor expansion of central first and second differences",
+      "dependencies": [
+        "K3-MA-DEF-002"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Uniform samples of a real-valued function at an interior point.",
+        "assumptions": [
+          "f is four times continuously differentiable in a neighborhood of the point.",
+          "The grid spacing h tends to zero.",
+          "The graph is interpreted in the Euclidean plane with the stated coordinate scales."
+        ],
+        "boundary": "The result does not establish an intrinsic complexity measure for a finite K3 coefficient vector without an explicit embedding and scale."
+      },
+      "verification_note": "Taylor expansion gives D_h f=f'+O(h^2) and D_h^2 f=f''+O(h^2); continuity of the curvature expression yields the stated order."
+    },
+    {
+      "id": "K3-MA-THM-004",
+      "kind": "theorem",
+      "statement": "When adding m>=1 finite nonnegative base-B coefficient profiles with digits in {0,...,B-1}, the positional carry recurrence with initial carry zero has 0<=c_i<=m-1 at every position.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§8.2, induction on the carry recurrence",
+      "dependencies": [
+        "K3-DEF-001",
+        "K3-DEF-002"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite collections of m nonnegative base-B coefficient profiles, with B=1000 for K3.",
+        "assumptions": [
+          "Every input digit is an integer from 0 through B-1.",
+          "The initial carry c_0 is zero.",
+          "Each position uses Euclidean quotient and remainder."
+        ],
+        "boundary": "The bound does not cover arbitrary signed raw coefficients or every possible normalization algorithm; it does not imply chaos or a positive Lyapunov exponent."
+      },
+      "verification_note": "If c_i<=m-1 then s_i<=m(B-1)+(m-1)=mB-1, so floor(s_i/B)<=m-1; induction starts at c_0=0."
+    },
+    {
+      "id": "K3-MA-THM-005",
+      "kind": "theorem",
+      "statement": "For a discrete random variable X with finite Shannon entropy and a deterministic mapping Y=f(X), H(Y)<=H(X), with equality gap H(X)-H(Y)=H(X|Y).",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§8.3, Shannon chain rule for deterministic mappings",
+      "dependencies": [],
+      "evidence_status": "classical_specialization_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Discrete random variables X and deterministic Y=f(X) with finite H(X).",
+        "assumptions": [
+          "The same logarithm base is used in all entropy terms.",
+          "The conditional entropy H(X|Y) is well-defined."
+        ],
+        "boundary": "This is an information-theoretic result for a declared distribution; it does not imply a universal differential entropy-decay law for all K3 computations."
+      },
+      "classical_context": "Shannon entropy chain rule and non-negativity of conditional entropy.",
+      "verification_note": "H(X,Y)=H(X)=H(Y)+H(X|Y), since H(Y|X)=0."
+    },
+    {
+      "id": "K3-MA-APP-001",
+      "kind": "application_model",
+      "statement": "Persistent homology of a Kaskad dependency graph is an application model requiring an explicit weighted graph, simplicial-complex construction, filtration rule and coefficient field.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§7, graph homology and persistent filtration",
+      "dependencies": [],
+      "evidence_status": "application_model_not_theorem",
+      "independent_review": "not_recorded",
+      "verification_note": "A one-dimensional graph has H_0 and H_1 only; higher-dimensional homology requires explicitly added higher simplices."
+    },
+    {
+      "id": "K3-MA-APP-002",
+      "kind": "application_model",
+      "statement": "A queueing-theoretic latency model for a computing workload is an application model whose guarantees depend on the declared arrival, service, scheduling and stability assumptions.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§10, M/M/1 illustrative model and limitations",
+      "dependencies": [],
+      "evidence_status": "application_model_not_theorem",
+      "independent_review": "not_recorded",
+      "verification_note": "The M/M/1 formula is only an illustrative idealized model; no Kaskad performance measurement is claimed."
+    },
+    {
+      "id": "K3-MA-APP-003",
+      "kind": "application_model",
+      "statement": "A quantum operator extension of K3 is a separate Hilbert-space model requiring a specified state space, self-adjoint Hamiltonian or unitary update, and measurement rule.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§9, operator dynamics and measurement conditions",
+      "dependencies": [],
+      "evidence_status": "application_model_not_theorem",
+      "independent_review": "not_recorded",
+      "verification_note": "The model does not derive quantum mechanics from the K3 radix or imply physical quantum behavior in data processing."
     }
   ],
   "schema": "schemas/k3-claim-registry.v1.schema.json"
