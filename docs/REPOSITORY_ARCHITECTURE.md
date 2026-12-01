@@ -51,16 +51,21 @@ Kaskad/
 │   └── oplague-k3-model.v1.schema.json
 ├── src/kaskad_k3/
 │   ├── __init__.py
-│   └── core.py
+│   ├── core.py
+│   ├── review_frontier.py
+│   └── proof_frontier.py  # compatibility import
 ├── tests/
 │   ├── vectors/k3-vectors.json
 │   ├── test_core.py
 │   ├── test_vectors.py
+│   └── test_review_frontier.py
 │   └── README.md
 ├── scripts/
 │   ├── validate-foundation.mjs
 │   ├── validate-k3-contract.mjs
-│   ├── sync_vyunenko_docs.mjs
+│   ├── sync-vyunenko-docs.mjs
+│   ├── validate-book-edition.mjs
+│   └── verify-repository-structure.sh
 │   └── generate-k3-claim-dependency-graph.mjs
 │   └── README.md
 ├── assets/
@@ -148,7 +153,7 @@ Kaskad/
 
 - `book/edition.v1.json` выбирает канонические источники и режим включения.
 - `book/edition.v1.schema.json` описывает структуру паспорта.
-- `scripts/validate_book_edition.mjs` проверяет идентичности, права, ссылки на источники, режимы включения и собирает редакционную рукопись с provenance-манифестом.
+- `scripts/validate-book-edition.mjs` проверяет идентичности, права, ссылки на источники, режимы включения и собирает редакционную рукопись с provenance-манифестом.
 - `.github/workflows/book-preflight.yml` выполняет предварительную проверку при изменениях книжного слоя и прикладывает рукопись как временный артефакт.
 
 Канонические математические материалы остаются в `docs/`. Книжный выпуск имеет независимую редакционную версию и не повышает эпистемический статус теорем.
