@@ -11,7 +11,7 @@ claims.
 |---|---|
 | `test_core.py` | Canonical parsing/formatting, signed normalization, exact arithmetic, divisibility, shifts, serialization, and finite exhaustive ranges |
 | `test_vectors.py` | Shared theory/reference vectors, malformed inputs, K3-PAD/K3-RAW profiles, and conformance boundaries |
-| `test_proof_frontier.py` (legacy module path) | Review-frontier ordering, closed and unresolved prerequisites, status preservation, deterministic output, malformed registries, unknown dependencies, and cycles |
+| `test_review_frontier.py` (legacy module path) | Review-frontier ordering, closed and unresolved prerequisites, status preservation, deterministic output, malformed registries, unknown dependencies, and cycles |
 | `test_k3_claim_graph.py` | Structural validation of claim IDs, dependency references, self-edges, duplicate IDs, and cycles in the retained graph checker |
 | `test_terminal.py` | Exact finite atomic integration, weighted masses, rational values, K3 conversion boundaries, and postfix LaTeX rendering |
 | `test_right_zero_words.py` | Finite tuple-word right projection, empty words, arbitrary tokens, associativity, idempotence, and repeated application |
