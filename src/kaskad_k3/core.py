@@ -57,7 +57,7 @@ def to_groups(value: int) -> tuple[int, ...]:
     return tuple(groups)
 
 
-def _format_positive_groups(groups: Iterable[int]) -> str:
+def _format_magnitude_groups(groups: Iterable[int]) -> str:
     digits = list(groups)
     if not digits:
         return "0"
@@ -86,7 +86,7 @@ def format_k3(value: int) -> str:
     """Encode any integer as its unique canonical K3 word."""
     number = _require_int(value, "value")
     sign = "-" if number < 0 else ""
-    return sign + _format_positive_groups(to_groups(number))
+    return sign + _format_magnitude_groups(to_groups(number))
 
 
 def parse_k3(word: str) -> int:
@@ -255,7 +255,7 @@ def normalize(coefficients: Iterable[int]) -> str:
     sign = "-" if total < 0 else ""
     magnitude_coefficients = tuple(-item for item in values) if total < 0 else values
     normalized = _normalize_nonnegative(magnitude_coefficients)
-    return sign + _format_positive_groups(normalized)
+    return sign + _format_magnitude_groups(normalized)
 
 
 def add(left: str, right: str) -> str:

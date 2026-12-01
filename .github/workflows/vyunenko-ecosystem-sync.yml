@@ -29,7 +29,7 @@ jobs:
 
       - name: Validate synchronizer and registry
         run: |
-          node --check scripts/sync_vyunenko_docs.mjs
+          node --check scripts/sync-vyunenko-docs.mjs
           node --input-type=module -e "import fs from 'node:fs'; JSON.parse(fs.readFileSync('docs/VYUNENKO_ECOSYSTEM_SYNC.v1.json', 'utf8'));"
 
       - name: Check cross-repository credential
@@ -54,4 +54,4 @@ jobs:
         env:
           IVAN_VHS_SYNC_TOKEN: ${{ secrets.IVAN_VHS_SYNC_TOKEN }}
           KASKAD_REPOSITORY: ${{ github.repository }}
-        run: node scripts/sync_vyunenko_docs.mjs
+        run: node scripts/sync-vyunenko-docs.mjs
