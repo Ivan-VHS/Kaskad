@@ -1,219 +1,59 @@
-<a id="top"></a>
+# Kaskad
 
-# Kaskad — passport to a mathematical universe
+**Mathematics you can trace—from the first definition to the limits of a proof.**
 
+Kaskad is a mathematical research environment where theories, definitions, conjectures, proofs, counterexamples and computational evidence form one connected, inspectable body of work. It is more than a showcase of formulas: it is an architecture for mathematical knowledge, where every object has context, every claim carries assumptions and a status, and every dependency has a traceable reason.
 
-<div align="center">
-  <img src="assets/kaskad-mathematical-universe.svg" alt="Kaskad mathematical universe atlas showing independent research tracks, shared infrastructure, typed bridges and evidence layers" width="100%" />
-  <p><strong>MATHEMATICS · RESEARCH · EDUCATION · BOOK SERIES</strong></p>
-</div>
+The corpus is centered on the V'yunenko Theory and the K3 system, alongside independent mathematical programs, formal research tools, claim registries and an editorial library.
 
-Kaskad is a mathematical research ecosystem: independent theories and research programmes connected by shared documentation, provenance, verification and publication infrastructure. Shared infrastructure does not merge distinct axiom systems.
+[Русский](README.md) · [English](README.en.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md)
 
-**Kaskad** is a mathematical research project. Its main track, **Vyunenko Theory K3**, studies how integers can be written in groups of three decimal digits and what mathematical properties those representations have.
+## From an idea to mathematical structure
 
-The goal of K3 is to define this notation precisely, describe operations on it, and examine its properties without treating computation as proof.
+- **The theoretical core.** Canonical definitions, formulas, axiomatic foundations and structural constructions of K3 are organized as a connected mathematical system.
+- **V'yunenko Theory.** The central research corpus brings together formulas, domains of applicability, classical correspondences and open questions.
+- **Independent research programs.** Gauss Sea develops a separate axiomatics of event space, memory, topology and dynamics; it is not folded into K3.
+- **Claim registry.** Definitions, written proofs, open conjectures, counterexamples and applied models have distinct, explicit states.
+- **Verification architecture.** Objects, types, dimensions, domains, dependencies, assumptions and counterexamples are treated as part of a mathematical claim—not as footnotes added after the formula.
+- **Classical crosswalks.** Dedicated comparisons identify where a construction matches established mathematics, where it is a specialization, and where it introduces a new definition.
+- **Computational evidence.** Reference vectors, tests, finite checks and a supporting implementation make specific operations reproducible.
+- **Mathematical library.** The editorial layer turns canonical sources into book volumes without creating a competing version of the theory.
 
-**Start here:** [main document — Vyunenko Theory K3](docs/VYUNENKO_THEORY.md) · [complete document map](docs/INDEX.md)
+## Rigor is part of the design
 
-| What to know first | Current state |
-|---|---|
-| Project status | Research is ongoing. The finite positional core of K3 is defined; extensions have different levels of maturity. |
-| Intended readers | Students, teachers, mathematicians, and developers interested in numeral systems, number theory, and exact arithmetic. |
-| Original language | Russian. Short README editions are available in [English](README.en.md), [Ukrainian](README.uk.md), and [Chinese](README.zh-CN.md). |
-| Theory translation | The main K3 theory document is currently maintained in Russian. See the [language register](docs/LANGUAGE_REGISTER.md) for translation status. |
+Kaskad distinguishes a mathematical proof, a written proof draft, independent review, a finite computational experiment and a software test. A passing test is not called a theorem; an open conjecture is not disguised as a result; a counterexample is not removed to make the picture look cleaner. Status belongs to a specific claim and its assumptions.
 
-## Two Kaskad identities
+This discipline makes the corpus useful to theorists, mathematicians, developers, educators and researchers who need to understand exactly what is being asserted—and on what grounds.
 
-Kaskad maintains two connected but distinct identities:
+## Begin the research
 
-- **Kaskad Institute of Self-Developing Mathematics** — the repository-native research organization for research programs, proofs, verification, review, and preservation of scientific history. See the [Institute charter](docs/KASKAD_INSTITUTE_CHARTER.md).
-- **Mathematical Library Kaskad** — an author-published mathematical book series. Its first editorial volume is **Vyunenko Theory K3**; see the [book publishing workspace](book/README.md).
+Start with the [mathematical materials map](docs/INDEX.md), then explore [V'yunenko Theory](docs/VYUNENKO_THEORY.md), [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md), the [claim registry](docs/K3_CLAIM_REGISTRY.json) and [counterexamples and boundaries](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md).
 
-The Institute governs the research process and claim statuses. The book series governs reader editions, volume composition, and publication releases. A book release does not replace canonical source documents or upgrade the mathematical status of a result. Both identities retain the shared Kaskad name and the repository's author attribution, Ivan-VHS.
+For the independent research program, see [Gauss Sea Theory](docs/GAUSS_SEA_THEORY.md). For comparisons with established results, use the [classical mathematics crosswalk](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md). Research procedures and the broader architecture are collected in the [documentation index](docs/README.md).
 
-These are repository-native and author-publishing models. No legal registration, academic accreditation, or separate legal publisher status is claimed. The first volume has no assigned ISBN or DOI; the current build is an editorial manuscript, not a public book release. The primary book manuscript is currently Russian.
+## Computational reproducibility
 
-## K3 in one minute
-
-In ordinary decimal notation, the number 50,000,007 is written as **50 000 007**. K3 can write it in groups of three digits:
-
-**50k0k7**
-
-Here, **k** separates groups. It does not mean multiplication and is not itself a number.
-
-| Notation | Groups, most significant first | Value |
-|---|---:|---:|
-| **7** | (7) | 7 |
-| **1k** | (1, 0) | 1,000 |
-| **50k0k7** | (50, 0, 7) | 50,000,007 |
-| **50k7** | (50, 7) | 50,007 |
-| **50k0k** | (50, 0, 0) | 50,000,000 |
-
-The middle zero in **50k0k7** occupies its own position. Removing it changes the number: **50k7 = 50,007**. Zeros and separators must not be deleted or moved without a precise rule and a proof that the relevant property is preserved.
-
-## Three key definitions
-
-**1. Radix.** K3 uses the fixed radix
-
-\[
-B=1000=10^3=2^3\cdot5^3.
-\]
-
-The allowed coefficient values for one group are
-
-\[
-D_B=\{0,1,\ldots,999\}.
-\]
-
-Example: **50** is an allowed coefficient. Counterexample: **1000** cannot be a coefficient of one canonical group.
-
-**2. Cascade vector.** A cascade vector is a finite sequence of coefficients
-
-\[
-a=(a_m,\ldots,a_1,a_0),\qquad a_i\in D_B,
-\]
-
-where index \(i\) identifies the power of the radix. The notation lists groups from most significant to least significant; the value is evaluated from the least significant position upward.
-
-Example: **50k0k7** corresponds to the vector \((50,0,7)\). Counterexample: \((50,1000,7)\) is not a canonical cascade vector because 1000 is outside the allowed coefficient range.
-
-**3. Numeric evaluation.** The evaluation function maps finite coefficient vectors to nonnegative integers:
-
-\[
-\operatorname{Val}_{K3}:
-\bigcup_{m\ge0}D_B^{m+1}\to\mathbb N_0,
-\qquad
-\operatorname{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i.
-\]
-
-Example:
-
-\[
-\operatorname{Val}_{K3}(50,0,7)
-=50\cdot1000^2+0\cdot1000+7
-=50\,000\,007.
-\]
-
-Counterexample to a wrong reading: **50k0k7** is not \(50\cdot7\), and **k** is not a multiplication sign.
-
-**Keep three objects distinct:** the text string **50k0k7**, the vector \((50,0,7)\), and the integer \(50\,000\,007\). They are connected by a parsing rule, but they are not the same kind of object.
-
-### Notation
-
-| Symbol | Meaning | Defined in |
-|---|---|---|
-| \(B\) | Radix, \(1000\) | [K3 theory](docs/VYUNENKO_THEORY.md) |
-| \(D_B\) | Allowed coefficients \(0,\ldots,999\) | [K3 theory](docs/VYUNENKO_THEORY.md) |
-| \(k\) | Separator between adjacent groups | [Canonical syntax](docs/K3_CANONICAL_SYNTAX.md) |
-| \(a_i\) | Coefficient of \(B^i\) | [K3 theory](docs/VYUNENKO_THEORY.md) |
-| \(m\) | Index of the highest position | [K3 theory](docs/VYUNENKO_THEORY.md) |
-| \(\operatorname{Val}_{K3}\) | Function evaluating a vector as a number | [K3 theory](docs/VYUNENKO_THEORY.md) |
-
-## What K3 studies
-
-K3 studies finite positional representations, their canonical forms, carries and borrows, arithmetic operations, divisibility, residues, and separate topological extensions.
-
-The numeric arithmetic of K3 agrees with ordinary integer arithmetic: radix 1000 groups decimal digits in threes. The project does not claim to replace the integers or their arithmetic with a new number system. Its work focuses on a precisely defined notation, positional structure, preservation of zero groups, and separately formalized extensions. See the [classical mathematics crosswalk](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md).
-
-The repository also contains other research tracks. **CV-1**, for example, is a separate mathematical model with its own objects and definitions. It is not part of K3's axiom system merely because both are stored in this repository.
-
-## Result status and limitations
-
-Status belongs to each claim, not to the repository as a whole. The [K3 claim registry](docs/K3_CLAIM_REGISTRY.json) currently contains 52 entries:
-
-| Registry entries | Count | Meaning |
-|---|---:|---|
-| Definitions | 13 | Objects and terms have been specified |
-| Proofs awaiting independent review | 14 | A proof text is recorded; independent review is not recorded |
-| Classical specializations awaiting independent review | 7 | Known mathematical results are used; review of the formulation and conditions is not recorded |
-| Open hypotheses | 10 | They still need a proof or counterexample |
-| Counterexamples | 5 | Concrete cases reject overly broad statements |
-| Application models, not theorems | 2 | They describe applications and do not prove software correctness |
-| Catalogue-integrity check awaiting CI | 1 | The check is not yet recorded as complete |
-
-The registry currently records no independent reviews for these 52 entries. This does not mean every claim is false; it means independent review has not been documented.
-
-**The project does not claim:**
-
-- that every K3 extension has been proved;
-- that computational tests prove statements about all integers;
-- that all results have passed independent review;
-- that the project has external academic accreditation or recognition;
-- that application models are completed or verified software integrations.
-
-Known limits, failed generalizations, and open questions are collected in the [counterexamples and boundaries catalogue](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md). The current limits of the computational work are described in the [development status](docs/DEVELOPMENT_STATUS.md).
-
-## Where to go next
-
-| To… | Read |
-|---|---|
-| Understand the full K3 theory | [Vyunenko Theory K3](docs/VYUNENKO_THEORY.md) |
-| Read the formula-ending terminal integral | [K3-TI — terminal integral](docs/K3_TERMINAL_INTEGRAL_OPERATOR.md) |
-| Explore the ▼ word operator and 64 research directions | [K3-RZ-WORD](docs/K3_RIGHT_ZERO_WORD_OPERATOR_THEORY.md) · [K3-SCT-01](docs/K3_SELF_CREATED_THEORIES_CATALOGUE.md) |
-| Study the five-rule mathematical cosmology | [K3-MC5](docs/K3_FIVE_FUNDAMENTAL_RULES_MATHEMATICAL_COSMOLOGY.md) — linked to TOPK, CΩ, K3-RZ-WORD and K3-RCR |
-| Explore the directed verdict and CV-K3-M1 | [Chumny Verdict Theory CV-1](docs/CHUMNY_VERDICT_THEORY.md) (v1.2.1; monotonicity is model-scoped) |
-| Learn the notation and parsing rules | [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md) |
-| Understand carry and borrow | [Cascade balance](docs/CHAPTER_II_CASCADE_BALANCE.md) |
-| Compare K3 with classical mathematics | [Classical mathematics crosswalk](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md) |
-| Find a claim and its status | [Claim registry](docs/K3_CLAIM_REGISTRY.json) |
-| See implementation and test boundaries | [Development status](docs/DEVELOPMENT_STATUS.md) |
-| Browse the rest of the repository | [Complete document map](docs/INDEX.md) |
-| Understand typed number, code, structure, and context layers | [K3-NS — numerative semantics](docs/K3_NUMERATIVE_SEMANTICS.md) (Russian source) |
-| Explore local passports, descent, and cascade effects | [K3-GCS — graph-category-semiotic synthesis](docs/K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md) (Russian source) |
-
-Document relationships:
-
-~~~mermaid
-flowchart TD
-    A["README · introduction"] --> B["Document map"]
-    B --> C["Vyunenko Theory K3"]
-    C --> D["Canonical syntax"]
-    C --> E["Arithmetic and proofs"]
-    E --> F["Claim registry and counterexamples"]
-    C --> G["Research extensions"]
-    B --> H["Separate tracks, including CV-1"]
-~~~
-
-### Additional documents
-
-- [K3 scientific consolidation](docs/K3_SCIENTIFIC_CONSOLIDATION.md) · [Formal epistemics and proofs](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) · [Reference vectors](docs/K3_REFERENCE_VECTORS.json)
-- [Original cascade formulas](docs/K3_ORIGINAL_CASCADE_FORMULAS.md) · [Two-channel geometry and carry law](docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md) · [Repository architecture](docs/REPOSITORY_ARCHITECTURE.md)
-- [Reference-vector schema](schemas/k3-reference-vectors.v1.schema.json) · [Mathematical glossary](docs/MATHEMATICAL_GLOSSARY.md) · [Scientific quality plan](docs/SCIENTIFIC_QUALITY_IMPLEMENTATION_PLAN.md)
-- [Cascade Edition scientific documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [Kaskad Institute Charter](docs/KASKAD_INSTITUTE_CHARTER.md)
-- [KFW Frame–Work Mathematics](docs/FRAMEWORK_MATHEMATICS.md) · [KFW term registry](docs/FRAMEWORK_SYSTEM.v1.json) — a standalone typed system, separate from K3 axioms.
-
-## Checking the reference implementation
-
-The repository contains an auxiliary package in **src/kaskad_k3/**, tests in **tests/**, and reference data in **tests/vectors/**. The package uses the Python standard library and has no additional runtime dependencies. The CI configuration covers Python 3.11–3.14.
-
-Run from the repository root:
+The supporting K3 implementation, tests and reference vectors help verify specific operations and examples. Run the tests from the project root:
 
 ~~~bash
 PYTHONPATH=src python -m unittest discover -s tests -v
 ~~~
 
-On Windows PowerShell:
+Computational checks support only the cases and domains actually examined. They complement mathematical proof; they do not replace it.
 
-~~~powershell
-$env:PYTHONPATH = "src"
-python -m unittest discover -s tests -v
-~~~
+## A research and editorial library
 
-The tests check specific cases for parsing and formatting, coefficient evaluation, normalization, arithmetic, division, divisibility, serialization, and reference vectors. They do not prove general theorems or verify every mathematical extension.
+Kaskad brings together registries, dependency graphs, data schemas, research materials and a book-production layer. Canonical mathematics remains in its primary source documents; indexes and editorial editions point back to those sources instead of introducing competing formulations.
 
-Check CI for the exact commit in [GitHub Actions](https://github.com/Ivan-VHS/Kaskad/actions). For the source main revision **eac38c147001ea554b3afdad2e659000ef1404e6**, GitHub returned no status-check records when this edition was prepared. This README therefore does not claim that the current main has passed CI.
+- [Complete materials index](docs/INDEX.md)
+- [K3 scientific consolidation](docs/K3_SCIENTIFIC_CONSOLIDATION.md)
+- [Formal epistemics and proof framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
+- [Reciprocal strengthening program](docs/KASKAD_RECIPROCAL_STRENGTHENING_PROGRAM.md)
+- [Mathematical library](book/README.md)
+- [Authorship and attribution](docs/ATTRIBUTION_AND_RIGHTS.md)
 
-## Authorship, citation, and participation
+## The Kaskad principle
 
-- **Author of the corpus and Vyunenko Theory K3:** [Ivan-VHS](https://github.com/Ivan-VHS). Roles, provenance, and authorship limits are described in [AUTHORS.md](AUTHORS.md) and the [attribution document](docs/ATTRIBUTION_AND_RIGHTS.md).
-- **How to cite:** [CITATION.cff](CITATION.cff) and [CITATION.bib](CITATION.bib). No DOI or arXiv identifier has been assigned.
-- **License:** the repository root declares Apache-2.0. No separate README-only text license is declared; third-party materials retain their own terms.
-- **How to suggest a correction:** [CONTRIBUTING.md](CONTRIBUTING.md) or [GitHub Issues](https://github.com/Ivan-VHS/Kaskad/issues).
-- **Record of confirmed errors:** [ERRATA](docs/ERRATA.md).
+Precision in foundations. Coherence in research. Honesty in proof. Reproducibility in computation.
 
-**Preparation transparency:** this README edition was prepared with AI assistance from repository documents. No independent review of this editorial edition is recorded. Mathematical definitions and statuses link to their primary sources. This is a documentation update, not a new mathematical result.
-
----
-
-[Back to the top](#top)
+Before proposing changes, read [CONTRIBUTING.md](CONTRIBUTING.md). Authorship, citation and third-party materials are governed by the [attribution policy](docs/ATTRIBUTION_AND_RIGHTS.md). The corpus is distributed under the [Apache-2.0 License](LICENSE).
