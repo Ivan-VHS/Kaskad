@@ -12,7 +12,7 @@ on:
       - "docs/ATTRIBUTION_AND_RIGHTS.md"
       - "AUTHORS.md"
       - "LICENSE"
-      - "scripts/validate_book_edition.mjs"
+      - "scripts/validate-book-edition.mjs"
       - ".github/workflows/book-preflight.yml"
   push:
     branches: [main]
@@ -26,7 +26,7 @@ on:
       - "docs/ATTRIBUTION_AND_RIGHTS.md"
       - "AUTHORS.md"
       - "LICENSE"
-      - "scripts/validate_book_edition.mjs"
+      - "scripts/validate-book-edition.mjs"
       - ".github/workflows/book-preflight.yml"
   workflow_dispatch:
 
@@ -47,10 +47,10 @@ jobs:
           node-version: "20"
 
       - name: Validate the edition passport and source map
-        run: node scripts/validate_book_edition.mjs --check
+        run: node scripts/validate-book-edition.mjs --check
 
       - name: Assemble the review manuscript and provenance manifest
-        run: node scripts/validate_book_edition.mjs --build
+        run: node scripts/validate-book-edition.mjs --build
 
       - name: Upload the editorial review artifact
         uses: actions/upload-artifact@v4
