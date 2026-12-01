@@ -10,6 +10,7 @@
 - [Глава II — каскадный баланс и инварианты](CHAPTER_II_CASCADE_BALANCE.md)
 - [Канонический синтаксис K3](K3_CANONICAL_SYNTAX.md)
 - [Тензорная модель сумм и инварианты перестановок](K3_TENSOR_SUM_AND_PERMUTATION_INVARIANTS.md)
+- [Расширенный математический атлас K3](K3_MATHEMATICAL_ATLAS_EXTENSIONS.md) — спектральные, геометрические, топологические, динамические и прикладные модели с исправленными формулами и доказательными границами.
 - [Кросс-репозиторный математический синтез K3-X](CROSS_REPOSITORY_MATHEMATICAL_SYNTHESIS_K3X.md)
 - [Классическая математика и терминология](CLASSICAL_MATHEMATICS_CROSSWALK.md)
 
