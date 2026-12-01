@@ -3,414 +3,347 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d12">
-  <meta name="description" content="KASKAD — a deterministic signal and data-flow architecture. Data does not rest. It flows. We build the channels.">
-  <meta property="og:title" content="KASKAD — Build the channels">
-  <meta property="og:description" content="A blueprint for deterministic signal and data processing, from raw input to reproducible evidence.">
-  <title>KASKAD — Data does not rest. It flows.</title>
+  <meta name="theme-color" content="#0a1010">
+  <meta name="description" content="Kaskad is a mathematical research corpus centered on V'yunenko Theory and the K3 positional system, with explicit assumptions, proof boundaries and reproducible evidence.">
+  <meta property="og:title" content="Kaskad — Mathematics, made traceable">
+  <meta property="og:description" content="From definitions and structures to proofs, counterexamples and computational evidence.">
+  <title>Kaskad — Mathematics, made traceable</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <div class="site-shell" id="top">
+  <div class="page-shell" id="top">
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="KASKAD home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 38 38" fill="none">
-            <path d="M5 8.5h9.5L29 23H18.5L5 8.5Z" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M5 18.5h9.5L29 33H18.5L5 18.5Z" stroke="currentColor" stroke-width="1.5" opacity=".58"/>
-            <path d="M21 5h12v12" stroke="currentColor" stroke-width="1.5" opacity=".8"/>
-            <circle cx="29" cy="23" r="2.2" fill="#83DDF4"/>
+      <a class="brand" href="#top" aria-label="Kaskad home">
+        <span class="brand-symbol" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none">
+            <path d="M5 10.5 22 2l17 8.5-17 8.6L5 10.5Z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="m5 21.5 17 8.6 17-8.6M5 32.5 22 41l17-8.5" stroke="currentColor" stroke-width="1.2" opacity=".68"/>
+            <path d="M22 2v39" stroke="currentColor" stroke-width=".8" opacity=".28"/>
+            <circle cx="22" cy="21.5" r="2.1" fill="#C4E2B1"/>
           </svg>
         </span>
-        <span class="brand-word">KASKAD<span class="brand-period">.</span></span>
-        <span class="brand-meta">SIGNAL SYSTEMS</span>
+        <span class="brand-name">KASKAD<span>.</span></span>
+        <span class="brand-divider"></span>
+        <span class="brand-type">MATHEMATICAL CORPUS</span>
       </a>
 
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <a href="#vision">Vision</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#experience">Preview</a>
-        <a href="#roadmap">Roadmap</a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#k3">K3 core</a>
+        <a href="#research">Research</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#library">Library</a>
       </nav>
 
-      <details class="mobile-navigation">
-        <summary class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span></summary>
-        <nav class="mobile-nav" aria-label="Mobile navigation">
-          <a href="#vision">Vision</a>
-          <a href="#architecture">Architecture</a>
-          <a href="#experience">Preview</a>
-          <a href="#roadmap">Roadmap</a>
+      <details class="mobile-menu">
+        <summary aria-label="Open navigation"><span></span><span></span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="#k3">K3 core</a>
+          <a href="#research">Research</a>
+          <a href="#evidence">Evidence</a>
+          <a href="#library">Library</a>
         </nav>
       </details>
 
-      <a class="header-action" href="https://github.com/Ivan-VHS/Kaskad" target="_blank" rel="noreferrer">
-        <span>View repository</span><span class="arrow">↗</span>
-      </a>
+      <a class="header-link" href="../docs/INDEX.md">Open the atlas <span>↗</span></a>
     </header>
 
     <main id="main">
-      <section class="hero section-frame" aria-labelledby="hero-title">
-        <div class="hero-grid" aria-hidden="true"></div>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-backdrop" aria-hidden="true"></div>
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-line"></span> DETERMINISTIC FLOW ARCHITECTURE <span class="eyebrow-index">NO. 001 / 2026</span></div>
-          <h1 id="hero-title">Data does not<br><em>rest.</em> It flows<span class="hero-dot">.</span></h1>
-          <p class="hero-lede">We build the channels.</p>
-          <p class="hero-description">A blueprint for moving raw signals through deliberate stages — toward structured, traceable and reproducible output.</p>
+          <div class="eyebrow"><span class="eyebrow-mark"></span> MATHEMATICS · DEFINITIONS · PROOF</div>
+          <h1 id="hero-title">Mathematics,<br>made <em>traceable.</em></h1>
+          <p class="hero-deck">From the first definition<br>to the boundary of proof.</p>
+          <p class="hero-summary">Kaskad is a mathematical research corpus. Theories, axioms, structures, claims, proofs, counterexamples and computational evidence live in one connected, inspectable body of work.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#architecture">Explore the flow <span aria-hidden="true">↘</span></a>
-            <a class="text-link" href="#principles">The principles <span aria-hidden="true">→</span></a>
+            <a class="button button-primary" href="../docs/VYUNENKO_THEORY.md">Enter the K3 theory <span>↗</span></a>
+            <a class="button button-quiet" href="#research">Explore the research map <span>↓</span></a>
           </div>
-          <div class="hero-footnote"><span class="live-indicator"></span> ARCHITECTURE PREVIEW <span class="footnote-divider"></span> IMPLEMENTATION STATUS IN REPOSITORY</div>
+          <div class="hero-note"><span class="note-rule"></span> A MATHEMATICAL PROJECT — NOT A SOFTWARE PRODUCT</div>
         </div>
 
-        <div class="hero-visual" aria-label="Abstract visualization of data moving through a cascading signal architecture">
-          <div class="visual-halo halo-one"></div>
-          <div class="visual-halo halo-two"></div>
-          <div class="visual-coordinate coordinate-a">X 018.42 / Y 092.11</div>
-          <div class="visual-coordinate coordinate-b">FLOW FIELD · 04 CHANNELS</div>
-          <div class="visual-core-label"><span>INPUT</span><b>∞</b><span>OUTPUT</span></div>
-          <svg class="flow-art" viewBox="0 0 900 650" role="img" aria-labelledby="flow-art-title flow-art-desc">
-            <title id="flow-art-title">KASKAD flow field</title>
-            <desc id="flow-art-desc">Layered curved channels converge through four illuminated processing points.</desc>
+        <div class="hero-figure" aria-label="K3 positional notation and its mathematical value decomposition">
+          <div class="figure-topline"><span>PLATE 01 / K3 POSITIONAL STRUCTURE</span><span>CANONICAL BASE</span></div>
+          <div class="base-lockup">
+            <span class="base-symbol">B</span>
+            <span class="base-equals">=</span>
+            <strong>1000</strong>
+            <span class="base-factor">= 2<sup>3</sup> · 5<sup>3</sup></span>
+          </div>
+          <div class="figure-rule"></div>
+          <div class="formula-label">POLYNOMIAL EVALUATION</div>
+          <div class="main-formula">N <span>=</span> ∑ a<sub>i</sub>B<sup>i</sup></div>
+          <div class="formula-condition">0 ≤ a<sub>i</sub> ≤ 999 &nbsp;·&nbsp; i = 0, …, m</div>
+
+          <svg class="math-constellation" viewBox="0 0 620 240" role="img" aria-labelledby="constellation-title constellation-desc">
+            <title id="constellation-title">K3 positional decomposition</title>
+            <desc id="constellation-desc">Three coefficient positions are connected to their powers of the fixed base 1000 and combined into the integer 50,000,001.</desc>
             <defs>
-              <linearGradient id="streamA" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#89e8f8" stop-opacity="0"/>
-                <stop offset=".38" stop-color="#70cde9" stop-opacity=".85"/>
-                <stop offset="1" stop-color="#c7b6ff" stop-opacity=".78"/>
+              <linearGradient id="jadeLine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#8DAE83" stop-opacity=".18"/>
+                <stop offset=".5" stop-color="#D2E9B8" stop-opacity=".86"/>
+                <stop offset="1" stop-color="#9DC6AF" stop-opacity=".22"/>
               </linearGradient>
-              <linearGradient id="streamB" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0" stop-color="#8be4ec" stop-opacity="0"/>
-                <stop offset=".52" stop-color="#8be4ec" stop-opacity=".7"/>
-                <stop offset="1" stop-color="#b8a9ff" stop-opacity="0"/>
-              </linearGradient>
-              <radialGradient id="nodeGlow">
-                <stop offset="0" stop-color="#e4fbff" stop-opacity=".95"/>
-                <stop offset=".22" stop-color="#8ce5f3" stop-opacity=".7"/>
-                <stop offset="1" stop-color="#8ce5f3" stop-opacity="0"/>
+              <radialGradient id="jadeGlow">
+                <stop offset="0" stop-color="#D7EAC1" stop-opacity=".72"/>
+                <stop offset="1" stop-color="#D7EAC1" stop-opacity="0"/>
               </radialGradient>
-              <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
-                <feGaussianBlur stdDeviation="12"/>
-              </filter>
             </defs>
-            <g class="art-grid" fill="none" stroke="#7894a6" stroke-opacity=".14" stroke-width="1">
-              <path d="M70 0V650M190 0V650M310 0V650M430 0V650M550 0V650M670 0V650M790 0V650"/>
-              <path d="M0 75H900M0 195H900M0 315H900M0 435H900M0 555H900"/>
+            <g class="constellation-grid" stroke="#A8C0AA" stroke-opacity=".09" stroke-width="1">
+              <path d="M0 40H620M0 100H620M0 160H620M0 220H620"/>
+              <path d="M60 0V240M180 0V240M300 0V240M420 0V240M540 0V240"/>
             </g>
-            <g fill="none" stroke-linecap="round">
-              <path class="stream stream-back" d="M-30 140 C150 140 170 300 330 300 S520 110 690 215 S800 390 940 390" stroke="url(#streamB)" stroke-width="1.3"/>
-              <path class="stream stream-back delay-a" d="M-20 190 C145 190 190 330 340 330 S535 145 690 245 S820 420 930 420" stroke="url(#streamB)" stroke-width="1"/>
-              <path class="stream" d="M-40 250 C125 250 205 360 350 360 S535 180 690 275 S825 450 940 450" stroke="url(#streamA)" stroke-width="2"/>
-              <path class="stream delay-b" d="M-30 285 C125 285 210 390 355 390 S550 210 700 305 S835 480 940 480" stroke="url(#streamA)" stroke-width="1.2"/>
-              <path class="stream stream-fine" d="M-20 320 C145 320 230 420 370 420 S560 245 710 340 S845 510 940 510" stroke="#8dddec" stroke-opacity=".5" stroke-width=".8"/>
-              <path class="stream stream-high" d="M-30 100 C160 100 180 260 330 260 S530 70 680 180 S810 360 940 360" stroke="#a7a1ff" stroke-opacity=".42" stroke-width="1"/>
-              <path class="stream stream-high delay-a" d="M-30 60 C160 60 190 225 340 225 S535 40 690 145 S820 330 940 330" stroke="#a7a1ff" stroke-opacity=".24" stroke-width="1"/>
+            <g fill="none" stroke="url(#jadeLine)" stroke-width="1.35">
+              <path d="M116 54 C116 112 115 132 115 174"/>
+              <path d="M310 54 C310 112 310 132 310 174"/>
+              <path d="M504 54 C504 112 505 132 505 174"/>
+              <path d="M115 174 C180 211 240 211 310 174 S440 138 505 174"/>
             </g>
-            <g class="node-halos">
-              <circle cx="198" cy="326" r="72" fill="url(#nodeGlow)" opacity=".34" filter="url(#softGlow)"/>
-              <circle cx="410" cy="350" r="90" fill="url(#nodeGlow)" opacity=".3" filter="url(#softGlow)"/>
-              <circle cx="620" cy="278" r="86" fill="url(#nodeGlow)" opacity=".32" filter="url(#softGlow)"/>
-              <circle cx="790" cy="420" r="72" fill="url(#nodeGlow)" opacity=".28" filter="url(#softGlow)"/>
+            <g>
+              <circle cx="116" cy="54" r="35" fill="url(#jadeGlow)" opacity=".45"/>
+              <circle cx="310" cy="54" r="35" fill="url(#jadeGlow)" opacity=".22"/>
+              <circle cx="504" cy="54" r="35" fill="url(#jadeGlow)" opacity=".45"/>
+              <circle cx="116" cy="54" r="22" fill="#14201B" stroke="#B5D2A3" stroke-opacity=".72"/>
+              <circle cx="310" cy="54" r="22" fill="#14201B" stroke="#B5D2A3" stroke-opacity=".48"/>
+              <circle cx="504" cy="54" r="22" fill="#14201B" stroke="#B5D2A3" stroke-opacity=".72"/>
+              <circle cx="116" cy="54" r="3.2" fill="#D9EDC4"/>
+              <circle cx="310" cy="54" r="3.2" fill="#D9EDC4" opacity=".72"/>
+              <circle cx="504" cy="54" r="3.2" fill="#D9EDC4"/>
+              <circle cx="116" cy="174" r="4" fill="#D9EDC4"/>
+              <circle cx="310" cy="174" r="4" fill="#D9EDC4" opacity=".72"/>
+              <circle cx="504" cy="174" r="4" fill="#D9EDC4"/>
             </g>
-            <g class="art-nodes">
-              <g transform="translate(198 326)">
-                <circle r="24" fill="#0b1820" stroke="#8ce5f3" stroke-opacity=".85"/>
-                <circle r="7" fill="#aef2fb"/>
-                <circle r="34" fill="none" stroke="#8ce5f3" stroke-opacity=".23"/>
-              </g>
-              <g transform="translate(410 350)">
-                <circle r="29" fill="#0b1820" stroke="#8ce5f3" stroke-opacity=".9"/>
-                <circle r="9" fill="#b4f1f6"/>
-                <circle r="41" fill="none" stroke="#8ce5f3" stroke-opacity=".2"/>
-              </g>
-              <g transform="translate(620 278)">
-                <circle r="25" fill="#111523" stroke="#c6b4ff" stroke-opacity=".9"/>
-                <circle r="8" fill="#d8d0ff"/>
-                <circle r="37" fill="none" stroke="#c6b4ff" stroke-opacity=".22"/>
-              </g>
-              <g transform="translate(790 420)">
-                <circle r="22" fill="#0b1820" stroke="#8ce5f3" stroke-opacity=".8"/>
-                <circle r="6" fill="#b4f1f6"/>
-                <circle r="32" fill="none" stroke="#8ce5f3" stroke-opacity=".2"/>
-              </g>
-            </g>
-            <g class="art-labels" fill="#b8cbd5" font-family="Arial, sans-serif" font-size="10" letter-spacing="2">
-              <text x="160" y="280">CAPTURE</text>
-              <text x="365" y="297">TRANSFORM</text>
-              <text x="577" y="224">VERIFY</text>
-              <text x="752" y="375">RELEASE</text>
-            </g>
-            <path d="M198 360V492H125" stroke="#8ce5f3" stroke-opacity=".2" stroke-dasharray="3 6" fill="none"/>
-            <path d="M620 307V520H705" stroke="#c6b4ff" stroke-opacity=".2" stroke-dasharray="3 6" fill="none"/>
-            <g fill="#8ce5f3">
-              <circle class="particle particle-one" cx="74" cy="259" r="2.5"/>
-              <circle class="particle particle-two" cx="286" cy="371" r="2"/>
-              <circle class="particle particle-three" cx="510" cy="294" r="2.5"/>
-              <circle class="particle particle-four" cx="720" cy="330" r="2"/>
+            <g class="constellation-text" fill="#9EAEA0" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.6">
+              <text x="116" y="18" text-anchor="middle">a₂ = 50</text>
+              <text x="310" y="18" text-anchor="middle">a₁ = 0</text>
+              <text x="504" y="18" text-anchor="middle">a₀ = 1</text>
+              <text x="116" y="202" text-anchor="middle">B²</text>
+              <text x="310" y="202" text-anchor="middle">B¹</text>
+              <text x="504" y="202" text-anchor="middle">B⁰</text>
+              <text x="310" y="232" text-anchor="middle" fill="#D0E5BD">50 · 1000² + 0 · 1000 + 1</text>
             </g>
           </svg>
-          <div class="visual-caption"><span>FIG. 01</span> THE CASCADE AS A CONTROLLED FLOW FIELD</div>
-          <div class="visual-readout"><span>FLOW STATE</span><strong>ORDERED <i>—</i> TRACEABLE</strong><span class="readout-symbol">⌁</span></div>
-        </div>
 
-        <div class="hero-bottom"><span>ENGINEERED FOR SIGNAL</span><span class="hero-bottom-center">01 — 08</span><span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
+          <div class="example-result">
+            <span class="example-label">CANONICAL EXAMPLE</span>
+            <strong>50k0k1 <i>→</i> 50,000,001</strong>
+            <span class="example-detail">k is a lexical group separator</span>
+          </div>
+          <div class="figure-bottom"><span>FINITE POSITIONAL OBJECT</span><span>THEORETICAL CORE / K3 · 0.8.1</span></div>
+        </div>
+        <div class="hero-baseline"><span>V'YUNENKO THEORY · K3</span><span>01 / MATHEMATICAL ATLAS</span><span>SCROLL TO EXPLORE ↓</span></div>
       </section>
 
-      <section class="intro-section section-pad" id="vision" aria-labelledby="vision-title">
-        <div class="section-kicker reveal"><span>01 / THE VISION</span><span>FROM RAW INPUT TO CLEAR OUTPUT</span></div>
-        <div class="intro-layout">
-          <h2 class="section-heading reveal" id="vision-title">Complexity in.<br><span class="muted-heading">Clarity out.</span></h2>
-          <div class="intro-aside reveal">
-            <p class="large-copy">The signal is only the beginning. The real work is preserving its meaning as it moves.</p>
-            <p class="body-copy">KASKAD is shaped around one principle: every transformation should be deliberate, every decision inspectable, every result reproducible.</p>
+      <section class="intro section-pad" id="vision">
+        <div class="section-kicker"><span>01 / THE RESEARCH OBJECT</span><span>KNOWLEDGE WITH ITS PROVENANCE</span></div>
+        <div class="intro-grid">
+          <h2 class="display-heading">An idea is only<br>the <span>beginning.</span></h2>
+          <div class="intro-copy">
+            <p class="lead-copy">A mathematical statement is more than a formula.</p>
+            <p>It has a language, a domain, assumptions, dependencies and a status. Kaskad brings those parts together so readers can see what is defined, what is proved, what remains open and where the evidence stops.</p>
           </div>
         </div>
-        <div class="vision-rail">
-          <article class="vision-step reveal">
-            <span class="step-index">01</span>
-            <div class="step-visual step-input" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-            <h3>Receive without losing</h3>
-            <p>Capture the incoming signal with its timing, shape and source context intact.</p>
+        <div class="research-principles">
+          <article class="principle">
+            <span class="principle-index">A / OBJECTS</span>
+            <div class="principle-art art-objects" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+            <h3>Define the object</h3>
+            <p>Fix the universe, type, notation and domain before making claims about it.</p>
           </article>
-          <article class="vision-step reveal">
-            <span class="step-index">02</span>
-            <div class="step-visual step-transform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            <h3>Transform with intent</h3>
-            <p>Make each operation explicit, ordered and reproducible from its inputs.</p>
+          <article class="principle">
+            <span class="principle-index">B / RELATIONS</span>
+            <div class="principle-art art-relations" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+            <h3>Make relations explicit</h3>
+            <p>Record dependencies and mappings without merging distinct theories.</p>
           </article>
-          <article class="vision-step reveal">
-            <span class="step-index">03</span>
-            <div class="step-visual step-output" aria-hidden="true"><b></b><b></b><b></b></div>
-            <h3>Release with evidence</h3>
-            <p>Carry configuration, provenance and validation context alongside the result.</p>
+          <article class="principle">
+            <span class="principle-index">C / PROOF</span>
+            <div class="principle-art art-proof" aria-hidden="true"><span>∴</span><i></i><i></i></div>
+            <h3>Respect proof boundaries</h3>
+            <p>Keep written proofs, independent review, finite checks and conjectures distinct.</p>
           </article>
-        </div>
-      </section>
-
-      <section class="architecture-section section-pad" id="architecture" aria-labelledby="architecture-title">
-        <div class="section-kicker reveal"><span>02 / THE ARCHITECTURE</span><span>FOUR STAGES · ONE CONTINUOUS FLOW</span></div>
-        <div class="architecture-heading">
-          <h2 class="section-heading reveal" id="architecture-title">A channel for<br><span class="muted-heading">every transition.</span></h2>
-          <p class="body-copy reveal">A modular architecture, drawn as a chain of responsibility. Select a stage to inspect its intended role.</p>
-        </div>
-
-        <div class="architecture-map reveal">
-          <div class="map-topline"><span>REFERENCE PIPELINE / K-04</span><span>SELECT A NODE <span class="map-cross">✳</span></span></div>
-          <div class="pipeline">
-            <details class="pipeline-node" open>
-              <summary class="pipeline-summary">
-                <span class="node-number">01</span><span class="node-orbit"><i></i><b></b></span>
-                <span class="node-name">Signal Vault</span><span class="node-role">INGEST</span>
-              </summary>
-              <p class="pipeline-description">Planned ingress boundary for hardware-aligned capture, bounded buffering and source metadata.</p>
-            </details>
-            <details class="pipeline-node">
-              <summary class="pipeline-summary">
-                <span class="node-number">02</span><span class="node-orbit node-orbit-weave"><i></i><b></b></span>
-                <span class="node-name">Flow Weave</span><span class="node-role">PROCESS</span>
-              </summary>
-              <p class="pipeline-description">Planned transformation layer for ordered, seed-deterministic operations and composable processing chains.</p>
-            </details>
-            <details class="pipeline-node">
-              <summary class="pipeline-summary">
-                <span class="node-number">03</span><span class="node-orbit node-orbit-probe"><i></i><b></b></span>
-                <span class="node-name">Iron Probe</span><span class="node-role">ADJUDICATE</span>
-              </summary>
-              <p class="pipeline-description">Planned validation boundary for contracts, workload constraints and machine-readable evidence.</p>
-            </details>
-            <details class="pipeline-node">
-              <summary class="pipeline-summary">
-                <span class="node-number">04</span><span class="node-orbit node-orbit-output"><i></i><b></b></span>
-                <span class="node-name">Output Core</span><span class="node-role">MANIFEST</span>
-              </summary>
-              <p class="pipeline-description">Planned release boundary that carries configuration, provenance and verification context with each result.</p>
-            </details>
-          </div>
-          <div class="map-legend"><span><i class="legend-dot"></i> DATA PATH</span><span><i class="legend-dot legend-dot-lilac"></i> VALIDATION PATH</span><span>ARROW DIRECTION →</span></div>
-        </div>
-        <div class="architecture-note reveal"><span class="note-mark">i</span><p>The pipeline is an architectural model. Component names describe intended boundaries; they are not a claim that each runtime module is already present in this repository.</p></div>
-      </section>
-
-      <section class="principles-section section-pad" id="principles" aria-labelledby="principles-title">
-        <div class="section-kicker reveal"><span>03 / ENGINEERING PRINCIPLES</span><span>LESS MAGIC. MORE CONTROL.</span></div>
-        <div class="principles-head">
-          <h2 class="section-heading reveal" id="principles-title">Designed to be<br><span class="muted-heading">accountable.</span></h2>
-          <p class="body-copy reveal">Performance is valuable. Predictability is foundational. KASKAD's target contracts put both in the same frame.</p>
-        </div>
-        <div class="principle-grid">
-          <article class="principle-panel principle-panel-wide reveal">
-            <div class="panel-meta"><span>01 / REPRODUCIBILITY</span><span class="panel-symbol">⌘</span></div>
-            <div class="panel-visual deterministic-visual" aria-hidden="true">
-              <div class="seed-line"><span>INPUT</span><b></b><em>SEED 0x4B41534B</em></div>
-              <div class="seed-line"><span>RUN 01</span><b></b><em>OUTPUT A</em></div>
-              <div class="seed-line"><span>RUN 02</span><b></b><em>OUTPUT A</em></div>
-              <div class="seed-equal">≡</div>
-            </div>
-            <h3>Same conditions.<br>Same result.</h3>
-            <p>Seeded algorithms, pinned configuration and explicit inputs form the target determinism contract.</p>
-            <span class="panel-status">TARGET CONTRACT</span>
-          </article>
-          <article class="principle-panel reveal">
-            <div class="panel-meta"><span>02 / RESOURCE DISCIPLINE</span><span class="panel-symbol">↳</span></div>
-            <div class="panel-visual memory-visual" aria-hidden="true"><div class="memory-stack"><i></i><i></i><i></i><i></i></div><span>ARENA / BOUNDARIES</span></div>
-            <h3>Know what<br>memory does.</h3>
-            <p>Explicit ownership, bounded arenas and measured hot paths — never performance by assertion.</p>
-            <span class="panel-status">DESIGN CONSTRAINT</span>
-          </article>
-          <article class="principle-panel reveal">
-            <div class="panel-meta"><span>03 / EVIDENCE</span><span class="panel-symbol">⌁</span></div>
-            <div class="panel-visual evidence-visual" aria-hidden="true"><span class="evidence-line"></span><span class="evidence-line"></span><span class="evidence-line"></span><span class="evidence-point"></span><span class="evidence-point"></span><span class="evidence-point"></span></div>
-            <h3>Trace every<br>transformation.</h3>
-            <p>Inputs, parameters, versions and outputs stay connected through a verifiable record.</p>
-            <span class="panel-status">REQUIRED EVIDENCE</span>
+          <article class="principle">
+            <span class="principle-index">D / RECORD</span>
+            <div class="principle-art art-record" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <h3>Preserve the record</h3>
+            <p>Maintain stable claim IDs, sources, counterexamples and revision history.</p>
           </article>
         </div>
       </section>
 
-      <section class="evidence-section section-pad" id="evidence" aria-labelledby="evidence-title">
-        <div class="section-kicker reveal"><span>04 / EVIDENCE, NOT CLAIMS</span><span>THE MEASURE BEFORE THE MESSAGE</span></div>
-        <div class="evidence-layout">
+      <section class="k3-section section-pad" id="k3">
+        <div class="section-kicker"><span>02 / THE MATHEMATICAL CORE</span><span>V'YUNENKO THEORY · K3</span></div>
+        <div class="k3-layout">
           <div>
-            <h2 class="section-heading reveal" id="evidence-title">Trust is built<br><span class="muted-heading">in the record.</span></h2>
-            <p class="body-copy evidence-intro reveal">No synthetic benchmark numbers. No implied certification. The system's credibility must come from artifacts that can be inspected and repeated.</p>
+            <h2 class="display-heading">One fixed base.<br><span>Many structures.</span></h2>
+            <p class="section-copy">The canonical K3 object is a finite positional coefficient profile over the fixed radix 1000. Extensions can study arithmetic, residue structure, topology and related constructions without silently changing the core.</p>
+            <a class="inline-link" href="../docs/VYUNENKO_THEORY.md">Read the canonical theory <span>↗</span></a>
           </div>
-          <div class="evidence-list reveal">
-            <div class="evidence-row"><span class="evidence-code">DET / 01</span><div><strong>Deterministic replay</strong><p>Same declared inputs, algorithm version and seed.</p></div><span class="evidence-state">TARGET</span></div>
-            <div class="evidence-row"><span class="evidence-code">MEM / 02</span><div><strong>Bounded resource use</strong><p>Allocation and memory limits measured on a named workload.</p></div><span class="evidence-state">TO VERIFY</span></div>
-            <div class="evidence-row"><span class="evidence-code">CTR / 03</span><div><strong>Contract validation</strong><p>Machine-readable checks with explicit pass and failure evidence.</p></div><span class="evidence-state">PLANNED</span></div>
-            <div class="evidence-row"><span class="evidence-code">PRV / 04</span><div><strong>Output provenance</strong><p>Configuration, source revision and input fingerprint stay attributable.</p></div><span class="evidence-state">TARGET</span></div>
-          </div>
-        </div>
-        <div class="evidence-foot reveal"><span>ENGINEERING RULE</span><strong>Every performance statement must point to a reproducible measurement.</strong><span>NO UNVERIFIED METRICS</span></div>
-      </section>
-
-      <section class="experience-section section-pad" id="experience" aria-labelledby="experience-title">
-        <div class="section-kicker reveal"><span>05 / FLOW PREVIEW</span><span>INTERACTIVE SYSTEM STUDY</span></div>
-        <div class="experience-heading">
-          <h2 class="section-heading reveal" id="experience-title">See the signal<br><span class="muted-heading">take its shape.</span></h2>
-          <p class="body-copy reveal">Switch between illustrative stages and change the transform intensity. This is a visual model of the intended flow — not a live DSP engine or benchmark.</p>
-        </div>
-        <div class="signal-console reveal">
-          <div class="console-topbar">
-            <div class="console-brand"><span class="console-led"></span> KASKAD / SIGNAL MONITOR</div>
-            <div class="console-meta"><span>VISUAL MODEL</span><span>SEED LOCKED · 0x4B41534B</span></div>
-          </div>
-          <div class="console-main">
-            <div class="console-controls">
-              <div class="control-label">PIPELINE STAGE <span>SELECT VIEW</span></div>
-              <fieldset class="mode-fieldset">
-                <legend class="visually-hidden">Choose illustrative signal stage</legend>
-                <div class="stage-switch">
-                  <label class="mode-button"><input type="radio" name="signal-mode" id="mode-raw" checked><span>Raw</span></label>
-                  <label class="mode-button"><input type="radio" name="signal-mode" id="mode-weave"><span>Weave</span></label>
-                  <label class="mode-button"><input type="radio" name="signal-mode" id="mode-output"><span>Output</span></label>
-                </div>
-              </fieldset>
-              <div class="console-readout"><span>MODEL STATUS</span><strong class="model-status status-raw">RAW SIGNAL · UNALTERED</strong><strong class="model-status status-weave">FLOW WEAVE · TRANSFORMED</strong><strong class="model-status status-output">OUTPUT CORE · NORMALIZED</strong></div>
-              <div class="console-readout"><span>REPRODUCIBILITY</span><strong>FIXED SAMPLE <i>✓</i></strong></div>
+          <div class="k3-specimen">
+            <div class="specimen-label">K3 / CANONICAL PARAMETERS</div>
+            <div class="specimen-radix"><span>1000</span><small>RADIX B</small></div>
+            <div class="specimen-facts">
+              <div><span>Factorization</span><strong>2³ × 5³</strong></div>
+              <div><span>Coefficient range</span><strong>0 … 999</strong></div>
+              <div><span>Value map</span><strong>Σ aᵢ · Bⁱ</strong></div>
+              <div><span>Group separator</span><strong>k</strong></div>
             </div>
-            <div class="signal-chart">
-              <div class="chart-axis"><span>+1.0</span><span>0.0</span><span>−1.0</span></div>
-              <svg class="signal-svg" viewBox="0 0 720 180" preserveAspectRatio="none" role="img" aria-label="Three selectable illustrative waveform states">
-                <defs>
-                  <linearGradient id="waveStroke" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#70d1e8"/><stop offset=".65" stop-color="#b1aaff"/><stop offset="1" stop-color="#8be1d6"/></linearGradient>
-                  <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#80ddec" stop-opacity=".18"/><stop offset="1" stop-color="#80ddec" stop-opacity="0"/></linearGradient>
-                </defs>
-                <g class="chart-grid" stroke="#29404d" stroke-width="1" opacity=".62">
-                  <path d="M0 30H720M0 75H720M0 90H720M0 135H720M0 170H720"/>
-                  <path d="M90 0V180M180 0V180M270 0V180M360 0V180M450 0V180M540 0V180M630 0V180"/>
-                </g>
-                <path class="wave-line wave-raw" d="M0 90 C22 22 42 148 66 76 S112 34 136 101 S177 149 202 65 S244 40 270 100 S310 150 336 79 S377 34 404 101 S444 146 470 65 S512 40 538 98 S578 151 604 77 S647 37 674 103 S700 133 720 84" fill="none" stroke="url(#waveStroke)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
-                <path class="wave-line wave-weave" d="M0 90 C38 49 55 45 90 87 S145 130 180 89 S235 47 270 89 S325 130 360 90 S415 48 450 90 S505 130 540 90 S595 49 630 90 S685 127 720 90" fill="none" stroke="url(#waveStroke)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
-                <path class="wave-line wave-output" d="M0 90 C55 53 83 53 120 90 S187 127 240 90 S307 53 360 90 S427 127 480 90 S547 53 600 90 S667 127 720 90" fill="none" stroke="url(#waveStroke)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
-              </svg>
-              <div class="chart-footer"><span>TIME →</span><span>FIXED ILLUSTRATIVE SAMPLE / 03 STATES</span></div>
-            </div>
+            <div class="specimen-foot">k separates groups; it is not a second radix or a numeric operator.</div>
           </div>
-          <div class="console-bottom"><span>SIMULATION / DETERMINISTIC VECTOR</span><span>NOT A PRODUCTION PROCESSOR</span><span>INPUT → TRANSFORM → OUTPUT</span></div>
+        </div>
+        <div class="k3-example">
+          <div class="example-heading"><span>READ A K3 WORD</span><span>SYNTAX EXAMPLE</span></div>
+          <div class="k3-word" aria-label="K3 word 50 k 0 k 1"><span>50</span><i>k</i><span>0</span><i>k</i><span>1</span></div>
+          <div class="example-expansion">
+            <div><small>COEFFICIENTS · MOST SIGNIFICANT FIRST</small><strong>(50, 0, 1)</strong></div>
+            <div><small>VALUE</small><strong>50,000,001</strong></div>
+            <div><small>POSITIONAL WEIGHTS</small><strong>1000² · 1000 · 1</strong></div>
+          </div>
+          <p class="example-caveat">The textual word is shown most-significant group first; the in-memory coefficient profile is indexed from the least-significant position. See the canonical syntax for the complete grammar and edge cases.</p>
         </div>
       </section>
 
-      <section class="roadmap-section section-pad" id="roadmap" aria-labelledby="roadmap-title">
-        <div class="section-kicker reveal"><span>06 / THE ROAD AHEAD</span><span>FROM ARCHITECTURE TO EVIDENCE</span></div>
-        <div class="roadmap-heading">
-          <h2 class="section-heading reveal" id="roadmap-title">Built in stages.<br><span class="muted-heading">Verified at each one.</span></h2>
-          <p class="body-copy reveal">A sequence of engineering gates, not dates invented to make a slide look finished.</p>
+      <section class="map-section section-pad" id="research">
+        <div class="section-kicker"><span>03 / THE RESEARCH ATLAS</span><span>STRUCTURE · CLAIMS · EVIDENCE</span></div>
+        <div class="map-heading">
+          <h2 class="display-heading">A connected corpus.<br><span>Distinct theories.</span></h2>
+          <p class="section-copy">The documentation is organized as a navigable research map. The sequence below is a reading aid, not a claim that every project follows one mandatory proof pipeline.</p>
         </div>
-        <div class="roadmap-line">
-          <article class="roadmap-item roadmap-current reveal">
-            <div class="roadmap-marker"><span></span></div>
-            <div class="roadmap-meta"><span>PHASE 01</span><span class="roadmap-tag">CURRENT DIRECTION</span></div>
-            <h3>Define the channels</h3>
-            <p>Architecture, stage boundaries, contracts and the evidence model.</p>
-          </article>
-          <article class="roadmap-item reveal">
-            <div class="roadmap-marker"><span></span></div>
-            <div class="roadmap-meta"><span>PHASE 02</span><span class="roadmap-tag">NEXT GATE</span></div>
-            <h3>Build the native core</h3>
-            <p>Implement bounded capture, deterministic transforms and explicit ownership.</p>
-          </article>
-          <article class="roadmap-item reveal">
-            <div class="roadmap-marker"><span></span></div>
-            <div class="roadmap-meta"><span>PHASE 03</span><span class="roadmap-tag">PLANNED</span></div>
-            <h3>Prove the contracts</h3>
-            <p>Conformance vectors, negative cases, replay and workload measurements.</p>
-          </article>
-          <article class="roadmap-item reveal">
-            <div class="roadmap-marker"><span></span></div>
-            <div class="roadmap-meta"><span>PHASE 04</span><span class="roadmap-tag">PLANNED</span></div>
-            <h3>Connect the surfaces</h3>
-            <p>File output and future native interfaces only after the core is verified.</p>
-          </article>
+        <div class="atlas-map">
+          <div class="atlas-line" aria-hidden="true"></div>
+          <a class="atlas-stage" href="../docs/01-foundations/README.md">
+            <span class="atlas-number">01</span><span class="atlas-glyph glyph-foundation">∅</span>
+            <span class="atlas-copy"><strong>Foundations</strong><small>Objects · axioms · assumptions</small></span><span class="atlas-arrow">↗</span>
+          </a>
+          <a class="atlas-stage" href="../docs/02-core-theory/README.md">
+            <span class="atlas-number">02</span><span class="atlas-glyph glyph-core">Σ</span>
+            <span class="atlas-copy"><strong>Core structures</strong><small>Definitions · operators · invariants</small></span><span class="atlas-arrow">↗</span>
+          </a>
+          <a class="atlas-stage" href="../docs/03-proofs-and-theorems/README.md">
+            <span class="atlas-number">03</span><span class="atlas-glyph glyph-claims">Γ</span>
+            <span class="atlas-copy"><strong>Claims &amp; dependencies</strong><small>Stable IDs · assumptions · graph</small></span><span class="atlas-arrow">↗</span>
+          </a>
+          <a class="atlas-stage" href="../docs/03-proofs-and-theorems/README.md">
+            <span class="atlas-number">04</span><span class="atlas-glyph glyph-proof">∴</span>
+            <span class="atlas-copy"><strong>Proofs &amp; counterexamples</strong><small>Arguments · boundaries · open problems</small></span><span class="atlas-arrow">↗</span>
+          </a>
+          <a class="atlas-stage" href="../docs/08-computational-evidence/README.md">
+            <span class="atlas-number">05</span><span class="atlas-glyph glyph-evidence">≋</span>
+            <span class="atlas-copy"><strong>Computational evidence</strong><small>Exact vectors · finite checks · experiments</small></span><span class="atlas-arrow">↗</span>
+          </a>
         </div>
       </section>
 
-      <section class="ecosystem-section section-pad" id="ecosystem" aria-labelledby="ecosystem-title">
-        <div class="section-kicker reveal"><span>07 / THE ECOSYSTEM</span><span>BOUNDARIES BEFORE INTEGRATIONS</span></div>
-        <div class="ecosystem-heading">
-          <h2 class="section-heading reveal" id="ecosystem-title">A system does<br><span class="muted-heading">not stand alone.</span></h2>
-          <p class="body-copy reveal">Related projects may provide language, verification and runtime foundations. Each connection needs an explicit contract before it becomes an integration claim.</p>
+      <section class="theories-section section-pad" id="theories">
+        <div class="section-kicker"><span>04 / RESEARCH PROGRAMMES</span><span>SEPARATION IS A MATHEMATICAL REQUIREMENT</span></div>
+        <div class="theories-heading">
+          <h2 class="display-heading">More than one<br><span>mathematical world.</span></h2>
+          <p class="section-copy">Independent systems keep their own universes, signatures and axioms. A relationship between them is recorded as a mathematical mapping with explicit obligations — never assumed by proximity.</p>
         </div>
-        <div class="ecosystem-grid reveal">
-          <a class="ecosystem-link" href="https://github.com/Ivan-VHS/Reaper" target="_blank" rel="noreferrer">
-            <span class="eco-index">01</span><span class="eco-mark reaper-mark">R<span>↗</span></span>
-            <span class="eco-copy"><strong>Reaper</strong><small>Native algorithm & pipeline language</small></span><span class="eco-arrow">↗</span>
+        <div class="theory-list">
+          <a class="theory-row" href="../docs/VYUNENKO_THEORY.md">
+            <span class="theory-id">K3 / 0.8.1</span><span class="theory-symbol">B</span>
+            <span class="theory-text"><strong>V'yunenko Theory</strong><small>Finite positional cascades · radix 1000 · arithmetic and structural extensions</small></span>
+            <span class="theory-status">CANONICAL CORE</span><span class="theory-arrow">↗</span>
           </a>
-          <a class="ecosystem-link" href="https://github.com/Ivan-VHS/Pytyliki" target="_blank" rel="noreferrer">
-            <span class="eco-index">02</span><span class="eco-mark pytyliki-mark">P<span>⌁</span></span>
-            <span class="eco-copy"><strong>Pytyliki</strong><small>Contracts & bounded verification</small></span><span class="eco-arrow">↗</span>
+          <a class="theory-row" href="../docs/GAUSS_SEA_THEORY.md">
+            <span class="theory-id">GS / 0.1.0</span><span class="theory-symbol theory-symbol-soft">∿</span>
+            <span class="theory-text"><strong>Gauss Sea</strong><small>Event spaces · geometry · probability · topology · dynamics</small></span>
+            <span class="theory-status">INDEPENDENT AXIOMATICS</span><span class="theory-arrow">↗</span>
           </a>
-          <a class="ecosystem-link" href="https://github.com/Ivan-VHS/DAK" target="_blank" rel="noreferrer">
-            <span class="eco-index">03</span><span class="eco-mark dak-mark">D<span>◌</span></span>
-            <span class="eco-copy"><strong>DAK OS</strong><small>Future native execution surface</small></span><span class="eco-arrow">↗</span>
+          <a class="theory-row" href="../docs/VYUNENKO_OMEGA_FORMAL_SYSTEM.md">
+            <span class="theory-id">K3-Ω</span><span class="theory-symbol">Ω</span>
+            <span class="theory-text"><strong>Omega formal system</strong><small>Typed extensions · operators · boundaries · conservative relations to K3</small></span>
+            <span class="theory-status">FORMAL EXTENSION</span><span class="theory-arrow">↗</span>
+          </a>
+          <a class="theory-row" href="../docs/CHUMNY_VERDICT_THEORY.md">
+            <span class="theory-id">CV-1 / TCV-K3</span><span class="theory-symbol theory-symbol-soft">↝</span>
+            <span class="theory-text"><strong>Chumny Verdict</strong><small>Directed relations · integer mappings · evidence logic</small></span>
+            <span class="theory-status">SEPARATE MODEL</span><span class="theory-arrow">↗</span>
+          </a>
+          <a class="theory-row" href="../docs/STRUCTURAL_INVARIANTS_AND_TRANSFORMATIONS.md">
+            <span class="theory-id">KASKAD-SIT</span><span class="theory-symbol">Δ</span>
+            <span class="theory-text"><strong>Structural invariants &amp; transformations</strong><small>Typed structures · relations · operators · invariant maps</small></span>
+            <span class="theory-status">SEPARATE MODULE</span><span class="theory-arrow">↗</span>
           </a>
         </div>
-        <p class="ecosystem-disclaimer reveal">These are proposed responsibility boundaries. Repository links do not imply that integration work is complete.</p>
       </section>
 
-      <section class="final-section section-pad" aria-labelledby="final-title">
-        <div class="final-orbit final-orbit-a" aria-hidden="true"></div><div class="final-orbit final-orbit-b" aria-hidden="true"></div>
-        <div class="final-content reveal">
-          <span class="final-kicker">KASKAD / BUILD THE CHANNELS</span>
-          <h2 id="final-title">Keep the signal.<br><em>Lose the chaos.</em></h2>
-          <p>Start with the architecture. Follow the evidence. Help shape what comes next.</p>
-          <div class="final-actions">
-            <a class="button button-primary" href="https://github.com/Ivan-VHS/Kaskad" target="_blank" rel="noreferrer">Explore KASKAD on GitHub <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://github.com/Ivan-VHS/Kaskad/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contribution guide <span aria-hidden="true">→</span></a>
+      <section class="evidence-section section-pad" id="evidence">
+        <div class="section-kicker"><span>05 / EPISTEMIC STATUS</span><span>THE RECORD IS PART OF THE RESULT</span></div>
+        <div class="evidence-heading">
+          <h2 class="display-heading">Proof is not<br><span>the same as evidence.</span></h2>
+          <p class="section-copy">Kaskad keeps mathematical, computational, implementation and external-review states separate. A successful test cannot upgrade a conjecture into a theorem.</p>
+        </div>
+        <div class="metrics-strip">
+          <div><strong>113</strong><span>K3 claim records</span></div>
+          <div><strong>113</strong><span>dependency graph nodes</span></div>
+          <div><strong>140</strong><span>directed dependencies</span></div>
+          <div><strong>16</strong><span>open hypotheses</span></div>
+        </div>
+        <div class="evidence-columns">
+          <article class="evidence-block">
+            <span class="evidence-code">MATHEMATICAL STATUS</span>
+            <h3>What is asserted?</h3>
+            <ul>
+              <li><span class="status-dot dot-defined"></span><span>Definitions and axioms</span><b>34 definitions</b></li>
+              <li><span class="status-dot dot-pending"></span><span>Written proofs pending independent review</span><b>40 claims</b></li>
+              <li><span class="status-dot dot-open"></span><span>Open hypotheses</span><b>16 claims</b></li>
+              <li><span class="status-dot dot-counter"></span><span>Counterexamples</span><b>7 records</b></li>
+            </ul>
+          </article>
+          <article class="evidence-block">
+            <span class="evidence-code">COMPUTATIONAL STATUS</span>
+            <h3>What was checked?</h3>
+            <p>Reference vectors, exact arithmetic, finite-domain checks and tests support only the cases and predicates actually executed. The code is a supporting instrument, not the definition of the theory.</p>
+            <a class="inline-link" href="../docs/08-computational-evidence/README.md">Inspect computational evidence <span>↗</span></a>
+          </article>
+          <article class="evidence-block">
+            <span class="evidence-code">FORMALIZATION STATUS</span>
+            <h3>What can a proof assistant verify?</h3>
+            <p>No Lean, Coq, Agda, Isabelle or SMT proof project has been adopted in the current repository. Written mathematical proofs and machine-checked proofs remain distinct.</p>
+            <a class="inline-link" href="../formal/README.md">Read formalization status <span>↗</span></a>
+          </article>
+        </div>
+        <div class="evidence-source">K3 REGISTRY SNAPSHOT · THEORY 0.8.1 · COUNTS READ FROM THE VERSIONED CLAIM REGISTRY AND DEPENDENCY GRAPH</div>
+      </section>
+
+      <section class="library-section section-pad" id="library">
+        <div class="section-kicker"><span>06 / THE RESEARCH LIBRARY</span><span>PRIMARY SOURCES FIRST</span></div>
+        <div class="library-heading">
+          <h2 class="display-heading">Go to the<br><span>source.</span></h2>
+          <p class="section-copy">Canonical formulations stay in their primary research documents. Indexes, crosswalks and editorial volumes help readers navigate them without creating competing definitions.</p>
+        </div>
+        <div class="library-grid">
+          <a href="../docs/INDEX.md" class="library-link"><span class="library-number">01</span><strong>Research atlas</strong><small>Full documentation map and domain indexes</small><span>↗</span></a>
+          <a href="../docs/K3_CLAIM_REGISTRY.json" class="library-link"><span class="library-number">02</span><strong>K3 claim registry</strong><small>Definitions, theorems, hypotheses and counterexamples</small><span>↗</span></a>
+          <a href="../docs/K3_CLAIM_DEPENDENCY_GRAPH.v1.json" class="library-link"><span class="library-number">03</span><strong>Dependency graph</strong><small>Machine-readable nodes, edges and topological order</small><span>↗</span></a>
+          <a href="../docs/CLASSICAL_MATHEMATICS_CROSSWALK.md" class="library-link"><span class="library-number">04</span><strong>Classical crosswalk</strong><small>Definitions, analogies, specializations and sources</small><span>↗</span></a>
+          <a href="../docs/SCIENTIFIC_REVIEW_GATE.md" class="library-link"><span class="library-number">05</span><strong>Scientific review gate</strong><small>Evidence requirements and review boundaries</small><span>↗</span></a>
+          <a href="../book/README.md" class="library-link"><span class="library-number">06</span><strong>Mathematical library</strong><small>Editorial volumes and publication provenance</small><span>↗</span></a>
+        </div>
+      </section>
+
+      <section class="closing-section">
+        <div class="closing-orbit orbit-one" aria-hidden="true"></div><div class="closing-orbit orbit-two" aria-hidden="true"></div>
+        <div class="closing-content">
+          <span class="closing-label">KASKAD / MATHEMATICAL RESEARCH</span>
+          <h2>State the object.<br><em>Show the proof.</em></h2>
+          <p>Read the canonical theory, inspect its dependencies and keep every open question visible.</p>
+          <div class="closing-actions">
+            <a class="button button-primary" href="../docs/INDEX.md">Explore the research atlas <span>↗</span></a>
+            <a class="button button-outline" href="../CONTRIBUTING.md">Research &amp; contribution rules <span>↗</span></a>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="brand footer-brand" href="#top">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 38 38" fill="none"><path d="M5 8.5h9.5L29 23H18.5L5 8.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M5 18.5h9.5L29 33H18.5L5 18.5Z" stroke="currentColor" stroke-width="1.5" opacity=".58"/><path d="M21 5h12v12" stroke="currentColor" stroke-width="1.5" opacity=".8"/><circle cx="29" cy="23" r="2.2" fill="#83DDF4"/></svg></span>
-        <span class="brand-word">KASKAD<span class="brand-period">.</span></span>
-      </a>
-      <span class="footer-motto">DATA DOES NOT REST. IT FLOWS.</span>
-      <div class="footer-links"><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="https://github.com/Ivan-VHS/Kaskad" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-      <span class="footer-legal">© 2026 IVAN-VHS · ARCHITECTURE PREVIEW</span>
+      <a class="brand footer-brand" href="#top"><span class="brand-symbol" aria-hidden="true">∴</span><span class="brand-name">KASKAD<span>.</span></span></a>
+      <span class="footer-motto">PRECISION IN FOUNDATIONS. HONESTY IN PROOF.</span>
+      <div class="footer-links"><a href="../README.md">README</a><a href="../docs/INDEX.md">Documentation</a><a href="https://github.com/Ivan-VHS/Kaskad" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+      <span class="footer-legal">© 2026 IVAN-VHS · MATHEMATICAL RESEARCH CORPUS · APACHE-2.0</span>
     </footer>
   </div>
 </body>
