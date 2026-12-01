@@ -729,3 +729,8 @@ input[type="range"] { width: 100%; margin: 15px 0 0; accent-color: var(--cyan); 
   .reveal { animation: none !important; opacity: 1; transform: none; }
   .hero-visual { animation: none !important; transform: none; }
 }
+
+/* Keep the raw view available as a graceful fallback without :has(). */
+.wave-line.wave-raw { opacity: 1; }
+.console-main:has(#mode-weave:checked) .wave-line,
+.console-main:has(#mode-output:checked) .wave-line { opacity: 0; }
