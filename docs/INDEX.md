@@ -51,6 +51,8 @@
 ## Архитектура репозитория и слоевые каталоги
 
 - [Архитектура Kaskad](REPOSITORY_ARCHITECTURE.md) — дерево файлов, границы математических и вычислительных слоёв, единые источники истины.
+- [Математическая модель функциональности репозитория KASKAD-RFM](REPOSITORY_FUNCTIONAL_MATHEMATICS.md) — двадцать координат, типизированные возможности, формулы, зависимости, критерии реализации и многомерная полнота.
+- [Машиночитаемый реестр](REPOSITORY_FUNCTIONAL_MODEL.v1.json) и [JSON Schema](../schemas/kaskad-repository-functional-model.v1.schema.json) — исходные пары, модели, инварианты и evidence paths.
 - [01 · Основания](01-foundations/README.md) · [02 · Ядро](02-core-theory/README.md) · [03 · Доказательства](03-proofs-and-theorems/README.md) · [04 · Алгебра и топология](04-algebra-and-topology/README.md).
 - [05 · Классические соответствия](05-classical-crosswalk/README.md) · [06 · Открытые задачи](06-open-problems/README.md) · [07 · Прикладные модели](07-applied-models/README.md) · [08 · Вычислительные свидетельства](08-computational-evidence/README.md).
 - [Реестр утверждений](K3_CLAIM_REGISTRY.json) · [контрпримеры](K3_COUNTEREXAMPLES_AND_BOUNDARIES.md) · [схема эталонных векторов](../schemas/k3-reference-vectors.v1.schema.json).
