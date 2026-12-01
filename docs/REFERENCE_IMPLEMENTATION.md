@@ -223,3 +223,30 @@ These are structural operation counts, not a formal bit-complexity theorem.
 No benchmark, speedup, asymptotic bit-cost result, or hardware-performance
 claim is published for this package. A future complexity analysis must state
 the input-size measure and account for the host's big-integer arithmetic.
+
+## 10. Auxiliary claim-review planning API
+
+The package also exposes `build_review_frontier(registry)` from
+`kaskad_k3.review_frontier`. This function plans review work from a typed
+claim registry; it is not part of K3 integer arithmetic and is not a theorem
+prover.
+
+The registry must contain a non-empty, unique `status_vocabulary` and a
+non-empty `claims` list. Each claim must have a unique non-empty `id`, an
+`evidence_status` present in the vocabulary, and a list of dependency IDs.
+Unknown dependencies, duplicate IDs, repeated dependencies, self-dependencies
+and cycles are rejected. The input mapping is not mutated.
+
+Only `definition` and `catalogue_integrity_verified_by_ci` are treated as
+closed prerequisites. A definition is available as a dependency and a
+CI-verified catalogue-integrity record closes only its own integrity task;
+neither state means that a theorem is proved. Other statuses are preserved
+verbatim in the output. The frontier, blocked set and topological order are
+deterministic for the same registry.
+
+The output retains the version-1 identifier
+`kaskad.proof-frontier.v1` so existing consumers of the serialized result
+remain compatible. New callers should use `build_review_frontier`. The
+package-level name `build_proof_frontier` and module
+`kaskad_k3.proof_frontier` remain compatibility aliases for earlier callers.
+
