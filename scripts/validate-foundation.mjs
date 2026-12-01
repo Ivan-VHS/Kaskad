@@ -28,10 +28,13 @@ const mathematics = readJson("quality-mathematics.json");
 const computation = readJson("quality-computation.json");
 const evolution = readJson("engineering-evolution.v1.json");
 const vectors = readJson("docs/K3_REFERENCE_VECTORS.json");
+const repositoryFunctionalModel = readJson("docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json");
+const repositoryFunctionalSchema = readJson("schemas/kaskad-repository-functional-model.v1.schema.json");
 
 if (project) {
   if (project.project?.id !== "KASKAD") fail("project-contract.json: project.id must be KASKAD");
   if (project.theory?.id !== "K3") fail("project-contract.json: theory.id must be K3");
+  if (project.repository_functional_model?.id !== "KASKAD-RFM" || project.repository_functional_model?.source_pair_count !== 20) fail("project-contract.json must register KASKAD-RFM and its twenty source pairs");
 
   if (project.theory?.radix !== 1000) fail("project-contract.json: K3 radix must be 1000");
   if (project.theory?.radix_factorization?.["2"] !== 3 || project.theory?.radix_factorization?.["5"] !== 3) {
@@ -229,6 +232,43 @@ if (mathematics) {
   }
 }
 
+if (repositoryFunctionalModel) {
+  const model = repositoryFunctionalModel;
+  if (model.model_id !== "KASKAD-RFM" || model.specification_version !== "0.1.0" || model.status !== "proposed_formal_research_model") fail("KASKAD-RFM identity, version or epistemic status is inconsistent");
+  if (model.independent_from_k3 !== true || model.independent_from_kfw !== true) fail("KASKAD-RFM must remain independent from K3 and KFW");
+  const sourceRows = model.source_vocabulary?.rows;
+  if (!Array.isArray(sourceRows) || sourceRows.length !== 20 || model.source_vocabulary?.pair_count !== 20 || model.source_vocabulary?.phrase_occurrences !== 40) fail("KASKAD-RFM must retain twenty source pairs and forty phrase occurrences");
+  const pairIds = new Set();
+  for (const [index, row] of (Array.isArray(sourceRows) ? sourceRows : []).entries()) {
+    if (!row || typeof row.id !== "string" || pairIds.has(row.id) || ![row.functional_term,row.theoretical_term,row.requested_form].every(value => typeof value === "string" && value.trim())) fail("KASKAD-RFM source pair " + index + " is incomplete or duplicated");
+    if (row?.id) pairIds.add(row.id);
+  }
+  const modules = model.modules;
+  if (!Array.isArray(modules) || modules.length !== 20) fail("KASKAD-RFM must define exactly twenty modules");
+  const moduleIds = new Set(); const paired = new Set();
+  const statuses = new Set(["DONE","PARTIAL","STUB","MISSING","DEPRECATED"]);
+  for (const [index, module] of (Array.isArray(modules) ? modules : []).entries()) {
+    if (!module || typeof module.id !== "string" || moduleIds.has(module.id)) fail("KASKAD-RFM module " + index + " has a missing or duplicate ID");
+    if (!module || !pairIds.has(module.source_pair_id) || paired.has(module.source_pair_id)) fail("KASKAD-RFM module " + index + " has a missing or duplicate source-pair binding");
+    if (module?.id) moduleIds.add(module.id); if (module?.source_pair_id) paired.add(module.source_pair_id);
+    const source = (Array.isArray(sourceRows) ? sourceRows : []).find(row => row.id === module?.source_pair_id);
+    if (source && (module.functional_term !== source.functional_term || module.theoretical_term !== source.theoretical_term || module.requested_form !== source.requested_form)) fail("KASKAD-RFM module " + index + " differs from its source pair");
+    for (const key of ["functional_term","theoretical_term","requested_form","equation","formal_model","invariants","acceptance_criteria","realization_note"]) if (typeof module?.[key] !== "string" || !module[key].trim()) fail("KASKAD-RFM module " + index + " lacks " + key);
+    if (!statuses.has(module?.realization_status) || !["ASSESSED","UNASSESSED"].includes(module?.assessment_state)) fail("KASKAD-RFM module " + index + " has invalid status");
+    if (!Array.isArray(module?.evidence_paths) || module.evidence_paths.length === 0) fail("KASKAD-RFM module " + index + " has no evidence paths");
+    else for (const path of module.evidence_paths) if (typeof path !== "string" || !existsSync(resolve(root,path))) fail("KASKAD-RFM module " + index + " evidence path is missing: " + path);
+  }
+  if (paired.size !== 20) fail("KASKAD-RFM modules must cover every source pair exactly once");
+  if (!Array.isArray(model.axioms) || model.axioms.length < 12 || !Array.isArray(model.propositions) || model.propositions.length < 4) fail("KASKAD-RFM axiom/proposition register is incomplete");
+  if (model.completeness?.dimensions?.length !== 8 || !String(model.completeness?.report ?? "").includes("K_implementation")) fail("KASKAD-RFM must retain its eight-dimensional completeness vector");
+  if (!Array.isArray(model.open_obligations) || model.open_obligations.length === 0) fail("KASKAD-RFM open obligations must remain explicit");
+  const bounds = model.boundaries;
+  if (!bounds || bounds.k3_axioms_changed !== false || bounds.k3_radix_changed !== false || bounds.k3_syntax_changed !== false || bounds.kfw_axioms_changed !== false || bounds.documentation_does_not_imply_implementation !== true || bounds.test_success_does_not_imply_mathematical_proof !== true || bounds.no_global_completeness_score_without_published_weights !== true) fail("KASKAD-RFM theory or evidence boundaries were weakened");
+}
+if (repositoryFunctionalSchema) {
+  if (repositoryFunctionalSchema.$schema !== "https://json-schema.org/draft/2020-12/schema" || repositoryFunctionalSchema.properties?.model_id?.const !== "KASKAD-RFM" || repositoryFunctionalSchema.properties?.source_vocabulary?.properties?.pair_count?.const !== 20 || repositoryFunctionalSchema.properties?.modules?.maxItems !== 20) fail("KASKAD-RFM schema identity or twenty-module constraints are inconsistent");
+}
+
 if (computation) {
   if (computation.contract_id !== "KASKAD-QUALITY-COMPUTATION") {
     fail("Unexpected computational quality contract id");
@@ -320,6 +360,7 @@ if (!existsSync(readmePath)) {
   if (!readme.includes("docs/KASKAD_INSTITUTE_CHARTER.md")) {
     fail("README must link to the Kaskad Institute Charter");
   }
+  if (!readme.includes("docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md")) fail("README must link to KASKAD-RFM");
   const links = readme.matchAll(/\]\(([^)]+)\)/g);
   for (const match of links) {
     const href = match[1].split("#")[0];
