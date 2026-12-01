@@ -139,9 +139,9 @@ A naming change is accepted only when:
 
 **Decision rule:** if the Infernal alternative is less precise than the minimalist or domain alternative, do not select it. If renaming adds no meaningful clarity, retain the existing name.
 
-## Pytyliki-specific boundaries
+## Kaskad-specific boundaries
 
-- Follow idiomatic C11 naming and the repository formatter; do not impose Reaper, Python or another language's identifier conventions on C.
-- Preserve exported C symbols, headers, calling conventions, layout, macro contracts and FFI names unless a separately versioned migration is approved.
-- Include physical units and widths where they are part of the contract (for example, `timeout_ms`, `buffer_bytes`, `queue_depth`, `sample_count`); do not encode a type prefix when the type system already provides it.
-- Keep hardware-facing names literal about capability and side effects. A name must not imply a register write, firmware operation or hardware deployment when the code only inspects or simulates it.
+- Apply this style to executable support tools, software modules, variables, functions, classes and engineering automation. Do not use it as a reason to rewrite mathematical source material.
+- Preserve mathematical notation, symbol choices, definitions, axioms, theorem and claim IDs, proof structure, citations, bibliographic identifiers, dataset provenance and canonical source filenames unless a research change explicitly requires it and receives mathematical review.
+- Never rename a mathematical object solely to make it sound more infernal or branded. A new mathematical name must have a precise definition, domain, signature and classical crosswalk where applicable.
+- Keep theorem/proof status and computational/implementation labels unchanged by naming-only work. A code rename is not proof, and a test name must not imply a theorem has been established.
