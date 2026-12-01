@@ -27,6 +27,12 @@ Kaskad 区分数学证明、已撰写的证明文本、独立审查、有限计�
 
 这种纪律让知识体系不仅服务于理论作者，也适合希望准确理解主张内容及其依据的数学家、开发者、教师和研究人员。
 
+## 仓库功能的数学模型
+
+KASKAD-RFM 通过二十个功能坐标描述 Kaskad，包括类型化能力、依赖关系、资源约束、实现状态和多维完整性向量。目前所有坐标均为 PARTIAL；参数配置为 UNASSESSED。这并不代表未经验证的功能已经实现。
+
+[数学规范](docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md) · [机器可读模型](docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json) · [JSON Schema](schemas/kaskad-repository-functional-model.v1.schema.json)
+
 ## 开始研究
 
 从[数学资料地图](docs/INDEX.md)开始，随后探索 [V'yunenko Theory](docs/VYUNENKO_THEORY.md)、[K3 规范语法](docs/K3_CANONICAL_SYNTAX.md)、[主张登记库](docs/K3_CLAIM_REGISTRY.json)以及[反例与适用边界](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)。
