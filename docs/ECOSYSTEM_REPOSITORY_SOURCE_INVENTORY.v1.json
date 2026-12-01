@@ -2,8 +2,8 @@
   "schema_version": "2.0.0",
   "inventory_id": "ivan-vhs-six-repository-full-formalization-inventory",
   "snapshot_date": "2026-12-02",
-  "scope": "All Git blob entries in the exact branch/tree snapshots recorded under repositories. For five peer repositories the snapshot is the proposed mathematical-formalization PR branch; Kaskad is the current central integration branch.",
-  "completeness_note": "Every tree returned truncated=false. This guarantees full tracked-path coverage for these snapshots, not line-by-line semantic extraction of every source file. Each file has a formalization route or an explicit pending semantic classification.",
+  "scope": "All Git blob entries in the exact branch/tree snapshots recorded under repositories, except this inventory manifest itself in Kaskad to avoid a self-referential blob hash. Five peer repositories are pinned to their open mathematical-formalization PR branches.",
+  "completeness_note": "Every tree returned truncated=false. The Kaskad inventory manifest is intentionally excluded from the files array; the current Kaskad tracked_blob_count still counts it. This is complete tracked-path coverage, not line-by-line semantic extraction of every source file. Each included file has a formalization route or an explicit pending semantic classification.",
   "repositories": [
     {
       "repository_full_name": "Ivan-VHS/Pytyliki",
@@ -58,9 +58,9 @@
     {
       "repository_full_name": "Ivan-VHS/Kaskad",
       "branch": "research/full-ecosystem-mathematics-2026-12",
-      "commit_sha": "27294ec5672e6d7c888f373931b815b701964873",
-      "tree_sha": "27294ec5672e6d7c888f373931b815b701964873",
-      "tracked_blob_count": 266,
+      "commit_sha": "f202bd909522177cd47cfc2296ba66b725bf2b85",
+      "tree_sha": "f202bd909522177cd47cfc2296ba66b725bf2b85",
+      "tracked_blob_count": 267,
       "tree_truncated": false,
       "integration_status": "current_change_branch",
       "pull_request": null
@@ -68,18 +68,19 @@
   ],
   "totals": {
     "repository_count": 6,
-    "tracked_blob_count": 2801,
+    "tracked_blob_count": 2802,
+    "file_entries_excluding_manifest": 2801,
     "tracked_file_counts": {
       "Ivan-VHS/Pytyliki": 660,
       "Ivan-VHS/Reaper": 696,
       "Ivan-VHS/OPlague": 374,
       "Ivan-VHS/VentuSample": 378,
       "Ivan-VHS/DAK": 427,
-      "Ivan-VHS/Kaskad": 266
+      "Ivan-VHS/Kaskad": 267
     },
     "role_counts": {
-      "structured-data-or-configuration": 293,
-      "formal-contract-or-schema": 171,
+      "structured-data-or-configuration": 292,
+      "formal-contract-or-schema": 172,
       "build-metadata-or-other": 93,
       "documentation-or-research": 847,
       "implementation-or-tooling-source": 803,
@@ -26267,20 +26268,9 @@
     },
     {
       "repository": "Ivan-VHS/Kaskad",
-      "path": "docs/ECOSYSTEM_REPOSITORY_SOURCE_INVENTORY.v1.json",
-      "blob_sha": "0b12ae96821217f948d74820676ccabbf62322b1",
-      "bytes": 876366,
-      "artifact_role": "structured-data-or-configuration",
-      "formalization_route": [
-        "cross-repository mathematical bridge",
-        "research epistemology and provenance"
-      ]
-    },
-    {
-      "repository": "Ivan-VHS/Kaskad",
       "path": "docs/ECOSYSTEM_THEORY_ATLAS.md",
-      "blob_sha": "6b65feb9b35dd326c328c4884342f503529d4551",
-      "bytes": 16819,
+      "blob_sha": "b3a195de9be3049049922dce815022c86afd6bb0",
+      "bytes": 17400,
       "artifact_role": "documentation-or-research",
       "formalization_route": [
         "K3 and mathematical theories",
@@ -26392,8 +26382,8 @@
     {
       "repository": "Ivan-VHS/Kaskad",
       "path": "docs/INDEX.md",
-      "blob_sha": "770e74ee6fbe12fb1336c4867870cde9cea545f4",
-      "bytes": 57871,
+      "blob_sha": "52b2be5ebfaa7599e320fd7385ec8a8671fd2b8b",
+      "bytes": 58347,
       "artifact_role": "documentation-or-research",
       "formalization_route": [
         "project-specific artifact; semantic classification pending"
@@ -27727,6 +27717,17 @@
       "path": "schemas/ecosystem-formula-catalogue.v1.schema.json",
       "blob_sha": "14568e38fc87497563befa7f15033890a53da5a9",
       "bytes": 3976,
+      "artifact_role": "formal-contract-or-schema",
+      "formalization_route": [
+        "cross-repository mathematical bridge",
+        "formal validation and computational evidence"
+      ]
+    },
+    {
+      "repository": "Ivan-VHS/Kaskad",
+      "path": "schemas/ecosystem-repository-inventory.v2.schema.json",
+      "blob_sha": "c659dd88882fb53f6e8c2f04f271b46fad054a49",
+      "bytes": 3780,
       "artifact_role": "formal-contract-or-schema",
       "formalization_route": [
         "cross-repository mathematical bridge",
