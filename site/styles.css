@@ -731,6 +731,9 @@ input[type="range"] { width: 100%; margin: 15px 0 0; accent-color: var(--cyan); 
 }
 
 /* Keep the raw view available as a graceful fallback without :has(). */
+.wave-line { opacity: 0; }
 .wave-line.wave-raw { opacity: 1; }
 .console-main:has(#mode-weave:checked) .wave-line,
 .console-main:has(#mode-output:checked) .wave-line { opacity: 0; }
+.console-main:has(#mode-weave:checked) .wave-weave,
+.console-main:has(#mode-output:checked) .wave-output { opacity: 1; }
