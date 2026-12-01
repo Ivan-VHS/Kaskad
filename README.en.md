@@ -33,11 +33,7 @@ For the independent research program, see [Gauss Sea Theory](docs/GAUSS_SEA_THEO
 
 ## Computational reproducibility
 
-The supporting K3 implementation, tests and reference vectors help verify specific operations and examples. Run the tests from the project root:
-
-~~~bash
-PYTHONPATH=src python -m unittest discover -s tests -v
-~~~
+The legacy reference package, historical tests and reference vectors support bounded checks of specific operations. The previous Python test command is intentionally not documented as a supported workflow. A native Reaper/Pytyliki verification path remains part of the unfinished migration; no native test command is claimed until semantic, evidence and CI parity has been demonstrated.
 
 Computational checks support only the cases and domains actually examined. They complement mathematical proof; they do not replace it.
 
@@ -51,6 +47,22 @@ Kaskad brings together registries, dependency graphs, data schemas, research mat
 - [Reciprocal strengthening program](docs/KASKAD_RECIPROCAL_STRENGTHENING_PROGRAM.md)
 - [Mathematical library](book/README.md)
 - [Authorship and attribution](docs/ATTRIBUTION_AND_RIGHTS.md)
+
+## Project scope and native implementation
+
+Kaskad is a mathematical research repository—not an operating system, programming language, IDE, application or general-purpose software product. References to DAK, Reaper, Pytyliki, OPlague and VentuSample describe explicitly scoped mathematical correspondences only; they do not imply shared code or product integration.
+
+Kaskad-owned implementation logic is restricted to **Reaper** and **Pytyliki**. Reaper owns canonical mathematical semantics; Pytyliki supports native verification and systems tooling. Python, JavaScript and TypeScript are not permitted for Kaskad-owned source, tests, generators, validators, build logic or mandatory tools.
+
+**Migration is not complete.** The recorded baseline inventory lists 27 legacy source files (12 Python and 15 JavaScript), plus dependent runtime and CI wiring. Legacy files must not be described as migrated or removed until semantic and evidence parity, independent verification, CI migration and clean-checkout reproducibility are proven.
+
+See the [project contract](project-contract.json), [mathematics quality contract](quality-mathematics.json), [computation quality contract](quality-computation.json), [native language policy](docs/NATIVE_LANGUAGE_POLICY.md), [development status](docs/DEVELOPMENT_STATUS.md) and [repository architecture](docs/REPOSITORY_ARCHITECTURE.md).
+
+## Current evidence snapshot
+
+The K3 registry contains **113 claims** and its dependency graph contains **113 nodes and 140 directed edges**. These counts do not represent the number of proved theorems. The registry does not currently record independent mathematical review for its proof claims.
+
+As of 2 December 2026, the latest observed **main** revision was **5f0c515cfd611eceec9f3250076e3605430894c9**. GitHub returned no combined status checks for that commit, so CI for that revision is **not verified**. An empty status list is neither a pass nor a failure.
 
 ## The Kaskad principle
 
