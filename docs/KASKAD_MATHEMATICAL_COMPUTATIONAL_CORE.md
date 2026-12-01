@@ -95,7 +95,9 @@ P_a(X)=\sum_{i=0}^{m}a_iX^i,
 \qquad
 \operatorname{Val}^{\pm}_B(\operatorname{Can}_B(c))
 =
-\sum_i c_iB^i.
+\sum_i c_iB^i,
+\qquad
+\mathbb Z^{<\omega}:=\bigcup_{m\ge0}\mathbb Z^{m+1}.
 }
 \tag{K3-2a}
 \]
@@ -901,10 +903,10 @@ p_X(x)\ge0,\quad\sum_xp_X(x)=1.
 \tag{A-4}
 \]
 
-Условная энтропия и взаимная информация задаются формулами
+Для конечных дискретных случайных величин \(X,Y\) условная энтропия и взаимная информация задаются формулами
 
 \[
-H(X\mid Y)=\sum_y p_Y(y)H(X\mid Y=y),
+H(X\mid Y)=\sum_{y:p_Y(y)>0}p_Y(y)H(X\mid Y=y),
 \qquad
 I(X;Y)=H(X)-H(X\mid Y)\ge0.
 \tag{A-4a}
