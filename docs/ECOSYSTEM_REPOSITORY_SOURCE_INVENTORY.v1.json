@@ -58,8 +58,8 @@
     {
       "repository_full_name": "Ivan-VHS/Kaskad",
       "branch": "research/full-ecosystem-mathematics-2026-12",
-      "commit_sha": "f202bd909522177cd47cfc2296ba66b725bf2b85",
-      "tree_sha": "f202bd909522177cd47cfc2296ba66b725bf2b85",
+      "commit_sha": "56dd17ec68c0791cb2e55900ddf7e5c2c84683d4",
+      "tree_sha": "27294ec5672e6d7c888f373931b815b701964873",
       "tracked_blob_count": 267,
       "tree_truncated": false,
       "integration_status": "current_change_branch",
