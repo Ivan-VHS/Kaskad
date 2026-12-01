@@ -33,3 +33,12 @@ Check that the committed graph is current:
     node scripts/generate-k3-claim-dependency-graph.mjs --check
 
 The generator rejects duplicate claim IDs, duplicate dependency references, missing dependency IDs, and cycles. It records a topological ordering and does not modify claim statuses or certify proof correctness.
+
+
+## Структурная теория KASKAD-SIT
+
+- `node scripts/validate-structural-claims.mjs` — проверяет типы записей, соответствие статусов, источники, предпосылки, паспорта теорем и ссылки.
+- `node scripts/generate-structural-claim-dependency-graph.mjs --check` — проверяет актуальность производного графа.
+- `node scripts/generate-structural-claim-dependency-graph.mjs --write` — пересоздаёт граф после изменения канонического реестра.
+
+Генератор использует только явно зарегистрированные зависимости. Ни одна из этих команд не является доказателем математических теорем.
