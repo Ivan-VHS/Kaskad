@@ -16,7 +16,10 @@
     "institute_is_a_repository_native_governance_model_not_a_legal_entity",
     "external_scientific_recognition_requires_verifiable_external_evidence",
     "mathematical_computational_implementation_and_recognition_statuses_are_orthogonal",
-    "KFW_is_a_standalone_typed_mathematical_extension_not_a_new_software_product"
+    "KFW_is_a_standalone_typed_mathematical_extension_not_a_new_software_product",
+    "repository_functional_model_is_descriptive_and_does_not_expand_product_scope",
+    "capability_potential_is_not_implemented_functionality",
+    "repository_completeness_is_multidimensional_not_a_default_single_score"
   ],
   "theory": {
     "id": "K3",
@@ -140,7 +143,8 @@
     "finite_measure_integral_to_exact_K3_sum_bridge",
     "stratified_object_universes_typed_transformations_boundaries_crystallization_and_four_distinct_annihilation_projections",
     "typed_frame_work_category_process_and_composition_semantics",
-    "typed_structural_invariants_and_transformations"
+    "typed_structural_invariants_and_transformations",
+    "typed_repository_artifact_capability_dependency_and_evidence_model"
   ],
   "epistemic_statuses": [
     "axiom",
@@ -273,7 +277,10 @@
     "schemas/kaskad-structural-claim-registry.v1.schema.json",
     "schemas/kaskad-structural-claim-dependency-graph.v1.schema.json",
     "scripts/validate-structural-claims.mjs",
-    "scripts/generate-structural-claim-dependency-graph.mjs"
+    "scripts/generate-structural-claim-dependency-graph.mjs",
+    "docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md",
+    "docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json",
+    "schemas/kaskad-repository-functional-model.v1.schema.json"
   ],
   "implementation_state": {
     "status": "mathematical_documentation_and_research_methods",
@@ -327,7 +334,12 @@
     "KFW_interface_composition_requires_type_compatibility_and_satisfiable_constraints",
     "KFW_hierarchy_does_not_postulate_an_absolute_universal_frame",
     "KFW_remains_axiomatically_separate_from_K3",
-    "KFW_proof_obligations_remain_explicit"
+    "KFW_proof_obligations_remain_explicit",
+    "KASKAD_RFM_has_twenty_source_pairs_and_twenty_modules",
+    "repository_capabilities_have_typed_contracts_and_evidence_paths",
+    "repository_capability_status_is_separate_from_mathematical_status",
+    "repository_completeness_is_reported_as_a_multidimensional_vector",
+    "KASKAD_RFM_remains_independent_from_K3_and_KFW"
   ],
   "documentation_standard": {
     "edition": "Cascade Edition",
@@ -457,5 +469,35 @@
       "legacy_manifests_and_sources_removed_after_parity",
       "repository_wide_zero_legacy_audit_passes"
     ]
+  },
+  "repository_functional_model": {
+    "id": "KASKAD-RFM",
+    "specification_version": "0.1.0",
+    "status": "proposed_formal_research_model",
+    "normative_document": "docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md",
+    "registry": "docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json",
+    "schema": "schemas/kaskad-repository-functional-model.v1.schema.json",
+    "source_pair_count": 20,
+    "module_count": 20,
+    "independent_from_k3": true,
+    "independent_from_kfw": true,
+    "capability_statuses": [
+      "DONE",
+      "PARTIAL",
+      "STUB",
+      "MISSING",
+      "DEPRECATED"
+    ],
+    "completeness_dimensions": [
+      "inventory",
+      "specification",
+      "implementation",
+      "tests",
+      "documentation",
+      "security_and_authority",
+      "operations",
+      "provenance"
+    ],
+    "default_scalar_completeness": false
   }
 }

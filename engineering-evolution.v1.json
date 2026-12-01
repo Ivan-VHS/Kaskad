@@ -212,6 +212,12 @@
     "mathematical_reference_vectors": "docs/K3_REFERENCE_VECTORS.json",
     "rule": "Documentation and computation support mathematical research; they do not redefine project scope.",
     "institute_charter": "docs/KASKAD_INSTITUTE_CHARTER.md",
-    "institutional_status_record": "docs/DEVELOPMENT_STATUS.md"
+    "institutional_status_record": "docs/DEVELOPMENT_STATUS.md",
+    "repository_functional_model": {
+      "normative_document": "docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md",
+      "registry": "docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json",
+      "schema": "schemas/kaskad-repository-functional-model.v1.schema.json",
+      "rule": "Repository capabilities, implementation evidence and mathematical proof status remain separate."
+    }
   }
 }
