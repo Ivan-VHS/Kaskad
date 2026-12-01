@@ -227,7 +227,7 @@ the input-size measure and account for the host's big-integer arithmetic.
 ## 10. Auxiliary claim-review planning API
 
 The package also exposes `build_review_frontier(registry)` from
-`kaskad_k3.review_frontier`. This function plans review work from a typed
+`kaskad_k3.proof_frontier`. This function plans review work from a typed
 claim registry; it is not part of K3 integer arithmetic and is not a theorem
 prover.
 

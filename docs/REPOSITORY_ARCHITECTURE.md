@@ -52,13 +52,12 @@ Kaskad/
 ├── src/kaskad_k3/
 │   ├── __init__.py
 │   ├── core.py
-│   ├── review_frontier.py
-│   └── proof_frontier.py  # compatibility import
+│   └── proof_frontier.py
 ├── tests/
 │   ├── vectors/k3-vectors.json
 │   ├── test_core.py
 │   ├── test_vectors.py
-│   └── test_review_frontier.py
+│   └── test_proof_frontier.py
 │   └── README.md
 ├── scripts/
 │   ├── validate-foundation.mjs
