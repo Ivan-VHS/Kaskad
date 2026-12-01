@@ -16,6 +16,6 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Check validator syntax
-        run: bash -n scripts/verify_repository_structure.sh
+        run: bash -n scripts/verify-repository-structure.sh
       - name: Validate required structure
-        run: bash scripts/verify_repository_structure.sh
+        run: bash scripts/verify-repository-structure.sh

@@ -1,4 +1,4 @@
-"""Review frontier planning for Kaskad mathematical claim registries.
+"""Review planning for Kaskad mathematical claim registries.
 
 This module orders review work from existing dependency/status metadata. It
 never proves a claim, upgrades an evidence status, or treats CI as a proof.
@@ -21,12 +21,18 @@ _ACTIONS = {
 _CLOSED = {"definition", "catalogue_integrity_verified_by_ci"}
 
 
-def build_proof_frontier(registry: Mapping[str, Any]) -> dict[str, Any]:
-    """Identify claims whose direct prerequisites have a closed registry status.
+def build_review_frontier(registry: Mapping[str, Any]) -> dict[str, Any]:
+    """Plan review work from a typed claim registry without changing claim status.
 
-    Definitions are treated as available prerequisites, not as proved
-    theorems. A CI-verified catalogue status closes only the integrity task
-    represented by that claim. Every original evidence status is preserved.
+    The registry must define a unique status vocabulary and a non-empty claim
+    list. Every claim needs a unique ID, a vocabulary status and explicit
+    dependency IDs. Unknown IDs, repeated/self-dependencies and cycles are
+    rejected before the frontier is calculated.
+
+    Only definitions and CI-verified catalogue-integrity records count as
+    closed prerequisites. Neither status means that a theorem is proved.
+    The returned frontier and topological order are deterministic; the input
+    mapping is not mutated and every original evidence status is preserved.
     """
     if not isinstance(registry, Mapping):
         raise TypeError("registry must be a mapping")
@@ -138,3 +144,10 @@ def build_proof_frontier(registry: Mapping[str, Any]) -> dict[str, Any]:
             "texts, or upgrade any mathematical evidence status."
         ),
     }
+
+
+# The v0.2 public API used "proof" for a review-planning operation. Keep that
+# spelling as an identity alias; new code should use build_review_frontier.
+build_proof_frontier = build_review_frontier
+
+__all__ = ["build_review_frontier", "build_proof_frontier"]

@@ -51,16 +51,20 @@ Kaskad/
 │   └── oplague-k3-model.v1.schema.json
 ├── src/kaskad_k3/
 │   ├── __init__.py
-│   └── core.py
+│   ├── core.py
+│   └── proof_frontier.py
 ├── tests/
 │   ├── vectors/k3-vectors.json
 │   ├── test_core.py
 │   ├── test_vectors.py
+│   └── test_proof_frontier.py
 │   └── README.md
 ├── scripts/
 │   ├── validate-foundation.mjs
 │   ├── validate-k3-contract.mjs
-│   ├── sync_vyunenko_docs.mjs
+│   ├── sync-vyunenko-docs.mjs
+│   ├── validate-book-edition.mjs
+│   └── verify-repository-structure.sh
 │   └── generate-k3-claim-dependency-graph.mjs
 │   └── README.md
 ├── assets/
@@ -149,7 +153,7 @@ Kaskad/
 
 - `book/edition.v1.json` выбирает канонические источники и режим включения.
 - `book/edition.v1.schema.json` описывает структуру паспорта.
-- `scripts/validate_book_edition.mjs` проверяет идентичности, права, ссылки на источники, режимы включения и собирает редакционную рукопись с provenance-манифестом.
+- `scripts/validate-book-edition.mjs` проверяет идентичности, права, ссылки на источники, режимы включения и собирает редакционную рукопись с provenance-манифестом.
 - `.github/workflows/book-preflight.yml` выполняет предварительную проверку при изменениях книжного слоя и прикладывает рукопись как временный артефакт.
 
 Канонические математические материалы остаются в `docs/`. Книжный выпуск имеет независимую редакционную версию и не повышает эпистемический статус теорем.
@@ -167,3 +171,12 @@ KASKAD-RFM описывает снимок репозитория как тип�
 Полнота задаётся восьмимерным вектором. Статусы DONE, PARTIAL, STUB, MISSING и DEPRECATED описывают реализацию, а UNASSESSED — состояние оценки. Документированная или запланированная функция не считается реализованной. Все двадцать координат текущей редакции имеют PARTIAL; параметрический профиль дополнительно UNASSESSED.
 
 KASKAD-RFM описывает сам научный репозиторий и не расширяет проект до продуктовой разработки. Аксиомы K3 и KFW остаются независимыми и неизменными.
+
+## 10. Claim review planning
+
+The existing legacy reference package keeps claim-review planning in
+`src/kaskad_k3/proof_frontier.py`. The precise API name is
+`build_review_frontier`; `build_proof_frontier` remains an identity alias
+for callers that use the v0.2 name. No new Python module or test runner is
+introduced. The planner orders review tasks from declared dependency and
+status metadata only; it does not prove claims or alter their evidence status.
