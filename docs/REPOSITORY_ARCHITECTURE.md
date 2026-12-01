@@ -96,6 +96,7 @@ Kaskad/
 ## 4. Источники истины
 
 - Теория: docs/VYUNENKO_THEORY.md.
+- Прикладная модель логарифмически-каскадного отклика Φ: docs/KASKAD_LOGARITHMIC_CASCADE_PHI_MODEL.md; она не меняет аксиомы K3 и сохраняет статус прикладной модели.
 - Сводная математико-вычислительная карта: docs/KASKAD_MATHEMATICAL_COMPUTATIONAL_CORE.md; она связывает основные формулы, области определения, инварианты и вычислительные границы, но не заменяет канонические теоретические документы и реестры.
 - KFW: docs/FRAMEWORK_MATHEMATICS.md; термины: docs/FRAMEWORK_SYSTEM.v1.json; контракт: schemas/kaskad-framework-system.v1.schema.json; проверка структуры: scripts/validate-framework-mathematics.mjs.
 - KASKAD-RFM: docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md; машинная модель: docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json; схема: schemas/kaskad-repository-functional-model.v1.schema.json. Схема является нормативным машинным контрактом; исполняемая проверка реестра остаётся обязательством для нативного Reaper/Pytyliki-инструмента.
