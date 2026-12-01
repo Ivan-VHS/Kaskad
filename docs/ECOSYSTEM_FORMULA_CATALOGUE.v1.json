@@ -18,7 +18,7 @@
       "pull_request": 385,
       "pull_request_url": "https://github.com/Ivan-VHS/Pytyliki/pull/385",
       "branch": "research/full-math-formalization-2026-12",
-      "branch_commit": "1beb140946f5af8e015f18854b6176e1080bcde8",
+      "branch_commit": "70dd634a2c828dbbcdf73a7e65ad28bf25c438b9",
       "tracked_files": 658,
       "formula_count": 12,
       "merge_status": "open_pending_review"
@@ -36,7 +36,7 @@
       "pull_request": 501,
       "pull_request_url": "https://github.com/Ivan-VHS/Reaper/pull/501",
       "branch": "research/full-math-formalization-2026-12",
-      "branch_commit": "c2efd0c99ddabbbe1a8b0bea6433bbe627bba30b",
+      "branch_commit": "3fddb728c9697c9229c3afd712e9ebe49061042c",
       "tracked_files": 694,
       "formula_count": 12,
       "merge_status": "open_pending_review"
@@ -54,7 +54,7 @@
       "pull_request": 274,
       "pull_request_url": "https://github.com/Ivan-VHS/OPlague/pull/274",
       "branch": "research/full-math-formalization-2026-12",
-      "branch_commit": "a64bb2bdd2319e2a875d6ca2c2b10c9e285a8c14",
+      "branch_commit": "9bb57f4d7dfce259b64c6de9c01e1e5a19238de3",
       "tracked_files": 372,
       "formula_count": 12,
       "merge_status": "open_pending_review"
@@ -72,7 +72,7 @@
       "pull_request": 237,
       "pull_request_url": "https://github.com/Ivan-VHS/VentuSample/pull/237",
       "branch": "research/full-math-formalization-2026-12",
-      "branch_commit": "64045140c91c240a7f17849865bc2b2ae6aba9e6",
+      "branch_commit": "82335c71c14ea18be4b3a0e8e24addeb4414b114",
       "tracked_files": 376,
       "formula_count": 15,
       "merge_status": "open_pending_review"
@@ -90,7 +90,7 @@
       "pull_request": 284,
       "pull_request_url": "https://github.com/Ivan-VHS/DAK/pull/284",
       "branch": "research/full-math-formalization-2026-12",
-      "branch_commit": "c8e5d404cdf960bc643af8199de1e1e09b8dc22e",
+      "branch_commit": "a531c1035280ecb044f408855c1fbacb2078e007",
       "tracked_files": 425,
       "formula_count": 18,
       "merge_status": "open_pending_review"
