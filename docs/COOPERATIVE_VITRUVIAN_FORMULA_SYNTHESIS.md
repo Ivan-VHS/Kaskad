@@ -423,7 +423,7 @@ D_{\text{coop}}
 Полный профиль согласованности лучше хранить как вектор показателей:
 
 \[
-\mathcal H_{\mathrm V}
+\mathcal H_{\text{V}}
 =(E_{\text{task}},P_{\text{ratio}},
 D_{\text{coop}},R_{\text{constraints}},C_{\text{model}}),
 \]
