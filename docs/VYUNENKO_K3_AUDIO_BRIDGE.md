@@ -29,17 +29,17 @@ n=\sum_{i=0}^{m}a_iB^i,
 
 Определим:
 \[
-\operatorname{K3Enc}:\mathbb N_0\to\mathcal L_{K3},
+\mathrm{K3Enc}:\mathbb N_0\to\mathcal L_{K3},
 \qquad
-\operatorname{K3Dec}:\mathcal L_{K3}\to\mathbb N_0.
+\mathrm{K3Dec}:\mathcal L_{K3}\to\mathbb N_0.
 \]
 Для канонического слова \(w\):
 \[
-\operatorname{K3Dec}(\operatorname{K3Enc}(n))=n.
+\mathrm{K3Dec}(\mathrm{K3Enc}(n))=n.
 \]
 Обратное тождество:
 \[
-\operatorname{K3Enc}(\operatorname{K3Dec}(w))=w.
+\mathrm{K3Enc}(\mathrm{K3Dec}(w))=w.
 \]
 Обе формулы применяются только к строгой канонической записи; режимы K3-PAD и K3-RAW сохраняют свои уже определённые отдельные границы.
 
@@ -65,10 +65,10 @@ PCM16-код принадлежит множеству
 \]
 Пусть знак числа хранится отдельно, а модуль кодируется K3:
 \[
-\operatorname{K3Signed}(s)=
+\mathrm{K3Signed}(s)=
 \begin{cases}
-(+,\operatorname{K3Enc}(s)),&s\ge0,\\
-(-,\operatorname{K3Enc}(|s|)),&s<0.
+(+,\mathrm{K3Enc}(s)),&s\ge0,\\
+(-,\mathrm{K3Enc}(|s|)),&s<0.
 \end{cases}
 \]
 Примеры:
@@ -123,7 +123,7 @@ T=\frac{N}{F_s}.
 
 Для аналитического экспорта можно явно задать фиксированный масштаб \(Q\in\mathbb N\) и округление к ближайшему целому:
 \[
-q_Q(x)=\operatorname{round}(Qx),\qquad
+q_Q(x)=\mathrm{round}(Qx),\qquad
 \widehat{x}_Q=\frac{q_Q(x)}{Q}.
 \]
 При конечном входном \(x\) и отсутствии переполнения:
@@ -149,13 +149,13 @@ Z_Q=(q_Q(x_{n,c}))\in\mathbb Z^{N\times C}.
 K3-кодирование применяется к каждому целому элементу, а не к измерительной единице:
 \[
 \mathcal K_Q(X)=
-\big(\operatorname{K3Signed}(q_Q(x_{n,c}))\big)_
+\big(\mathrm{K3Signed}(q_Q(x_{n,c}))\big)_
 {0\le n<N,\;0\le c<C}.
 \]
 
 Сопутствующая индексная сетка:
 \[
-I(n,c)=(\operatorname{K3Enc}(n),c).
+I(n,c)=(\mathrm{K3Enc}(n),c).
 \]
 Для каналов mono/stereo \(c\in\{0\}\) либо \(c\in\{0,1\}\). Сетка кадров и матрица данных — разные структуры: индекс не заменяет значение аудиоотсчёта.
 
@@ -180,7 +180,7 @@ DSP-идентификатор — строковый ключ. Его ordinal �
 \]
 Для версии каталога \(v\) определено отображение:
 \[
-\operatorname{DspId}_v\leftrightarrow
+\mathrm{DspId}_v\leftrightarrow
 (j,\mathrm{model},\mathrm{variant},p_{\mathrm{default}}).
 \]
 Ordinal можно кодировать в K3 как целое, однако его интерпретация требует неизменного каталога и его версии. Например, ordinal 133 — это позиция записи в указанной версии реестра, а не 133-я степень основания или DSP-формула.
@@ -247,7 +247,7 @@ x_q=T_{d_q}\circ\cdots\circ T_{d_1}(x_0).
 
 Для любого допустимого индекса \(0\le n<N\):
 \[
-\operatorname{K3Dec}(\operatorname{K3Enc}(n))=n.
+\mathrm{K3Dec}(\mathrm{K3Enc}(n))=n.
 \]
 Это прямое применение биективности строгого кодирования K3 на \(\mathbb N_0\). Тип FrameIndex и параметр \(F_s\) сохраняются отдельно.
 

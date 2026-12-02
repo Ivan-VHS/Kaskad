@@ -27,7 +27,7 @@ a=(a_m,a_{m-1},\ldots,a_1,a_0),
 определяется отображением
 
 \[
-\operatorname{Val}_{B}(a)
+\mathrm{Val}_{B}(a)
 =
 \sum_{i=0}^{m}a_iB^i.
 \tag{1.1}
@@ -82,7 +82,7 @@ a_iw_i=a_i1000^i.
 Пусть \(g_m,g_{m-1},\ldots,g_0\) — последовательность групп, записанная слева направо от старшей к младшей. Каждая группа после числового разбора задаёт коэффициент
 
 \[
-a_i=\operatorname{dec}(g_i)\in D_B.
+a_i=\mathrm{dec}(g_i)\in D_B.
 \]
 
 Тогда интерпретация последовательности имеет вид
@@ -90,7 +90,7 @@ a_i=\operatorname{dec}(g_i)\in D_B.
 \[
 I(g_mkg_{m-1}k\cdots kg_0)
 =
-\sum_{i=0}^{m}\operatorname{dec}(g_i)B^i.
+\sum_{i=0}^{m}\mathrm{dec}(g_i)B^i.
 \tag{3.1}
 \]
 
@@ -160,7 +160,7 @@ L_{\mathrm{raw}}=\text{множество допустимых сырых гру
 Определим отображение нормализации группы:
 
 \[
-\nu_G(g)=\operatorname{dec}(g).
+\nu_G(g)=\mathrm{dec}(g).
 \tag{6.1}
 \]
 
@@ -187,33 +187,33 @@ L_{\mathrm{raw}}=\text{множество допустимых сырых гру
 Для строки группы \(g\) определим:
 
 \[
-\operatorname{val}(g)=\operatorname{dec}(g),
+\mathrm{val}(g)=\mathrm{dec}(g),
 \qquad
-\operatorname{width}(g)=|g|.
+\mathrm{width}(g)=|g|.
 \tag{7.1}
 \]
 
 Например,
 
 \[
-\operatorname{val}(0)=\operatorname{val}(00)
-=\operatorname{val}(000)=0,
+\mathrm{val}(0)=\mathrm{val}(00)
+=\mathrm{val}(000)=0,
 \]
 
 но
 
 \[
-\operatorname{width}(0)=1,\quad
-\operatorname{width}(00)=2,\quad
-\operatorname{width}(000)=3.
+\mathrm{width}(0)=1,\quad
+\mathrm{width}(00)=2,\quad
+\mathrm{width}(000)=3.
 \]
 
-Групповая ширина является лексическим свойством входа. Групповое значение является числовым коэффициентом. В числовой семантике K3 участвует \(\operatorname{val}(g)\), тогда как \(\operatorname{width}(g)\) может сохраняться в метаданных исходной записи.
+Групповая ширина является лексическим свойством входа. Групповое значение является числовым коэффициентом. В числовой семантике K3 участвует \(\mathrm{val}(g)\), тогда как \(\mathrm{width}(g)\) может сохраняться в метаданных исходной записи.
 
 Для любых двух строк \(g,h\) одинакового позиционного индекса выполняется
 
 \[
-\operatorname{val}(g)=\operatorname{val}(h)
+\mathrm{val}(g)=\mathrm{val}(h)
 \Longrightarrow
 \text{их вклады в числовое значение равны}.
 \tag{7.2}
@@ -254,20 +254,20 @@ u\equiv_{\mathrm{val}}v
 
 Пусть группа задана строкой \(g=d_1\cdots d_r\), где \(1\le r\le3\) и \(d_i\in\{0,\ldots,9\}\). Её каноническое написание задаётся удалением ведущих нулей; если все цифры нулевые, каноническая группа равна 0.
 
-Обозначим это преобразование через \(\operatorname{strip}_0\). Тогда
+Обозначим это преобразование через \(\mathrm{strip}_0\). Тогда
 
 \[
-\operatorname{strip}_0(00)=0,\qquad
-\operatorname{strip}_0(005)=5,\qquad
-\operatorname{strip}_0(050)=50.
+\mathrm{strip}_0(00)=0,\qquad
+\mathrm{strip}_0(005)=5,\qquad
+\mathrm{strip}_0(050)=50.
 \]
 
 Имеем
 
 \[
-\operatorname{dec}(\operatorname{strip}_0(g))
+\mathrm{dec}(\mathrm{strip}_0(g))
 =
-\operatorname{dec}(g).
+\mathrm{dec}(g).
 \tag{9.1}
 \]
 
@@ -360,7 +360,7 @@ I_{\mathrm{raw}}(5k00k)
 Нормализация лексической группы 00 даёт каноническую запись
 
 \[
-\operatorname{Can}(5k00k)=5k0k.
+\mathrm{Can}(5k00k)=5k0k.
 \tag{12.2}
 \]
 
@@ -515,9 +515,9 @@ a_iB^i=0.
 Строки 0, 00 и 000 имеют одну числовую интерпретацию:
 
 \[
-\operatorname{dec}(0)=
-\operatorname{dec}(00)=
-\operatorname{dec}(000)=0.
+\mathrm{dec}(0)=
+\mathrm{dec}(00)=
+\mathrm{dec}(000)=0.
 \]
 
 В записи K3 они могут иметь разную лексическую ширину, но не разные коэффициенты. Если система использует фиксированную ширину для визуального отображения, такая ширина должна быть представлена отдельным форматом и не должна менять математическую семантику.
@@ -539,7 +539,7 @@ I_{\mathrm{raw}}(5k0)=5B+0=5000,
 после нормализации:
 
 \[
-\operatorname{Can}(5k0)=5k.
+\mathrm{Can}(5k0)=5k.
 \]
 
 Таким образом, \(5k\) и нормализуемое \(5k0\) совпадают по числовому значению, но различаются как лексические записи и как исходные операционные данные.
@@ -548,12 +548,12 @@ I_{\mathrm{raw}}(5k0)=5B+0=5000,
 
 **Теорема 21.1.** Удаление любого числа ведущих нулей внутри группы не изменяет значение каскада.
 
-**Доказательство.** Пусть исходная группа \(g\) находится на позиции \(i\). Её вклад равен \(\operatorname{dec}(g)B^i\). Удаление ведущих нулей не изменяет десятичное значение группы:
+**Доказательство.** Пусть исходная группа \(g\) находится на позиции \(i\). Её вклад равен \(\mathrm{dec}(g)B^i\). Удаление ведущих нулей не изменяет десятичное значение группы:
 
 \[
-\operatorname{dec}(\operatorname{strip}_0(g))
+\mathrm{dec}(\mathrm{strip}_0(g))
 =
-\operatorname{dec}(g).
+\mathrm{dec}(g).
 \]
 
 Следовательно, вклад этой позиции сохраняется. Остальные группы и их индексы не изменяются, поскольку символы \(k\) не удаляются. Поэтому полная сумма позиционных вкладов сохраняется. \(\square\)
@@ -587,8 +587,8 @@ I_{\mathrm{raw}}(5k0)=5B+0=5000,
 \[
 S_{\mathrm{val}}(a,b)
 =
-\operatorname{Val}_{K3}(a)+
-\operatorname{Val}_{K3}(b).
+\mathrm{Val}_{K3}(a)+
+\mathrm{Val}_{K3}(b).
 \tag{23.1}
 \]
 
@@ -597,7 +597,7 @@ S_{\mathrm{val}}(a,b)
 \[
 a\oplus_{K3}b
 =
-\operatorname{Can}
+\mathrm{Can}
 \bigl(S_{\mathrm{val}}(a,b)\bigr).
 \tag{23.2}
 \]
@@ -618,7 +618,7 @@ a\oplus_{K3}b=b\oplus_{K3}a
 Для анализа вычислительного процесса введём не число, а упорядоченную пару:
 
 \[
-\operatorname{Pair}_{K3}(a,b)=(a,b).
+\mathrm{Pair}_{K3}(a,b)=(a,b).
 \]
 
 Пары \((a,b)\) и \((b,a)\) равны тогда и только тогда, когда \(a=b\), если равенство понимается как равенство упорядоченных пар.
@@ -660,9 +660,9 @@ a,b,\mathsf{Align}(a,b),\mathsf{LocalSteps},
 поскольку первые два компонента упорядоченной трассы различны при \(a\ne b\). При этом
 
 \[
-\operatorname{Val}_{K3}(a)+\operatorname{Val}_{K3}(b)
+\mathrm{Val}_{K3}(a)+\mathrm{Val}_{K3}(b)
 =
-\operatorname{Val}_{K3}(b)+\operatorname{Val}_{K3}(a).
+\mathrm{Val}_{K3}(b)+\mathrm{Val}_{K3}(a).
 \tag{25.3}
 \]
 
@@ -770,10 +770,10 @@ r_iB^i+c_{i+1}B^{i+1}.
 После завершения всех позиций и добавления возможного старшего переноса результат \(r\) удовлетворяет
 
 \[
-\operatorname{Val}_{K3}(r)
+\mathrm{Val}_{K3}(r)
 =
-\operatorname{Val}_{K3}(a)+
-\operatorname{Val}_{K3}(b).
+\mathrm{Val}_{K3}(a)+
+\mathrm{Val}_{K3}(b).
 \tag{29.1}
 \]
 
@@ -1015,7 +1015,7 @@ I(5k)+I(50k),
 
 \[
 \mathsf{Value}(a,b)=
-\operatorname{Val}(a)+\operatorname{Val}(b);
+\mathrm{Val}(a)+\mathrm{Val}(b);
 \]
 
 \[
@@ -1034,24 +1034,24 @@ I(5k)+I(50k),
 Пусть \(\mathcal K\) — множество канонических K3-представлений неотрицательных целых чисел. Операции \(\oplus\) и \(\otimes\) определим через числовые операции с последующей канонизацией:
 
 \[
-a\oplus b=\operatorname{Can}(\operatorname{Val}(a)+\operatorname{Val}(b)),
+a\oplus b=\mathrm{Can}(\mathrm{Val}(a)+\mathrm{Val}(b)),
 \]
 
 \[
-a\otimes b=\operatorname{Can}(\operatorname{Val}(a)\operatorname{Val}(b)).
+a\otimes b=\mathrm{Can}(\mathrm{Val}(a)\mathrm{Val}(b)).
 \]
 
 Нулевой и единичный элементы:
 
 \[
-0_{K3}=\operatorname{Can}(0),\qquad
-1_{K3}=\operatorname{Can}(1).
+0_{K3}=\mathrm{Can}(0),\qquad
+1_{K3}=\mathrm{Can}(1).
 \]
 
 Отображение значения
 
 \[
-\operatorname{Val}:\mathcal K\to\mathbb N_0
+\mathrm{Val}:\mathcal K\to\mathbb N_0
 \]
 
 является биекцией, совместимой с обеими операциями. Поэтому
@@ -1075,9 +1075,9 @@ a\oplus b=b\oplus a.
 Доказательство следует из
 
 \[
-\operatorname{Val}(a)+\operatorname{Val}(b)
+\mathrm{Val}(a)+\mathrm{Val}(b)
 =
-\operatorname{Val}(b)+\operatorname{Val}(a)
+\mathrm{Val}(b)+\mathrm{Val}(a)
 \]
 
 и единственности канонического представления.
@@ -1113,7 +1113,7 @@ a\oplus b=b\oplus a.
 Определим отображение стирания трассы:
 
 \[
-\operatorname{erase}:
+\mathrm{erase}:
 \mathsf{Trace}_{+}\to\mathbb N_0,
 \]
 
@@ -1122,17 +1122,17 @@ a\oplus b=b\oplus a.
 Для бинарного узла:
 
 \[
-\operatorname{erase}(\mathsf{Node}(A,B))
+\mathrm{erase}(\mathsf{Node}(A,B))
 =
-\operatorname{erase}(A)+\operatorname{erase}(B).
+\mathrm{erase}(A)+\mathrm{erase}(B).
 \]
 
 Тогда различные трассы могут иметь одинаковый образ:
 
 \[
-\operatorname{erase}(T_1)
+\mathrm{erase}(T_1)
 =
-\operatorname{erase}(T_2),
+\mathrm{erase}(T_2),
 \qquad T_1\ne T_2.
 \]
 
@@ -1174,7 +1174,7 @@ b=(b_m,\ldots,b_0)
 **Теорема 44.1.** Пусть \(j\) — наибольший индекс, для которого \(a_j\ne b_j\). Тогда
 
 \[
-\operatorname{Val}(a)<\operatorname{Val}(b)
+\mathrm{Val}(a)<\mathrm{Val}(b)
 \Longleftrightarrow a_j<b_j.
 \]
 
@@ -1277,7 +1277,7 @@ I(50k0k)=50B^2.
 Пусть \(W_{\mathrm{raw}}\) — множество допустимых нормализуемых слов, а \(W_{\mathrm{can}}\) — канонический язык. Определим
 
 \[
-\operatorname{Can}:W_{\mathrm{raw}}\to W_{\mathrm{can}}
+\mathrm{Can}:W_{\mathrm{raw}}\to W_{\mathrm{can}}
 \]
 
 как композицию лексического разбора, нормализации коэффициентов, удаления избыточных старших нулей и канонического синтаксического кодирования.
@@ -1285,16 +1285,16 @@ I(50k0k)=50B^2.
 При фиксированной семантике:
 
 \[
-I(\operatorname{Can}(w))=I_{\mathrm{raw}}(w).
+I(\mathrm{Can}(w))=I_{\mathrm{raw}}(w).
 \tag{49.1}
 \]
 
 Канонизация является идемпотентной:
 
 \[
-\operatorname{Can}(\operatorname{Can}(w))
+\mathrm{Can}(\mathrm{Can}(w))
 =
-\operatorname{Can}(w).
+\mathrm{Can}(w).
 \tag{49.2}
 \]
 
@@ -1305,7 +1305,7 @@ I(\operatorname{Can}(w))=I_{\mathrm{raw}}(w).
 Для нормализации одного группового поля:
 
 \[
-g\mapsto \operatorname{strip}_0(g).
+g\mapsto \mathrm{strip}_0(g).
 \]
 
 Для нормализации вектора целых коэффициентов:
@@ -1350,9 +1350,9 @@ c=(c_0,\ldots,c_m)\mapsto a,
 Для всякого нормализуемого слова \(w\):
 
 \[
-\operatorname{Val}(\operatorname{Can}(w))
+\mathrm{Val}(\mathrm{Can}(w))
 =
-\operatorname{Val}_{\mathrm{raw}}(w).
+\mathrm{Val}_{\mathrm{raw}}(w).
 \]
 
 Это является основным инвариантом любой реализации нормализатора. Ошибка, при которой ведущие нули группы сдвигают позицию коэффициента, нарушает данный инвариант и делает реализацию некорректной.
@@ -1372,7 +1372,7 @@ I_{\mathrm{raw}}(u)=I_{\mathrm{raw}}(v).
 \[
 u\sim_{\mathrm{sem}}v
 \Longleftrightarrow
-\operatorname{Can}(u)=\operatorname{Can}(v).
+\mathrm{Can}(u)=\mathrm{Can}(v).
 \]
 
 Это утверждение отделяет лексическую неоднозначность входа от единственности канонической формы.
@@ -1392,7 +1392,7 @@ P_a(X)=\sum_{i=0}^{m}a_iX^i.
 Числовое значение K3 есть значение этого многочлена в \(X=B\):
 
 \[
-\operatorname{Val}_{K3}(a)=P_a(1000).
+\mathrm{Val}_{K3}(a)=P_a(1000).
 \]
 
 Два различных многочлена могут иметь одинаковое значение в одной точке, если коэффициенты не ограничены каноническим диапазоном или если длины и ограничения не фиксированы. Для двух канонических векторов основания \(B\) равенство значений влечёт равенство коэффициентов по теореме единственности позиционного разложения.
@@ -1440,9 +1440,9 @@ c_n=\sum_{i+j=n}a_ib_j.
 Для конечного семейства каскадов \(a^{(1)},\ldots,a^{(n)}\) и целых множителей \(\lambda_j\) определим сырую линейную комбинацию коэффициентных векторов. Числовое значение удовлетворяет
 
 \[
-\operatorname{Val}\left(\sum_{j=1}^{n}\lambda_ja^{(j)}\right)
+\mathrm{Val}\left(\sum_{j=1}^{n}\lambda_ja^{(j)}\right)
 =
-\sum_{j=1}^{n}\lambda_j\operatorname{Val}(a^{(j)}).
+\sum_{j=1}^{n}\lambda_j\mathrm{Val}(a^{(j)}).
 \]
 
 Если итоговые коэффициенты выходят из диапазона \(0,\ldots,999\), нормализация должна быть выполнена до получения канонического представления.
@@ -1480,10 +1480,10 @@ N=\mathbf w_d^\mathsf T\mathbf a.
 в \(\mathbb Z^d\). Канонический результат получается нелинейным отображением нормализации:
 
 \[
-\mathbf r=\operatorname{Norm}_{B}(\mathbf s).
+\mathbf r=\mathrm{Norm}_{B}(\mathbf s).
 \]
 
-Функция \(\operatorname{Norm}_B\) сохраняет весовую оценку, но не является линейным оператором на всём пространстве целочисленных коэффициентов. Поэтому к ней нельзя автоматически применять спектральные утверждения о линейных операторах.
+Функция \(\mathrm{Norm}_B\) сохраняет весовую оценку, но не является линейным оператором на всём пространстве целочисленных коэффициентов. Поэтому к ней нельзя автоматически применять спектральные утверждения о линейных операторах.
 
 ---
 
@@ -1708,15 +1708,15 @@ B^{d(N)-1}\le N<B^{d(N)}.
 ## 78. Контроль групповой ширины
 
 \[
-\operatorname{val}(0)=\operatorname{val}(00)=0,
+\mathrm{val}(0)=\mathrm{val}(00)=0,
 \]
 
 \[
-\operatorname{val}(5)=\operatorname{val}(05)=5,
+\mathrm{val}(5)=\mathrm{val}(05)=5,
 \]
 
 \[
-\operatorname{val}(50)=\operatorname{val}(050)=50.
+\mathrm{val}(50)=\mathrm{val}(050)=50.
 \]
 
 Из этого следует, что внутригрупповые нули не создают дополнительные степени основания. Межгрупповые разделители создают переходы индексов.
@@ -1728,11 +1728,11 @@ B^{d(N)-1}\le N<B^{d(N)}.
 ## 79. Определения
 
 - **D-001:** позиционный вес \(w_i=1000^i\).
-- **D-002:** функция значения \(\operatorname{Val}_{K3}(a)=\sum_i a_i1000^i\).
-- **D-003:** лексическая ширина группы \(\operatorname{width}(g)\).
-- **D-004:** числовое значение группы \(\operatorname{val}(g)\).
-- **D-005:** нормализация группы \(\operatorname{strip}_0(g)\).
-- **D-006:** упорядоченная пара операндов \(\operatorname{Pair}_{K3}(a,b)\).
+- **D-002:** функция значения \(\mathrm{Val}_{K3}(a)=\sum_i a_i1000^i\).
+- **D-003:** лексическая ширина группы \(\mathrm{width}(g)\).
+- **D-004:** числовое значение группы \(\mathrm{val}(g)\).
+- **D-005:** нормализация группы \(\mathrm{strip}_0(g)\).
+- **D-006:** упорядоченная пара операндов \(\mathrm{Pair}_{K3}(a,b)\).
 - **D-007:** операционная трасса сложения \(\mathsf{Trace}_{+}(a,b)\).
 - **D-008:** проекция трассы, сохраняющая суммы и переносы, но стирающая роли операндов.
 
@@ -1858,7 +1858,7 @@ I_{\mathrm{raw}}(5k0)+I(50k)
 Функция числового значения зависит от первых двух компонентов:
 
 \[
-\operatorname{Val}(\mathcal O)
+\mathrm{Val}(\mathcal O)
 =
 \sum_i a_i1000^{p_i}.
 \]
@@ -1875,15 +1875,15 @@ I_{\mathrm{raw}}(5k0)+I(50k)
 
 ## 86. Основная теорема о коммутативной проекции
 
-**Теорема 103.1.** Пусть \(T(a,b)\) — упорядоченная трасса сложения, а \(\operatorname{erase}\) — отображение, возвращающее итоговое числовое значение. Тогда
+**Теорема 103.1.** Пусть \(T(a,b)\) — упорядоченная трасса сложения, а \(\mathrm{erase}\) — отображение, возвращающее итоговое числовое значение. Тогда
 
 \[
-\operatorname{erase}(T(a,b))
+\mathrm{erase}(T(a,b))
 =
-\operatorname{erase}(T(b,a)).
+\mathrm{erase}(T(b,a)).
 \]
 
-**Доказательство.** По корректности алгоритма сложения обе стороны равны соответственно \(\operatorname{Val}(a)+\operatorname{Val}(b)\) и \(\operatorname{Val}(b)+\operatorname{Val}(a)\). Коммутативность сложения в \(\mathbb Z\) обеспечивает равенство. \(\square\)
+**Доказательство.** По корректности алгоритма сложения обе стороны равны соответственно \(\mathrm{Val}(a)+\mathrm{Val}(b)\) и \(\mathrm{Val}(b)+\mathrm{Val}(a)\). Коммутативность сложения в \(\mathbb Z\) обеспечивает равенство. \(\square\)
 
 ## 87. Научное ограничение
 

@@ -50,15 +50,15 @@ G_{\mathrm{proof}}=(V_{\mathrm{proof}},E_{\mathrm{proof}}).
 
 Граф зависимостей uses и implies для завершённого доказательного ядра должен быть ацикличным. Ребро contradicts не означает логического вывода и может соединять разные ветви исследования.
 
-Если \(T\) — теорема, а \(\operatorname{Pred}(T)\) — её непосредственные зависимости, то проверка статуса \(T\) требует:
+Если \(T\) — теорема, а \(\mathrm{Pred}(T)\) — её непосредственные зависимости, то проверка статуса \(T\) требует:
 
 \[
-\operatorname{Valid}(T)
+\mathrm{Valid}(T)
 =
-\operatorname{ProofValid}(T)
+\mathrm{ProofValid}(T)
 \land
-\bigwedge_{u\in\operatorname{Pred}(T)}
-\operatorname{StatusAcceptable}(u).
+\bigwedge_{u\in\mathrm{Pred}(T)}
+\mathrm{StatusAcceptable}(u).
 \]
 
 ## 3. Дерево остатков K3
