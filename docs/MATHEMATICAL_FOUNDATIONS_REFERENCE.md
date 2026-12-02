@@ -362,12 +362,12 @@ P=\begin{pmatrix}
 Для случайной величины \(X\):
 \[
 \mathbb E[X]=\sum_x x\,\Pr(X=x),\qquad
-\operatorname{Var}(X)=\mathbb E[(X-\mathbb E X)^2].
+\mathrm{Var}(X)=\mathbb E[(X-\mathbb E X)^2].
 \]
 Для суммы \(S_n=\sum_iX_i\):
 \[
-\operatorname{Var}(S_n)=\sum_i\operatorname{Var}(X_i)
-+2\sum_{i<j}\operatorname{Cov}(X_i,X_j).
+\mathrm{Var}(S_n)=\sum_i\mathrm{Var}(X_i)
++2\sum_{i<j}\mathrm{Cov}(X_i,X_j).
 \]
 
 **Для K3:** ковариационные члены нельзя удалять без независимости или другого доказанного условия.
