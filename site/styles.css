@@ -451,7 +451,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--jade-bright); 
     container-type: inline-size;
   }
 
-  @container kaskad-hero (max-width: 760px) {
+  @container kaskad-page (max-width: 760px) {
     .hero {
       grid-template-columns: minmax(0, 1fr);
       gap: 32px;
@@ -461,6 +461,13 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--jade-bright); 
 
     .hero-copy {
       max-width: 720px;
+    }
+  }
+
+  @container kaskad-hero (max-width: 760px) {
+    .hero-figure {
+      width: min(100%, 720px);
+      justify-self: center;
     }
   }
 
