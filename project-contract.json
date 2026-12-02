@@ -40,10 +40,11 @@
       "finite_profile_morphology_and_moment_layers",
       "directed_block_composition_separate_from_addition",
       "typed_applied_mathematical_models_DAK_Reaper_VentuSample",
-      "CV1_directed_zero_relation_and_twenty_level_negative_trend_model"
-    ],
-    "compatible_extensions": [
-      "CV1_directed_zero_relation_and_twenty_level_negative_trend_model"
+      "negative_tendency_invariant_defect_cascade_and_twenty_threshold_levels",
+      "chumny_verdict_idempotent_output_projection",
+      "k3_cross_domain_dynamic_information_synthesis",
+      "quantum_comma_jumps_and_100_stage_audit",
+      "mathematical_knowledge_transition_model"
     ]
   },
   "scope": [
@@ -163,9 +164,27 @@
     "docs/VYUNENKO_VENTUSAMPLE_SCOPE_MATRIX.md",
     "docs/K3_CRT_IDEMPOTENTS_AND_INFINITE_CASCADES.md",
     "docs/VYUNENKO_ECOSYSTEM_SYNC.v1.json",
-    "docs/CHUMNY_VERDICT_THEORY.md",
+    "docs/REPOSITORY_ARCHITECTURE.md",
+    "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md",
+    "docs/01-foundations/README.md",
+    "docs/02-core-theory/README.md",
+    "docs/03-proofs-and-theorems/README.md",
+    "docs/04-algebra-and-topology/README.md",
+    "docs/05-classical-crosswalk/README.md",
+    "docs/06-open-problems/README.md",
+    "docs/07-applied-models/README.md",
+    "docs/08-computational-evidence/README.md",
+    "formal/README.md",
+    "schemas/k3-reference-vectors.v1.schema.json",
+    "tests/README.md",
+    "schemas/README.md",
+    "scripts/README.md",
+    "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md",
     "docs/CHUMNY_VERDICT_MODEL.v1.json",
-    "schemas/chumny-verdict.v1.schema.json"
+    "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.md",
+    "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.v1.json",
+    "schemas/chumny-verdict.v1.schema.json",
+    "schemas/knowledge-transition.v1.schema.json"
   ],
   "implementation_state": {
     "status": "architecture_specified_runtime_not_yet_implemented",
@@ -215,5 +234,39 @@
     "doi_policy": "Do not claim a DOI or arXiv identifier unless one has actually been assigned.",
     "license_policy": "Respect the existing Apache-2.0 LICENSE; do not imply a separate license without an explicit license file.",
     "environment_policy": "Record only tools and versions actually used; do not impose a default Python or runtime dependency."
+  },
+  "repository_layout": {
+    "architecture_document": "docs/REPOSITORY_ARCHITECTURE.md",
+    "navigation_root": "docs/INDEX.md",
+    "canonical_documents_keep_stable_paths": true,
+    "documentation_layers": [
+      "docs/01-foundations/README.md",
+      "docs/02-core-theory/README.md",
+      "docs/03-proofs-and-theorems/README.md",
+      "docs/04-algebra-and-topology/README.md",
+      "docs/05-classical-crosswalk/README.md",
+      "docs/06-open-problems/README.md",
+      "docs/07-applied-models/README.md",
+      "docs/08-computational-evidence/README.md"
+    ],
+    "claim_registry": "docs/K3_CLAIM_REGISTRY.json",
+    "counterexample_register": "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md",
+    "reference_vectors": "docs/K3_REFERENCE_VECTORS.json",
+    "schemas": [
+      "schemas/k3-claim-registry.v1.schema.json",
+      "schemas/k3-reference-vectors.v1.schema.json"
+    ]
+  },
+  "knowledge_transition_model": {
+    "id": "KASKAD-KTM-1",
+    "version": "1.0.0",
+    "canonical_source": "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.md",
+    "machine_model": "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.v1.json",
+    "schema": "schemas/knowledge-transition.v1.schema.json",
+    "state_model": "product_of_independent_evidence_axes",
+    "stage_count": 20,
+    "single_linear_progress_score": false,
+    "publication_or_review_implies_proof": false,
+    "base_k3_semantics_changed": false
   }
 }

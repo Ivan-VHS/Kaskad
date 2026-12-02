@@ -39,7 +39,7 @@
           "const": "Теория Чумного Вердикта"
         },
         "version": {
-          "const": "1.1.0"
+          "const": "1.2.0"
         },
         "base_theory": {
           "const": "K3"
@@ -48,7 +48,7 @@
           "const": 1000
         },
         "status": {
-          "const": "formalized_compatible_extension"
+          "const": "formal_specification_with_idempotent_output_projection"
         },
         "base_k3_semantics_changed": {
           "const": false

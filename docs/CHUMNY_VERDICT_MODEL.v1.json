@@ -3,10 +3,10 @@
   "theory": {
     "id": "CV-1",
     "title": "Теория Чумного Вердикта",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "base_theory": "K3",
     "base_radix": 1000,
-    "status": "formalized_compatible_extension",
+    "status": "formal_specification_with_idempotent_output_projection",
     "base_k3_semantics_changed": false,
     "ordinary_integer_equality_changed": false
   },
@@ -170,7 +170,7 @@
     "notes": [
       "The primary relation and additive transfer remain distinct from CV-P.",
       "The source integer evaluation is preserved in a separate state field.",
-      "The c=5 cases are illustrative and do not establish a repository-wide default.",
+      "The c=5 instance is illustrative and is not a repository-wide default.",
       "CI checks exact model examples; it does not machine-formalize written proofs."
     ]
   }

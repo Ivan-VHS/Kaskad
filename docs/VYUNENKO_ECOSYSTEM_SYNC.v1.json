@@ -17,7 +17,7 @@
   },
   "release": {
     "date": "2026-11-28",
-    "branch": "main",
+    "branch": "research/cv-k3-crossdomain-synthesis",
     "compatible_extension": true,
     "base_semantics_changed": false,
     "summary": [
@@ -26,7 +26,10 @@
       "Added the ten-layer K3-M finite-profile morphology, with open questions and finite-catalogue limitations retained",
       "Added explicit ordered expression and directed block composition semantics, separate from integer addition",
       "Added typed applied mathematical models and traceability for DAK, Reaper and VentuSample without claiming source-project implementation",
-      "Added K3-NT, a documentation-only research model of invariant-violation load, weakly connected defect clusters, directed dependency propagation and twenty threshold-based metaphorical levels; empirical calibration remains open."
+      "Added K3-NT, a documentation-only research model of invariant-violation load, weakly connected defect clusters, directed dependency propagation and twenty threshold-based metaphorical levels; empirical calibration remains open.",
+      "Added a typed interdisciplinary dynamic and information synthesis shared by K3 and CV-1",
+      "Formalized global graph-flow balance and monotonicity of quadratic graph-diffusion energy under explicit assumptions",
+      "Added phase sampling, memory provenance, oscillator, execution-state, nonlocal-transition, rate-distortion and cross-layer research models without changing K3 base semantics"
     ]
   },
   "results": [
@@ -91,34 +94,16 @@
       "source": "docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md"
     },
     {
-      "id": "K3-PD-T1",
-      "title": "Complete blockwise distributive decomposition of a product",
+      "id": "K3-CV-D1",
+      "title": "Global balance law for a finite directed graph with incidence-matrix flows",
       "status": "proved",
-      "source": "docs/K3_PRODUCT_DECOMPOSITION.md"
+      "source": "docs/CV_K3_INTERDISCIPLINARY_DYNAMIC_INFORMATION_SYNTHESIS.md#5-balance-on-a-finite-graph"
     },
     {
-      "id": "K3-PD-T2",
-      "title": "Positional convolution identity for K3 products",
+      "id": "K3-CV-D2",
+      "title": "Monotonicity of quadratic energy for finite weighted undirected graph diffusion",
       "status": "proved",
-      "source": "docs/K3_PRODUCT_DECOMPOSITION.md"
-    },
-    {
-      "id": "K3-PD-T3",
-      "title": "Value preservation under product normalization",
-      "status": "proved",
-      "source": "docs/K3_PRODUCT_DECOMPOSITION.md"
-    },
-    {
-      "id": "K3-PD-T4",
-      "title": "Exact quotient and remainder reconciliation across product cells",
-      "status": "proved",
-      "source": "docs/K3_PRODUCT_DECOMPOSITION.md"
-    },
-    {
-      "id": "K3-PD-T5",
-      "title": "Multi-factor positional convolution identity",
-      "status": "proved",
-      "source": "docs/K3_PRODUCT_DECOMPOSITION.md"
+      "source": "docs/CV_K3_INTERDISCIPLINARY_DYNAMIC_INFORMATION_SYNTHESIS.md#8-gradient-resistance-and-viscous-core"
     }
   ],
   "kaskad_files": [
@@ -160,11 +145,17 @@
     "schemas/oplage-k3-model.v1.schema.json",
     "docs/VYUNENKO_APPLIED_MATHEMATICAL_ATLAS.md",
     "docs/RESEARCH_MATURITY_AND_RECOGNITION_PATH.md",
+    "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md",
+    "docs/CV_K3_INTERDISCIPLINARY_DYNAMIC_INFORMATION_SYNTHESIS.md",
+    "docs/K3_QUANTUM_COMMA_JUMPS.md",
     "README.en.md",
     "README.uk.md",
     "README.zh-CN.md",
     "docs/CHUMNY_VERDICT_MODEL.v1.json",
-    "schemas/chumny-verdict.v1.schema.json"
+    "schemas/chumny-verdict.v1.schema.json",
+    "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.md",
+    "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.v1.json",
+    "schemas/knowledge-transition.v1.schema.json"
   ],
   "ecosystem_dependents": [
     {
@@ -259,17 +250,25 @@
       "docs/VYUNENKO_ECOSYSTEM_SYNC.v1.json",
       "docs/VYUNENKO_APPLIED_MATHEMATICAL_ATLAS.md",
       "docs/RESEARCH_MATURITY_AND_RECOGNITION_PATH.md",
+      "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md",
       "docs/CHUMNY_VERDICT_THEORY.md",
       "docs/CHUMNY_VERDICT_MODEL.v1.json",
-      "schemas/chumny-verdict.v1.schema.json"
+      "schemas/chumny-verdict.v1.schema.json",
+      "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.md",
+      "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.v1.json",
+      "schemas/knowledge-transition.v1.schema.json"
     ]
   },
   "research_extensions": [
     {
-      "id": "K3-NT-1",
-      "title": "Negative-tendency and defect-propagation model",
-      "status": "proposed_formal_research_model",
-      "source": "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md",
+      "id": "CV-1",
+      "title": "Теория Чумного Вердикта",
+      "version": "1.2.0",
+      "status": "formal_specification_with_idempotent_output_projection",
+      "source": "docs/CHUMNY_VERDICT_THEORY.md",
+      "parameter_domain": "c in Z, c != 0",
+      "primary_relation": "x prec_c y iff x = 0 and y = c",
+      "additive_transition": "x leads_to_c y iff y = x + c",
       "base_semantics_changed": false,
       "notes": [
         "Ordinary integer identity and arithmetic are unchanged",
@@ -277,37 +276,160 @@
         "Additive propagation is modelled as a directed translation graph",
         "Unrestricted multiplication changes the parameter and is not a closure rule for fixed c",
         "No claim of a new alternative arithmetic of integers is made",
-        "CV-P is an optional idempotent output projection; it preserves the raw integer evaluation and does not alter ordinary equality or K3 positional semantics."
+        "TCV-K3 lifts the fixed directed CV relation to compatible typed carriers without replacing ordinary equality",
+        "K3 positional zero slots retain their indices even when their numeric contribution is zero",
+        "The zero-divisor example is in Z/1000Z; it is not an equality 625*376=0 in Z",
+        "The evidence verdict distinguishes exact zero, exact nonzero, unknown, absent, and invalid states",
+        "CV-P stores raw integer evaluation separately from the projected output",
+        "CV-P is idempotent, has image Z excluding 0, and has the sole nontrivial fiber {0,c}",
+        "The equivalence induced by CV-P is not a congruence for ordinary addition",
+        "CV-P applies after full K3 evaluation and never to individual positional zero coefficients"
+      ],
+      "typed_k3_layer": {
+        "id": "TCV-K3",
+        "title": "Каскадно-типизированное расширение",
+        "status": "compatible_formal_extension",
+        "sections": [
+          "typed_additive_domains",
+          "lifted_directed_relation",
+          "value_and_structural_equality",
+          "positional_zero_identity",
+          "residue_ring_zero_divisors",
+          "five_state_evidence_verdict"
+        ],
+        "verdict_states": [
+          "ZERO",
+          "NONZERO",
+          "UNKNOWN",
+          "ABSENT",
+          "INVALID"
+        ],
+        "base_semantics_changed": false
+      },
+      "related_research_document": "docs/CV_K3_INTERDISCIPLINARY_DYNAMIC_INFORMATION_SYNTHESIS.md",
+      "verdict_projection": "P_c(n)=c if n=0; n otherwise",
+      "raw_evaluation_preserved": true,
+      "projection_idempotent": true,
+      "projection_image": "Z excluding 0",
+      "projection_nontrivial_fiber": [
+        "0",
+        "c"
+      ],
+      "projection_kernel_is_additive_congruence": false,
+      "model": "docs/CHUMNY_VERDICT_MODEL.v1.json",
+      "schema": "schemas/chumny-verdict.v1.schema.json"
+    },
+    {
+      "id": "K3-NT-1",
+      "title": "Negative-tendency and defect-propagation model",
+      "status": "proposed_formal_research_model",
+      "source": "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md",
+      "base_semantics_changed": false,
+      "calibration_required": true
+    },
+    {
+      "id": "K3-NT-ZERO-1",
+      "title": "Zero equality and canonical zero characterization",
+      "status": "proved_under_base_K3_assumptions",
+      "source": "docs/VYUNENKO_THEORY.md#103-zero-as-an-integer"
+    },
+    {
+      "id": "K3-CV-XD-1",
+      "title": "Междисциплинарный синтез динамических и информационных моделей Kaskad",
+      "version": "1.0.0",
+      "status": "formal_research_specification",
+      "source": "docs/CV_K3_INTERDISCIPLINARY_DYNAMIC_INFORMATION_SYNTHESIS.md",
+      "related_theories": [
+        "K3",
+        "CV-1"
+      ],
+      "base_semantics_changed": false,
+      "modules": [
+        "threshold_graph_dynamics",
+        "conservative_network_flows",
+        "memory_and_provenance",
+        "discrete_sampling_and_phase",
+        "graph_laplacian_energy",
+        "coupled_oscillators",
+        "possibility_vs_execution",
+        "nonlocal_graph_transitions",
+        "lossless_and_lossy_compression",
+        "layered_correlation_and_interference"
+      ],
+      "proved_results": [
+        "K3-CV-D1",
+        "K3-CV-D2"
+      ],
+      "notes": [
+        "Physical metaphors are not treated as physical laws",
+        "No reverse causality is inferred from turbulence analogies",
+        "Graph jumps are not identified with quantum tunneling",
+        "K3 canonicalization and lossy compression are kept distinct",
+        "CV-1 primary target and fixed parameter semantics remain unchanged"
       ]
+    },
+    {
+      "id": "K3-QCJ-0.1.0",
+      "title": "Квантовые скачки запятой",
+      "status": "compatible_research_specification",
+      "source": "docs/K3_QUANTUM_COMMA_JUMPS.md",
+      "base_semantics_changed": false,
+      "depends_on": [
+        "CV-1",
+        "K3"
+      ],
+      "summary": [
+        "Defines exact decimal coefficient-scale pairs (m,d)",
+        "Defines signed decimal scaling J_k(x)=10^k x and its composition law",
+        "Defines scale-aware decimal-separator erasure E(m,d)=m",
+        "Audits all 100 Chuma stages in four blocks of 25",
+        "Separates arithmetic equalities, scale transformations, representation changes and symbolic state transitions",
+        "Proves zero-status preservation under nonzero powers-of-ten scaling",
+        "Specifies three decimal shifts per radix-1000 position without equating comma movement with the K3 separator"
+      ]
+    },
+    {
+      "id": "KASKAD-KTM-1",
+      "title": "Математическая модель переходов исследовательского знания Kaskad",
+      "version": "1.0.0",
+      "status": "normative_methodological_model",
+      "source": "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.md",
+      "machine_model": "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.v1.json",
+      "schema": "schemas/knowledge-transition.v1.schema.json",
+      "stage_count": 20,
+      "state_model": "product_of_independent_evidence_axes",
+      "axes": [
+        "formal",
+        "computational",
+        "empirical",
+        "review",
+        "publication",
+        "application"
+      ],
+      "base_k3_semantics_changed": false,
+      "notes": [
+        "The twenty stages are a research-activity catalogue, not a universal chronology or truth ranking",
+        "Proof status is relative to named assumptions and a declared calculus",
+        "Empirical support is scoped to a declared population, protocol and uncertainty",
+        "Review, publication and application do not automatically change proof status",
+        "A finite exhaustive check proves only the declared finite domain",
+        "Evidence corrections and invalidations are retained in an auditable history"
+      ]
+    },
+    {
+      "id": "KTM-1",
+      "title": "Mathematical Knowledge Transition Model",
+      "version": "1.0.0",
+      "status": "formal_research_process_model",
+      "source": "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.md",
+      "base_semantics_changed": false
     }
   ],
   "compatible_extensions": [
     {
-      "id": "CV-1",
-      "title": "Теория Чумного Вердикта",
-      "version": "1.1.0",
-      "date": "2026-11-28",
-      "status": "formalized_compatible_extension",
-      "canonical_source": "docs/CHUMNY_VERDICT_THEORY.md",
-      "machine_model": "docs/CHUMNY_VERDICT_MODEL.v1.json",
-      "machine_schema": "schemas/chumny-verdict.v1.schema.json",
-      "parameter": "c",
-      "parameter_domain": "Z excluding 0",
-      "one_parameter_per_instance": true,
-      "primary_relation": "0 prec_c c",
-      "transfer_relation": "x rightsquigarrow_c x+c",
-      "verdict_projection": "P_c(n)=c if n=0; n otherwise",
-      "raw_integer_evaluation_preserved": true,
-      "base_k3_semantics_changed": false,
-      "ordinary_integer_equality_changed": false,
-      "positional_zero_coefficients_changed": false,
-      "note": "CV-P is a separate output projection. It does not replace the primary relation, additive transfer graph, or standard integer evaluation."
-    },
-    {
       "id": "CV-1-CV-P",
       "title": "Chumny Verdict idempotent output projection",
-      "version": "1.1.0",
-      "date": "2026-11-28",
+      "version": "1.2.0",
       "status": "formalized_compatible_extension",
       "canonical_source": "docs/CHUMNY_VERDICT_THEORY.md",
       "machine_model": "docs/CHUMNY_VERDICT_MODEL.v1.json",
