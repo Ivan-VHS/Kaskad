@@ -1,19 +1,24 @@
-<a id="top"></a>
+![Ivan-VHS / Kaskad](assets/ivan-vhs-brand.svg)
 
-# Kaskad — positional numeral system with base 1000
+# Kaskad
 
-**Kaskad** is a mathematical research project. Its main track, **Vyunenko Theory K3**, studies how integers can be written in groups of three decimal digits and what mathematical properties those representations have.
+**Mathematics with every assumption in view.**
 
-The goal of K3 is to define this notation precisely, describe operations on it, and examine its properties without treating computation as proof.
+Kaskad is a structured mathematical research corpus for mathematicians, formal-methods researchers and technical readers who need to trace how an idea becomes a precise claim. Definitions, axioms, hypotheses, proofs, counterexamples, computational observations and source references are connected without pretending they all carry the same level of certainty.
 
-**Start here:** [main document — Vyunenko Theory K3](docs/VYUNENKO_THEORY.md) · [complete document map](docs/INDEX.md)
+**Best for:** research that must distinguish a proved theorem from a conjecture, a finite computation, a numerical estimate or an open proof obligation.
 
-| What to know first | Current state |
-|---|---|
-| Project status | Research is ongoing. The finite positional core of K3 is defined; extensions have different levels of maturity. |
-| Intended readers | Students, teachers, mathematicians, and developers interested in numeral systems, number theory, and exact arithmetic. |
-| Original language | Russian. Short README editions are available in [English](README.en.md), [Ukrainian](README.uk.md), and [Chinese](README.zh-CN.md). |
-| Theory translation | The main K3 theory document is currently maintained in Russian. See the [language register](docs/LANGUAGE_REGISTER.md) for translation status. |
+**Signature workflow:** `Claim → Evidence → Boundary`
+
+- Link each claim to its assumptions, domain, dependencies, version and epistemic status.
+- Keep mathematical proof, finite verification, computational observation and approximation distinct.
+- Preserve independent research programmes and their axiom systems unless an explicit mathematical mapping justifies a connection.
+
+[Research map](docs/INDEX.md) · [Claim registry](docs/K3_CLAIM_REGISTRY.json) · [Classical crosswalk](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md)
+
+[English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md)
+
+---
 
 ## K3 in one minute
 
@@ -74,8 +79,5 @@ As of 2 December 2026, the latest observed **main** revision was **5f0c515cfd611
 - **How to suggest a correction:** [CONTRIBUTING.md](CONTRIBUTING.md) or [GitHub Issues](https://github.com/Ivan-VHS/Kaskad/issues).
 - **Record of confirmed errors:** [ERRATA](docs/ERRATA.md).
 
-**Preparation transparency:** this README edition was prepared with AI assistance from repository documents. No independent review of this editorial edition is recorded. Mathematical definitions and statuses link to their primary sources. This is a documentation update, not a new mathematical result.
+Before proposing changes, read [CONTRIBUTING.md](CONTRIBUTING.md). Authorship, citation and third-party materials are governed by the [attribution policy](docs/ATTRIBUTION_AND_RIGHTS.md). The corpus is distributed under the [Apache-2.0 License](LICENSE).
 
----
-
-[Back to the top](#top)

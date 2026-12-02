@@ -1,19 +1,24 @@
-<a id="top"></a>
+![Ivan-VHS / Kaskad](assets/ivan-vhs-brand.svg)
 
-# Kaskad — 以 1000 为基数的位置记数系统
+# Kaskad
 
-**Kaskad** 是一个数学研究项目。它的主要方向是 **维尤年科 K3 理论**，研究如何把整数按每组三个十进制数字来表示，以及这种表示具有哪些数学性质。
+**让每一项数学假设都清晰可见。**
 
-K3 的目标是准确规定这种记数方式，描述相关运算，并研究其数学性质；计算结果不会被当作数学证明。
+Kaskad 是一个结构化数学研究资料库，面向数学家、形式化方法研究人员以及需要追踪“想法如何成为精确定理或命题”的技术读者。定义、公理、假设、证明、反例、计算观察和来源引用彼此关联，但不会被混为同一种确定性结论。
 
-**从这里开始：** [主要文档 — 维尤年科 K3 理论](docs/VYUNENKO_THEORY.md) · [完整文档索引](docs/INDEX.md)
+**适用场景：** 必须明确区分已证明定理、猜想、有限计算、数值估计和尚未完成的证明义务的研究工作。
 
-| 首先需要了解 | 当前状态 |
-|---|---|
-| 项目状态 | 研究仍在进行。K3 的有限位置表示核心已有明确规定；各项扩展的成熟程度不同。 |
-| 适合读者 | 对记数系统、数论和精确算术感兴趣的学生、教师、数学研究者和开发者。 |
-| 原始语言 | 俄语。README 简版另有[英文](README.en.md)、[乌克兰文](README.uk.md)和[中文](README.zh-CN.md)。 |
-| 理论翻译 | K3 的主要理论文档目前以俄语维护。翻译情况请查看[语言登记表](docs/LANGUAGE_REGISTER.md)。 |
+**标志性流程：** `命题 → 证据 → 边界`
+
+- 将每项命题关联到其假设、定义域、依赖关系、版本和认识论状态。
+- 严格区分数学证明、有限验证、计算观察与数值近似。
+- 除非存在明确的数学映射，否则保持独立研究计划及其公理体系彼此分离。
+
+[研究导航](docs/INDEX.md) · [命题登记册](docs/K3_CLAIM_REGISTRY.json) · [经典数学对应关系](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md)
+
+[English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md)
+
+---
 
 ## 一分钟了解 K3
 
@@ -74,8 +79,5 @@ K3 登记库包含 **113 项主张**，依赖图包含 **113 个节点和 140 �
 - **提交修改建议：** [CONTRIBUTING.md](CONTRIBUTING.md) 或 [GitHub Issues](https://github.com/Ivan-VHS/Kaskad/issues)。
 - **已确认错误的记录：** [ERRATA](docs/ERRATA.md)。
 
-**编写过程说明：** 本版 README 在 AI 辅助下根据仓库文档编写。尚无针对本编辑版本的独立审查记录。数学定义和状态均链接到主要来源。这是文档编辑，不是新的数学结果。
+贡献前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。作者权利、引用与第三方材料由[署名政策](docs/ATTRIBUTION_AND_RIGHTS.md)约束。知识体系采用 [Apache-2.0 License](LICENSE)。
 
----
-
-[返回 README 顶部](#top)
