@@ -92,6 +92,13 @@ $$
 | Изучить методологию | [Формальная эпистемика](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) · [Стандарт научной документации](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) |
 | Проверить состояние | [Development status](docs/DEVELOPMENT_STATUS.md) |
 
+## Полная карта математических документов
+
+- [Научная консолидация K3](docs/K3_SCIENTIFIC_CONSOLIDATION.md) · [Эталонные векторы](docs/K3_REFERENCE_VECTORS.json) · [Схема векторов](schemas/k3-reference-vectors.v1.schema.json)
+- [Оригинальные каскадные формулы](docs/K3_ORIGINAL_CASCADE_FORMULAS.md) · [Бипростая геометрия и закон переноса](docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md) · [Математический глоссарий](docs/MATHEMATICAL_GLOSSARY.md)
+- [План научного качества](docs/SCIENTIFIC_QUALITY_IMPLEMENTATION_PLAN.md) · [Errata](docs/ERRATA.md) · [Устав института Kaskad](docs/KASKAD_INSTITUTE_CHARTER.md)
+- [Каталог 25 расширенных моделей](docs/K3_25_EXTENDED_THEORETICAL_MODELS.md) · [Conformance-набор моделей](docs/K3_25_EXTENDED_MODELS_CONFORMANCE.md) · [Машиночитаемый реестр](docs/K3_25_EXTENDED_MODELS.v1.json)
+
 [Веб-атлас Kaskad](site/index.html) даёт визуальную навигацию. Канонические определения, доказательства и статусы остаются в исходных документах и реестрах.
 
 ## Вычислительная воспроизводимость
