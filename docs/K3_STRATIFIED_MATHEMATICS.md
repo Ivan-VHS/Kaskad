@@ -563,7 +563,7 @@ D(p\Vert q)=H(a)+\ln C_2(a)\ge0.
 
 \[
 \widehat a_j=
-\sum_{i=0}^{n-1}a_i e^{-2\pi\mathrm i ji/n},
+\sum_{i=0}^{n-1}a_i e^{-2\pi\text{i} ji/n},
 \qquad 0\le j<n.
 \]
 
@@ -587,14 +587,14 @@ R_s^{(n)}(a)=
 \[
 \widehat R_j
 =\sum_s\sum_i a_i a_{i+s}
-e^{-2\pi\mathrm i js/n}.
+e^{-2\pi\text{i} js/n}.
 \]
 
 После замены \(t=i+s\) получаем произведение
 
 \[
-\left(\sum_ta_t e^{-2\pi\mathrm i jt/n}\right)
-\left(\sum_i a_i e^{2\pi\mathrm i ji/n}\right)
+\left(\sum_ta_t e^{-2\pi\text{i} jt/n}\right)
+\left(\sum_i a_i e^{2\pi\text{i} ji/n}\right)
 =|\widehat a_j|^2.
 \]
 
@@ -613,7 +613,7 @@ e^{-2\pi\mathrm i js/n}.
 
 \[
 \sum_{j=0}^{n-1}
-e^{2\pi\mathrm i j(i-t)/n}
+e^{2\pi\text{i} j(i-t)/n}
 =
 \begin{cases}
 n,&i=t,\\
