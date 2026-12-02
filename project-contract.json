@@ -40,7 +40,7 @@
       "finite_profile_morphology_and_moment_layers",
       "directed_block_composition_separate_from_addition",
       "typed_applied_mathematical_models_DAK_Reaper_VentuSample",
-      "higher_structures_homology_sheaves_stratification_HoTT_schemes_fractals_semantic_layers"
+      "computable_K3_numbering_and_TCV_K3_index_pullbacks"
     ]
   },
   "scope": [
@@ -94,7 +94,8 @@
     "repository_architecture_and_navigation",
     "claim_and_counterexample_registry",
     "machine_readable_reference_vector_schema",
-    "typed_higher_structures_and_semantic_interpretation"
+    "computable_numberings_and_index_morphisms",
+    "typed_CV_index_pullbacks"
   ],
   "epistemic_statuses": [
     "axiom",
@@ -194,7 +195,8 @@
     "tests/README.md",
     "schemas/README.md",
     "scripts/README.md",
-    "docs/K3_HIGHER_STRUCTURES_AND_SEMANTIC_LAYERS.md"
+    "docs/CHUMNY_VERDICT_THEORY.md",
+    "docs/K3_COMPUTABLE_NUMBERINGS_AND_TCV_BRIDGE.md"
   ],
   "implementation_state": {
     "status": "architecture_specified_runtime_not_yet_implemented",
