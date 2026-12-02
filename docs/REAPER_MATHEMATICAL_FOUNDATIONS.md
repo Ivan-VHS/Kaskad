@@ -243,9 +243,9 @@ s^2=(ct)^2-\sum_{i=1}^{n}x_i^2.
 Для суммы случайных величин:
 
 \[
-\operatorname{Var}\!\left(\sum_iX_i\right)
-=\sum_i\operatorname{Var}(X_i)
-+2\sum_{i<j}\operatorname{Cov}(X_i,X_j).
+\mathrm{Var}\!\left(\sum_iX_i\right)
+=\sum_i\mathrm{Var}(X_i)
++2\sum_{i<j}\mathrm{Cov}(X_i,X_j).
 \]
 
 Суммировать только дисперсии допустимо при нулевых попарных ковариациях. Независимость является достаточным, но не необходимым условием. Простое сложение дисперсий без этого условия математически некорректно.
@@ -255,7 +255,7 @@ s^2=(ct)^2-\sum_{i=1}^{n}x_i^2.
 Для ненулевого вектора нормализация задаётся:
 
 \[
-\operatorname{normalize}(\mathbf{x})
+\mathrm{normalize}(\mathbf{x})
 =\frac{\mathbf{x}}{\|\mathbf{x}\|_2}.
 \]
 
@@ -264,21 +264,21 @@ s^2=(ct)^2-\sum_{i=1}^{n}x_i^2.
 Для \(\mathbf{u}\ne\mathbf0\) ортогональная проекция \(\mathbf{v}\) на прямую, порождённую \(\mathbf{u}\), равна:
 
 \[
-\operatorname{proj}_{\mathbf{u}}(\mathbf{v})
+\mathrm{proj}_{\mathbf{u}}(\mathbf{v})
 =\frac{\langle\mathbf{v},\mathbf{u}\rangle}
 {\langle\mathbf{u},\mathbf{u}\rangle}\mathbf{u}.
 \]
 
-Проекция на нулевой вектор не определена. Вектор проекции принадлежит линейной оболочке \(\mathbf u\), а разность \(\mathbf v-\operatorname{proj}_{\mathbf u}(\mathbf v)\) ортогональна \(\mathbf u\).
+Проекция на нулевой вектор не определена. Вектор проекции принадлежит линейной оболочке \(\mathbf u\), а разность \(\mathbf v-\mathrm{proj}_{\mathbf u}(\mathbf v)\) ортогональна \(\mathbf u\).
 
 Для ненулевых векторов косинусная близость и угол задаются:
 
 \[
-\operatorname{cosSim}(\mathbf{x},\mathbf{y})
+\mathrm{cosSim}(\mathbf{x},\mathbf{y})
 =\frac{\langle\mathbf{x},\mathbf{y}\rangle}
 {\|\mathbf{x}\|_2\|\mathbf{y}\|_2},
 \qquad
-\theta=\arccos(\operatorname{cosSim}(\mathbf{x},\mathbf{y})).
+\theta=\arccos(\mathrm{cosSim}(\mathbf{x},\mathbf{y})).
 \]
 
 Вычислительная реализация ограничивает округлённое значение косинусной близости диапазоном \([-1,1]\) перед применением \(\arccos\). Для нулевого аргумента эти операции не определяются.
@@ -334,7 +334,7 @@ f:\tau_1\times\cdots\times\tau_n
 
 где \(E\) — множество объявленных эффектов. Эффекты — характеристика вычисления, а не разрешение на выполнение операции.
 
-Отдельно задаётся множество требуемых возможностей \(\operatorname{Cap}(f)\). Запрос возможности не выдаёт полномочие. Исполнитель допускает операцию только при наличии выданного доверенной стороной разрешения и прохождении объектной, контекстной и ресурсной проверки.
+Отдельно задаётся множество требуемых возможностей \(\mathrm{Cap}(f)\). Запрос возможности не выдаёт полномочие. Исполнитель допускает операцию только при наличии выданного доверенной стороной разрешения и прохождении объектной, контекстной и ресурсной проверки.
 
 ### 4.3. Консервативный неизвестный тип
 
@@ -358,15 +358,15 @@ P=(\text{name},\text{triple},\text{arch},\text{OS},
 Для положительного выравнивания \(a\) определим:
 
 \[
-\operatorname{alignUp}(x,a)
+\mathrm{alignUp}(x,a)
 =a\left\lceil\frac{x}{a}\right\rceil.
 \]
 
 При естественном размещении полей в порядке объявления:
 
 \[
-o_1=\operatorname{alignUp}(o_0,a_1),\qquad
-o_{i+1}=\operatorname{alignUp}(o_i+s_i,a_{i+1}),
+o_1=\mathrm{alignUp}(o_0,a_1),\qquad
+o_{i+1}=\mathrm{alignUp}(o_i+s_i,a_{i+1}),
 \]
 
 где \(s_i\) — размер \(i\)-го поля, \(a_i\) — его эффективное выравнивание. Итоговый размер агрегата округляется до кратности эффективного выравнивания агрегата. Явные смещения, packing, overlap и tail padding должны проверяться отдельно.
@@ -383,10 +383,10 @@ o_{i+1}=\operatorname{alignUp}(o_i+s_i,a_{i+1}),
 Основной путь представления программы можно абстрагировать как последовательность отображений:
 
 \[
-S\xrightarrow{\operatorname{parse}}A
-\xrightarrow{\operatorname{lower}}I
-\xrightarrow{\operatorname{verify}}I_{\mathrm{valid}}
-\xrightarrow{\operatorname{execute}}R,
+S\xrightarrow{\mathrm{parse}}A
+\xrightarrow{\mathrm{lower}}I
+\xrightarrow{\mathrm{verify}}I_{\mathrm{valid}}
+\xrightarrow{\mathrm{execute}}R,
 \]
 
 где \(S\) — исходный текст, \(A\) — синтаксическое дерево, \(I\) — промежуточное представление, \(R\) — результат либо диагностическая ошибка.
@@ -449,9 +449,9 @@ d_{i-1}\ge p_i
 Оптимизирующее преобразование \(T:I\to I'\) корректно относительно наблюдаемой семантики, если:
 
 \[
-\operatorname{Obs}(\operatorname{Exec}(I,x))
+\mathrm{Obs}(\mathrm{Exec}(I,x))
 =
-\operatorname{Obs}(\operatorname{Exec}(I',x))
+\mathrm{Obs}(\mathrm{Exec}(I',x))
 \]
 
 для всех входов \(x\) из заявленной области определения. Под наблюдениями фиксируются возвращаемое значение, ошибки, вывод и разрешённые эффекты. Одного сравнения конечных чисел недостаточно, если преобразование меняет порядок эффектных операций.
@@ -700,7 +700,7 @@ P=E\times E.
 Пусть \(F\) — множество 666 записей, а \(C\) — множество семи категорий. Категоризация задаёт функцию:
 
 \[
-\operatorname{cat}:F\to C.
+\mathrm{cat}:F\to C.
 \]
 
 Контракт классификатора требует, чтобы каждая запись имела ровно одну категорию. Размеры прообразов образуют разбиение:
@@ -796,9 +796,9 @@ S\to AST\to IR\to BC\to R,
 Корректность lowering является отдельной теоремой-схемой:
 
 \[
-\operatorname{Obs}(\operatorname{Exec}_{source}(S))
+\mathrm{Obs}(\mathrm{Exec}_{source}(S))
 =
-\operatorname{Obs}(\operatorname{Exec}_{target}(\operatorname{Compile}(S))),
+\mathrm{Obs}(\mathrm{Exec}_{target}(\mathrm{Compile}(S))),
 \]
 
 для всех программ в заявленном подмножестве и при явно совпадающих условиях исполнения. Наблюдаемая семантика должна включать значения, ошибки, вывод и эффекты. Для доказательства необходимы определённая семантика обеих сторон и индукция по правилам компиляции либо другая строгая техника доказательства.
