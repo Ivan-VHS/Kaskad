@@ -19,6 +19,7 @@ on:
     workflows:
       - "K3 reference checks"
       - "Repository structure"
+      - "Workflow Static Analysis"
     types: [completed]
 
 permissions:
