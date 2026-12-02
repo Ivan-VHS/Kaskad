@@ -23,10 +23,6 @@ require_dir() {
 for path in README.md LICENSE CONTRIBUTING.md SECURITY.md; do require_file "$path"; done
 for path in .github/workflows docs tests schemas scripts assets; do require_dir "$path"; done
 require_file docs/REPOSITORY_STRUCTURE_PROFILE.md
-require_file docs/STRUCTURAL_AND_FACTUAL_ENGINEERING_STANDARD.md
-require_file docs/REPOSITORY_ENGINEERING_AUDIT.md
-require_file docs/DEVELOPMENT_STATUS.md
-require_file docs/REPOSITORY_ARCHITECTURE.md
 require_file docs/MATHEMATICAL_GLOSSARY.md
 require_file docs/SCIENTIFIC_QUALITY_IMPLEMENTATION_PLAN.md
 require_file docs/ERRATA.md
@@ -61,6 +57,10 @@ case "$repo" in
     for path in CMakeLists.txt package.json engineering-evolution.v1.json; do require_file "$path"; done
     ;;
   Kaskad)
+    require_file docs/STRUCTURAL_AND_FACTUAL_ENGINEERING_STANDARD.md
+    require_file docs/REPOSITORY_ENGINEERING_AUDIT.md
+    require_file docs/DEVELOPMENT_STATUS.md
+    require_file docs/REPOSITORY_ARCHITECTURE.md
     for path in src/kaskad_k3 tests/vectors docs/01-foundations docs/02-core-theory docs/03-proofs-and-theorems docs/04-algebra-and-topology docs/05-classical-crosswalk docs/06-open-problems docs/07-applied-models docs/08-computational-evidence formal; do require_dir "$path"; done
     for path in project-contract.json pyproject.toml CITATION.cff CITATION.bib docs/VYUNENKO_THEORY.md docs/REPOSITORY_ARCHITECTURE.md docs/INDEX.md docs/status-and-scope.md docs/roadmap.md formal/README.md; do require_file "$path"; done
     for path in docs/01-foundations/README.md docs/02-core-theory/README.md docs/03-proofs-and-theorems/README.md docs/04-algebra-and-topology/README.md docs/05-classical-crosswalk/README.md docs/06-open-problems/README.md docs/07-applied-models/README.md docs/08-computational-evidence/README.md; do require_file "$path"; done
@@ -98,7 +98,7 @@ case "$repo" in
       validate-omega-framework.mjs validate-scientific-review-gate.mjs \
       validate-structural-claims.mjs generate-structural-claim-dependency-graph.mjs; do
       if ! grep -Fq -- "$entry" docs/REPOSITORY_ARCHITECTURE.md; then
-        printf '::error file=docs/REPOSITORY_ARCHITECTURE.md::architecture map is missing actual entry: %s\\n' "$entry"
+        printf '::error file=docs/REPOSITORY_ARCHITECTURE.md::architecture map is missing actual entry: %s\n' "$entry"
         failures=1
       fi
     done
