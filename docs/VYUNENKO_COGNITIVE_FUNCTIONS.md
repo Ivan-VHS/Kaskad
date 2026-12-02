@@ -1,15 +1,3 @@
-<div align="center">
-  <img src="../assets/kaskad-jade-atlas.svg" alt="Нефритовый атлас Kaskad — Теория Вьюненко K3" width="100%" />
-  <p><strong>НЕФРИТОВЫЙ АТЛАС · ТЕОРИЯ ВЬЮНЕНКО K3</strong></p>
-  <p><sub>ОСНОВАНИЕ B = 1000 · МАТЕМАТИЧЕСКИЙ ДОКУМЕНТ</sub></p>
-</div>
-
-<p align="center"><a href="../README.md">ГЛАВНАЯ</a> · <a href="INDEX.md">КАРТА ДОКУМЕНТОВ</a> · <a href="VYUNENKO_THEORY.md">КАНОН K3</a> · <a href="JADE_ATLAS_STYLE.md">СТИЛЬ</a> · <a href="ATTRIBUTION_AND_RIGHTS.md">ПРАВА И ИСТОЧНИКИ</a></p>
-
----
-
-> **Cascade Edition 1.0.0 · Scientific integrity:** Mathematical claims retain their declared status; presentation and computation do not substitute for proof.
-
 # Когнитивные функции Теории Вьюненко
 
 ## Типизированная математика распознавания, классификации, сравнения, вывода и пересмотра
@@ -72,7 +60,7 @@ F:\Sigma_A\rightharpoonup\Sigma_B.
 Для канонического слова \(w\) определим
 
 \[
-\text{Recognize}_{K3}(w)=
+\operatorname{Recognize}_{K3}(w)=
 \begin{cases}
 1,&w\in L_{K3}^{can},\\
 0,&w\notin L_{K3}^{can}.
@@ -86,7 +74,7 @@ F:\Sigma_A\rightharpoonup\Sigma_B.
 Для конечного сырого вектора коэффициентов \(c=(c_0,\ldots,c_m)\) нормализация строит канонический вектор \(a\):
 
 \[
-\text{Norm}_{1000}(c)=a,
+\operatorname{Norm}_{1000}(c)=a,
 \qquad
 0\le a_i<1000,
 \]
@@ -104,12 +92,12 @@ F:\Sigma_A\rightharpoonup\Sigma_B.
 Для дополненного до длины \(d\) вектора \(a\) определим профиль:
 
 \[
-\text{Feat}_d(a)=
+\operatorname{Feat}_d(a)=
 \left(
 d,\,
 s(a),\,
 z(a),\,
-\text{supp}(a),\,
+\operatorname{supp}(a),\,
 r_0(a),\ldots,r_{d-1}(a)
 \right),
 \]
@@ -119,7 +107,7 @@ r_0(a),\ldots,r_{d-1}(a)
 \[
 s(a)=\sum_{i=0}^{d-1}a_i,\quad
 z(a)=|\{i:a_i=0\}|,\quad
-\text{supp}(a)=\{i:a_i\ne0\},
+\operatorname{supp}(a)=\{i:a_i\ne0\},
 \]
 
 а \(r_j(a)\) — заранее объявленные позиционные признаки, например остаток по модулю \(1000^j\). Профиль зависит от выбранной длины дополнения; её нельзя опускать из метаданных.
@@ -129,11 +117,11 @@ z(a)=|\{i:a_i=0\}|,\quad
 Семантическое сравнение целых K3-значений:
 
 \[
-\text{Cmp}_{K3}(a,b)
+\operatorname{Cmp}_{K3}(a,b)
 =
-\text{sgn}
+\operatorname{sgn}
 \left(
-\text{Val}_{K3}(a)-\text{Val}_{K3}(b)
+\operatorname{Val}_{K3}(a)-\operatorname{Val}_{K3}(b)
 \right)
 \in\{-1,0,1\}.
 \]
@@ -145,8 +133,8 @@ z(a)=|\{i:a_i=0\}|,\quad
 Пусть \(P_1,\ldots,P_n\) — предикаты на пространстве каскадов. Тогда классификатор возвращает множество подтверждённых меток:
 
 \[
-\text{Class}(a)=
-\{j:P_j(a)=\text{true}\}.
+\operatorname{Class}(a)=
+\{j:P_j(a)=\mathrm{true}\}.
 \]
 
 Метки не обязаны быть взаимоисключающими. Классификатор должен возвращать неопределённость, если предикат нельзя вычислить из доступных данных.
@@ -166,9 +154,9 @@ z(a)=|\{i:a_i=0\}|,\quad
 Пусть \(\mathcal R\) — множество явно заданных правил вывода, а \(\Gamma\) — набор предпосылок. Оператор вывода возвращает замыкание предпосылок:
 
 \[
-\text{Infer}_{\mathcal R}(\Gamma)
+\operatorname{Infer}_{\mathcal R}(\Gamma)
 =
-\text{Cl}_{\mathcal R}(\Gamma).
+\operatorname{Cl}_{\mathcal R}(\Gamma).
 \]
 
 Каждое полученное утверждение снабжается трассой происхождения: правило, входные утверждения и версия правил. Сам вывод не считается верным до проверки корректности системы \(\mathcal R\).
@@ -178,7 +166,7 @@ z(a)=|\{i:a_i=0\}|,\quad
 Для вероятностной модели \(M\) и наблюдения \(x\) прогноз задаётся распределением:
 
 \[
-\text{Pred}_M(\,\cdot\mid x).
+\operatorname{Pred}_M(\,\cdot\mid x).
 \]
 
 Он имеет статус вероятностного результата, а не теоремы о каждом объекте. Модель, параметры и предпосылки должны быть записаны.
@@ -222,25 +210,25 @@ G_C=(V_C,E_C,\tau_V,\tau_E),
 **Сохранение значения:**
 
 \[
-\text{Val}_{K3}(\text{Norm}_{1000}(c))
+\operatorname{Val}_{K3}(\operatorname{Norm}_{1000}(c))
 =
-\text{Val}_{K3}(c).
+\operatorname{Val}_{K3}(c).
 \]
 
 **Идемпотентность канонизации:**
 
 \[
-\text{Norm}_{1000}
-(\text{Norm}_{1000}(c))
+\operatorname{Norm}_{1000}
+(\operatorname{Norm}_{1000}(c))
 =
-\text{Norm}_{1000}(c).
+\operatorname{Norm}_{1000}(c).
 \]
 
 **Совместимость декодирования и кодирования:**
 
 \[
-\text{Decode}_{K3}
-(\text{Encode}_{K3}(n))=n.
+\operatorname{Decode}_{K3}
+(\operatorname{Encode}_{K3}(n))=n.
 \]
 
 **Согласованность классификации после семантически эквивалентного преобразования:**
@@ -248,7 +236,7 @@ G_C=(V_C,E_C,\tau_V,\tau_E),
 \[
 P(a)=P(b)
 \quad\text{если}\quad
-\text{Val}_{K3}(a)=\text{Val}_{K3}(b)
+\operatorname{Val}_{K3}(a)=\operatorname{Val}_{K3}(b)
 \]
 
 для любого предиката \(P\), который зависит только от числового значения. Структурные предикаты могут не сохраняться.
@@ -262,8 +250,3 @@ P(a)=P(b)
 5. Отделить алгоритмические функции от эмпирических моделей человеческого познания.
 
 **Статус:** предлагаемая функциональная архитектура. Никакие свойства человеческого сознания из этих определений не следуют.
-
-
----
-
-<p align="center"><sub>KASKAD · ТЕОРИЯ ВЬЮНЕНКО K3 · Редакционное оформление не меняет математический статус утверждений. См. <a href="INDEX.md">карту документации</a> и <a href="ATTRIBUTION_AND_RIGHTS.md">правила атрибуции</a>.</sub></p>

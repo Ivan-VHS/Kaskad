@@ -1,15 +1,3 @@
-<div align="center">
-  <img src="../assets/kaskad-jade-atlas.svg" alt="Нефритовый атлас Kaskad — Теория Вьюненко K3" width="100%" />
-  <p><strong>НЕФРИТОВЫЙ АТЛАС · ТЕОРИЯ ВЬЮНЕНКО K3</strong></p>
-  <p><sub>ОСНОВАНИЕ B = 1000 · МАТЕМАТИЧЕСКИЙ ДОКУМЕНТ</sub></p>
-</div>
-
-<p align="center"><a href="../README.md">ГЛАВНАЯ</a> · <a href="INDEX.md">КАРТА ДОКУМЕНТОВ</a> · <a href="VYUNENKO_THEORY.md">КАНОН K3</a> · <a href="JADE_ATLAS_STYLE.md">СТИЛЬ</a> · <a href="ATTRIBUTION_AND_RIGHTS.md">ПРАВА И ИСТОЧНИКИ</a></p>
-
----
-
-> **Cascade Edition 1.0.0 · Scientific integrity:** Mathematical claims retain their declared status; presentation and computation do not substitute for proof.
-
 # Расширяющие и рефракторные принципы Теории Вьюненко
 
 ## Консервативное наращивание основания, согласованные представления и научный дизайн
@@ -32,7 +20,7 @@
 Для композиции отображений требуется:
 
 \[
-\iota_{n,n}=\text{id}_{\mathcal S_n},
+\iota_{n,n}=\operatorname{id}_{\mathcal S_n},
 \qquad
 \iota_{n,m}\circ\iota_{m,k}=\iota_{n,k}
 \quad(n\ge m\ge k).
@@ -145,7 +133,7 @@ J_i(\rho_i(x))=J(x).
 Для целого \(n\) можно рассмотреть:
 
 \[
-\rho_1(n)=\text{Encode}_{K3}(n),
+\rho_1(n)=\operatorname{Encode}_{K3}(n),
 \]
 
 \[
@@ -251,8 +239,3 @@ J_i(\rho_i(x))=J(x).
 - может быть независимо проверено.
 
 **Итоговый принцип:** расширять пространство объектов можно быстро; расширять множество доказанных утверждений можно только доказательствами.
-
-
----
-
-<p align="center"><sub>KASKAD · ТЕОРИЯ ВЬЮНЕНКО K3 · Редакционное оформление не меняет математический статус утверждений. См. <a href="INDEX.md">карту документации</a> и <a href="ATTRIBUTION_AND_RIGHTS.md">правила атрибуции</a>.</sub></p>

@@ -45,14 +45,19 @@ K3 не объявляется заменой классической ариф�
 - [Дорожная карта исследовательской платформы](docs/RESEARCH_PLATFORM_ROADMAP.md)
 - [Шаблон воспроизводимой исследовательской записи](docs/RESEARCH_RECORD_TEMPLATE.md)
 
-### Машинно-читаемые контракты
+## Расширенная математическая надстройка Теории Вьюненко
 
-- [project-contract.json](project-contract.json)
-- [quality-mathematics.json](quality-mathematics.json)
-- [quality-computation.json](quality-computation.json)
-- [engineering-evolution.v1.json](engineering-evolution.v1.json)
+- [Интегрированная программа расширения](docs/VYUNENKO_EXPANSION_PROGRAM.md)
+- [Когнитивные функции и типизированные операторы](docs/VYUNENKO_COGNITIVE_FUNCTIONS.md)
+- [Комплекторная логика и псевдоосновы](docs/COMPLECTOR_LOGIC_AND_PSEUDOFOUNDATIONS.md)
+- [Теория графов Вьюненко](docs/VYUNENKO_GRAPH_THEORY.md)
+- [Большие и расширенные числа](docs/VYUNENKO_LARGE_AND_EXTENDED_NUMBERS.md)
+- [Гиперкомплексная математика K3](docs/HYPERCOMPLEX_K3_MATHEMATICS.md)
+- [Расширяющие и рефракторные принципы](docs/VYUNENKO_EXTENSION_PRINCIPLES.md)
 
-## Канонические параметры K3
+Новые направления оформлены как отдельные слои и не меняют базовую семантику K3 без отдельного решения о версии.
+
+## Канонические параметры
 
 | Параметр | Значение |
 |---|---|
