@@ -1,14 +1,24 @@
+![Kaskad — mathematical research corpus](assets/kaskad-jade-brand.svg)
+
 # Kaskad
 
 **Mathematics you can trace—from the first definition to the limits of a proof.**
 
-Kaskad is a mathematical research environment where theories, definitions, conjectures, proofs, counterexamples and computational evidence form one connected, inspectable body of work. It is more than a showcase of formulas: it is an architecture for mathematical knowledge, where every object has context, every claim carries assumptions and a status, and every dependency has a traceable reason.
+Kaskad is a versioned mathematical research corpus for mathematicians, independent researchers, formal-methods specialists and scientific editors. Definitions, axioms, hypotheses, theorems, proofs, counterexamples and computational evidence are connected through traceable dependencies, while the assumptions and epistemic status of each claim remain explicit.
 
-The corpus is centered on the V'yunenko Theory and the K3 system, alongside independent mathematical programs, formal research tools, claim registries and an editorial library.
+**The value:** readers can see not only what is claimed, but under which conditions, on what evidence and within which boundaries.
+
+**Signature research cycle:** `Claim → Evidence → Boundaries → Review`
+
+- Trace every claim to its definitions, assumptions, dependencies and source revision.
+- Distinguish mathematical proof from conjecture, finite verification, computational observation and numerical estimate.
+- Preserve counterexamples and open proof obligations as first-class research outcomes.
+
+[Research map](docs/INDEX.md) · [Claim registry](docs/K3_CLAIM_REGISTRY.json) · [Brand and scientific communication](docs/BRAND_POSITIONING_V1.md)
 
 [Русский](README.md) · [English](README.en.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md)
 
-[**Open the Kaskad mathematical atlas →**](site/index.html)
+---
 
 ## From an idea to mathematical structure
 
@@ -67,3 +77,4 @@ Kaskad brings together registries, dependency graphs, data schemas, research mat
 Precision in foundations. Coherence in research. Honesty in proof. Reproducibility in computation.
 
 Before proposing changes, read [CONTRIBUTING.md](CONTRIBUTING.md). Authorship, citation and third-party materials are governed by the [attribution policy](docs/ATTRIBUTION_AND_RIGHTS.md). The corpus is distributed under the [Apache-2.0 License](LICENSE).
+
