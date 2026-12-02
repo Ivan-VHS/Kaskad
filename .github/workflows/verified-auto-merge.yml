@@ -19,6 +19,10 @@ on:
     workflows:
       - "K3 reference checks"
       - "Repository structure"
+      - "Independent Review Gate"
+      - "Scientific review gate"
+      - "Repository quality"
+      - "Secret history scan"
       - "Workflow Static Analysis"
       - "Automatic Copilot code review"
     types: [completed]
