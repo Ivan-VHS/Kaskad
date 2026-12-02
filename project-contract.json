@@ -280,7 +280,13 @@
     "scripts/generate-structural-claim-dependency-graph.mjs",
     "docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md",
     "docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json",
-    "schemas/kaskad-repository-functional-model.v1.schema.json"
+    "schemas/kaskad-repository-functional-model.v1.schema.json",
+    "docs/K3_25_EXTENDED_MODELS.v1.json",
+    "docs/K3_25_EXTENDED_THEORETICAL_MODELS.md",
+    "docs/K3_25_EXTENDED_MODELS_CONFORMANCE.md",
+    "schemas/k3-25-extended-models.v1.schema.json",
+    "schemas/k3-25-extended-model-conformance.v1.schema.json",
+    "tests/vectors/k3-25-extended-models.v1.json"
   ],
   "implementation_state": {
     "status": "mathematical_documentation_and_research_methods",
@@ -400,7 +406,8 @@
     "schemas": [
       "schemas/k3-claim-registry.v1.schema.json",
       "schemas/k3-reference-vectors.v1.schema.json"
-    ]
+    ],
+    "extended_model_catalogue": "docs/K3_25_EXTENDED_MODELS.v1.json"
   },
   "authorship": {
     "primary_author": "Ivan-VHS",
