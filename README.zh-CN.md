@@ -48,7 +48,7 @@ $$
 对于有限系数配置 \(a=(a_0,\ldots,a_m)\)：
 
 $$
-\mathrm{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i,
+\text{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i,
 \qquad a_i\in D_B.
 $$
 
