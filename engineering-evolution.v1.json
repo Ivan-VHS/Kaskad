@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "contract_id": "KASKAD-ENGINEERING-EVOLUTION",
-  "current_stage": "stage-9-institute-governance",
+  "current_stage": "stage-0-specification-consolidation",
   "stages": [
     {
       "id": "stage-0-specification-consolidation",
@@ -11,40 +11,19 @@
         "domain_architecture",
         "computational_contracts",
         "experimental_method",
-        "research_record_template",
-        "scientific_documentation_standard",
-        "multilingual_language_register",
-        "citation_metadata",
-        "canonical_k3_reference_vectors",
-        "documentation_quality_validation",
-        "repository_architecture_navigation",
-        "claim_status_registry",
-        "counterexample_register",
-        "reference_vector_json_schema"
+        "research_record_template"
       ]
     },
     {
       "id": "stage-1-k3-core",
-      "status": "in_progress",
+      "status": "planned",
       "deliverables": [
-        "strict_canonical_parser",
+        "parser",
         "canonical_encoder_decoder",
-        "signed_coefficient_normalizer",
-        "exact_integer_arithmetic",
-        "comparison_and_equality",
-        "positional_shift_operator",
-        "euclidean_division_by_radix",
-        "low_group_access",
-        "residue_and_divisibility_operations",
-        "composite_base_unit_criterion",
-        "exact_1000_divisibility_metric",
-        "versioned_json_serialization",
-        "theory_level_reference_vectors",
-        "extended_edge_case_vectors",
-        "unit_and_finite_property_tests",
-        "reference_implementation_documentation",
-        "algorithmic_complexity_boundary",
-        "continuous_integration"
+        "normalizer",
+        "exact_arithmetic",
+        "reference_vectors",
+        "proof_and_property_tests"
       ]
     },
     {
@@ -66,20 +45,7 @@
         "statement_ids",
         "dependency_graph",
         "counterexample_registry",
-        "formalization_decision",
-        "K3-TI stable claim identities and dependency registration",
-        "sine-Gordon square-completion proof record",
-        "real quadratic escape-radius proof record",
-        "K3-RZ-WORD right-zero semigroup definitions and proof records",
-        "word-operator translation and fiber-cardinality theorem statements",
-        "mutual-information and privacy boundary claim records",
-        "right-image variant associativity criterion",
-        "K3-MC5 stable claim identities and dependencies",
-        "LaSalle convergence theorem scope and linear-center counterexample",
-        "terminating-confluent rewrite unique-normal-form claim",
-        "TOPK C_Omega K3-RZ-WORD and K3-RCR annihilation-signature crosswalk",
-        "relative meta-level terminality hypothesis record",
-        "TOPK C_Omega K3-RZ-WORD and K3-RCR four-signature crosswalk"
+        "formalization_decision"
       ]
     },
     {
@@ -99,12 +65,7 @@
         "symbolic_analysis",
         "numerical_methods",
         "interval_arithmetic",
-        "error_analysis",
-        "typed_postfix_terminal_integral_notation",
-        "finite_atomic_exact_integral_reference_implementation",
-        "measure_domain_and_integrability_contract",
-        "sine_gordon_disjoint_union_measure_with_topological_atom",
-        "limit_integral_interchange_requires_named_convergence_theorem"
+        "error_analysis"
       ]
     },
     {
@@ -124,73 +85,7 @@
         "experiment_runner",
         "dataset_registry",
         "benchmarks",
-        "evidence_reports",
-        "finite exhaustive models for K3-RZ-WORD",
-        "right-zero operator preimage and cardinality fixtures",
-        "counterexample fixtures for gated and two-layer variants"
-      ]
-    },
-    {
-      "id": "stage-8-applied-mathematical-models",
-      "status": "in_progress",
-      "deliverables": [
-        "DAK mathematical contracts and source provenance",
-        "Reaper typed mathematical models and source register",
-        "VentuSample discrete signal and DSP mathematics",
-        "K3 typed bridges with explicit domains and limitations",
-        "open proof obligations retained in the registry",
-        "K3 paradigmatic-erosion metatheory specification and proof-obligation registry",
-        "CV-1 1.2.1 and model-specific CV-K3-M1 monotonicity theorem with explicit nonnegative recurrence assumptions"
-      ]
-    },
-    {
-      "id": "stage-9-institute-governance",
-      "status": "in_progress",
-      "deliverables": [
-        "Kaskad Institute charter and repository-native governance",
-        "orthogonal mathematical computational implementation and external-recognition status axes",
-        "independent proof-review records and conflict-of-interest disclosures",
-        "claim dependency graph and auditable status-transition history",
-        "commit-scoped reproducibility and external-replication records",
-        "institutional maturity gates without unsupported recognition claims",
-        "multilingual institute documentation and consistent navigation"
-      ]
-    },
-    {
-      "id": "stage-9-higher-structures-and-semantic-models",
-      "status": "in_progress",
-      "deliverables": [
-        "typed K3 bridges to hypergraphs and simplicial/CW complexes",
-        "chain and cochain complexes with explicit coefficient objects",
-        "homology and cohomology with boundary-squared-zero obligations",
-        "stratification and sheaf gluing contracts",
-        "lattice, category, HoTT and topos research models",
-        "composite-adic and scheme-theoretic compatibility",
-        "fractal IFS models with explicit open-set conditions",
-        "versioned semiotic and interpretive mappings",
-        "cryptographic and steganographic threat-boundary documentation",
-        "claim registry, classical crosswalk and repository navigation synchronization",
-        "category-valued local-passport descent with overlap isomorphisms and cocycle coherence",
-        "triadic graph node statuses with four-valued guard evidence kept as separate types",
-        "cascade short-circuit/state/writer effect stack with explicit monad operations",
-        "local graph context comonad candidate with counit, comultiplication and law obligations",
-        "well-founded termination or finite-height fixpoint criterion; W_max is only a safety budget",
-        "K3 graph-category-semiotic passport presheaf with explicit site and restriction laws",
-        "sheaf-of-passport-classes versus category-valued stack descent boundary",
-        "local dependency-context comonad candidate with counit, comultiplication and law obligations",
-        "wave-limit and finite-termination criteria kept separate from successful convergence",
-        "finite-word universal and typed empty-word boundary",
-        "right-zero word semigroup and classical algebra crosswalk",
-        "word translations congruences and morphism classification",
-        "operator variants with guarded and partial domains",
-        "self-application and higher-order type boundaries",
-        "K3-SCT-01 eight-category research catalogue and machine schema",
-        "K3-MC5 stratified object and meta-object universe",
-        "K3-MC5 typed partial transformations and boundary passports",
-        "conditional invariant-set crystallization and LaSalle evidence",
-        "four distinct annihilation and right-projection operator signatures",
-        "MC5 branch semantics and non-derivability boundary",
-        "MC5 process branching and non-derivability boundary"
+        "evidence_reports"
       ]
     }
   ],
@@ -200,24 +95,5 @@
     "conventional_commits": true,
     "no_unverified_completion_claims": true,
     "every_stage_requires_tests_and_documentation": true
-  },
-  "documentation_governance": {
-    "standard": "Cascade Edition 1.0.0",
-    "normative_document": "docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md",
-    "language_register": "docs/LANGUAGE_REGISTER.md",
-    "citation_metadata": [
-      "CITATION.cff",
-      "CITATION.bib"
-    ],
-    "mathematical_reference_vectors": "docs/K3_REFERENCE_VECTORS.json",
-    "rule": "Documentation and computation support mathematical research; they do not redefine project scope.",
-    "institute_charter": "docs/KASKAD_INSTITUTE_CHARTER.md",
-    "institutional_status_record": "docs/DEVELOPMENT_STATUS.md",
-    "repository_functional_model": {
-      "normative_document": "docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md",
-      "registry": "docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json",
-      "schema": "schemas/kaskad-repository-functional-model.v1.schema.json",
-      "rule": "Repository capabilities, implementation evidence and mathematical proof status remain separate."
-    }
   }
 }
