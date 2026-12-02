@@ -44,6 +44,19 @@ const requiredFiles = [
   "docs/OPLAGUE_MATHEMATICAL_FOUNDATIONS.md",
   "docs/K3_SCIENTIFIC_CONSOLIDATION.md",
   "docs/K3_CLAIM_REGISTRY.json",
+  "docs/K3_25_EXTENDED_MODELS.v1.json",
+  "docs/K3_25_EXTENDED_THEORETICAL_MODELS.md",
+  "docs/K3_25_EXTENDED_MODELS_MATHEMATICAL_AUDIT.md",
+  "docs/K3_25_EXTENDED_MODELS_CONFORMANCE.md",
+  "docs/K3_25_EXTENDED_MODELS_114_STAGE_EXECUTION.md",
+  "docs/K3_25_EXTENDED_MODELS_114_STAGE_PLAN.v1.json",
+  "docs/K3_25_EXTENDED_MODELS_114_STAGE_STATUS.v1.json",
+  "schemas/k3-25-extended-models.v1.schema.json",
+  "schemas/k3-25-extended-model-conformance.v1.schema.json",
+  "schemas/k3-25-extended-models-114-stage.v1.schema.json",
+  "schemas/k3-25-extended-models-114-stage-status.v1.schema.json",
+  "tests/vectors/k3-25-extended-models.v1.json",
+
   "schemas/k3-claim-registry.v1.schema.json",
   "docs/K3_REFERENCE_VECTORS.json",
   "docs/REPOSITORY_ARCHITECTURE.md", "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md",
@@ -228,6 +241,12 @@ const claimSchema = readJson("schemas/k3-claim-registry.v1.schema.json");
 const vectorSchema = readJson("schemas/k3-reference-vectors.v1.schema.json");
 const projectContract = readJson("project-contract.json");
 const computationContract = readJson("quality-computation.json");
+const k3EtmCatalogue = readJson("docs/K3_25_EXTENDED_MODELS.v1.json");
+const k3EtmFixtures = readJson("tests/vectors/k3-25-extended-models.v1.json");
+const k3EtmStagePlan = readJson("docs/K3_25_EXTENDED_MODELS_114_STAGE_PLAN.v1.json");
+const k3EtmStageStatus = readJson("docs/K3_25_EXTENDED_MODELS_114_STAGE_STATUS.v1.json");
+const k3EtmQualityContract = readJson("quality-mathematics.json");
+
 check(registry?.schema === "schemas/k3-claim-registry.v1.schema.json", "Claim registry schema path is inconsistent");
 check(claimSchema?.$schema === "https://json-schema.org/draft/2020-12/schema", "Claim registry JSON Schema dialect is not declared");
 check(claimSchema?.properties?.schema_version?.const === registry?.schema_version, "Claim registry schema version mismatch");
@@ -336,6 +355,40 @@ if (registry) {
   }
   for (const id of byId.keys()) visit(id);
 }
+
+
+const k3EtmEntries = (k3EtmCatalogue?.categories ?? []).flatMap((category) => category.entries ?? []);
+const k3EtmIds = k3EtmEntries.map((model) => model.id);
+check(k3EtmCatalogue?.catalogue_id === "K3-ETM-25", "K3-ETM catalogue ID mismatch");
+check(k3EtmCatalogue?.registry_role === "research_model_catalogue_not_theorem_registry", "K3-ETM must remain outside theorem registry");
+check(k3EtmCatalogue?.base?.radix === 1000 && k3EtmCatalogue?.base?.coefficient_range?.[0] === 0 && k3EtmCatalogue?.base?.coefficient_range?.[1] === 999 && k3EtmCatalogue?.base?.coefficient_order === "least_significant_to_most_significant" && k3EtmCatalogue?.base?.separator === "k" && k3EtmCatalogue?.base?.canonical_core_mutated === false, "K3-ETM changed canonical K3 base");
+check((k3EtmCatalogue?.categories ?? []).length === 5 && k3EtmEntries.length === 25, "K3-ETM requires five categories and 25 entries");
+check(new Set(k3EtmIds).size === 25 && ["K3-FD","K3-TS","K3-DC","K3-MCF","K3-KT","K3-OM","K3-HA","K3-GF","K3-CD","K3-SZ","K3-ED","K3-NA","K3-CC","K3-BR","K3-QF","K3-MT","K3-SS","K3-LP","K3-HE","K3-CS","K3-TH","K3-ID","K3-CP","K3-ZT","K3-HP"].every((id) => k3EtmIds.includes(id)), "K3-ETM IDs are missing or duplicated");
+for (const category of k3EtmCatalogue?.categories ?? []) check((category.entries ?? []).length === 5, category.id + ": expected five models");
+for (const model of k3EtmEntries) {
+  check(Boolean(model.formal_contract?.carrier && model.formal_contract?.signature && model.formal_contract?.codomain && model.formal_contract?.well_definedness && model.formal_contract?.open_obligation), model.id + ": typed formal contract incomplete");
+  check(model.status_record?.proof_status === "not_proved" && model.status_record?.implementation_status === "not_implemented" && model.status_record?.independent_review_status === "not_reviewed", model.id + ": unearned research status promotion");
+}
+check(k3EtmFixtures?.catalogue_id === "K3-ETM-25" && k3EtmFixtures?.tests?.length === 25, "K3-ETM fixture cardinality mismatch");
+check(new Set((k3EtmFixtures?.tests ?? []).map((test) => test.test_id)).size === 25, "K3-ETM fixture IDs must be unique");
+for (const fixture of k3EtmFixtures?.tests ?? []) {
+  const model = k3EtmEntries.find((entry) => entry.id === fixture.model_id);
+  check(Boolean(model) && model.conformance_case.id === fixture.test_id, fixture.test_id + ": fixture/model identity mismatch");
+  if (model) check(model.conformance_case.expected === fixture.expected, fixture.test_id + ": fixture expected value differs from catalogue");
+}
+check(k3EtmStagePlan?.plan_id === "K3-ETM-114" && k3EtmStagePlan?.stage_count === 114 && k3EtmStagePlan?.workstream_count === 19 && k3EtmStagePlan?.models_count === 25 && k3EtmStagePlan?.total_model_stage_cells === 2850, "K3-ETM 114-stage plan dimensions mismatch");
+const ordinals = (k3EtmStagePlan?.stages ?? []).map((stage) => stage.ordinal);
+check(ordinals.length === 114 && new Set(ordinals).size === 114 && ordinals.every((n,i) => n === i + 1), "K3-ETM stages must be unique and consecutive 001..114");
+const progress = k3EtmStagePlan?.model_progress ?? [];
+check(progress.length === 25 && new Set(progress.map((p) => p.model_id)).size === 25 && ["K3-FD","K3-TS","K3-DC","K3-MCF","K3-KT","K3-OM","K3-HA","K3-GF","K3-CD","K3-SZ","K3-ED","K3-NA","K3-CC","K3-BR","K3-QF","K3-MT","K3-SS","K3-LP","K3-HE","K3-CS","K3-TH","K3-ID","K3-CP","K3-ZT","K3-HP"].every((id) => progress.some((p) => p.model_id === id)), "K3-ETM stage plan must cover all models");
+for (const p of progress) {
+  check(p.completed_stage_ids?.length === 6 && p.captured_pending_review_stage_ids?.length === 6 && p.not_started_stage_range?.[0] === 13 && p.not_started_stage_range?.[1] === 114, p.model_id + ": stage state ranges mismatch");
+  check(p.proof_status === "not_proved" && p.implementation_status === "not_implemented" && p.independent_review_status === "not_reviewed", p.model_id + ": proof/implementation/review statuses were over-promoted");
+}
+check(k3EtmStageStatus?.completion_summary?.total_model_stage_cells === 2850 && k3EtmStageStatus?.completion_summary?.completed_cells === 150 && k3EtmStageStatus?.completion_summary?.captured_pending_review_cells === 150 && k3EtmStageStatus?.completion_summary?.not_started_cells === 2550 && k3EtmStageStatus?.completion_summary?.proven_models === 0 && k3EtmStageStatus?.completion_summary?.implemented_models === 0 && k3EtmStageStatus?.completion_summary?.independently_reviewed_models === 0, "K3-ETM status snapshot inconsistent");
+check(projectContract?.theory?.extensions?.includes("K3_ETM_25_typed_research_catalogue_and_114_stage_evidence_pipeline"), "Project contract missing K3-ETM extension");
+for (const path of ["docs/K3_25_EXTENDED_MODELS.v1.json","docs/K3_25_EXTENDED_THEORETICAL_MODELS.md","docs/K3_25_EXTENDED_MODELS_MATHEMATICAL_AUDIT.md","docs/K3_25_EXTENDED_MODELS_CONFORMANCE.md","docs/K3_25_EXTENDED_MODELS_114_STAGE_EXECUTION.md","docs/K3_25_EXTENDED_MODELS_114_STAGE_PLAN.v1.json","docs/K3_25_EXTENDED_MODELS_114_STAGE_STATUS.v1.json","schemas/k3-25-extended-models.v1.schema.json","schemas/k3-25-extended-model-conformance.v1.schema.json","schemas/k3-25-extended-models-114-stage.v1.schema.json","schemas/k3-25-extended-models-114-stage-status.v1.schema.json","tests/vectors/k3-25-extended-models.v1.json"]) check(projectContract?.required_documents?.includes(path), "Project contract missing required path " + path);
+for (const key of ["k3_etm_every_model_has_typed_carrier_and_signature","k3_etm_every_operator_declares_domain_codomain_and_partiality","k3_etm_zero_coefficient_erasure_and_physical_deletion_are_distinct","k3_etm_finite_profile_requires_infinite_limit_for_nontrivial_fractal_claim","k3_etm_homology_requires_explicit_graph_or_complex","k3_etm_discrete_curvature_declares_embedding_units_and_degeneracies","k3_etm_riemannian_metric_requires_smooth_manifold_and_metric_tensor","k3_etm_jones_invariant_requires_oriented_link_and_closure","k3_etm_weighted_lens_does_not_imply_value_preservation","k3_etm_amplitude_jump_not_frequency_and_spectral_peak_not_resonance","k3_etm_quantization_error_requires_named_quantizer_and_bound","k3_etm_discrete_potential_not_physical_force_or_processor_cost_without_model","k3_etm_channel_projectors_reconstruct_identity","k3_etm_information_decay_requires_markov_condition_and_data_processing","k3_etm_normalization_idempotence_requires_termination_and_unique_normal_form","k3_etm_carry_avalanche_not_chaos_without_dynamic_criterion","k3_etm_modular_shadow_is_quotient_ring_not_field","k3_etm_spinor_claim_requires_Spin_geometry_module_and_action","k3_etm_permutation_group_distinct_from_Lie_algebra","k3_etm_rewrite_reachability_distinct_from_continuous_homotopy","k3_etm_category_functor_requires_typed_categories_and_laws","k3_etm_Landauer_bound_requires_physical_erasure_protocol","k3_etm_group_information_requires_probability_distribution","k3_etm_parallel_consistency_requires_all_valid_schedules","k3_etm_RLE_preserves_zero_runs_and_round_trips","k3_etm_boundary_recovery_requires_injective_encoder","k3_etm_stage_completion_requires_revision_scoped_evidence","k3_etm_plan_does_not_imply_theorem_or_implementation"]) check(k3EtmQualityContract?.mandatory?.[key] === true, "Mathematics quality rule missing " + key);
 
 const catalogue = readText("docs/K3_MATHEMATICAL_FOUNDATIONS_AND_4685_INSTANCES.md");
 const ids = [...catalogue.matchAll(/\|\s*(K3-(?:MOM|LAG|CAR|CRT|ZER)-\d{4})\s*\|/g)]

@@ -67,7 +67,8 @@
       "typed_TOPK_total_system_annihilation_and_meta_level_hierarchy",
       "typed_right_zero_word_semigroup_operator",
       "structured_catalogue_of_64_research_candidates_in_eight_categories",
-      "five_rule_meta_axiomatic_mathematical_cosmology_K3_MC5"
+      "five_rule_meta_axiomatic_mathematical_cosmology_K3_MC5",
+      "K3_ETM_25_typed_research_catalogue_and_114_stage_evidence_pipeline"
     ]
   },
   "scope": [
@@ -286,7 +287,13 @@
     "docs/K3_25_EXTENDED_MODELS_CONFORMANCE.md",
     "schemas/k3-25-extended-models.v1.schema.json",
     "schemas/k3-25-extended-model-conformance.v1.schema.json",
-    "tests/vectors/k3-25-extended-models.v1.json"
+    "tests/vectors/k3-25-extended-models.v1.json",
+    "docs/K3_25_EXTENDED_MODELS_MATHEMATICAL_AUDIT.md",
+    "docs/K3_25_EXTENDED_MODELS_114_STAGE_EXECUTION.md",
+    "docs/K3_25_EXTENDED_MODELS_114_STAGE_PLAN.v1.json",
+    "docs/K3_25_EXTENDED_MODELS_114_STAGE_STATUS.v1.json",
+    "schemas/k3-25-extended-models-114-stage.v1.schema.json",
+    "schemas/k3-25-extended-models-114-stage-status.v1.schema.json"
   ],
   "implementation_state": {
     "status": "mathematical_documentation_and_research_methods",
@@ -345,7 +352,14 @@
     "repository_capabilities_have_typed_contracts_and_evidence_paths",
     "repository_capability_status_is_separate_from_mathematical_status",
     "repository_completeness_is_reported_as_a_multidimensional_vector",
-    "KASKAD_RFM_remains_independent_from_K3_and_KFW"
+    "KASKAD_RFM_remains_independent_from_K3_and_KFW",
+    "K3_ETM_25_has_exactly_twenty_five_unique_models_in_five_blocks",
+    "K3_ETM_25_preserves_radix_1000_coefficient_range_and_lexical_separator",
+    "K3_ETM_25_every_model_has_typed_carrier_signature_and_open_obligation",
+    "K3_ETM_25_proof_implementation_and_review_statuses_are_orthogonal",
+    "K3_ETM_114_has_114_stages_for_each_of_25_models",
+    "K3_ETM_114_stage_completion_requires_revision_scoped_evidence",
+    "K3_ETM_finite_fixtures_do_not_promote_universal_claims"
   ],
   "documentation_standard": {
     "edition": "Cascade Edition",
@@ -407,7 +421,12 @@
       "schemas/k3-claim-registry.v1.schema.json",
       "schemas/k3-reference-vectors.v1.schema.json"
     ],
-    "extended_model_catalogue": "docs/K3_25_EXTENDED_MODELS.v1.json"
+    "extended_model_catalogue": "docs/K3_25_EXTENDED_MODELS.v1.json",
+    "extended_model_specification": "docs/K3_25_EXTENDED_THEORETICAL_MODELS.md",
+    "extended_model_audit": "docs/K3_25_EXTENDED_MODELS_MATHEMATICAL_AUDIT.md",
+    "extended_model_114_plan": "docs/K3_25_EXTENDED_MODELS_114_STAGE_PLAN.v1.json",
+    "extended_model_114_status": "docs/K3_25_EXTENDED_MODELS_114_STAGE_STATUS.v1.json",
+    "extended_model_conformance": "tests/vectors/k3-25-extended-models.v1.json"
   },
   "authorship": {
     "primary_author": "Ivan-VHS",
