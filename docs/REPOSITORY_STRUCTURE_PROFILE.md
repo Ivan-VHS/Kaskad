@@ -18,7 +18,7 @@ Kaskad применяет общий стандарт, сохраняя уже �
 | Классические связи | `docs/05-classical-crosswalk/README.md`, `docs/CLASSICAL_MATHEMATICS_CROSSWALK.md` | Эквивалентности, перекрёстные отображения, источники и атрибуция |
 | Открытые проблемы | `docs/06-open-problems/README.md`, `docs/K_SUFFIX_SPECULATIVE_RESEARCH_REVIEW.md` | Гипотезы, контрпримеры, ограничения и нерешённые вопросы |
 | Прикладные модели | `docs/07-applied-models/README.md`, `docs/VYUNENKO_APPLIED_MATHEMATICAL_ATLAS.md` | Ограниченные математические отображения в соседние домены |
-| Вычислительные свидетельства | `docs/08-computational-evidence/README.md`, `src/kaskad_k3/`, `tests/`, `tests/vectors/` | Эталонные вычисления, тесты, фикстуры и воспроизводимые эксперименты |
+| Вычислительные свидетельства | `docs/08-computational-evidence/README.md`, `IMPLEMENTATION_TRACEABILITY.md`, `ENGINEERING_GOVERNANCE_V1.md`, `adr/`, `src/kaskad_k3/`, `tests/`, `tests/vectors/` | Эталонные вычисления, прослеживаемость, инженерные ADR, тесты, фикстуры и воспроизводимые эксперименты |
 | Машинная формализация | `formal/README.md` | Статус и будущие источники реального proof-assistant проекта |
 | Схемы и происхождение | `schemas/`, `CITATION.cff`, `CITATION.bib` | Версионированные контракты и цитирование |
 | Автоматизация | `scripts/`, `.github/workflows/` | Проверки основания, синхронизация и структурная валидация |
