@@ -43,6 +43,8 @@ review_state() {
   jq -r --arg author "$author" --arg sha "$expected_sha" --arg required "$copilot_required" '
     [ .[]
       | select(.submitted_at != null)
+      | select((.user.type // "") != "Bot")
+      | select(((.user.login // "") | endswith("[bot]")) | not)
       | {login:(.user.login // ""), state:(.state // ""), commit_id:(.commit_id // ""), submitted_at:.submitted_at}
     ]
     | sort_by(.submitted_at)
@@ -56,6 +58,7 @@ review_state() {
       elif ($human_approved | not) then "missing-current-head-human-approval"
       else "missing-current-head-copilot-review" end
   ' <<< "$reviews_json"
+
 }
 get_unresolved_review_threads() {
   local cursor="" unresolved=0 page has_next page_unresolved
@@ -204,7 +207,7 @@ while IFS= read -r encoded_pr; do
   reviews="$(gh api --paginate "repos/$REPOSITORY/pulls/$PR_NUMBER/reviews?per_page=100" --jq '.[]' | jq -s '.')"
   current_review_state="$(review_state "$reviews" "$PR_AUTHOR" "$HEAD_SHA")"
   if [[ "$current_review_state" != "approved" ]]; then
-    block_pr "a Copilot APPROVED review on the exact current head is required; state=$current_review_state"
+    block_pr "an independent non-bot human approval on the exact current head is required; state=$current_review_state"
     blocked_count=$((blocked_count + 1))
     echo "::endgroup::"
     continue
@@ -248,7 +251,7 @@ while IFS= read -r encoded_pr; do
   final_reviews="$(gh api --paginate "repos/$REPOSITORY/pulls/$PR_NUMBER/reviews?per_page=100" --jq '.[]' | jq -s '.')"
   final_review_state="$(review_state "$final_reviews" "$PR_AUTHOR" "$HEAD_SHA")"
   if [[ "$final_review_state" != "approved" ]]; then
-    block_pr "the final Copilot-approval recheck failed: $final_review_state"
+    block_pr "the final independent-review recheck failed: $final_review_state"
     blocked_count=$((blocked_count + 1))
     echo "::endgroup::"
     continue
