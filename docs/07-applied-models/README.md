@@ -14,6 +14,9 @@
 
 > Cascade Edition 1.0.0 · Междоменные модели.
 
+- [Межпроектный мост Reaper ↔ Pytyliki](../REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md#блок-iii--межпроектный-мост-reaper--pytyliki) — телеметрия, bounded policy и Lyapunov/ISS обязательства.
+- [Верификация межпроектных контрактов](../REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md#блок-iv--спецификация-верификации-инварианты-и-эталонные-алгоритмы) — property-based свойства, IEEE 754, AVX/SSE и PCM16.
+
 - [Сигнальная энергия и детерминированный поток](../K3_SIGNAL_ENERGY_AND_DETERMINISM.md) — нормы операторов, спектральные границы и воспроизводимость.
 - [Графы зависимостей K3](../K3_DAG_REACHABILITY_AND_REDUCTION.md) — DAG, достижимость, транзитивная редукция и критический путь.
 - [Информационные функционалы профиля](../K3_INFORMATION_FUNCTIONALS.md) — коэффициентные распределения и структурные меры.

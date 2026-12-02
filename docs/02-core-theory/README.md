@@ -14,6 +14,9 @@
 
 > Cascade Edition 1.0.0 · Навигационный слой.
 
+- [Четырёхблочная программа Reaper ↔ Pytyliki](../REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md) — межпроектные типы, доказательные статусы и зависимости.
+- [Формальная семантика потоков Reaper](../REAPER_FLOW_FORMAL_SEMANTICS.md) — AST-морфизм локализации, граф зависимостей и семантика переходов.
+
 - [Архитектура математических расширений K3](../K3_CASCADE_MATHEMATICAL_ARCHITECTURE.md) — типы объектов, слои и контракты.
 - [Свёртка и нормализация K3](../K3_CONVOLUTION_AND_NORMALIZATION.md) — точный carry/borrow, префиксная формула и знаковое кодирование.
 - [CRT и B-адическая топология](../K3_COMPOSITE_RADIX_TOPOLOGY.md) — составное основание, два простых канала и ультраметрика.

@@ -2553,6 +2553,171 @@
         ],
         "boundary": "The reduction need not preserve edge weights, provenance, interfaces or other edge semantics."
       }
+    },
+    {
+      "id": "K3-RP-APP-001",
+      "kind": "application_model",
+      "statement": "The Reaper-Pytyliki mathematicalization programme is organized into four connected blocks: formal Reaper flow semantics, Pytyliki metric and signal analysis, a typed telemetry/control bridge, and cross-project verification.",
+      "source": "docs/REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md",
+      "proof_reference": "§§1–2; machine-readable programme manifest",
+      "dependencies": [
+        "K3-CAS-DEF-001"
+      ],
+      "evidence_status": "application_model_not_theorem",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "The mathematical specification and interface programme for Ivan-VHS/Reaper, Ivan-VHS/Pytyliki and Kaskad",
+        "assumptions": [
+          "Reaper owns source semantics and application policy",
+          "Pytyliki owns bounded native mechanisms and measurements",
+          "Kaskad owns mathematical definitions and evidence status"
+        ],
+        "boundary": "A programme map is not proof of completed runtime integration or full implementation of every upstream catalogue item."
+      }
+    },
+    {
+      "id": "K3-RP-DEF-001",
+      "kind": "definition",
+      "statement": "A Reaper data-dependency flow graph is a finite typed directed multigraph whose edges identify a source node, target node and target input port, with explicit signatures, effects, ownership and resource bounds.",
+      "source": "docs/REAPER_FLOW_FORMAL_SEMANTICS.md",
+      "proof_reference": "§§3–4, typed graph and validity conditions",
+      "dependencies": [
+        "K3-CAS-DEF-001"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-RP-DEF-002",
+      "kind": "definition",
+      "statement": "The localized frontend morphism Phi_ru is the composition of a localized parser, a typed AST lowering map and canonical Reaper rendering on the accepted localized language domain.",
+      "source": "docs/REAPER_FLOW_FORMAL_SEMANTICS.md",
+      "proof_reference": "§2, AST-level localization map",
+      "dependencies": [
+        "K3-RP-APP-001"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-RP-THM-001",
+      "kind": "theorem",
+      "statement": "For a finite pure typed DAG with total deterministic node functions and fixed inputs, every topological evaluation order yields the same node values and graph outputs.",
+      "source": "docs/REAPER_FLOW_FORMAL_SEMANTICS.md",
+      "proof_reference": "§6.3, Theorem 6.1 and induction over topological positions",
+      "dependencies": [
+        "K3-RP-DEF-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite directed acyclic data-dependency graphs with deterministic pure nodes",
+        "assumptions": [
+          "Every node function is total on the declared input domain",
+          "Every node input is supplied by a graph source or a fixed external input",
+          "All topological orders respect the same ordered input ports"
+        ],
+        "boundary": "The theorem does not cover observable side effects, shared mutable state, nondeterministic sources, partial nodes or stream liveness."
+      }
+    },
+    {
+      "id": "K3-RP-THM-002",
+      "kind": "theorem",
+      "statement": "Two simultaneously enabled atomic node transitions commute when their read/write resource sets are disjoint, their guards are unaffected by the other transition and their observable effects commute.",
+      "source": "docs/REAPER_FLOW_FORMAL_SEMANTICS.md",
+      "proof_reference": "§7.1, Theorem 7.1 and local resource-disjointness argument",
+      "dependencies": [
+        "K3-RP-DEF-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Atomic deterministic transitions over a typed stream-graph configuration",
+        "assumptions": [
+          "W(v) is disjoint from R(w) union W(w)",
+          "W(w) is disjoint from R(v) union W(v)",
+          "Both transitions remain enabled after the other step",
+          "External effect traces commute"
+        ],
+        "boundary": "Pairwise commutation of independent steps does not imply that all transitions in an arbitrary graph are confluent or live."
+      }
+    },
+    {
+      "id": "K3-PY-DEF-001",
+      "kind": "definition",
+      "statement": "The Pytyliki measurement state is a typed hybrid product separating numeric telemetry, discrete CPU-feature sets, categorical platform state, provenance and signal sample spaces.",
+      "source": "docs/REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md",
+      "proof_reference": "Block II §§2.1–2.3",
+      "dependencies": [
+        "K3-RP-APP-001"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-RP-BRIDGE-APP-001",
+      "kind": "application_model",
+      "statement": "The Reaper-Pytyliki bridge represents telemetry as versioned typed measurements with units, uncertainty, validity, timestamps and provenance, then maps accepted snapshots into bounded Reaper scheduler policy outputs.",
+      "source": "docs/REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md",
+      "proof_reference": "Block III, telemetry envelope and policy map",
+      "dependencies": [
+        "K3-RP-DEF-001",
+        "K3-PY-DEF-001"
+      ],
+      "evidence_status": "application_model_not_theorem",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Read-only telemetry transfer and bounded scheduler-policy decisions across Reaper and Pytyliki",
+        "assumptions": [
+          "Measurements carry source identity, units, validity and monotonic timestamps",
+          "Reaper policy checks freshness and declared resource budgets",
+          "Hardware-facing operations require separately granted capabilities"
+        ],
+        "boundary": "No automatic hardware control, stage execution or scheduler-stability guarantee is claimed."
+      }
+    },
+    {
+      "id": "K3-RP-BRIDGE-HYP-001",
+      "kind": "hypothesis",
+      "statement": "A specified telemetry-driven Reaper scheduler may satisfy a discrete-time Lyapunov or input-to-state stability condition when the plant, controller, measurement delay, uncertainty and actuator bounds are explicitly constrained.",
+      "source": "docs/REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md",
+      "proof_reference": "Block III §3.1; stability proof obligations",
+      "dependencies": [
+        "K3-RP-BRIDGE-APP-001"
+      ],
+      "evidence_status": "open_hypothesis",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "A future discrete-time adaptive scheduler model",
+        "assumptions": [
+          "The state transition function and control policy are specified",
+          "Measurement age, noise, sampling and saturation are bounded",
+          "A positive-definite Lyapunov candidate and decrease/ISS condition are established"
+        ],
+        "boundary": "No stability theorem is asserted for the current Reaper scheduler or for arbitrary hardware telemetry."
+      }
+    },
+    {
+      "id": "K3-RP-VER-APP-001",
+      "kind": "application_model",
+      "statement": "The four-block verification model separates formal pre/postconditions, inductive invariants, finite property-based checks, IEEE 754 approximation bounds, SIMD dispatch evidence and PCM16 quantization contracts.",
+      "source": "docs/REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md",
+      "proof_reference": "Block IV §§4.1–4.5",
+      "dependencies": [
+        "K3-RP-APP-001",
+        "K3-RP-BRIDGE-APP-001"
+      ],
+      "evidence_status": "application_model_not_theorem",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Verification contracts and reference fixtures owned by Reaper and Pytyliki",
+        "assumptions": [
+          "Every numeric result declares precision, units and rounding semantics",
+          "Every test is scoped to a finite domain and explicit assumptions",
+          "Proof and implementation evidence are stored separately"
+        ],
+        "boundary": "Finite/property-based tests do not prove universal mathematical claims and Kaskad does not gain a new third runtime."
+      }
     }
   ],
   "schema": "schemas/k3-claim-registry.v1.schema.json"

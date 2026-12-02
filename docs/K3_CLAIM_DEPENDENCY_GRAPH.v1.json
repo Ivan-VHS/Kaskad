@@ -4,10 +4,10 @@
   "theory": "Vyunenko K3",
   "theory_version": "0.8.1",
   "source_registry_path": "docs/K3_CLAIM_REGISTRY.json",
-  "source_registry_blob_sha": "24fb63fb8f0521c151e899f253395036b5b2cfd1",
+  "source_registry_blob_sha": "50570c27701bfc68fd89172fea881a35db5eb3aa",
   "edge_convention": "from is the dependency; to is the dependent claim",
-  "node_count": 138,
-  "edge_count": 163,
+  "node_count": 147,
+  "edge_count": 174,
   "nodes": [
     {
       "id": "K3-DEF-001",
@@ -974,6 +974,69 @@
       "evidence_status": "classical_specialization_pending_independent_review",
       "source": "docs/K3_DAG_REACHABILITY_AND_REDUCTION.md",
       "proof_reference": "§5, transitive reduction"
+    },
+    {
+      "id": "K3-RP-APP-001",
+      "kind": "application_model",
+      "evidence_status": "application_model_not_theorem",
+      "source": "docs/REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md",
+      "proof_reference": "§§1–2; machine-readable programme manifest"
+    },
+    {
+      "id": "K3-RP-DEF-001",
+      "kind": "definition",
+      "evidence_status": "definition",
+      "source": "docs/REAPER_FLOW_FORMAL_SEMANTICS.md",
+      "proof_reference": "§§3–4, typed graph and validity conditions"
+    },
+    {
+      "id": "K3-RP-DEF-002",
+      "kind": "definition",
+      "evidence_status": "definition",
+      "source": "docs/REAPER_FLOW_FORMAL_SEMANTICS.md",
+      "proof_reference": "§2, AST-level localization map"
+    },
+    {
+      "id": "K3-RP-THM-001",
+      "kind": "theorem",
+      "evidence_status": "proof_written_pending_independent_review",
+      "source": "docs/REAPER_FLOW_FORMAL_SEMANTICS.md",
+      "proof_reference": "§6.3, Theorem 6.1 and induction over topological positions"
+    },
+    {
+      "id": "K3-RP-THM-002",
+      "kind": "theorem",
+      "evidence_status": "proof_written_pending_independent_review",
+      "source": "docs/REAPER_FLOW_FORMAL_SEMANTICS.md",
+      "proof_reference": "§7.1, Theorem 7.1 and local resource-disjointness argument"
+    },
+    {
+      "id": "K3-PY-DEF-001",
+      "kind": "definition",
+      "evidence_status": "definition",
+      "source": "docs/REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md",
+      "proof_reference": "Block II §§2.1–2.3"
+    },
+    {
+      "id": "K3-RP-BRIDGE-APP-001",
+      "kind": "application_model",
+      "evidence_status": "application_model_not_theorem",
+      "source": "docs/REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md",
+      "proof_reference": "Block III, telemetry envelope and policy map"
+    },
+    {
+      "id": "K3-RP-BRIDGE-HYP-001",
+      "kind": "hypothesis",
+      "evidence_status": "open_hypothesis",
+      "source": "docs/REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md",
+      "proof_reference": "Block III §3.1; stability proof obligations"
+    },
+    {
+      "id": "K3-RP-VER-APP-001",
+      "kind": "application_model",
+      "evidence_status": "application_model_not_theorem",
+      "source": "docs/REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md",
+      "proof_reference": "Block IV §§4.1–4.5"
     }
   ],
   "edges": [
@@ -1791,6 +1854,61 @@
       "from": "K3-DAG-THM-001",
       "to": "K3-DAG-THM-002",
       "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-CAS-DEF-001",
+      "to": "K3-RP-APP-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-CAS-DEF-001",
+      "to": "K3-RP-DEF-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-RP-APP-001",
+      "to": "K3-RP-DEF-002",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-RP-DEF-001",
+      "to": "K3-RP-THM-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-RP-DEF-001",
+      "to": "K3-RP-THM-002",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-RP-APP-001",
+      "to": "K3-PY-DEF-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-RP-DEF-001",
+      "to": "K3-RP-BRIDGE-APP-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-PY-DEF-001",
+      "to": "K3-RP-BRIDGE-APP-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-RP-BRIDGE-APP-001",
+      "to": "K3-RP-BRIDGE-HYP-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-RP-APP-001",
+      "to": "K3-RP-VER-APP-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-RP-BRIDGE-APP-001",
+      "to": "K3-RP-VER-APP-001",
+      "relation": "registry_dependency_reference"
     }
   ],
   "topological_order": [
@@ -1904,6 +2022,8 @@
     "K3-IFS-THM-001",
     "K3-SIG-THM-001",
     "K3-DAG-THM-001",
+    "K3-RP-APP-001",
+    "K3-RP-DEF-001",
     "K3-CAS-THM-003",
     "K3-X-HYP-001",
     "K3-DESCENT-DEF-001",
@@ -1919,13 +2039,20 @@
     "K3-LIN-THM-001",
     "K3-IFS-HYP-001",
     "K3-DAG-THM-002",
+    "K3-RP-DEF-002",
+    "K3-PY-DEF-001",
+    "K3-RP-THM-001",
+    "K3-RP-THM-002",
     "K3-MC5-THM-001",
     "K3-MC5-THM-002",
     "K3-MC5-CEX-001",
     "K3-MC5-HYP-002",
     "K3-FN-THM-002",
+    "K3-RP-BRIDGE-APP-001",
     "K3-FN-THM-003",
     "K3-FN-THM-007",
+    "K3-RP-BRIDGE-HYP-001",
+    "K3-RP-VER-APP-001",
     "K3-FN-THM-004",
     "K3-FN-HYP-002",
     "K3-FN-THM-005",
@@ -1941,12 +2068,12 @@
     "missing_dependencies": [],
     "cycle_blocked_nodes": [],
     "status_counts": {
-      "definition": 39,
-      "proof_written_pending_independent_review": 51,
+      "definition": 42,
+      "proof_written_pending_independent_review": 53,
       "classical_specialization_pending_independent_review": 17,
       "catalogue_integrity_pending_ci": 2,
-      "open_hypothesis": 17,
-      "application_model_not_theorem": 5,
+      "open_hypothesis": 18,
+      "application_model_not_theorem": 8,
       "counterexample": 7
     },
     "highest_dependency_fanout": [
@@ -1971,6 +2098,10 @@
         "dependent_count": 7
       },
       {
+        "claim_id": "K3-CAS-DEF-001",
+        "dependent_count": 6
+      },
+      {
         "claim_id": "K3-THM-003",
         "dependent_count": 4
       },
@@ -1984,10 +2115,6 @@
       },
       {
         "claim_id": "K3-FN-DEF-003",
-        "dependent_count": 4
-      },
-      {
-        "claim_id": "K3-FN-THM-004",
         "dependent_count": 4
       }
     ]
