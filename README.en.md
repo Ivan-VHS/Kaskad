@@ -8,26 +8,28 @@ Its central research route is [V'yunenko Theory](docs/VYUNENKO_THEORY.md) and th
 
 [V'yunenko Theory](docs/VYUNENKO_THEORY.md) · [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md) · [Claim registry](docs/K3_CLAIM_REGISTRY.json) · [Research index](docs/INDEX.md) · [Scientific standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [Documentation](docs/README.md)
 
+![Kaskad mathematical research atlas — navigation graphic, not an application screenshot](assets/kaskad-jade-atlas.svg)
+
 ## K3 in one minute
 
 The base is fixed:
 
-[
+$$
 B=1000=10^3.
-]
+$$
 
 Canonical coefficients belong to:
 
-[
+$$
 D_B={0,1,ldots,999}.
-]
+$$
 
 The positional value of a finite cascade is:
 
-[
+$$
 operatorname{Val}_{K3}(a_m,ldots,a_0)
 =sum_{i=0}^{m}a_icdot1000^i.
-]
+$$
 
 *Read aloud:* the value of the cascade is the sum of each coefficient multiplied by one thousand raised to the power of its position.
 
