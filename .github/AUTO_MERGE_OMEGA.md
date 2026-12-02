@@ -14,7 +14,7 @@ A PR is eligible only when all of these conditions hold:
 - An independent non-bot human reviewer other than the PR author submitted an `APPROVED` review for the exact current head SHA.
 - No latest human review is `CHANGES_REQUESTED`.
 - All review threads are resolved.
-- The PR head, mergeability, exact-head Copilot approval, review threads and machine-assurance results are rechecked immediately before requesting merge.
+- The PR head, mergeability, exact-head independent human approval, review threads and machine-assurance results are rechecked immediately before requesting merge.
 
 A least-privilege workflow attempts to request Copilot review when a same-repository PR is opened, reopened, marked ready or receives a new push. If GitHub reports `ACTOR_INELIGIBLE`, the request is recorded as unavailable and does not count as an approval. The controller requires an independent non-bot human approval for the exact current head, never fabricates a review, and requests native GitHub squash auto-merge with a head-SHA match only after every review and machine gate passes. The `Independent Review Gate` enforces the PNO attestation policy, including two independent approvals and a passed verification for high-assurance paths; the `Scientific review gate` remains a required workflow. It never uses administrator bypass and never runs code from a fork. If a previously enabled auto-merge request no longer meets policy, the controller attempts to disable that request.
 
