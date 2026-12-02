@@ -14,6 +14,10 @@
 
 > Cascade Edition 1.0.0 · Навигационный слой совместимых расширений.
 
+- [Радиальное линзование K3](../K3_RADIAL_LENSING.md) — безразмерный профиль, якобиан, растяжение и критические множества.
+- [Кусочно-линейная линеаризация](../K3_PIECEWISE_LINEARIZATION.md) — Hölder- и C2-оценки аппроксимации.
+- [IFS и размерность Морана](../K3_FRACTAL_IFS_MORAN_DIMENSION.md) — аттракторы, разделение и границы размерностной формулы.
+
 - [Канонические основания и алгебра](../K3_CANONICAL_FOUNDATIONS_AND_ALGEBRA.md)
 - [Арифметика составного основания](../K3_COMPOSITE_RADIX_ARITHMETIC.md)
 - [CRT и бесконечные каскады](../K3_CRT_IDEMPOTENTS_AND_INFINITE_CASCADES.md)

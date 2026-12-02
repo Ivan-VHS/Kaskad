@@ -77,7 +77,7 @@ D_m=log(M_m)/(-log(R_m))
 D_growth=
 lim_(m->infinity)
  [sum_(k=1)^m log(1+(a_k mod B))]
- / [log(B)*sum_(k=1)^m nu_k),
+ / [log(B)*sum_(k=1)^m nu_k].
 
 при существовании предела.
 
