@@ -70,9 +70,12 @@ Kaskad/
 ├── src/
 │   └── kaskad_k3/
 │       ├── __init__.py
-│       ├── core.py
+│       ├── arithmetic.py
+│       ├── core.py                    # compatibility facade
 │       ├── proof_frontier.py
 │       ├── right_zero_words.py
+│       ├── serialization.py
+│       ├── syntax.py
 │       └── terminal.py
 ├── tests/
 │   ├── framework-mathematics.test.mjs
@@ -122,7 +125,7 @@ Kaskad/
 - Контрпримеры: docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md.
 - Ожидаемые значения: docs/K3_REFERENCE_VECTORS.json.
 - Схемы данных: schemas/.
-- Сохраняемый legacy/bootstrap reference package: src/kaskad_k3/ (Python; не целевая архитектура новых инструментов).
+- Сохраняемый legacy/bootstrap reference package: `src/kaskad_k3/` (Python); `syntax.py`, `arithmetic.py`, `serialization.py` и `terminal.py` владеют своими областями, а `core.py` остаётся совместимым фасадом. Это не целевая архитектура новых инструментов.
 - Текущие тесты и фикстуры: tests/; Python-набор остаётся проверкой совместимости до подтверждённой миграции.
 - Существующие валидаторы и интеграционная автоматизация: scripts/ и .github/workflows/; Python/JavaScript/MJS-файлы в этой области считаются legacy/bootstrap и не являются разрешением добавлять новые инструменты на этих языках.
 - Статический обзорный сайт: site/index.html и site/styles.css; это навигационный/визуальный слой, не нормативный источник математической семантики.
