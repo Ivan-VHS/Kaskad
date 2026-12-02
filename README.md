@@ -116,7 +116,7 @@ $$
 
 Основные области: docs/ — теории, методология и реестры; schemas/ — машиночитаемые контракты; tests/ — reference-проверки; formal/ и research/ — формальные материалы и исследовательские направления; book/ — редакционная библиотека; site/ — веб-атлас.
 
-Перед изменениями прочитайте [CONTRIBUTING.md](CONTRIBUTING.md). Безопасность регулируется [SECURITY.md](SECURITY.md). Репозиторий распространяется по [Apache License 2.0](LICENSE).
+Перед изменениями прочитайте [CONTRIBUTING.md](CONTRIBUTING.md). Инженерные правила, воспроизводимость и связь канонической математики с reference-кодом, векторами и тестами собраны в [инженерном стандарте вычислительного слоя](docs/08-computational-evidence/ENGINEERING_GOVERNANCE_V1.md), [карте прослеживаемости](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md) и [ADR вычислительного слоя](docs/08-computational-evidence/adr/README.md). Эти документы не создают альтернативную математику и не меняют статусы утверждений. Безопасность регулируется [SECURITY.md](SECURITY.md). Репозиторий распространяется по [Apache License 2.0](LICENSE).
 
 ---
 
