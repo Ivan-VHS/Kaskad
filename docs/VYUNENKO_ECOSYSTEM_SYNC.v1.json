@@ -130,39 +130,8 @@
     "docs/VYUNENKO_LARGE_AND_EXTENDED_NUMBERS.md",
     "docs/CROSS_REPOSITORY_MATHEMATICAL_SYNTHESIS_K3X.md",
     "docs/KASKAD_CENTRAL_CONSOLIDATION.md",
-    "docs/VYUNENKO_ORDERED_CASCADE_ARITHMETIC.md",
-    "docs/K3_POSITIONAL_DISTINCTION_AND_DIRECTED_COMPOSITION.md",
-    "docs/K3_EXPRESSION_LANGUAGE.md",
-    "docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md",
-    "docs/K3_STRATIFIED_MATHEMATICS.md",
-    "docs/K3_MATHEMATICAL_FOUNDATIONS_AND_4685_INSTANCES.md",
-    "docs/K3_ORIGINAL_CASCADE_FORMULAS.md",
-    "docs/DAK_SYSTEM_MATHEMATICS.md",
-    "docs/DAK_FORMAL_CONTRACTS.md",
-    "docs/DAK_K3_ALIGNMENT_AND_TRACEABILITY.md",
-    "docs/DAK_REPOSITORY_MATHEMATICAL_INVENTORY.md",
-    "docs/REAPER_MATHEMATICAL_FOUNDATIONS.md",
-    "docs/REAPER_K3_INTEGRATION.md",
-    "docs/REAPER_MATHEMATICAL_SOURCE_REGISTER.json",
-    "docs/VYUNENKO_AUDIO_MATHEMATICS.md",
-    "docs/VYUNENKO_AUDIO_CATALOGUE.md",
-    "docs/VYUNENKO_K3_AUDIO_BRIDGE.md",
-    "docs/VYUNENKO_VENTUSAMPLE_PROVENANCE.md",
-    "docs/VYUNENKO_VENTUSAMPLE_SCOPE_MATRIX.md",
-    "docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md",
-    "docs/REFERENCE_IMPLEMENTATION.md",
-    "docs/K3_REFERENCE_VECTORS.json",
-    "docs/K3_COMPOSITE_RADIX_ARITHMETIC.md",
-    "docs/K3_SCIENTIFIC_CONSOLIDATION.md",
-    "docs/K3_CLAIM_REGISTRY.json",
-    "schemas/k3-claim-registry.v1.schema.json",
-    "scripts/validate-k3-contract.mjs",
-    ".github/workflows/k3-contract-validation.yml",
-    "docs/superpowers/plans/2026-11-28-k3-scientific-consolidation.md",
-    "docs/superpowers/specs/2026-11-28-k3-scientific-consolidation-design.md",
-    "docs/VYUNENKO_AUTOMATION_SETUP.md",
-    "scripts/sync_vyunenko_docs.mjs",
-    ".github/workflows/vyunenko-ecosystem-sync.yml"
+    "docs/CHUMNY_VERDICT_THEORY.md",
+    "docs/K3_QUANTUM_COMMA_JUMPS.md"
   ],
   "ecosystem_dependents": [
     {
@@ -241,10 +210,38 @@
     "external_license_changes": false,
     "credential_requirement": "A GitHub App installation token or a narrowly scoped token with contents:write and pull_requests:write in each dependent repository is required for unattended future dispatch.",
     "unattended_dispatch_secret_name": "IVAN_VHS_SYNC_TOKEN",
-    "automation_status": "workflow_implemented_secret_unverified",
-    "note": "The workflow and allowlisted draft-PR synchronizer are implemented. IVAN_VHS_SYNC_TOKEN availability, scope and a successful dispatch are not verified; absent the secret, the workflow validates and skips all dependent-repository writes.",
-    "workflow_path": ".github/workflows/vyunenko-ecosystem-sync.yml",
-    "script_path": "scripts/sync_vyunenko_docs.mjs",
-    "setup_document": "docs/VYUNENKO_AUTOMATION_SETUP.md"
-  }
+    "automation_status": "not_assessed",
+    "note": "This manifest is a machine-readable dependency and synchronization registry. It does not itself execute GitHub writes, schedule background work, or prove that a cross-repository automation credential is configured."
+  },
+  "research_extensions": [
+    {
+      "id": "TCV-0.1.0",
+      "title": "Теория Чумного Вердикта",
+      "status": "compatible_research_specification",
+      "source": "docs/CHUMNY_VERDICT_THEORY.md",
+      "base_semantics_changed": false,
+      "summary": [
+        "Separates integer membership from equality to the unique additive identity",
+        "Defines an exact zero-verdict map for integers and evaluated K3 objects",
+        "Proves the zero criterion for finite nonnegative K3 coefficient vectors",
+        "Distinguishes zero coefficients, zero values, and structural zero representations",
+        "Records the zero-divisor boundary between Z and Z/1000^r Z"
+      ]
+    },
+    {
+      "id": "K3-QCJ-0.1.0",
+      "title": "Квантовые скачки запятой",
+      "status": "compatible_research_specification",
+      "source": "docs/K3_QUANTUM_COMMA_JUMPS.md",
+      "base_semantics_changed": false,
+      "summary": [
+        "Defines decimal values as coefficient-scale pairs (m,d)",
+        "Defines signed decimal comma shifts J_k(x)=10^k x and their composition",
+        "Defines comma erasure E(m,d)=m with scale metadata",
+        "Audits the 100 Chuma-stage expressions and separates arithmetic, representation, and symbolic transitions",
+        "Proves that finite powers-of-ten scaling preserves zero status",
+        "Connects three decimal shifts to one K3 radix-1000 position without equating the notations"
+      ]
+    }
+  ]
 }
