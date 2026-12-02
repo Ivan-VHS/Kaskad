@@ -4,15 +4,15 @@
 
 > **Document type:** repository status and verification-boundary record.  
 > **Revision date:** 2026-12-02.  
-> **Current inspected main revision:** `25aca69eabf8ee61e367d767d3da6798781e8005`.  
+> **Current inspected main revision:** `b1b75007a077e5a5f9abbab724f83920c00f5c1d`.  
 > **Status:** finite reference implementation and tests are present; current-main CI was not verified at this snapshot.  
 > **References:** [scientific documentation standard](SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md), [structural and factual engineering standard](STRUCTURAL_AND_FACTUAL_ENGINEERING_STANDARD.md), [bounded repository engineering audit](REPOSITORY_ENGINEERING_AUDIT.md), [reference implementation](REFERENCE_IMPLEMENTATION.md), [project contract](../project-contract.json), [60-point scientific review gate](SCIENTIFIC_REVIEW_GATE.md).
 
-This document reports repository evidence, not mathematical proof. Its statements are tied to the inspected tree at `25aca69eabf8ee61e367d767d3da6798781e8005` and must be refreshed when source, tests or workflows change.
+This document reports repository evidence, not mathematical proof. Its statements are tied to the inspected tree at `b1b75007a077e5a5f9abbab724f83920c00f5c1d` and must be refreshed when source, tests or workflows change.
 
 ## 1. Repository evidence
 
-The inspected main revision `25aca69eabf8ee61e367d767d3da6798781e8005` contains 280 tracked files. The Git tree records 162 files under `docs/`, 21 schemas, 20 files under `scripts/`, 20 GitHub Actions workflows, five modules in `src/kaskad_k3/` and nine files under `tests/` (seven test modules, the README and the vector fixture).
+The inspected main revision `b1b75007a077e5a5f9abbab724f83920c00f5c1d` contains 280 tracked files. The Git tree records 162 files under `docs/`, 21 schemas, 20 files under `scripts/`, 20 GitHub Actions workflows, five modules in `src/kaskad_k3/` and nine files under `tests/` (seven test modules, the README and the vector fixture).
 
 The reference package contains the canonical codec, exact arithmetic, divisibility/metric functions, serialization, terminal integration, right-zero word operation and claim-review frontier. The test tree includes the Python compatibility suite and one MJS mathematics test. The package and tests remain legacy/reference support under the Reaper/Pytyliki-only migration policy.
 
@@ -35,9 +35,9 @@ The source and tests are inspectable artifacts. Their presence does not prove co
 
 ## 3. Current verification status
 
-For the inspected main revision `25aca69eabf8ee61e367d767d3da6798781e8005`, the combined GitHub commit-status query returned no status entries. At the time of the audit, seven push-triggered workflow runs associated with this revision were present and all seven were `queued`; no completed conclusion was available in the inspected run set.
+For the inspected main revision `b1b75007a077e5a5f9abbab724f83920c00f5c1d`, the combined commit-status query returned zero status entries. The GitHub check-run query returned 23 checks; at the inspection time (2026-12-02 09:02 UTC), all 23 were still `queued` and none had a completed conclusion. The set included K3 notation/claim/reference validation, Python 3.11–3.14 jobs, integer-multiplicity evidence, scientific-review register integrity, foundation validation and repository-structure validation.
 
-The current-main CI state is therefore **NOT VERIFIED**. This means neither pass nor failure. Relevant run records at audit time:
+The current-main CI state is therefore **NOT VERIFIED**. This means neither pass nor failure. The 23 check records belong to the exact inspected commit; results must not be transferred to a later commit. Relevant run records at audit time:
 
 - [K3 reference checks](https://github.com/Ivan-VHS/Kaskad/actions/runs/46775226975).
 - [Repository structure](https://github.com/Ivan-VHS/Kaskad/actions/runs/46775227110).

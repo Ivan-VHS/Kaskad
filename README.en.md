@@ -27,6 +27,14 @@ Kaskad is a versioned mathematical research corpus. It connects definitions, for
 
 ---
 
+## Central mathematical source
+
+**V'yunenko Theory K3** is the central mathematical subject of Kaskad. Start with the [canonical treatise](docs/VYUNENKO_THEORY.md), then consult the [academic architecture and source-of-truth map](docs/THEORY_ARCHITECTURE.md), the [canonical syntax](docs/K3_CANONICAL_SYNTAX.md), and the [claim registry](docs/K3_CLAIM_REGISTRY.json).
+
+The K3 core, compatible extensions, independent research programs, applied models, and computational evidence are distinct classes of material. A test or CI run supports only the checks executed on a specific revision; it does not prove a mathematical theorem.
+
+---
+
 ## What Kaskad contains
 
 - **V'yunenko Theory.** Definitions, formulas, applicability domains, classical correspondences and open questions.
