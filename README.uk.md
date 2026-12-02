@@ -48,7 +48,7 @@ $$
 Для скінченного профілю коефіцієнтів \(a=(a_0,\ldots,a_m)\):
 
 $$
-\operatorname{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i,
+\mathrm{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i,
 \qquad a_i\in D_B.
 $$
 
