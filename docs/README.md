@@ -72,6 +72,13 @@
 - [Реестр утверждений GS](GAUSS_SEA_CLAIM_REGISTRY.v1.json) и [его JSON Schema](../schemas/gauss-sea-claim-registry.v1.schema.json) — типизированные статусы результатов и открытых обязательств.
 - [Валидатор GS](../scripts/validate-gauss-sea.mjs) и [workflow](../.github/workflows/gauss-sea-validation.yml) — автоматическая структурная проверка реестра и графа зависимостей.
 
+## Прикладные математические модели
+
+- [Логарифмически-каскадная модель отклика Φ](KASKAD_LOGARITHMIC_CASCADE_PHI_MODEL.md) — базовая аддитивная модель потока и её аналитические расширения.
+- [Гибридная логарифмически-квадратичная модель KASKAD-HLQ](KASKAD_HYBRID_LOGARITHMIC_QUADRATIC_MODEL.md) — альтернативная дробная форма, квадратичное исключаемое множество и формальные условия допустимости.
+
+Обе модели являются прикладными исследовательскими слоями и не меняют аксиоматику K3.
+
 ## Математическая федерация
 
 - [Основания OPlague](OPLAGUE_MATHEMATICAL_FOUNDATIONS.md)
