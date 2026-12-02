@@ -25,7 +25,11 @@ Kaskad/
 │   ├── edition.v1.schema.json
 │   └── ...                                 # редакционные источники и правила
 ├── docs/
-│   ├── 01-foundations/ ... 08-computational-evidence/
+│   ├── 01-foundations/ ... 07-applied-models/
+│   ├── 08-computational-evidence/
+│   │   ├── IMPLEMENTATION_TRACEABILITY.md
+│   │   ├── ENGINEERING_GOVERNANCE_V1.md
+│   │   └── adr/                       # engineering-only decision records
 │   ├── VYUNENKO_THEORY.md
 │   ├── K3_CANONICAL_SYNTAX.md
 │   ├── K3_CLAIM_REGISTRY.json
@@ -107,7 +111,7 @@ Kaskad/
 | 05 · Crosswalk | docs/05-classical-crosswalk/README.md | Классические соответствия, источники и атрибуция |
 | 06 · Открытые задачи | docs/06-open-problems/README.md | Гипотезы, контрпримеры, ограничения и вопросы |
 | 07 · Прикладные модели | docs/07-applied-models/README.md | DAK, Reaper, Pytyliki, VentuSample и OPlague |
-| 08 · Вычислительные свидетельства | docs/08-computational-evidence/README.md | Векторы, код, тесты, эксперименты и CI |
+| 08 · Вычислительные свидетельства | docs/08-computational-evidence/README.md, IMPLEMENTATION_TRACEABILITY.md, ENGINEERING_GOVERNANCE_V1.md, adr/ | Векторы, код, тесты, эксперименты, CI и инженерная прослеживаемость без смешения с доказательствами |
 
 ## 4. Источники истины
 

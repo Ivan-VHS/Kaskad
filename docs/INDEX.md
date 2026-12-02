@@ -245,6 +245,7 @@ JSON-файлы не получают декоративные баннеры: �
 - [Формальная эпистемика и доказательства](FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md), [экспериментальный метод](EXPERIMENTAL_EMPIRICAL_METHOD.md) и [вычислительный фундамент](RESEARCH_COMPUTATIONAL_FOUNDATION.md) — границы вычислительного вывода.
 - [Путь исследовательского утверждения](RESEARCH_MATURITY_AND_RECOGNITION_PATH.md) — общий граф переходов и независимые оси зрелости доказательства, свидетельств, реализации и научной рецепции.
 - [Архитектура вычислительного исследования](COMPUTATIONAL_RESEARCH_ARCHITECTURE.md), [шаблон исследовательской записи](RESEARCH_RECORD_TEMPLATE.md), [платформенная дорожная карта](RESEARCH_PLATFORM_ROADMAP.md) и [статус разработки](DEVELOPMENT_STATUS.md) — проверяемый процесс работ.
+- [Карта прослеживаемости реализации](08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md), [инженерное управление](08-computational-evidence/ENGINEERING_GOVERNANCE_V1.md) и [ADR вычислительного слоя](08-computational-evidence/adr/README.md) — связь канонических утверждений, reference-кода, векторов, тестов и CI без подмены доказательств.
 
 
 
