@@ -96,6 +96,7 @@ $$
 | Разобрать K3 | [Канонический синтаксис](docs/K3_CANONICAL_SYNTAX.md) · [Математико-вычислительное ядро](docs/KASKAD_MATHEMATICAL_COMPUTATIONAL_CORE.md) |
 | Проверить формулировки | [Реестр утверждений](docs/K3_CLAIM_REGISTRY.json) · [Контрпримеры и границы](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md) |
 | Изучить методологию | [Формальная эпистемика](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) · [Стандарт научной документации](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) |
+| Изучить целевую архитектуру языка и IDE | [Математический языковой профиль и Kaskad Studio](docs/KASKAD_MATHEMATICAL_LANGUAGE_AND_WORKBENCH.md) |
 | Проверить состояние | [Development status](docs/DEVELOPMENT_STATUS.md) |
 
 ## Полная карта математических документов
