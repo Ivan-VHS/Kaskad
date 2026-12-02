@@ -40,11 +40,7 @@
       "finite_profile_morphology_and_moment_layers",
       "directed_block_composition_separate_from_addition",
       "typed_applied_mathematical_models_DAK_Reaper_VentuSample",
-      "negative_tendency_invariant_defect_cascade_and_twenty_threshold_levels",
-      "chumny_verdict_idempotent_output_projection",
-      "k3_cross_domain_dynamic_information_synthesis",
-      "quantum_comma_jumps_and_100_stage_audit",
-      "mathematical_knowledge_transition_model"
+      "higher_structures_homology_sheaves_stratification_HoTT_schemes_fractals_semantic_layers"
     ]
   },
   "scope": [
@@ -64,7 +60,23 @@
     "optimization",
     "computational_mathematics",
     "experimental_mathematics",
-    "formal_proof_and_evidence"
+    "formal_proof_and_evidence",
+    "p_adic_and_composite_adic_analysis",
+    "computability_theory",
+    "quantum_operator_models",
+    "category_theory_and_homological_algebra",
+    "knot_theory_and_topological_invariants",
+    "analytic_number_theory",
+    "cooperative_formula_synthesis",
+    "typed_applied_mathematical_models_from_related_repositories",
+    "homological_algebra_and_simplicial_cohomology",
+    "sheaf_topoi_and_stratified_spaces",
+    "lattice_theory_and_orthomodular_logic",
+    "homotopy_type_theory_and_higher_categories",
+    "scheme_theory_and_commutative_algebra",
+    "fractal_geometry",
+    "semiotics_hermeneutics_and_symbolic_interpretation",
+    "cryptography_steganography_security_boundary_models"
   ],
   "architecture_layers": [
     "logic_and_axiomatic_foundations",
@@ -79,7 +91,10 @@
     "finite_profile_morphology",
     "directed_expression_composition",
     "typed_applied_mathematical_models",
-    "negative_tendency_and_dependency_defect_model"
+    "repository_architecture_and_navigation",
+    "claim_and_counterexample_registry",
+    "machine_readable_reference_vector_schema",
+    "typed_higher_structures_and_semantic_interpretation"
   ],
   "epistemic_statuses": [
     "axiom",
@@ -179,12 +194,7 @@
     "tests/README.md",
     "schemas/README.md",
     "scripts/README.md",
-    "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md",
-    "docs/CHUMNY_VERDICT_MODEL.v1.json",
-    "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.md",
-    "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.v1.json",
-    "schemas/chumny-verdict.v1.schema.json",
-    "schemas/knowledge-transition.v1.schema.json"
+    "docs/K3_HIGHER_STRUCTURES_AND_SEMANTIC_LAYERS.md"
   ],
   "implementation_state": {
     "status": "architecture_specified_runtime_not_yet_implemented",
