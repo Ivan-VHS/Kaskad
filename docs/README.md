@@ -1,106 +1,43 @@
-# Kaskad — карта математической документации
+# Kaskad — mathematical documentation
 
-> **Редакционная редакция · 2026-11-29:** карта дополнена первичным доказательством K3-THM-006; исходное авторство, Apache-2.0 и математические ссылки сохранены.
+Kaskad is a mathematical research corpus, not a software shell or application UI. Its visuals are mathematical maps and research-atlas artwork, not screenshots of an app. The [mathematical atlas](../assets/kaskad-jade-atlas.svg) is an orientation graphic; formal meaning remains in the primary theory documents.
 
-- [Программа архитектурной реконструкции v1](ARCHITECTURAL_RESTRUCTURING_PROGRAM_V1.md) — границы модулей, зависимости, этапы миграции и критерии приёмки.
-- [Реестр границ модулей](module-boundaries.v1.json) — разделение научного корпуса, точного ядра и вычислительной сериализации без изменения математических утверждений.
+Start with the [root README](../README.md) for the project purpose, K3 foundation, evidence distinctions and implementation policy. Use the [full research index](INDEX.md) for the complete catalogue of theories, research programmes and mathematical disciplines.
 
-- [Декомпозиция исходников v1](SOURCE_DECOMPOSITION_V1.md) — границы вычислительных модулей, математических источников истины и безопасной Reaper/Pytyliki-миграции.
+## Canonical mathematical sources
 
-- [Математический языковой профиль и архитектура Kaskad Studio](KASKAD_MATHEMATICAL_LANGUAGE_AND_WORKBENCH.md) — целевая связка Reaper, KMIR, точного вычислителя, проверяющего ядра и нативной IDE; документ не означает завершённую реализацию.
+- [V'yunenko Theory](VYUNENKO_THEORY.md) — primary mathematical treatise for K3.
+- [K3 canonical syntax](K3_CANONICAL_SYNTAX.md) — grammar, positional semantics, canonical words and import modes.
+- [K3 claim registry](K3_CLAIM_REGISTRY.json) — machine-readable claim identities, dependencies and epistemic states.
+- [K3 counterexamples and boundaries](K3_COUNTEREXAMPLES_AND_BOUNDARIES.md) — limitations, counterexamples and open conditions.
+- [Formal epistemic and proof framework](FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) — distinguishes definitions, postulates, proofs, conjectures, reviews and computation.
+- [Scientific mathematical documentation standard](SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) — notation, assumptions, proof completeness, citations and review requirements.
 
-## Бренд и научная коммуникация
+## Research architecture
 
-- [Типизированная модель качества проекта и идентичности v1](PROJECT_QUALITY_AND_IDENTITY_MODEL_V1.md) — шесть независимых осей, математические предикаты, требования к формульным допускам, доказательности публичных утверждений и измерениям узнаваемости.
+- [Research index](INDEX.md) — complete navigation to theory, algebra, topology, open problems, applications and computational evidence.
+- [Kaskad system architecture](KASKAD_MATHEMATICAL_SYSTEM_ARCHITECTURE_V1.md) — claim, proof, formula and research-artifact lifecycle.
+- [Mathematical computational core](KASKAD_MATHEMATICAL_COMPUTATIONAL_CORE.md) — exact arithmetic, CRT, positional invariants and computational evidence limits.
+- [Classical mathematics crosswalk](CLASSICAL_MATHEMATICS_CROSSWALK.md) — terminology, established results and comparison requirements.
+- [Errata](ERRATA.md) — traceable correction history.
+- [Attribution and rights](ATTRIBUTION_AND_RIGHTS.md) — authorship, citations and third-party material.
 
-- [Бренд-позиционирование Kaskad](BRAND_POSITIONING_V1.md) — публичная идентичность корпуса, научная коммуникация и раздельная оценка известности и научной рецепции.
+## Computation and implementation
 
-## Центральная архитектура и научная навигация
+- [Implementation traceability](08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md) — formula-to-source/test mapping.
+- [Computational evidence](08-computational-evidence/README.md) — reproducible inputs, finite checks and implementation status.
+- [Native language policy](NATIVE_LANGUAGE_POLICY.md) — Reaper and Pytyliki ownership split and migration gates.
+- [Claim graph schema](../schemas/k3-claim-dependency-graph.v1.schema.json) — machine-readable structure of the K3 dependency graph.
+- [Tests](../tests/README.md) — implemented finite test coverage and limits.
 
-- [Математическая архитектура Kaskad v1](KASKAD_MATHEMATICAL_SYSTEM_ARCHITECTURE_V1.md) — единый жизненный цикл формул, теорий, утверждений, доказательств, вычислительных свидетельств и исследовательского атласа.
+The present source tree still contains legacy Python and JavaScript implementation files and associated CI wiring. Native-language migration is a policy target with explicit parity gates, not a completed state.
 
-- [Академическая архитектура Kaskad](THEORY_ARCHITECTURE.md) — иерархия Теории Вьюненко, владельцы источников истины, типизация утверждений, паспорт формулы, доказательные границы и правила реконструкции.
-- [Теория Вьюненко](VYUNENKO_THEORY.md) — центральный математический трактат и первичная точка чтения.
+## Editorial publications
 
-## Каноническое ядро K3
+- [Kaskad mathematical library](../book/README.md) — reader-facing editions derived from primary sources.
+- [Book contents](../book/CONTENTS.md) — publication structure and source mapping.
+- [Editorial charter](../book/EDITORIAL_CHARTER.md) — rights, revision and release governance.
 
-- [Шаблон паспорта математической формулы v1](MATHEMATICAL_FORMULA_PASSPORT_TEMPLATE_V1.md) и [JSON Schema](../schemas/mathematical-formula-passport.v1.schema.json) — формальная запись, символы, типы, область, семантика, доказательные ссылки и воспроизводимость.
+## Mathematical reading rule
 
-- [Стандарт отображения математических формул](MATH_RENDERING_STANDARD.md) — совместимая нотация, читаемые имена функций и автоматическая проверка математических блоков.
-
-- [Теория Вьюненко — фундаментальная математическая теория](VYUNENKO_THEORY.md)
-- [Теорема Вьюненко о выделенном нуле и знаковом разбиении](VYUNENKO_ZERO_INTEGER_THEOREM.md) — K3-THM-006, знаковое расширение и единственность нулевой записи.
-- [Структурная семантика и упорядоченные суммы](K3_STRUCTURAL_SEMANTICS_AND_ORDERED_SUMS.md)
-- [Глава II — каскадный баланс и инварианты](CHAPTER_II_CASCADE_BALANCE.md)
-- [Канонический синтаксис K3](K3_CANONICAL_SYNTAX.md)
-- [Тензорная модель сумм и инварианты перестановок](K3_TENSOR_SUM_AND_PERMUTATION_INVARIANTS.md)
-- [Расширенный математический атлас K3](K3_MATHEMATICAL_ATLAS_EXTENSIONS.md) — спектральные, геометрические, топологические, динамические и прикладные модели с исправленными формулами и доказательными границами.
-- [Кросс-репозиторный математический синтез K3-X](CROSS_REPOSITORY_MATHEMATICAL_SYNTHESIS_K3X.md)
-- [Классическая математика и терминология](CLASSICAL_MATHEMATICS_CROSSWALK.md)
-
-## Исследовательская программа
-
-- [Научный стандарт математической документации](SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) — обязательные правила доказательств, предпосылок, нотации и статусов.
-- [NTSR / КНФ-20](https://github.com/Ivan-VHS/DAK/blob/main/docs/SCIENTIFIC_CORPUS_REVISION_STANDARD_V1.md) — двадцатистадийная ревизия полного корпуса и семантическая консолидация (зависит от слияния DAK #282).
-
-- [Конструктивная исследовательская программа](CONSTRUCTIVE_RESEARCH_ROADMAP.md)
-- [Правила разработки математической теории](THEORY_DEVELOPMENT_RULES.md)
-- [Программа взаимного усиления и полной сквозной проверки](KASKAD_RECIPROCAL_STRENGTHENING_PROGRAM.md)
-- [Справочник математических оснований](MATHEMATICAL_FOUNDATIONS_REFERENCE.md)
-- [Научная ориентация и исследовательские направления](SWISS_RESEARCH_ALIGNMENT.md)
-
-## Расширения Теории Вьюненко
-
-- [Программа расширения](VYUNENKO_EXPANSION_PROGRAM.md)
-- [K3-MC5 — пять фундаментальных правил математической космологии](K3_FIVE_FUNDAMENTAL_RULES_MATHEMATICAL_COSMOLOGY.md) — метатеоретический слой, связанный с ТОПК, K3-RCR и K3-TI
-- [Когнитивные функции и типизированные операторы](VYUNENKO_COGNITIVE_FUNCTIONS.md)
-- [Комплекторная логика и псевдоосновы](COMPLECTOR_LOGIC_AND_PSEUDOFOUNDATIONS.md)
-- [Теория графов Вьюненко](VYUNENKO_GRAPH_THEORY.md)
-- [K3-MC5 — пять фундаментальных правил математической космологии](K3_FIVE_FUNDAMENTAL_RULES_MATHEMATICAL_COSMOLOGY.md) — метатеоретический слой, связанный с ТОПК, K3-RZ-WORD и K3-RCR
-- [Большие и расширенные числа](VYUNENKO_LARGE_AND_EXTENDED_NUMBERS.md)
-- [Гиперкомплексная математика K3](HYPERCOMPLEX_K3_MATHEMATICS.md)
-- [Обратный проклятый корень K3-RCR](K3_REVERSE_CURSED_ROOT.md) — дискриминантное стирание левого канала; универсальная гипотеза и визуальная аналогия отделены от доказанных результатов
-- [ТОПК — Теория Обратного Проклятого Корня](TOPK_TOTAL_ANNIHILATION_THEORY.md) — типизированная тотальная аннигиляция систем; отдельна от условного K3-RCR и не меняет позиционное ядро K3
-- [Расширяющие и рефракторные принципы](VYUNENKO_EXTENSION_PRINCIPLES.md)
-
-## Самостоятельные математические дисциплины
-
-- [Море Гаусса — фундаментальная теория событийного пространства](GAUSS_SEA_THEORY.md) — самостоятельная аксиоматическая модель событий, геометрии, точечных процессов, памяти, топологии и конденсации. Не входит в аксиоматику K3.
-- [Социоинформационная динамика и коллективная устойчивость](SOCIOINFORMATIONAL_DYNAMICS_AND_RESILIENCE.md) — самостоятельная программа по сигналам, памяти, идентичности, потокам, экономике и коллективным сетям; каталог 226 гипотез-кандидатов; не входит в аксиоматику K3.
-- [AXIOM — математическая модель вычислительного исследования](AXIOM_COMPUTATIONAL_RESEARCH_MODEL.md) — прикладная модель вычислений с явной неопределённостью, поиском допустимых областей, бюджетом точности, lineage и разделением Reaper/Pytyliki; не часть аксиоматики K3.
-- [Фрейм-ворк-математика KFW](FRAMEWORK_MATHEMATICS.md) — самостоятельная типизированная система фреймов, ворков, воркфреймов, морфизмов, композиций и иерархий; не изменяет аксиоматику K3.
-- [KASKAD-RFM — математическая модель функциональности репозитория](REPOSITORY_FUNCTIONAL_MATHEMATICS.md) — формальная модель артефактов, функций, зависимостей, реализации и вектора полноты; аксиоматически отделена от K3 и KFW.
-- [Реестр утверждений GS](GAUSS_SEA_CLAIM_REGISTRY.v1.json) и [его JSON Schema](../schemas/gauss-sea-claim-registry.v1.schema.json) — типизированные статусы результатов и открытых обязательств.
-- [Валидатор GS](../scripts/validate-gauss-sea.mjs) и [workflow](../.github/workflows/gauss-sea-validation.yml) — автоматическая структурная проверка реестра и графа зависимостей.
-
-## Прикладные математические модели
-
-- [Логарифмически-каскадная модель отклика Φ](KASKAD_LOGARITHMIC_CASCADE_PHI_MODEL.md) — базовая аддитивная модель потока и её аналитические расширения.
-- [Гибридная логарифмически-квадратичная модель KASKAD-HLQ](KASKAD_HYBRID_LOGARITHMIC_QUADRATIC_MODEL.md) — альтернативная дробная форма, квадратичное исключаемое множество и формальные условия допустимости.
-
-Обе модели являются прикладными исследовательскими слоями и не меняют аксиоматику K3.
-
-## Математическая федерация
-
-- [Основания OPlague](OPLAGUE_MATHEMATICAL_FOUNDATIONS.md)
-- [Соответствие OPlague ↔ K3](OPLAGUE_TO_K3_CROSSWALK.md)
-- [Математическая основа Pytyliki ↔ K3](PYTYLIKI_TO_K3_MATHEMATICAL_FOUNDATION.md)
-- [Модель OPlague K3 v1](OPLAGUE_K3_MODEL.v1.json)
-- [Карта Pytyliki ↔ K3](PYTYLIKI_TO_K3_MATHEMATICAL_MAP.v1.json)
-- [Схема модели](../schemas/oplage-k3-model.v1.schema.json)
-
-## Вычислительная поддержка
-
-- [Граница миграции Reaper + Pytyliki](REAPER_PYTYLIKI_COMPUTATION_BOUNDARY.md) — перенос только вспомогательных вычислительных инструментов при сохранении математического корпуса, доказательств и обозначений.
-- [Граница backend-интеграции Reaper v1](REAPER_BACKEND_BINDING_V1.md) — необязательная поддержка индексации и воспроизводимых вычислений; не расширяет математический scope Kaskad и не изменяет статусы доказательств.
-
-## Структурная целостность утверждений
-
-- [Валидатор графа зависимостей K3](../scripts/validate_k3_claim_graph.py) и [CI workflow](../.github/workflows/k3-claim-graph.yml) — проверяют уникальность ID, существование ссылок, отсутствие самозависимостей, повторных рёбер и циклов. Это структурная проверка реестра, а не машинное доказательство теорем.
-
-## Чтение и проверка
-
-- [Каноническая запись KTP-1000](KTP_1000_NOTATION.md)
-- [Обзор классических математических соответствий](CLASSICAL_MATHEMATICS_CROSSWALK.md)
-
-**Правило навигации:** этот индекс помогает найти документы, но не является доказательством математического утверждения. Проверяйте определения, условия и доказательства в первичных документах.
+For each formula, state the formula and then read it in words. Define every symbol, domain, unit and assumption. Distinguish a definition from a postulate, theorem, conjecture, independent review and finite computational test. A passing test is not a proof; a written proof is not automatically independently reviewed; a notation choice is not evidence of mathematical novelty.
