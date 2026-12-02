@@ -70,8 +70,8 @@ S_B(a_0,a_1,\ldots,a_m)
 Тогда
 
 \[
-\operatorname{Val}_{K3}(S_B(a))
-=B\operatorname{Val}_{K3}(a).
+\text{Val}_{K3}(S_B(a))
+=B\text{Val}_{K3}(a).
 \]
 
 Для \(r\in\mathbb N_0\):
@@ -82,18 +82,18 @@ S_B^r(a)
 \]
 
 \[
-\operatorname{Val}_{K3}(S_B^r(a))
-=B^r\operatorname{Val}_{K3}(a).
+\text{Val}_{K3}(S_B^r(a))
+=B^r\text{Val}_{K3}(a).
 \]
 
 **Доказательство.** По определению оценки
 
 \[
 \begin{aligned}
-\operatorname{Val}_{K3}(S_B(a))
+\text{Val}_{K3}(S_B(a))
 &=0+\sum_{i=0}^{m}a_iB^{i+1}\\
 &=B\sum_{i=0}^{m}a_iB^i\\
-&=B\operatorname{Val}_{K3}(a).
+&=B\text{Val}_{K3}(a).
 \end{aligned}
 \]
 
@@ -124,7 +124,7 @@ P_c(X):=\sum_{i=0}^{m}c_iX^i
 и определим
 
 \[
-\operatorname{Val}_B(c):=P_c(B)
+\text{Val}_B(c):=P_c(B)
 =\sum_{i=0}^{m}c_iB^i\in\mathbb Z.
 \]
 
@@ -154,14 +154,14 @@ a=(a_0,\ldots,a_m),
 Отображение
 
 \[
-\operatorname{ev}_B:\mathbb Z[X]\to\mathbb Z,
+\text{ev}_B:\mathbb Z[X]\to\mathbb Z,
 \qquad P\mapsto P(B)
 \]
 
 является сюръективным гомоморфизмом колец. По теореме об остатке
 
 \[
-\ker(\operatorname{ev}_B)=(X-B),
+\ker(\text{ev}_B)=(X-B),
 \]
 
 поэтому
@@ -635,7 +635,7 @@ n+0=0+n=n.
 Канонический язык K3 не содержит пустую строку в качестве числового слова. Если функция полиномиальной оценки расширяется на пустые последовательности, то по соглашению о пустой сумме можно положить
 
 \[
-\operatorname{Val}_B(\varepsilon)
+\text{Val}_B(\varepsilon)
 =
 \sum_{i\in\varnothing}a_iB^i
 =0.

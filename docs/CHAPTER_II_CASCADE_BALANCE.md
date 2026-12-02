@@ -364,7 +364,7 @@ t_{i+1}=\left\lfloor\frac{t_i}{B}\right\rfloor.
 — декодирование. Тогда
 
 \[
-\Psi_{K3}\circ\Phi_{K3}=\operatorname{id}_{\mathbb Z}.
+\Psi_{K3}\circ\Phi_{K3}=\text{id}_{\mathbb Z}.
 \]
 
 Определим на канонических словах сложение с нормализацией:
@@ -598,9 +598,9 @@ u_2=1+(-1)=0,\quad t_3=0,\quad r_2=0.
 Сырой операнд:
 
 \[
-\operatorname{RawK3}(5k0):=(5,0),
+\text{RawK3}(5k0):=(5,0),
 \qquad
-\operatorname{Eval}_{K3}(\operatorname{RawK3}(5k0))=5\,000.
+\text{Eval}_{K3}(\text{RawK3}(5k0))=5\,000.
 \]
 
 Он численно равен каноническому \(5k\), но структурно отличен от него.
@@ -608,14 +608,14 @@ u_2=1+(-1)=0,\quad t_3=0,\quad r_2=0.
 Для упорядоченного узла суммы используется:
 
 \[
-\operatorname{AddExpr}(A,B)=\langle\mathrm{ADD},A,B\rangle.
+\text{AddExpr}(A,B)=\langle\text{ADD},A,B\rangle.
 \]
 
 Числовая оценка определяется стандартным сложением:
 
 \[
-\operatorname{Eval}_{K3}(\operatorname{AddExpr}(A,B))
-=\operatorname{Eval}_{K3}(A)+\operatorname{Eval}_{K3}(B).
+\text{Eval}_{K3}(\text{AddExpr}(A,B))
+=\text{Eval}_{K3}(A)+\text{Eval}_{K3}(B).
 \]
 
 Контрольные вычисления:
@@ -639,14 +639,14 @@ u_2=1+(-1)=0,\quad t_3=0,\quad r_2=0.
 Структурные деревья последних двух выражений различны:
 
 \[
-\operatorname{AddExpr}(50k,\operatorname{RawK3}(5k0))
-\ne_{\mathrm{str}}
-\operatorname{AddExpr}(\operatorname{RawK3}(5k0),50k),
+\text{AddExpr}(50k,\text{RawK3}(5k0))
+\ne_{\text{str}}
+\text{AddExpr}(\text{RawK3}(5k0),50k),
 \]
 
 но их числовые оценки совпадают по коммутативности сложения. Таким образом, порядок операндов сохраняется в дереве выражения, а не в значении суммы.
 
-Для вложенных сумм дерево дополнительно сохраняет расстановку скобок. Например, \(\operatorname{AddExpr}(\operatorname{AddExpr}(A,B),C)\) и \(\operatorname{AddExpr}(A,\operatorname{AddExpr}(B,C))\) структурно различны, но числовые оценки равны по ассоциативности.
+Для вложенных сумм дерево дополнительно сохраняет расстановку скобок. Например, \(\text{AddExpr}(\text{AddExpr}(A,B),C)\) и \(\text{AddExpr}(A,\text{AddExpr}(B,C))\) структурно различны, но числовые оценки равны по ассоциативности.
 
 ## Итог главы
 

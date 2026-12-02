@@ -50,7 +50,7 @@ a=(a_0,a_1,\ldots,a_m),\qquad 0\le a_i<B.
 Его числовая оценка:
 
 \[
-\operatorname{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i.
+\text{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i.
 \]
 
 Группа \(a_i\) имеет вес \(B^i\). Символ \(k\) разделяет соседние группы и тем самым указывает переход между соседними позиционными весами.
@@ -93,7 +93,7 @@ N=a_mB^m+R,
 
 \[
 \begin{aligned}
-\operatorname{Val}_{K3}(50k0k)
+\text{Val}_{K3}(50k0k)
 &=50\cdot1000^2+0\cdot1000+0\\
 &=\boxed{50\,000\,000}.
 \end{aligned}
@@ -111,7 +111,7 @@ N=a_mB^m+R,
 
 \[
 \begin{aligned}
-\operatorname{Val}_{K3}(5k00k)
+\text{Val}_{K3}(5k00k)
 &=5\cdot1000^2+0\cdot1000+0\\
 &=\boxed{5\,000\,000}.
 \end{aligned}
@@ -120,8 +120,8 @@ N=a_mB^m+R,
 Итак,
 
 \[
-\boxed{\operatorname{Val}_{K3}(50k0k)\ne
-\operatorname{Val}_{K3}(5k00k).}
+\boxed{\text{Val}_{K3}(50k0k)\ne
+\text{Val}_{K3}(5k00k).}
 \]
 
 Их отношение и разность:
@@ -139,9 +139,9 @@ N=a_mB^m+R,
 В действующей грамматике K3 токен 00 не допускается в строгом каноническом слове. Режим импорта \(K3\text{-}PAD\), уже определённый в канонической спецификации, принимает группу 00 как один токен со значением ноль и нормализует запись:
 
 \[
-I^{\mathrm{pad}}_{K3}(5k00k)=5\cdot1000^2=5\,000\,000,
+I^{\text{pad}}_{K3}(5k00k)=5\cdot1000^2=5\,000\,000,
 \qquad
-\operatorname{Canon}_{K3}(5k00k)=5k0k.
+\text{Canon}_{K3}(5k00k)=5k0k.
 \]
 
 Это не отдельная система счисления и не новая каноническая форма. Структурное расширение настоящего документа может дополнительно сохранить исходный токен 00 и его ширину как provenance-метаданные, не меняя K3-PAD и числовую оценку.
@@ -161,34 +161,34 @@ K3-PAD — уже существующий режим импорта, котор
 Для арифметических выражений иногда необходимо зафиксировать явно указанную конечную нулевую группу. Она не является каноническим словом и не является допустимым standalone-входом K3-PAD. Поэтому вводится типизированная сырая форма:
 
 \[
-\operatorname{RawK3}(5k0):=(5,0),
+\text{RawK3}(5k0):=(5,0),
 \]
 
 где группы перечислены от старшей к младшей. Её числовая оценка:
 
 \[
-\operatorname{Eval}_{K3}(\operatorname{RawK3}(5k0))
+\text{Eval}_{K3}(\text{RawK3}(5k0))
 =5\cdot1000+0=5\,000.
 \]
 
 Канонический аналог 5k имеет ту же оценку:
 
 \[
-\operatorname{Eval}_{K3}(5k)
-=\operatorname{Eval}_{K3}(\operatorname{RawK3}(5k0))
+\text{Eval}_{K3}(5k)
+=\text{Eval}_{K3}(\text{RawK3}(5k0))
 =5\,000.
 \]
 
 Но исходные структуры различаются:
 
 \[
-5k\ne_{\mathrm{str}}\operatorname{RawK3}(5k0).
+5k\ne_{\text{str}}\text{RawK3}(5k0).
 \]
 
 Канонизация сырого операнда:
 
 \[
-\operatorname{Canon}_{K3}(\operatorname{RawK3}(5k0))=5k.
+\text{Canon}_{K3}(\text{RawK3}(5k0))=5k.
 \]
 
 Таким образом, дальнейшие примеры с 5k0 используют именно K3-RAW как типизированный операнд. Это не отменяет строгую грамматику и не расширяет язык K3-PAD.
@@ -202,11 +202,11 @@ K3-PAD — уже существующий режим импорта, котор
 Для структурных объектов \(A,B\):
 
 \[
-A=_{\mathrm{val}}B
+A=_{\text{val}}B
 \iff
-\operatorname{Eval}_{K3}(A)
+\text{Eval}_{K3}(A)
 =
-\operatorname{Eval}_{K3}(B).
+\text{Eval}_{K3}(B).
 \]
 
 Оно сравнивает только целочисленные значения.
@@ -214,7 +214,7 @@ A=_{\mathrm{val}}B
 ### Определение 5.2. Структурное равенство
 
 \[
-A=_{\mathrm{str}}B
+A=_{\text{str}}B
 \]
 
 тогда и только тогда, когда совпадают исходные структурные данные: группы, их текстовая ширина, явность или неявность нулевых позиций и порядок компонентов.
@@ -222,9 +222,9 @@ A=_{\mathrm{str}}B
 В общем случае:
 
 \[
-A=_{\mathrm{str}}B
+A=_{\text{str}}B
 \implies
-A=_{\mathrm{val}}B,
+A=_{\text{val}}B,
 \]
 
 но обратное утверждение неверно.
@@ -232,9 +232,9 @@ A=_{\mathrm{val}}B,
 Например:
 
 \[
-5k\ne_{\mathrm{str}}\operatorname{RawK3}(5k0),
+5k\ne_{\text{str}}\text{RawK3}(5k0),
 \qquad
-5k=_{\mathrm{val}}\operatorname{RawK3}(5k0).
+5k=_{\text{val}}\text{RawK3}(5k0).
 \]
 
 Разница между этими объектами реальна на уровне структуры, но не создаёт второго целого числа с тем же позиционным значением.
@@ -244,9 +244,9 @@ A=_{\mathrm{val}}B,
 Для всякой допустимой структурной записи \(s\):
 
 \[
-\operatorname{Decode}_{K3}(s)
+\text{Decode}_{K3}(s)
 =
-\operatorname{Val}_{K3}(\operatorname{Canon}_{K3}(s)).
+\text{Val}_{K3}(\text{Canon}_{K3}(s)).
 \]
 
 **Доказательство.** Каждая структурная группа заменяется своим целочисленным значением без изменения индекса позиции. Удаление ведущих нулей внутри группы не меняет коэффициент. Перевод явно записанной последней нулевой группы в эквивалентное обозначение завершающим \(k\) не меняет число нулевых позиций. Следовательно, все слагаемые \(a_iB^i\) сохраняются, а значит, сохраняется и сумма. \(\square\)
@@ -266,9 +266,9 @@ a+b=b+a.
 Упорядоченным выражением суммы назовём структурный объект
 
 \[
-\operatorname{AddExpr}(A,B)
+\text{AddExpr}(A,B)
 =
-\langle\mathrm{ADD},A,B\rangle.
+\langle\text{ADD},A,B\rangle.
 \]
 
 Порядок аргументов входит в структуру узла.
@@ -276,12 +276,12 @@ a+b=b+a.
 Числовая интерпретация такого узла задаётся отдельно:
 
 \[
-\operatorname{Eval}_{K3}
-\bigl(\operatorname{AddExpr}(A,B)\bigr)
+\text{Eval}_{K3}
+\bigl(\text{AddExpr}(A,B)\bigr)
 =
-\operatorname{Eval}_{K3}(A)
+\text{Eval}_{K3}(A)
 +
-\operatorname{Eval}_{K3}(B).
+\text{Eval}_{K3}(B).
 \]
 
 Следовательно, упорядоченный узел выражения сохраняет порядок, а его числовая оценка выполняет обычное сложение.
@@ -291,29 +291,29 @@ a+b=b+a.
 Для краткости можно использовать обозначение
 
 \[
-A\boxplus_{\mathrm{seq}}B
+A\boxplus_{\text{seq}}B
 :=
-\operatorname{AddExpr}(A,B).
+\text{AddExpr}(A,B).
 \]
 
-Оператор \(\boxplus_{\mathrm{seq}}\) — это конструктор упорядоченной структуры выражения, а не замена обычного числового сложения.
+Оператор \(\boxplus_{\text{seq}}\) — это конструктор упорядоченной структуры выражения, а не замена обычного числового сложения.
 
 Для разных структурных операндов:
 
 \[
-A\boxplus_{\mathrm{seq}}B
-\ne_{\mathrm{str}}
-B\boxplus_{\mathrm{seq}}A,
+A\boxplus_{\text{seq}}B
+\ne_{\text{str}}
+B\boxplus_{\text{seq}}A,
 \]
 
 но:
 
 \[
-\operatorname{Eval}_{K3}
-(A\boxplus_{\mathrm{seq}}B)
+\text{Eval}_{K3}
+(A\boxplus_{\text{seq}}B)
 =
-\operatorname{Eval}_{K3}
-(B\boxplus_{\mathrm{seq}}A).
+\text{Eval}_{K3}
+(B\boxplus_{\text{seq}}A).
 \]
 
 В частности, структурный узел суммы не следует отождествлять с одним лишь её числовым результатом.
@@ -323,10 +323,10 @@ B\boxplus_{\mathrm{seq}}A,
 Множество структурных выражений задаётся рекурсивно:
 
 \[
-\operatorname{Expr}_{K3}::=
-\operatorname{Atom}(s)
+\text{Expr}_{K3}::=
+\text{Atom}(s)
 \mid
-\operatorname{AddExpr}(E_1,E_2),
+\text{AddExpr}(E_1,E_2),
 \]
 
 где \(s\) — допустимая структурная запись или типизированный атом K3-RAW, а \(E_1,E_2\) — структурные выражения.
@@ -334,25 +334,25 @@ B\boxplus_{\mathrm{seq}}A,
 Оценка определяется рекурсивно:
 
 \[
-\operatorname{Eval}_{K3}(\operatorname{Atom}(s))
-=\operatorname{Decode}_{K3}(s),
+\text{Eval}_{K3}(\text{Atom}(s))
+=\text{Decode}_{K3}(s),
 \]
 
 \[
-\operatorname{Eval}_{K3}(\operatorname{AddExpr}(E_1,E_2))
-=\operatorname{Eval}_{K3}(E_1)+\operatorname{Eval}_{K3}(E_2).
+\text{Eval}_{K3}(\text{AddExpr}(E_1,E_2))
+=\text{Eval}_{K3}(E_1)+\text{Eval}_{K3}(E_2).
 \]
 
 Дерево хранит порядок аргументов и расстановку скобок. Поэтому перестановка операндов и изменение группировки могут менять структурное дерево, даже если числовое значение сохраняется.
 
 ## 7. Четыре контрольные суммы
 
-Для вычислений используем канонические операнды 5k и 50k, а также типизированный сырой операнд \(\operatorname{RawK3}(5k0)\):
+Для вычислений используем канонические операнды 5k и 50k, а также типизированный сырой операнд \(\text{RawK3}(5k0)\):
 
 \[
 5k=5\,000,
 \qquad
-\operatorname{RawK3}(5k0)=5\,000,
+\text{RawK3}(5k0)=5\,000,
 \qquad
 50k=50\,000.
 \]
@@ -380,7 +380,7 @@ B\boxplus_{\mathrm{seq}}A,
 Упорядоченная структура:
 
 \[
-\operatorname{AddExpr}(5k,RawK3(5k0)).
+\text{AddExpr}(5k,RawK3(5k0)).
 \]
 
 ### 7.2. Сумма 5k + 50k
@@ -404,7 +404,7 @@ B\boxplus_{\mathrm{seq}}A,
 Упорядоченная структура:
 
 \[
-\operatorname{AddExpr}(5k,50k).
+\text{AddExpr}(5k,50k).
 \]
 
 ### 7.3. Сумма 50k + 5k0
@@ -428,7 +428,7 @@ B\boxplus_{\mathrm{seq}}A,
 Упорядоченная структура:
 
 \[
-\operatorname{AddExpr}(50k,RawK3(5k0)).
+\text{AddExpr}(50k,RawK3(5k0)).
 \]
 
 ### 7.4. Сумма 5k0 + 50k в режиме K3-RAW
@@ -452,7 +452,7 @@ B\boxplus_{\mathrm{seq}}A,
 Упорядоченная структура:
 
 \[
-\operatorname{AddExpr}(\operatorname{RawK3}(5k0),50k).
+\text{AddExpr}(\text{RawK3}(5k0),50k).
 \]
 
 ### 7.5. Сводная таблица
@@ -475,21 +475,21 @@ B\boxplus_{\mathrm{seq}}A,
 Для любых допустимых структурных операндов \(A,B\):
 
 \[
-\operatorname{Eval}_{K3}
-(A\boxplus_{\mathrm{seq}}B)
+\text{Eval}_{K3}
+(A\boxplus_{\text{seq}}B)
 =
-\operatorname{Eval}_{K3}
-(B\boxplus_{\mathrm{seq}}A).
+\text{Eval}_{K3}
+(B\boxplus_{\text{seq}}A).
 \]
 
 **Доказательство.**
 
 \[
 \begin{aligned}
-\operatorname{Eval}_{K3}(A\boxplus_{\mathrm{seq}}B)
-&=\operatorname{Eval}_{K3}(A)+\operatorname{Eval}_{K3}(B)\\
-&=\operatorname{Eval}_{K3}(B)+\operatorname{Eval}_{K3}(A)\\
-&=\operatorname{Eval}_{K3}(B\boxplus_{\mathrm{seq}}A).
+\text{Eval}_{K3}(A\boxplus_{\text{seq}}B)
+&=\text{Eval}_{K3}(A)+\text{Eval}_{K3}(B)\\
+&=\text{Eval}_{K3}(B)+\text{Eval}_{K3}(A)\\
+&=\text{Eval}_{K3}(B\boxplus_{\text{seq}}A).
 \end{aligned}
 \]
 
@@ -497,12 +497,12 @@ B\boxplus_{\mathrm{seq}}A,
 
 ### Теорема 8.2. Различие упорядоченных узлов
 
-Если \(A\ne_{\mathrm{str}}B\), то:
+Если \(A\ne_{\text{str}}B\), то:
 
 \[
-\operatorname{AddExpr}(A,B)
-\ne_{\mathrm{str}}
-\operatorname{AddExpr}(B,A).
+\text{AddExpr}(A,B)
+\ne_{\text{str}}
+\text{AddExpr}(B,A).
 \]
 
 **Доказательство.** Узел AddExpr хранит упорядоченную пару аргументов. Равенство двух таких узлов требует совпадения первого аргумента с первым и второго со вторым. При перестановке различных аргументов это условие нарушается. \(\square\)
@@ -512,17 +512,17 @@ B\boxplus_{\mathrm{seq}}A,
 Разные упорядоченные выражения могут иметь одно числовое значение:
 
 \[
-A\boxplus_{\mathrm{seq}}B
-\ne_{\mathrm{str}}
-B\boxplus_{\mathrm{seq}}A,
+A\boxplus_{\text{seq}}B
+\ne_{\text{str}}
+B\boxplus_{\text{seq}}A,
 \]
 
 при этом:
 
 \[
-\operatorname{Eval}_{K3}(A\boxplus_{\mathrm{seq}}B)
+\text{Eval}_{K3}(A\boxplus_{\text{seq}}B)
 =
-\operatorname{Eval}_{K3}(B\boxplus_{\mathrm{seq}}A).
+\text{Eval}_{K3}(B\boxplus_{\text{seq}}A).
 \]
 
 Поэтому числовой результат не восстанавливает единственным образом исходную структуру выражения.
@@ -532,21 +532,21 @@ B\boxplus_{\mathrm{seq}}A,
 Для трёх структурных выражений \(A,B,C\) деревья
 
 \[
-\operatorname{AddExpr}(\operatorname{AddExpr}(A,B),C)
+\text{AddExpr}(\text{AddExpr}(A,B),C)
 \]
 
 и
 
 \[
-\operatorname{AddExpr}(A,\operatorname{AddExpr}(B,C))
+\text{AddExpr}(A,\text{AddExpr}(B,C))
 \]
 
 в общем случае структурно различны, поскольку имеют разные корни поддеревьев. При этом их оценки совпадают:
 
 \[
 \begin{aligned}
-&\operatorname{Eval}_{K3}(\operatorname{AddExpr}(\operatorname{AddExpr}(A,B),C))\\
-&\qquad=\operatorname{Eval}_{K3}(\operatorname{AddExpr}(A,\operatorname{AddExpr}(B,C))).
+&\text{Eval}_{K3}(\text{AddExpr}(\text{AddExpr}(A,B),C))\\
+&\qquad=\text{Eval}_{K3}(\text{AddExpr}(A,\text{AddExpr}(B,C))).
 \end{aligned}
 \]
 
@@ -557,7 +557,7 @@ B\boxplus_{\mathrm{seq}}A,
 Если требуется сохранить не только порядок операндов, но и фактическую последовательность вычислений, вводится отдельный объект:
 
 \[
-\operatorname{Trace}_{K3}=(s_0,s_1,\ldots,s_n),
+\text{Trace}_{K3}=(s_0,s_1,\ldots,s_n),
 \]
 
 где \(s_i\) — состояние вычисления после шага \(i\).
@@ -580,7 +580,7 @@ B\boxplus_{\mathrm{seq}}A,
 1. Знак \(+\) всегда означает обычное сложение значений.
 2. Обычное сложение в K3 остаётся коммутативным и ассоциативным.
 3. Порядок операндов сохраняется в синтаксическом дереве выражения, если структура выражения является объектом исследования.
-4. Для упорядоченной структуры применяется \(\operatorname{AddExpr}(A,B)\) или \(A\boxplus_{\mathrm{seq}}B\).
+4. Для упорядоченной структуры применяется \(\text{AddExpr}(A,B)\) или \(A\boxplus_{\text{seq}}B\).
 5. Каноническая числовая запись не принимает ведущие нули в группах.
 6. Реализация импорта K3-PAD может дополнительно сохранять исходные токены как provenance-метаданные; это не меняет числовой декодер. K3-RAW позволяет явно типизировать конечный нулевой коэффициент в сыром операнде.
 7. Канонизация обязана сохранять числовое значение.

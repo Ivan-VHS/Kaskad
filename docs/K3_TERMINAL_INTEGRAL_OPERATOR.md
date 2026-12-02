@@ -40,7 +40,7 @@ K3-TI вводит постфиксную интегральную запись:
 | \(F\) | выражение-функция, целиком закрываемое оператором |
 | \(x\) | переменная интегрирования, входящая в объявленную функцию и меру |
 | \(\dashv\) | маркер терминального положения; не арифметическая операция |
-| \(\operatorname{TI}^{\dashv}_{\Omega,\mu}\) | типизированный постфиксный интегральный оператор |
+| \(\text{TI}^{\dashv}_{\Omega,\mu}\) | типизированный постфиксный интегральный оператор |
 
 Для конечного вещественного результата требуется \(F\in L^1(\Omega,\mu)\). В иных классах функций и для расширенных значений домен должен быть указан отдельно.
 
@@ -49,7 +49,7 @@ K3-TI вводит постфиксную интегральную запись:
 **Определение 3.1.** Для \(\mu\)-интегрируемой функции \(F\) зададим
 
 \[
-\operatorname{TI}^{\dashv}_{\Omega,\mu}(F)
+\text{TI}^{\dashv}_{\Omega,\mu}(F)
 :=
 \int_\Omega F(x)\,d\mu(x).
 \]
@@ -93,9 +93,9 @@ K3-TI вводит постфиксную интегральную запись:
 Семантика:
 
 \[
-\llbracket [E]\operatorname{TI}^{\dashv}_{\Omega,\mu}\rrbracket
+\llbracket [E]\text{TI}^{\dashv}_{\Omega,\mu}\rrbracket
 =
-\operatorname{TI}^{\dashv}_{\Omega,\mu}(\llbracket E\rrbracket).
+\text{TI}^{\dashv}_{\Omega,\mu}(\llbracket E\rrbracket).
 \]
 
 Правила:
@@ -111,7 +111,7 @@ K3-TI вводит постфиксную интегральную запись:
 Для вещественных функций:
 
 \[
-\operatorname{TI}^{\dashv}_{\Omega,\mu}:
+\text{TI}^{\dashv}_{\Omega,\mu}:
 L^1(\Omega,\mu;\mathbb R)\longrightarrow\mathbb R.
 \]
 
@@ -149,7 +149,7 @@ u(-\infty)=0,\quad u(+\infty)=2\pi.
 Для вариационного утверждения о нижней границе фиксируем класс допустимых профилей:
 
 \[
-u\in AC_{\mathrm{loc}}(\mathbb R),\qquad
+u\in AC_{\text{loc}}(\mathbb R),\qquad
 u(-\infty)=0,\qquad u(+\infty)=2\pi,
 \qquad
 \mathcal E[u]<\infty,
@@ -179,7 +179,7 @@ u'\in L^2(\mathbb R),\qquad
 Определим последовательность частичных сумм
 
 \[
-\operatorname{Syn}(\sin)=(S_0,S_1,\ldots),
+\text{Syn}(\sin)=(S_0,S_1,\ldots),
 \qquad
 S_n(x)=\sum_{k=0}^{n}
 \frac{(-1)^k x^{2k+1}}{(2k+1)!}.
@@ -304,7 +304,7 @@ W(u(R))-W(u(-R)).
 Чтобы буквально замкнуть всю формулу одним интегральным знаком справа, построим пространство с выделенной точкой:
 
 \[
-\Omega_{\mathrm{SG}}
+\Omega_{\text{SG}}
 =
 (-\infty,0)\sqcup\{\star\}\sqcup(0,\infty).
 \]
@@ -339,7 +339,7 @@ F_u(z)=
 \mathcal E[u]
 =
 \left[F_u(z)\right]\;
-\mathop{\int}\limits_{\Omega_{\mathrm{SG}},\,\nu_8}^{\dashv}
+\mathop{\int}\limits_{\Omega_{\text{SG}},\,\nu_8}^{\dashv}
 }
 \]
 
@@ -412,7 +412,7 @@ u_\star'(x)
 =
 \frac{4e^y}{1+e^{2y}}
 =
-2\operatorname{sech}y,
+2\text{sech}y,
 \]
 
 \[
@@ -422,21 +422,21 @@ u_\star'(x)
 =
 \frac{2e^y}{1+e^{2y}}
 =
-\operatorname{sech}y.
+\text{sech}y.
 \]
 
 Следовательно, \(u_\star'=2\sin(u_\star/2)\), а пределы при \(x\to-\infty\) и \(x\to+\infty\) равны \(0\) и \(2\pi\).
 
 Плотность энергии трансляционно сдвинутого профиля равна
-\(4\operatorname{sech}^2(x-x_0)\), поэтому
+\(4\text{sech}^2(x-x_0)\), поэтому
 
 \[
 \mathcal E[u_\star]
 =
 \int_{-\infty}^{+\infty}
-4\operatorname{sech}^2(x-x_0)\,dx
+4\text{sech}^2(x-x_0)\,dx
 =
-\int_{-\infty}^{+\infty}4\operatorname{sech}^2y\,dy
+\int_{-\infty}^{+\infty}4\text{sech}^2y\,dy
 =8.
 \]
 
@@ -510,7 +510,7 @@ h_k=\mathbf 1_{\mathcal H}(D_k)\in\{0,1\}.
 
 Для конечного горизонта \(n\) зададим расширенно-вещественный логарифмический бюджет выживания. Для конечного множества индексов \(J_n=\{0,\ldots,n-1\}\) отдельно от обычного интеграла на \(L^1\) определим конечный расширенно-вещественный постфиксный оператор:
 \[
-\operatorname{TI}^{\dashv,\mathrm{ext}}_{J_n,\#}(g)
+\text{TI}^{\dashv,\text{ext}}_{J_n,\#}(g)
 :=
 \sum_{k\in J_n}g(k),
 \qquad
@@ -522,7 +522,7 @@ g:J_n\to\{0,-\infty\}.
 \Lambda_n
 =
 \left[\log h_k\right]\;
-\mathop{\int}\limits_{\{0,\ldots,n-1\},\,\#}^{\dashv,\mathrm{ext}},
+\mathop{\int}\limits_{\{0,\ldots,n-1\},\,\#}^{\dashv,\text{ext}},
 \qquad
 \log0:=-\infty,\quad \log1:=0,
 \]
@@ -543,7 +543,7 @@ S_n
 =
 \exp\!\left(
 \left[\log\mathbf 1_{\mathcal H}(D_k)\right]
-\mathop{\int}\limits_{\{0,\ldots,n-1\},\,\#}^{\dashv,\mathrm{ext}}
+\mathop{\int}\limits_{\{0,\ldots,n-1\},\,\#}^{\dashv,\text{ext}}
 \right)
 =
 \prod_{k=0}^{n-1}\mathbf 1_{\mathcal H}(D_k)
@@ -676,7 +676,7 @@ I(X;Y)=H(X)=1\text{ бит}.
 8. Обнуление на одной траектории или на событии положительной вероятности не доказывает безусловное равенство нулю взаимной информации.
 9. Статическая энергетическая граница не доказывает сходимость временной диссипативной динамики к минимизатору и сама по себе не доказывает физическое фазовое превращение.
 10. Конечные вычислительные тесты проверяют реализацию конкретных примеров, но не доказывают непрерывные или бесконечные теоремы.
-11. Базовые \(B=1000\), коэффициенты \(0..999\), символ \(k\), позиционные нули и функция \(\operatorname{Val}_{K3}\) не меняются.
+11. Базовые \(B=1000\), коэффициенты \(0..999\), символ \(k\), позиционные нули и функция \(\text{Val}_{K3}\) не меняются.
 
 ## 10. Статус
 

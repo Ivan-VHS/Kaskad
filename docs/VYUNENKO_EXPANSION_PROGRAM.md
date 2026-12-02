@@ -39,7 +39,7 @@
 | Область | Документ | Главный объект |
 |---|---|---|
 | Когнитивные функции | [VYUNENKO_COGNITIVE_FUNCTIONS.md](VYUNENKO_COGNITIVE_FUNCTIONS.md) | Типизированные операторы \(F:\Sigma_A\rightharpoonup\Sigma_B\) |
-| Комплекторная логика и псевдоосновы | [COMPLECTOR_LOGIC_AND_PSEUDOFOUNDATIONS.md](COMPLECTOR_LOGIC_AND_PSEUDOFOUNDATIONS.md) | Четырёхзначная доказательная база и замыкание \(\operatorname{Comp}_{\mathcal R}\) |
+| Комплекторная логика и псевдоосновы | [COMPLECTOR_LOGIC_AND_PSEUDOFOUNDATIONS.md](COMPLECTOR_LOGIC_AND_PSEUDOFOUNDATIONS.md) | Четырёхзначная доказательная база и замыкание \(\text{Comp}_{\mathcal R}\) |
 | Парадигмальная эрозия | [K3_PARADIGMATIC_EROSION_METATHEORY.md](K3_PARADIGMATIC_EROSION_METATHEORY.md) | Фактор-нумерации, метаописание, нагрузка и рекуррентная модель обратной связи |
 | Теория графов | [VYUNENKO_GRAPH_THEORY.md](VYUNENKO_GRAPH_THEORY.md) | Графы зависимостей, дерево \(\mathbb Z/1000^r\mathbb Z\), граф переноса |
 | Графо-категориально-семиотический синтез K3 | [K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md](K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md) | Категориальный предпучок паспортов, стековый спуск, статусы и эффекты каскада |
@@ -58,7 +58,7 @@
 ### 3.1. Каноническая функция K3
 
 \[
-\operatorname{Val}_{K3}(a_0,\ldots,a_m)
+\text{Val}_{K3}(a_0,\ldots,a_m)
 =
 \sum_{i=0}^{m}a_i1000^i,
 \qquad 0\le a_i<1000.
@@ -89,7 +89,7 @@
 Для базы свидетельств \(E\) и монотонной системы правил \(\mathcal R\):
 
 \[
-\operatorname{Comp}_{\mathcal R}(E)
+\text{Comp}_{\mathcal R}(E)
 =
 \bigcap
 \{C:E\subseteq C,\ F_{\mathcal R}(C)\subseteq C\}.
@@ -118,7 +118,7 @@ P=
 999/2000&1001/2000
 \end{pmatrix},
 \qquad
-\operatorname{spec}(P)=\{1,1/1000\}.
+\text{spec}(P)=\{1,1/1000\}.
 \]
 
 Матрица получена для двух независимых равномерных групп и состояний переноса \(0,1\). Она не описывает автоматически все возможные распределения каскадов.

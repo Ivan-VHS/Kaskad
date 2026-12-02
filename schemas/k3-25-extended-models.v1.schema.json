@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ivan-vhs.github.io/Kaskad/schemas/k3-25-extended-models.v1.schema.json",
+  "title": "Kaskad K3 25 extended mathematical models catalogue v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalogue_id",
+    "project",
+    "parent_theory",
+    "revision",
+    "language",
+    "registry_role",
+    "base",
+    "status_policy",
+    "categories"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "catalogue_id": {
+      "const": "K3-ETM-25"
+    },
+    "project": {
+      "const": "Kaskad"
+    },
+    "parent_theory": {
+      "const": "Vyunenko K3"
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "const": "ru"
+    },
+    "registry_role": {
+      "const": "research_model_catalogue_not_theorem_registry"
+    },
+    "base": {
+      "type": "object",
+      "required": [
+        "radix",
+        "coefficient_range",
+        "coefficient_order",
+        "separator",
+        "separator_semantics",
+        "value_semantics",
+        "canonical_core_mutated"
+      ],
+      "properties": {
+        "radix": {
+          "const": 1000
+        },
+        "coefficient_range": {
+          "const": [
+            0,
+            999
+          ]
+        },
+        "coefficient_order": {
+          "const": "least_significant_to_most_significant"
+        },
+        "separator": {
+          "const": "k"
+        },
+        "separator_semantics": {
+          "const": "lexical_group_delimiter"
+        },
+        "value_semantics": {
+          "const": "sum(a_i * 1000^i)"
+        },
+        "canonical_core_mutated": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "status_policy": {
+      "type": "object",
+      "required": [
+        "candidate",
+        "rejected",
+        "promotion"
+      ],
+      "properties": {
+        "candidate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rejected": {
+          "type": "string",
+          "minLength": 1
+        },
+        "promotion": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/category"
+      }
+    }
+  },
+  "$defs": {
+    "conformanceCase": {
+      "type": "object",
+      "required": [
+        "id",
+        "test_type",
+        "assertion",
+        "input",
+        "expected",
+        "scope_limit"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^K3-ETM-C-[A-Z0-9]+$"
+        },
+        "test_type": {
+          "enum": [
+            "algebraic_identity",
+            "semantic_guard"
+          ]
+        },
+        "assertion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_limit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "classification",
+        "epistemic_status",
+        "domain",
+        "definition",
+        "formula",
+        "assumptions",
+        "boundary",
+        "classical_crosswalk",
+        "proof_obligations",
+        "conformance_case"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^K3-[A-Z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classification": {
+          "enum": [
+            "formalizable_with_redefinition",
+            "rejected_as_stated",
+            "corrected_core"
+          ]
+        },
+        "epistemic_status": {
+          "enum": [
+            "proposed_formal_research_model",
+            "rejected"
+          ]
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "formula": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assumptions": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ]
+        },
+        "boundary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classical_crosswalk": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proof_obligations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "conformance_case": {
+          "$ref": "#/$defs/conformanceCase"
+        }
+      },
+      "additionalProperties": false
+    },
+    "category": {
+      "type": "object",
+      "required": [
+        "id",
+        "code",
+        "title",
+        "scope",
+        "entries"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entries": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/entry"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

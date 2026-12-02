@@ -121,13 +121,13 @@ Use [the current repository engineering audit](docs/REPOSITORY_ENGINEERING_AUDIT
 
 ## Engineering source of truth and traceability
 
-- Canonical mathematics remains in the theory documents, claim registry and the existing numbered documentation layers. Do not create a second `math/` tree or duplicate canonical chapters.
-- The existing `pyproject.toml` owns legacy reference-package metadata; CI workflow files own the checks actually executed. Update the owning source before synchronizing the README, repository architecture and indexes.
-- [Engineering governance v1](docs/08-computational-evidence/ENGINEERING_GOVERNANCE_V1.md) defines the repository's SSOT, file hygiene, CI and release controls.
-- [Implementation traceability](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md) links theory, claim IDs, reference modules, test suites and vectors without equating tests with proofs.
-- [Engineering ADRs](docs/08-computational-evidence/adr/README.md) record decisions about mathematical authority, evidence classes and Reaper/Pytyliki migration.
+- Canonical mathematics remains in the theory documents, claim registry and the existing numbered documentation layers. Do not create a second root `math/` tree or duplicate canonical chapters.
+- `pyproject.toml` owns legacy reference-package metadata; CI workflow files own the checks actually executed. Update the owning source first, then synchronize README, repository architecture and indexes.
+- [Engineering governance v1](docs/08-computational-evidence/ENGINEERING_GOVERNANCE_V1.md) defines SSOT, file hygiene, CI and release controls.
+- [Implementation traceability](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md) links theory, claim IDs, reference modules, tests and vectors without equating tests with proofs.
+- [Engineering ADRs](docs/08-computational-evidence/adr/README.md) record decisions on mathematics as authority, proof/computation separation and Reaper/Pytyliki migration.
 
-Continue to follow the Reaper/Pytyliki-only rule: do not add new Python/MJS validators, generators, tests, build logic or runtime dependencies. Existing reference tools remain until verified parity is established.
+New executable support logic remains Reaper/Pytyliki-only. Existing Python/MJS is legacy/bootstrap material until output, IDs, links, dependencies and provenance are preserved by a verified replacement.
 
 ## Naming review
 

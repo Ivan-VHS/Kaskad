@@ -29,17 +29,17 @@ n=\sum_{i=0}^{m}a_iB^i,
 
 Определим:
 \[
-\operatorname{K3Enc}:\mathbb N_0\to\mathcal L_{K3},
+\text{K3Enc}:\mathbb N_0\to\mathcal L_{K3},
 \qquad
-\operatorname{K3Dec}:\mathcal L_{K3}\to\mathbb N_0.
+\text{K3Dec}:\mathcal L_{K3}\to\mathbb N_0.
 \]
 Для канонического слова \(w\):
 \[
-\operatorname{K3Dec}(\operatorname{K3Enc}(n))=n.
+\text{K3Dec}(\text{K3Enc}(n))=n.
 \]
 Обратное тождество:
 \[
-\operatorname{K3Enc}(\operatorname{K3Dec}(w))=w.
+\text{K3Enc}(\text{K3Dec}(w))=w.
 \]
 Обе формулы применяются только к строгой канонической записи; режимы K3-PAD и K3-RAW сохраняют свои уже определённые отдельные границы.
 
@@ -55,7 +55,7 @@ n=\sum_{i=0}^{m}a_iB^i,
 | Модуль минимального PCM16 кода | 32768 | 32k768 | signed PCM code magnitude |
 | Предел FFT | 65536 | 65k536 | frames |
 
-Код и единица образуют один типизированный объект. Например, пара \((44k100,\mathrm{Hz})\) означает 44 100 Hz. Строка 44k100 без единицы остаётся просто целым числом K3.
+Код и единица образуют один типизированный объект. Например, пара \((44k100,\text{Hz})\) означает 44 100 Hz. Строка 44k100 без единицы остаётся просто целым числом K3.
 
 ## 3. Знаковое расширение и PCM16
 
@@ -65,10 +65,10 @@ PCM16-код принадлежит множеству
 \]
 Пусть знак числа хранится отдельно, а модуль кодируется K3:
 \[
-\operatorname{K3Signed}(s)=
+\text{K3Signed}(s)=
 \begin{cases}
-(+,\operatorname{K3Enc}(s)),&s\ge0,\\
-(-,\operatorname{K3Enc}(|s|)),&s<0.
+(+,\text{K3Enc}(s)),&s\ge0,\\
+(-,\text{K3Enc}(|s|)),&s<0.
 \end{cases}
 \]
 Примеры:
@@ -90,21 +90,21 @@ x=\frac{s}{32768}.
 Один и тот же K3-код может быть числово точным, но семантически непригодным без типа. Поэтому вводятся разные типы:
 \[
 \begin{aligned}
-&\mathrm{FrameIndex}(n,F_s),\\
-&\mathrm{ChannelIndex}(c,C),\\
-&\mathrm{SampleRate}(F_s,\mathrm{Hz}),\\
-&\mathrm{Duration}(N,F_s,\mathrm{s}),\\
-&\mathrm{Frequency}(f,\mathrm{Hz}),\\
-&\mathrm{MidiTick}(\tau,P,\mathrm{tick}),\\
-&\mathrm{Pcm16Code}(s),\\
-&\mathrm{DspOrdinal}(j,\mathrm{catalogueVersion}).
+&\text{FrameIndex}(n,F_s),\\
+&\text{ChannelIndex}(c,C),\\
+&\text{SampleRate}(F_s,\text{Hz}),\\
+&\text{Duration}(N,F_s,\text{s}),\\
+&\text{Frequency}(f,\text{Hz}),\\
+&\text{MidiTick}(\tau,P,\text{tick}),\\
+&\text{Pcm16Code}(s),\\
+&\text{DspOrdinal}(j,\text{catalogueVersion}).
 \end{aligned}
 \]
 Каждое целочисленное поле может использовать K3Enc, однако типы не взаимозаменяемы. Число 44100 кадров не равно 44100 Hz и не задаёт длительность без указания \(F_s\).
 
 Для аудиосигнала:
 \[
-\mathrm{AudioBuffer}=
+\text{AudioBuffer}=
 (F_s,C,N,\{x_{n,c}\}).
 \]
 Его индексные ограничения:
@@ -123,7 +123,7 @@ T=\frac{N}{F_s}.
 
 Для аналитического экспорта можно явно задать фиксированный масштаб \(Q\in\mathbb N\) и округление к ближайшему целому:
 \[
-q_Q(x)=\operatorname{round}(Qx),\qquad
+q_Q(x)=\text{round}(Qx),\qquad
 \widehat{x}_Q=\frac{q_Q(x)}{Q}.
 \]
 При конечном входном \(x\) и отсутствии переполнения:
@@ -149,13 +149,13 @@ Z_Q=(q_Q(x_{n,c}))\in\mathbb Z^{N\times C}.
 K3-кодирование применяется к каждому целому элементу, а не к измерительной единице:
 \[
 \mathcal K_Q(X)=
-\big(\operatorname{K3Signed}(q_Q(x_{n,c}))\big)_
+\big(\text{K3Signed}(q_Q(x_{n,c}))\big)_
 {0\le n<N,\;0\le c<C}.
 \]
 
 Сопутствующая индексная сетка:
 \[
-I(n,c)=(\operatorname{K3Enc}(n),c).
+I(n,c)=(\text{K3Enc}(n),c).
 \]
 Для каналов mono/stereo \(c\in\{0\}\) либо \(c\in\{0,1\}\). Сетка кадров и матрица данных — разные структуры: индекс не заменяет значение аудиоотсчёта.
 
@@ -180,8 +180,8 @@ DSP-идентификатор — строковый ключ. Его ordinal �
 \]
 Для версии каталога \(v\) определено отображение:
 \[
-\operatorname{DspId}_v\leftrightarrow
-(j,\mathrm{model},\mathrm{variant},p_{\mathrm{default}}).
+\text{DspId}_v\leftrightarrow
+(j,\text{model},\text{variant},p_{\text{default}}).
 \]
 Ordinal можно кодировать в K3 как целое, однако его интерпретация требует неизменного каталога и его версии. Например, ordinal 133 — это позиция записи в указанной версии реестра, а не 133-я степень основания или DSP-формула.
 
@@ -247,7 +247,7 @@ x_q=T_{d_q}\circ\cdots\circ T_{d_1}(x_0).
 
 Для любого допустимого индекса \(0\le n<N\):
 \[
-\operatorname{K3Dec}(\operatorname{K3Enc}(n))=n.
+\text{K3Dec}(\text{K3Enc}(n))=n.
 \]
 Это прямое применение биективности строгого кодирования K3 на \(\mathbb N_0\). Тип FrameIndex и параметр \(F_s\) сохраняются отдельно.
 

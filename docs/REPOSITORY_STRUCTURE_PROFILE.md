@@ -27,7 +27,7 @@ Kaskad применяет общий стандарт, сохраняя уже �
 
 ## Инженерные артефакты вычислительного слоя
 
-Файлы `docs/08-computational-evidence/ENGINEERING_GOVERNANCE_V1.md` и `IMPLEMENTATION_TRACEABILITY.md` задают процесс изменения вычислительного кода и карту между математикой, reference-реализацией, векторами и тестами. Инженерные ADR находятся во вложенном `docs/08-computational-evidence/adr/`; это не новая тематическая ветка математики и не параллельный каталог вместо `docs/01`–`docs/08`.
+`docs/08-computational-evidence/ENGINEERING_GOVERNANCE_V1.md` и `IMPLEMENTATION_TRACEABILITY.md` задают процесс изменения вычислительного кода и карту между математикой, reference-реализацией, векторами и тестами. Инженерные ADR находятся во вложенном `docs/08-computational-evidence/adr/`; это не новая тематическая ветка математики и не параллельный каталог вместо `docs/01`–`docs/08`.
 
 ## Математические границы
 

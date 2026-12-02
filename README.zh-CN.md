@@ -1,217 +1,133 @@
 <div align="center">
   <img src="assets/kaskad-jade-atlas.svg" alt="Kaskad 翡翠数学图谱" width="100%" />
   <p><strong>数学 · 定义 · 证明</strong></p>
-  <p><sub>K3 核心 · 独立研究计划 · 可追溯证据</sub></p>
+  <p><sub>K3 规范 · 独立研究计划 · 可追溯证据</sub></p>
 </div>
 
 <p align="center">
-  <a href="docs/INDEX.md">研究资料地图</a> ·
+  <a href="docs/INDEX.md">研究地图</a> ·
   <a href="site/index.html">网页图谱</a> ·
-  <a href="docs/VYUNENKO_THEORY.md">V'yunenko Theory</a> ·
-  <a href="docs/JADE_ATLAS_STYLE.md">视觉规范</a>
+  <a href="docs/VYUNENKO_THEORY.md">V'yunenko 理论</a> ·
+  <a href="docs/K3_CANONICAL_SYNTAX.md">K3 语法</a>
 </p>
 
 # Kaskad
 
-**让数学可追溯：从最初的定义，到证明能够抵达的边界。**
+**从定义到证明边界，每一步数学都可追溯。**
 
-Kaskad 是一个持续发展的数学研究体系。理论、定义、公理、猜想、证明、反例与计算证据构成一个相互关联、可供检查的系统。每个对象都有上下文，每项主张都有前提与状态，每条依赖关系都有可追溯的依据。
+Kaskad 是一个版本化数学研究语料库。它连接定义、公式、公理、猜想、证明、反例和计算证据，同时保留每项主张的前提、依赖关系、来源和状态。
 
-<table>
-  <tr>
-    <td width="34%"><strong>数学核心</strong><br/>V'yunenko Theory · K3 · 独立研究计划</td>
-    <td width="33%"><strong>K3 规范</strong><br/><code>B = 1000</code> · 精确整数语义</td>
-    <td width="33%"><strong>科学严谨性</strong><br/>逐项主张状态 · 证明依赖 · 验证边界</td>
-  </tr>
-</table>
+**适合：** 数学家、独立研究者、形式化方法专家和计算科学研究人员。
 
-<p align="center">
-  <strong>Apache-2.0</strong> · <strong>RU / EN / UK / 中文</strong> · <strong>Cascade Edition 1.0.0</strong>
-</p>
+**研究流程：** 定义 → 论证 → 检查 → 记录
+
+[研究地图](docs/INDEX.md) · [V'yunenko Theory](docs/VYUNENKO_THEORY.md) · [K3 规范](docs/K3_CANONICAL_SYNTAX.md) · [主张登记库](docs/K3_CLAIM_REGISTRY.json) · [开发状态](docs/DEVELOPMENT_STATUS.md)
 
 [Русский](README.md) · [English](README.en.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md)
 
 ---
 
-<details>
-  <summary><strong>目录</strong></summary>
+## 核心数学来源
 
-  - [1. 研究体系](#overview)
-  - [2. K3 规范核心](#k3-core)
-  - [3. 主张与证据状态](#claim-status)
-  - [4. 从哪里开始](#research-map)
-  - [5. 计算可复现性](#reproducibility)
-  - [6. 仓库架构](#repository-layout)
-  - [7. 来源与引用](#citation)
-  - [8. 治理与许可证](#governance)
-</details>
+**V'yunenko Theory K3** 是 Kaskad 的核心数学研究对象。请从[规范理论专著](docs/VYUNENKO_THEORY.md)开始，再查阅[学术架构与事实来源图](docs/THEORY_ARCHITECTURE.md)、[规范语法](docs/K3_CANONICAL_SYNTAX.md)和[主张登记库](docs/K3_CLAIM_REGISTRY.json)。
 
-<a id="overview"></a>
-## 1. 研究体系
+K3 核心、兼容扩展、独立研究计划、应用模型和计算证据属于不同类别。测试或 CI 只能支持特定修订版本上实际执行的检查，不能代替数学证明。
 
-Kaskad 以 **V'yunenko Theory** 和 **K3 系统**为核心，同时包含独立数学研究计划、形式化研究工具、主张登记库和编辑出版体系。
+---
 
-- **K3 规范核心。** 以 1000 为基数的位值系统，具有规范系数、严格语法、算术和明确语义。
-- **V'yunenko Theory。** 汇集定义、公式、适用范围、经典对应关系和开放问题的研究体系。
-- **独立研究计划。** Gauss Sea、K3-Ω、CV-1 等方向保留各自的签名、前提和证明义务；未经明确的数学映射，不会被合并为同一个公理系统。
-- **登记库与图谱。** 主张、证明、反例和依赖关系拥有独立标识及可追溯联系。
-- **经典数学对照。** Crosswalk 文档区分与既有结果的一致、特殊化、新定义以及尚未证明的类比。
-- **计算证据。** 参考向量、有限检查和可复现实验只支持实际检查过的情形与范围。
-- **数学文库。** 编辑版本引用规范来源，不另行创建与理论相竞争的版本。
+## Kaskad 包含什么
 
-### 仓库功能模型
+- **V'yunenko Theory。** 定义、公式、适用域、经典对应关系和开放问题。
+- **K3 规范核心。** 以 1000 为基数的位置系统，具有规范系数、严格语法和精确整数语义。
+- **独立研究计划。** 每个方向保留自己的对象、假设和证明义务。思想相似不意味着不同公理系统可以合并。
+- **登记库与图结构。** 主张、证明、反例和依赖关系具有标识符及可追踪关系。
+- **经典对应文档。** 区分既有对应、特化、新定义和仍未证明的类比。
+- **计算证据。** 参考向量、有限检查和可复现实验只支持明确检查过的范围。
+- **数学文库。** 编辑版材料链接到规范来源，不创建平行理论版本。
 
-KASKAD-RFM 通过二十个坐标描述仓库功能：类型化能力、依赖关系、资源约束、实现状态和多维完整性向量。在当前模型版本中，所有坐标均为 `PARTIAL`，参数配置为 `UNASSESSED`。这是对模型状态的描述，并不表示实现已经完成。
+## K3 规范核心
 
-[数学规范](docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md) · [机器可读模型](docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json) · [JSON Schema](schemas/kaskad-repository-functional-model.v1.schema.json)
-
-<a id="k3-core"></a>
-## 2. K3 规范核心
-
-系统基数为：
+系统基数和合法系数域：
 
 $$
-B = 1000 = 10^3 = 2^3\cdot5^3,
-\qquad
-D_B = \{0,1,\ldots,999\}.
+B = 1000,\qquad D_B=\{0,1,\ldots,999\}.
 $$
 
-有限系数序列及其数值定义为：
+对于有限系数配置 \(a=(a_0,\ldots,a_m)\)：
 
 $$
-a=(a_0,\ldots,a_m),\quad a_i\in D_B,
-\qquad
-\operatorname{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i.
+\text{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i,
+\qquad a_i\in D_B.
 $$
 
-**以下约定必须严格区分：**
+**文字解释：** 配置的数值等于每个系数乘以 1000 的对应位置次幂后求和。
 
-| 对象 | 规范含义 |
+| 符号 | 规范含义 |
 |---|---|
-| `B` | 数值基数 (1000) |
-| `k` | 相邻数位组之间的词法分隔符；不是基数、乘数或数字 |
-| `S_B` | 单独定义的位置移位算子 |
-| `a_i` | 位置 `i` 的系数；规范形式满足 0 ≤ a_i ≤ 999 |
+| B | 数值基数，等于 1000 |
+| k | 相邻分组之间的词法分隔符，不是基数或乘数 |
+| S_B | 单独定义的位置移位算子 |
+| a_i | 第 i 个位置的系数，范围为 0 到 999 |
 
-系数向量按从最低位到最高位的顺序索引；文本数位组按从最高位到最低位的顺序书写。例如，`50k0k` 的系数序列为 `(0, 0, 50)`，其值为 `50 × 1000² = 50,000,000`。符号 `k` 只用于分隔数位组。
+例如，50k0k 的配置为 (0, 0, 50)，数值为 50 × 1000² = 50,000,000。k 只用于分隔分组。严格语法和书写模式见 [K3 规范语法](docs/K3_CANONICAL_SYNTAX.md)。
 
-严格语法、K3-PAD/K3-RAW 模式、位置移位和结构语义见 [K3 规范语法](docs/K3_CANONICAL_SYNTAX.md)及相关文档。未经审查并版本化的规范变更，不得为 `k` 引入新含义，不得更换基数或修改规范化规则。
+## 主张状态：证明不等于测试
 
-**核心规范：** [KASKAD Mathematical-Computational Core](docs/KASKAD_MATHEMATICAL_COMPUTATIONAL_CORE.md) — K3 模型、公式、定义域、不变量和计算架构。
+Kaskad 不设置“整个理论已证明”或“整个语料库已验证”这样的单一全局状态。状态属于具体主张，并依赖其假设、依赖关系和来源版本。
 
-**研究扩展：** [Logarithmic Cascade Response Model Φ](docs/KASKAD_LOGARITHMIC_CASCADE_PHI_MODEL.md) — 具有独立前提和状态的模型；纳入研究体系并不意味着它已成为公认理论。
-
-<a id="claim-status"></a>
-## 3. 主张与证据状态
-
-Kaskad 不使用单一颜色、徽章或百分比来代表可信度。状态属于具体主张、其前提以及已识别的来源版本。
-
-| 类别 | 含义 |
+| 证据类型 | 能说明什么 |
 |---|---|
-| 公理 / 定义 | 起始命题或对象的精确定义；本身并不等于定理 |
-| 假设 | 特定结论所依赖的条件 |
-| 引理 / 定理 / 推论 | 具有明确范围、量词、依赖和证明的已证明结果 |
-| 猜想 | 尚未解决的主张；检查本身不会自动将其变成定理 |
-| 反例 | 反驳某个拟议一般命题的合法对象 |
-| 有限穷尽验证 | 覆盖明确指定的整个有限定义域的检查 |
-| 计算 / 经验观察 | 特定计算或测量规程的结果 |
-| 数值估计 / 启发式 | 需要说明精度和适用边界的近似或搜索方法 |
+| 定义 / 公理 | 引入对象或起始命题，本身不是定理 |
+| 猜想 | 仍开放、需要证明或反例的主张 |
+| 定理 / 引理 / 推论 | 具有明确条件和证明的结果 |
+| 反例 | 推翻某个精确定义主张的合法对象 |
+| 有限穷尽检查 | 覆盖明确指定的整个有限定义域 |
+| 计算观察 | 与特定过程、数据集和修订版绑定的结果 |
+| 实现状态 | 软件工具的实现状态，不代表数学真理 |
 
-以下状态轴相互独立并行维护：
+**测试不是证明。CI 只能确认特定 commit 上实际执行的检查。** 只有在完整穷尽有限定义域，且检查谓词与主张完全一致时，有限枚举才能支持该有限域上的结论。
 
-- **数学状态：** 形式化表述、证明、独立证明审查和形式化证明检查。
-- **计算状态：** 程序规范、在特定修订版上执行、穷尽验证和独立复现。
-- **工程状态：** 实现阶段及已验证的一致性范围。
-- **外部科学评价：** 预印本、投稿、同行评审出版和独立使用。
-- **机构与法律状态：** 仅记录有文件依据的事实。
+数学、计算、工程和外部科学状态分别记录。仓库中存在材料并不意味着已经通过独立同行评审或获得科学界认可。
 
-测试通过不等于证明。CI 只能确认特定 commit 上实际执行的检查。只有在完整穷尽相关有限定义域，并且检查谓词与主张完全一致时，有限枚举才能证明相应的一般命题。
+## 从哪里开始
 
-权威方法文件：[形式认识论与证明框架](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)、[科学数学文档标准](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)、[开发状态](docs/DEVELOPMENT_STATUS.md)。
-
-<a id="research-map"></a>
-## 4. 从哪里开始
-
-| 路径 | 文档 |
+| 目标 | 来源 |
 |---|---|
-| 主导航 | [数学资料地图](docs/INDEX.md) · [文档索引](docs/README.md) |
-| 规范理论 | [V'yunenko Theory](docs/VYUNENKO_THEORY.md) · [K3 语法](docs/K3_CANONICAL_SYNTAX.md) |
-| 主张与边界 | [K3 主张登记库](docs/K3_CLAIM_REGISTRY.json) · [反例与适用边界](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md) |
-| 证明与方法论 | [形式认识论](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) · [科学文档标准](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) |
-| 独立研究计划 | [Gauss Sea Theory](docs/GAUSS_SEA_THEORY.md) · [经典数学对照](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md) |
-| 整合与治理 | [中央整合机制](docs/KASKAD_CENTRAL_CONSOLIDATION.md) · [开发状态](docs/DEVELOPMENT_STATUS.md) |
-| 编辑出版 | [数学文库](book/README.md) |
+| 了解语料库结构 | [研究地图](docs/INDEX.md) · [文档索引](docs/README.md) |
+| 学习核心理论 | [V'yunenko Theory](docs/VYUNENKO_THEORY.md) |
+| 学习 K3 | [规范语法](docs/K3_CANONICAL_SYNTAX.md) · [数学计算核心](docs/KASKAD_MATHEMATICAL_COMPUTATIONAL_CORE.md) |
+| 检查主张 | [主张登记库](docs/K3_CLAIM_REGISTRY.json) · [反例与边界](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md) |
+| 学习方法论 | [形式认识论](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) · [科学文档标准](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) |
+| 检查实现状态 | [开发状态](docs/DEVELOPMENT_STATUS.md) |
 
-[打开 Kaskad 网页图谱](site/index.html)可查看独立的可视化展示。规范数学文本和主张状态仍以源文档及登记库为准。
+[Kaskad 网页图谱](site/index.html)提供可视化导航。规范定义、证明和主张状态仍以源文档和登记库为准。
 
-<a id="reproducibility"></a>
-## 5. 计算可复现性
+## 计算可复现性
 
-仓库包含有限参考向量、测试、数据模式和辅助工具。它们只能支持已明确规定且实际检查过的范围，并不能证明整个数学理论。
+仓库保留参考向量、schema、测试和 legacy/bootstrap 工具。它们用于复现具体计算检查，但不定义理论，也不能替代证明。现有 reference 测试集可通过以下命令运行：
 
-`src/kaskad_k3/` 包、Python 测试和部分脚本作为迁移期间的 **legacy/bootstrap** 兼容材料保留。以下命令只运行现有参考测试集：
+<pre><code>PYTHONPATH=src python -m unittest discover -s tests -v</code></pre>
 
-~~~bash
-PYTHONPATH=src python -m unittest discover -s tests -v
-~~~
+该命令只确认实际执行的 reference 测试。它不能证明整个理论、完成迁移或证明 production runtime 已存在。已验证范围记录在 [DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md)。新的可执行辅助逻辑不应让 Kaskad 偏离其数学研究定位。
 
-这不能证明迁移已完成、production runtime 已存在，也不能证明任何数学主张。配置了 workflow 并不代表它已经通过当前修订版的检查；实际验证边界记录在 [DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md)。
+数值结果必须包含代码修订版、参数、数据、方法、硬件和误差范围。不发布未经验证的性能数字。
 
-根据仓库约定，新的可执行辅助逻辑应使用 **Reaper** 或 **Pytyliki** 开发。不得新增 Python/JavaScript 验证器、生成器、测试、构建逻辑或运行时依赖。只有在替代工具保持已验证结果、标识符、链接、依赖和 provenance 后，才能淘汰 legacy 工具。
+## 研究诚信与引用
 
-数值结果和基准测试必须附带代码修订版、参数、数据、测量方法、硬件和误差边界。本 README 不发布未经验证的性能数字。
+语料库区分作者表述、书面证明、独立审查、计算证据和外部科学评价。不得把猜想升级为定理、把测试升级为证明，或把内部文档描述为外部同行评审。
 
-<a id="repository-layout"></a>
-## 6. 仓库架构
+引用元数据：[CITATION.cff](CITATION.cff) · [BibTeX](CITATION.bib) · [作者与来源政策](docs/ATTRIBUTION_AND_RIGHTS.md)。
 
-仓库将规范数学来源、研究资料、计算证据和辅助工具分开组织。
+截至本次修订，仓库尚未获得 DOI 或 arXiv 标识符。没有可验证来源时，不得声称已正式发表、同行评审或获得外部认可。
 
-~~~text
-Kaskad/
-├── docs/              # 规范理论、方法论、登记库和导航
-├── schemas/           # 机器可读契约的 JSON Schema
-├── tests/             # 参考/一致性测试和参考向量
-├── scripts/           # 现有验证与图生成工具
-├── src/kaskad_k3/     # Legacy/bootstrap 参考包
-├── formal/            # 形式化资料
-├── research/          # 独立研究方向
-├── book/              # 编辑出版的数学文库
-├── site/              # 网页图谱和本地样式
-├── assets/            # 本地 SVG 插图
-├── federation/        # 生态系统关联资料
-├── project-contract.json
-├── quality-mathematics.json
-└── quality-computation.json
-~~~
+## 目录结构与参与
 
-完整的边界与依赖地图见 [REPOSITORY_ARCHITECTURE.md](docs/REPOSITORY_ARCHITECTURE.md)。理论不会在书籍或视觉版本中重复定义；派生材料必须回链到规范来源。
+主要目录：docs/ 存放理论、方法论和登记库；schemas/ 存放机器可读契约；tests/ 存放 reference 检查；formal/ 与 research/ 存放形式化材料和独立研究计划；book/ 存放编辑文库；site/ 存放网页图谱。
 
-### 生态系统关联
-
-[Reaper](https://github.com/Ivan-VHS/Reaper)、[Pytyliki](https://github.com/Ivan-VHS/Pytyliki)、[DAK](https://github.com/Ivan-VHS/DAK)、[OPlague](https://github.com/Ivan-VHS/OPlague) 和 [VentuSample](https://github.com/Ivan-VHS/VentuSample) 可以通过明确描述的类型化数学模型和 crosswalk 文档与 Kaskad 建立关联。这种关联本身不会产生软件集成或运行时依赖。
-
-Kaskad 仍是独立的数学仓库。描述潜在桥接关系不代表桥接已经实现。
-
-<a id="citation"></a>
-## 7. 来源与引用
-
-仓库引用信息位于：
-
-- [CITATION.cff](CITATION.cff) — 机器可读引用元数据；
-- [CITATION.bib](CITATION.bib) — BibTeX 记录；
-- [ATTRIBUTION_AND_RIGHTS.md](docs/ATTRIBUTION_AND_RIGHTS.md) — 作者身份、来源链和第三方材料。
-
-截至本 README 修订时，仓库尚未获得 DOI 或 arXiv 标识符。没有确证来源时，不得声称已获得这些标识符，也不得声称已正式发表或经过外部同行评审。
-
-<a id="governance"></a>
-## 8. 治理、安全与许可证
-
-提交修改前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题按 [SECURITY.md](SECURITY.md) 处理。作者身份、引用和第三方材料遵循[来源与归属政策](docs/ATTRIBUTION_AND_RIGHTS.md)。
-
-仓库采用 [Apache License 2.0](LICENSE)。该许可证按其条款适用于仓库材料，但不替代对第三方数学成果的署名与引用。
+修改前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。安全策略见 [SECURITY.md](SECURITY.md)。仓库采用 [Apache License 2.0](LICENSE)。
 
 ---
 
 <p align="center">
-  <strong>基础求精确。研究求一致。证明求诚实。计算求可复现。</strong>
+  <strong>定义求精确。证明求严谨。证据求透明。</strong>
 </p>

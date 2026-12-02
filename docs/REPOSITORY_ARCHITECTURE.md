@@ -25,7 +25,11 @@ Kaskad/
 │   ├── edition.v1.schema.json
 │   └── ...                                 # редакционные источники и правила
 ├── docs/
-│   ├── 01-foundations/ ... 08-computational-evidence/
+│   ├── 01-foundations/ ... 07-applied-models/
+│   ├── 08-computational-evidence/
+│   │   ├── IMPLEMENTATION_TRACEABILITY.md
+│   │   ├── ENGINEERING_GOVERNANCE_V1.md
+│   │   └── adr/                       # engineering-only decision records
 │   ├── VYUNENKO_THEORY.md
 │   ├── K3_CANONICAL_SYNTAX.md
 │   ├── K3_CLAIM_REGISTRY.json
@@ -70,9 +74,12 @@ Kaskad/
 ├── src/
 │   └── kaskad_k3/
 │       ├── __init__.py
-│       ├── core.py
+│       ├── arithmetic.py
+│       ├── core.py                    # compatibility facade
 │       ├── proof_frontier.py
 │       ├── right_zero_words.py
+│       ├── serialization.py
+│       ├── syntax.py
 │       └── terminal.py
 ├── tests/
 │   ├── framework-mathematics.test.mjs
@@ -107,7 +114,7 @@ Kaskad/
 | 05 · Crosswalk | docs/05-classical-crosswalk/README.md | Классические соответствия, источники и атрибуция |
 | 06 · Открытые задачи | docs/06-open-problems/README.md | Гипотезы, контрпримеры, ограничения и вопросы |
 | 07 · Прикладные модели | docs/07-applied-models/README.md | DAK, Reaper, Pytyliki, VentuSample и OPlague |
-| 08 · Вычислительные свидетельства | docs/08-computational-evidence/README.md | Векторы, код, тесты, эксперименты, CI, инженерная прослеживаемость и ADR вычислительных инструментов |
+| 08 · Вычислительные свидетельства | docs/08-computational-evidence/README.md, IMPLEMENTATION_TRACEABILITY.md, ENGINEERING_GOVERNANCE_V1.md, adr/ | Векторы, код, тесты, эксперименты, CI и инженерная прослеживаемость без смешения с доказательствами |
 
 ## 4. Источники истины
 
@@ -122,7 +129,7 @@ Kaskad/
 - Контрпримеры: docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md.
 - Ожидаемые значения: docs/K3_REFERENCE_VECTORS.json.
 - Схемы данных: schemas/.
-- Сохраняемый legacy/bootstrap reference package: src/kaskad_k3/ (Python; не целевая архитектура новых инструментов).
+- Сохраняемый legacy/bootstrap reference package: `src/kaskad_k3/` (Python); `syntax.py`, `arithmetic.py`, `serialization.py` и `terminal.py` владеют своими областями, а `core.py` остаётся совместимым фасадом. Это не целевая архитектура новых инструментов.
 - Текущие тесты и фикстуры: tests/; Python-набор остаётся проверкой совместимости до подтверждённой миграции.
 - Существующие валидаторы и интеграционная автоматизация: scripts/ и .github/workflows/; Python/JavaScript/MJS-файлы в этой области считаются legacy/bootstrap и не являются разрешением добавлять новые инструменты на этих языках.
 - Статический обзорный сайт: site/index.html и site/styles.css; это навигационный/визуальный слой, не нормативный источник математической семантики.

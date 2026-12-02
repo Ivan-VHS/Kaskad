@@ -74,13 +74,13 @@ q_\theta(L,S)=(a,b,c),\qquad a\ne0,
 Введём пространство исходов:
 
 \[
-\operatorname{RcrOutcome}
+\text{RcrOutcome}
 =
-\operatorname{Retained}(L,S)
+\text{Retained}(L,S)
 \;\sqcup\;
-\operatorname{Erased}(\bot_L,S)
+\text{Erased}(\bot_L,S)
 \;\sqcup\;
-\operatorname{Undetermined}(L,S).
+\text{Undetermined}(L,S).
 \]
 
 **Определение 1 (Обратный проклятый корень).** Для объявленных \(\Delta_\theta\) и \(H_\theta\) оператор
@@ -89,7 +89,7 @@ q_\theta(L,S)=(a,b,c),\qquad a\ne0,
 \mathcal R_{\theta,H}:
 \mathcal L\times\mathcal S
 \longrightarrow
-\operatorname{RcrOutcome}
+\text{RcrOutcome}
 \]
 
 задаётся правилами:
@@ -97,14 +97,14 @@ q_\theta(L,S)=(a,b,c),\qquad a\ne0,
 \[
 \mathcal R_{\theta,H}(L,S)=
 \begin{cases}
-\operatorname{Retained}(L,S),
+\text{Retained}(L,S),
   & L=\varnothing\ \text{или}\ S=\varnothing,\\[2mm]
-\operatorname{Undetermined}(L,S),
+\text{Undetermined}(L,S),
   & \Delta_\theta(L,S)\ \text{не определён},\\[2mm]
-\operatorname{Erased}(\bot_L,S),
+\text{Erased}(\bot_L,S),
   & L\ne\varnothing,\ S\ne\varnothing,\
     \Delta_\theta(L,S)\notin H_\theta,\\[2mm]
-\operatorname{Retained}(L,S),
+\text{Retained}(L,S),
   & L\ne\varnothing,\ S\ne\varnothing,\
     \Delta_\theta(L,S)\in H_\theta.
 \end{cases}
@@ -141,7 +141,7 @@ L\ne\varnothing,\ S\ne\varnothing,\ \Delta_\theta(L,S)\notin H_\theta.
 \[
 \mathcal R_{\theta,H}(L_1,S)
 =
-\operatorname{Erased}(\bot_L,S)
+\text{Erased}(\bot_L,S)
 =
 \mathcal R_{\theta,H}(L_2,S).
 \]
@@ -167,10 +167,10 @@ q(L,S)=(1,0,1),\qquad
 \[
 \mathcal R_{H}(L,S)
 =
-\operatorname{Erased}(\bot_L,S).
+\text{Erased}(\bot_L,S).
 \]
 
-Если изменить только иллюстративную область на \(H'=[-5,5]\), то \(-4\in H'\), и результатом станет \(\operatorname{Retained}(L,S)\). Пример показывает, почему границу «небес» нельзя оставлять неявной: без её объявления одно и то же значение дискриминанта не определяет исход.
+Если изменить только иллюстративную область на \(H'=[-5,5]\), то \(-4\in H'\), и результатом станет \(\text{Retained}(L,S)\). Пример показывает, почему границу «небес» нельзя оставлять неявной: без её объявления одно и то же значение дискриминанта не определяет исход.
 
 Это условный пример выбранной квадратичной модели, а не свидетельство того, что универсальная гипотеза RCR уже подтверждена.
 
@@ -233,7 +233,7 @@ K3-RCR сочетает известные по отдельности конс�
 
 ---
 
-**Совместимость с K3:** основание \(B=1000\), диапазон коэффициентов \(0\ldots999\), символ \(k\), позиционные веса и функция \(\operatorname{Val}_{K3}\) не изменяются. RCR — отдельная типизированная надстройка; её выход не смешивается с каноническим числовым каскадом без явного кодирования.
+**Совместимость с K3:** основание \(B=1000\), диапазон коэффициентов \(0\ldots999\), символ \(k\), позиционные веса и функция \(\text{Val}_{K3}\) не изменяются. RCR — отдельная типизированная надстройка; её выход не смешивается с каноническим числовым каскадом без явного кодирования.
 
 
 ## 9. Связь с K3-SAA — симметрическая аннигиляция

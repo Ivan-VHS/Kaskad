@@ -41,7 +41,7 @@ K3-MC5 консолидирует пять авторских принципов
 
 \[
 \mathfrak U=
-\left(\mathcal U_\ell,\operatorname{Code}_{\ell\to\ell+1}\right)_{\ell\in\mathbb N}.
+\left(\mathcal U_\ell,\text{Code}_{\ell\to\ell+1}\right)_{\ell\in\mathbb N}.
 \]
 
 Для каждого объявленного активного уровня требуется
@@ -51,23 +51,23 @@ K3-MC5 консолидирует пять авторских принципов
 \]
 
 Здесь \(\mathcal U_\ell\) — универсум объектов уровня \(\ell\), а
-\(\operatorname{Code}_{\ell\to\ell+1}\) — кодирование формальных описаний объектов следующего метауровня.
+\(\text{Code}_{\ell\to\ell+1}\) — кодирование формальных описаний объектов следующего метауровня.
 
 Внутри уровня допускаются отдельные сорта объектов:
 
 \[
-\operatorname{Obj}_\ell=
-\operatorname{Num}_\ell
+\text{Obj}_\ell=
+\text{Num}_\ell
 \sqcup
-\operatorname{Sym}_\ell
+\text{Sym}_\ell
 \sqcup
-\operatorname{Op}_\ell
+\text{Op}_\ell
 \sqcup
-\operatorname{Model}_\ell
+\text{Model}_\ell
 \sqcup
-\operatorname{TheoryCode}_\ell
+\text{TheoryCode}_\ell
 \sqcup
-\operatorname{ProofCode}_\ell.
+\text{ProofCode}_\ell.
 \]
 
 Числа, символы, операторы и модели могут быть объектами своей теории. Теории и доказательства представлены на соответствующем объектном уровне как формальные коды с заданной синтаксической и семантической интерпретацией. Их метаописания относятся к следующему уровню.
@@ -140,7 +140,7 @@ X\xrightarrow{\mathcal O}Y.
 
 \[
 \chi_{\mathcal O}(x)\in
-\{\mathrm{inside},\mathrm{boundary},\mathrm{outside},\mathrm{undetermined}\}.
+\{\text{inside},\text{boundary},\text{outside},\text{undetermined}\}.
 \]
 
 Если на носителе задана топология, топологическая граница области может быть записана как \(\partial D_{\mathcal O}\). Без объявленной топологии символ границы обозначает только типизированный предикат или критерий перехода; топологический смысл ему автоматически не приписывается.
@@ -190,7 +190,7 @@ X\xrightarrow{\mathcal O}Y.
 
 \[
 \boxed{
-\operatorname{dist}(\Phi_t(x),K)\longrightarrow0
+\text{dist}(\Phi_t(x),K)\longrightarrow0
 \quad(t\to\infty).
 }
 \]
@@ -261,14 +261,14 @@ u_\star(x)=4\arctan e^{x-x_0}.
 Оператор является постоянным отображением на объявленной области: результат не сохраняет различий между входами. Если целостная теория представлена пакетом всех своих внутренних компонентов
 
 \[
-\mathcal S=(U,\Sigma,\mathrm{Op},\mathrm{Rel},\mathrm{Ax},\mathrm{Inf},\mathrm{Prf},\mathrm{Sem})
+\mathcal S=(U,\Sigma,\text{Op},\text{Rel},\text{Ax},\text{Inf},\text{Prf},\text{Sem})
 \]
 
-и её полная среда обозначена \(\mathrm{Env}(\mathcal S)\), закон тотальной аннигиляции системы имеет вид
+и её полная среда обозначена \(\text{Env}(\mathcal S)\), закон тотальной аннигиляции системы имеет вид
 
 \[
 \boxed{
-\blacktriangledown\bigl(\mathrm{Env}(\mathcal S)\bigr)=\bot_\Omega.
+\blacktriangledown\bigl(\text{Env}(\mathcal S)\bigr)=\bot_\Omega.
 }
 \]
 
@@ -297,7 +297,7 @@ C_\Omega(L\Omega R)=R.
 От неё также отличается существующий [K3-RCR](K3_REVERSE_CURSED_ROOT.md): он условно стирает левый информационный канал и сохраняет стандартную позицию:
 
 \[
-(L,S)\longmapsto\operatorname{Erased}(\bot_L,S).
+(L,S)\longmapsto\text{Erased}(\bot_L,S).
 \]
 
 Итак, в математическом корпусе используются четыре разные типизированные сигнатуры:
@@ -307,18 +307,18 @@ C_\Omega(L\Omega R)=R.
 \[
 \mathcal W=\Sigma^*,
 \qquad
-u\mathbin{\blacktriangleright_{\mathrm{RZ}}}v=v.
+u\mathbin{\blacktriangleright_{\text{RZ}}}v=v.
 \]
 
-Это право-нуль-полугруппа: операция ассоциативна, каждый элемент идемпотентен, а любое непустое конечное произведение равно последнему множителю. Её результатом является правый вход, а не внешний маркер уничтожения. Для случайных слов \(U,V\) при \(Y=U\blacktriangleright_{\mathrm{RZ}}V=V\) имеем \(I(U;Y)=I(U;V)\); нулевая взаимная информация получается только при независимости \(U\) и \(V\). Само применение правой проекции не доказывает приватность и не стирает сведения, уже содержащиеся в правом аргументе.
+Это право-нуль-полугруппа: операция ассоциативна, каждый элемент идемпотентен, а любое непустое конечное произведение равно последнему множителю. Её результатом является правый вход, а не внешний маркер уничтожения. Для случайных слов \(U,V\) при \(Y=U\blacktriangleright_{\text{RZ}}V=V\) имеем \(I(U;Y)=I(U;V)\); нулевая взаимная информация получается только при независимости \(U\) и \(V\). Само применение правой проекции не доказывает приватность и не стирает сведения, уже содержащиеся в правом аргументе.
 
-Символ ▼ в двух модулях имеет разные типизированные сигнатуры и арности: у ТОПК это унарное постоянное отображение \(\mathsf D_\tau\), а в K3-RZ-WORD — бинарная операция на \(\Sigma^*\). Обозначения \(\blacktriangleright_{\mathrm{RZ}}\) и \(\mathsf D_\tau\) ниже используются для явного разведения этих ролей. Это алгебраическое родство правой проекции не превращает K3-RZ-WORD в ТОПК или в K3-RCR.
+Символ ▼ в двух модулях имеет разные типизированные сигнатуры и арности: у ТОПК это унарное постоянное отображение \(\mathsf D_\tau\), а в K3-RZ-WORD — бинарная операция на \(\Sigma^*\). Обозначения \(\blacktriangleright_{\text{RZ}}\) и \(\mathsf D_\tau\) ниже используются для явного разведения этих ролей. Это алгебраическое родство правой проекции не превращает K3-RZ-WORD в ТОПК или в K3-RCR.
 
 
 
 | Оператор | Вход | Результат |
 |---|---|---|
-| ТОПК \(\mathsf D_\tau\) | Весь объект или \(\mathrm{Env}(\mathcal S)\) объявленного типа | Внешний маркер \(\bot_\Omega\) |
+| ТОПК \(\mathsf D_\tau\) | Весь объект или \(\text{Env}(\mathcal S)\) объявленного типа | Внешний маркер \(\bot_\Omega\) |
 | \(C_\Omega\) | Разделённая запись \(L\Omega R\) | Правый остаток \(R\) |
 | K3-RZ-WORD | Пара конечных слов \((u,v)\in\Sigma^*\times\Sigma^*\) | Правый аргумент \(v\); право-нуль-операция |
 | K3-RCR | Типизированная пара \((L,S)\) при заданном триггере | Стирание \(L\), сохранение \(S\) |
@@ -332,7 +332,7 @@ u\mathbin{\blacktriangleright_{\mathrm{RZ}}}v=v.
 \[
 \boxed{
 \blacktriangledown_{\infty,\mathcal M}
-\bigl(\mathrm{Env}(\mathcal M)\bigr)
+\bigl(\text{Env}(\mathcal M)\bigr)
 =
 \bot_{\Omega,\mathcal M}.
 }
