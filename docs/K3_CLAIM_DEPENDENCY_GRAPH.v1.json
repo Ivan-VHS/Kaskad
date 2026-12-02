@@ -4,10 +4,10 @@
   "theory": "Vyunenko K3",
   "theory_version": "0.8.1",
   "source_registry_path": "docs/K3_CLAIM_REGISTRY.json",
-  "source_registry_blob_sha": "46c84dfd5dbac234a5abbe8401b8a8a38565442d",
+  "source_registry_blob_sha": "24fb63fb8f0521c151e899f253395036b5b2cfd1",
   "edge_convention": "from is the dependency; to is the dependent claim",
-  "node_count": 113,
-  "edge_count": 140,
+  "node_count": 138,
+  "edge_count": 163,
   "nodes": [
     {
       "id": "K3-DEF-001",
@@ -799,6 +799,181 @@
       "evidence_status": "proof_written_pending_independent_review",
       "source": "docs/VYUNENKO_THEORY.md",
       "proof_reference": "§14.1; full statement and proof in docs/VYUNENKO_ZERO_INTEGER_THEOREM.md"
+    },
+    {
+      "id": "K3-MA-DEF-001",
+      "kind": "definition",
+      "evidence_status": "definition",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§1.1, definitions of positional and row Gram matrices"
+    },
+    {
+      "id": "K3-MA-THM-001",
+      "kind": "theorem",
+      "evidence_status": "proof_written_pending_independent_review",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§1.2, quadratic-form identity and permutation proof"
+    },
+    {
+      "id": "K3-MA-THM-002",
+      "kind": "theorem",
+      "evidence_status": "classical_specialization_pending_independent_review",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§4.2, orthogonality of characters and Parseval identity"
+    },
+    {
+      "id": "K3-MA-DEF-002",
+      "kind": "definition",
+      "evidence_status": "definition",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§5.1, discrete curvature estimator"
+    },
+    {
+      "id": "K3-MA-THM-003",
+      "kind": "theorem",
+      "evidence_status": "proof_written_pending_independent_review",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§5.1, Taylor expansion of central first and second differences"
+    },
+    {
+      "id": "K3-MA-THM-004",
+      "kind": "theorem",
+      "evidence_status": "proof_written_pending_independent_review",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§8.2, induction on the carry recurrence"
+    },
+    {
+      "id": "K3-MA-THM-005",
+      "kind": "theorem",
+      "evidence_status": "classical_specialization_pending_independent_review",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§8.3, Shannon chain rule for deterministic mappings"
+    },
+    {
+      "id": "K3-MA-APP-001",
+      "kind": "application_model",
+      "evidence_status": "application_model_not_theorem",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§7, graph homology and persistent filtration"
+    },
+    {
+      "id": "K3-MA-APP-002",
+      "kind": "application_model",
+      "evidence_status": "application_model_not_theorem",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§10, M/M/1 illustrative model and limitations"
+    },
+    {
+      "id": "K3-MA-APP-003",
+      "kind": "application_model",
+      "evidence_status": "application_model_not_theorem",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§9, operator dynamics and measurement conditions"
+    },
+    {
+      "id": "K3-CAS-DEF-001",
+      "kind": "definition",
+      "evidence_status": "definition",
+      "source": "docs/K3_CASCADE_MATHEMATICAL_ARCHITECTURE.md",
+      "proof_reference": "§§2–9, typed universes and layer contracts"
+    },
+    {
+      "id": "K3-CAS-THM-001",
+      "kind": "theorem",
+      "evidence_status": "proof_written_pending_independent_review",
+      "source": "docs/K3_CONVOLUTION_AND_NORMALIZATION.md",
+      "proof_reference": "§1, polynomial product identity"
+    },
+    {
+      "id": "K3-CAS-THM-002",
+      "kind": "theorem",
+      "evidence_status": "proof_written_pending_independent_review",
+      "source": "docs/K3_CONVOLUTION_AND_NORMALIZATION.md",
+      "proof_reference": "§3, Theorem 3.1 and induction proof"
+    },
+    {
+      "id": "K3-CAS-THM-003",
+      "kind": "theorem",
+      "evidence_status": "proof_written_pending_independent_review",
+      "source": "docs/K3_CONVOLUTION_AND_NORMALIZATION.md",
+      "proof_reference": "§4, Theorem 4.1 and telescoping proof"
+    },
+    {
+      "id": "K3-COMP-THM-001",
+      "kind": "theorem",
+      "evidence_status": "proof_written_pending_independent_review",
+      "source": "docs/K3_COMPOSITE_RADIX_TOPOLOGY.md",
+      "proof_reference": "§2, Theorem 2.1"
+    },
+    {
+      "id": "K3-COMP-THM-002",
+      "kind": "theorem",
+      "evidence_status": "classical_specialization_pending_independent_review",
+      "source": "docs/K3_COMPOSITE_RADIX_TOPOLOGY.md",
+      "proof_reference": "§5, explicit inverse CRT formula at r=1"
+    },
+    {
+      "id": "K3-LENS-DEF-001",
+      "kind": "definition",
+      "evidence_status": "definition",
+      "source": "docs/K3_RADIAL_LENSING.md",
+      "proof_reference": "§§1–2, dimensionless profile and operator definition"
+    },
+    {
+      "id": "K3-LENS-THM-001",
+      "kind": "theorem",
+      "evidence_status": "proof_written_pending_independent_review",
+      "source": "docs/K3_RADIAL_LENSING.md",
+      "proof_reference": "§4, radial Jacobian and eigenvalue calculation"
+    },
+    {
+      "id": "K3-LIN-THM-001",
+      "kind": "theorem",
+      "evidence_status": "proof_written_pending_independent_review",
+      "source": "docs/K3_PIECEWISE_LINEARIZATION.md",
+      "proof_reference": "§2, Theorem 2.1 and interpolation decomposition"
+    },
+    {
+      "id": "K3-IFS-THM-001",
+      "kind": "theorem",
+      "evidence_status": "classical_specialization_pending_independent_review",
+      "source": "docs/K3_FRACTAL_IFS_MORAN_DIMENSION.md",
+      "proof_reference": "§3, Theorem 3.1; Hutchinson (1981)"
+    },
+    {
+      "id": "K3-IFS-HYP-001",
+      "kind": "hypothesis",
+      "evidence_status": "open_hypothesis",
+      "source": "docs/K3_FRACTAL_IFS_MORAN_DIMENSION.md",
+      "proof_reference": "§§4–9, open construction and separation obligations"
+    },
+    {
+      "id": "K3-INFO-DEF-001",
+      "kind": "definition",
+      "evidence_status": "definition",
+      "source": "docs/K3_INFORMATION_FUNCTIONALS.md",
+      "proof_reference": "§4, positional entropy definition and support bounds"
+    },
+    {
+      "id": "K3-SIG-THM-001",
+      "kind": "theorem",
+      "evidence_status": "proof_written_pending_independent_review",
+      "source": "docs/K3_SIGNAL_ENERGY_AND_DETERMINISM.md",
+      "proof_reference": "§2, Theorem 2.1"
+    },
+    {
+      "id": "K3-DAG-THM-001",
+      "kind": "theorem",
+      "evidence_status": "proof_written_pending_independent_review",
+      "source": "docs/K3_DAG_REACHABILITY_AND_REDUCTION.md",
+      "proof_reference": "§3, maximal transitive orientation in a topological order"
+    },
+    {
+      "id": "K3-DAG-THM-002",
+      "kind": "theorem",
+      "evidence_status": "classical_specialization_pending_independent_review",
+      "source": "docs/K3_DAG_REACHABILITY_AND_REDUCTION.md",
+      "proof_reference": "§5, transitive reduction"
     }
   ],
   "edges": [
@@ -1501,6 +1676,121 @@
       "from": "K3-THM-001",
       "to": "K3-THM-006",
       "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-DEF-002",
+      "to": "K3-MA-DEF-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-MA-DEF-001",
+      "to": "K3-MA-THM-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-MA-DEF-002",
+      "to": "K3-MA-THM-003",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-DEF-001",
+      "to": "K3-MA-THM-004",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-DEF-002",
+      "to": "K3-MA-THM-004",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-DEF-001",
+      "to": "K3-CAS-DEF-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-DEF-002",
+      "to": "K3-CAS-DEF-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-DEF-001",
+      "to": "K3-CAS-THM-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-DEF-002",
+      "to": "K3-CAS-THM-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-DEF-001",
+      "to": "K3-CAS-THM-002",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-DEF-002",
+      "to": "K3-CAS-THM-002",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-CAS-THM-002",
+      "to": "K3-CAS-THM-003",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-DEF-001",
+      "to": "K3-COMP-THM-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-DEF-001",
+      "to": "K3-COMP-THM-002",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-CAS-DEF-001",
+      "to": "K3-LENS-DEF-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-LENS-DEF-001",
+      "to": "K3-LENS-THM-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-LENS-DEF-001",
+      "to": "K3-LIN-THM-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-CAS-DEF-001",
+      "to": "K3-IFS-THM-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-IFS-THM-001",
+      "to": "K3-IFS-HYP-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-DEF-002",
+      "to": "K3-INFO-DEF-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-CAS-DEF-001",
+      "to": "K3-SIG-THM-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-CAS-DEF-001",
+      "to": "K3-DAG-THM-001",
+      "relation": "registry_dependency_reference"
+    },
+    {
+      "from": "K3-DAG-THM-001",
+      "to": "K3-DAG-THM-002",
+      "relation": "registry_dependency_reference"
     }
   ],
   "topological_order": [
@@ -1522,6 +1812,12 @@
     "K3-TOPK-DEF-001",
     "K3-RZ-WORD-DEF-001",
     "K3-MC5-DEF-001",
+    "K3-MA-THM-002",
+    "K3-MA-DEF-002",
+    "K3-MA-THM-005",
+    "K3-MA-APP-001",
+    "K3-MA-APP-002",
+    "K3-MA-APP-003",
     "K3-DEF-002",
     "K3-THM-003",
     "K3-BP-THM-001",
@@ -1529,6 +1825,8 @@
     "K3-CTR-001",
     "K3-CTR-002",
     "K3-CTR-004",
+    "K3-COMP-THM-001",
+    "K3-COMP-THM-002",
     "K3-X-HYP-002",
     "K3-X-HYP-004",
     "K3-GCS-DEF-002",
@@ -1550,6 +1848,7 @@
     "K3-RZ-WORD-DEF-002",
     "K3-RZ-WORD-THM-007",
     "K3-MC5-DEF-002",
+    "K3-MA-THM-003",
     "K3-THM-001",
     "K3-DEF-003",
     "K3-THM-002",
@@ -1562,6 +1861,12 @@
     "K3-RCR-DEF-001",
     "K3-FN-DEF-001",
     "K3-DEF-005",
+    "K3-MA-DEF-001",
+    "K3-MA-THM-004",
+    "K3-CAS-DEF-001",
+    "K3-CAS-THM-001",
+    "K3-CAS-THM-002",
+    "K3-INFO-DEF-001",
     "K3-THM-004",
     "K3-BP-THM-003",
     "K3-X-THM-001",
@@ -1594,6 +1899,12 @@
     "K3-MC5-DEF-005",
     "K3-FN-DEF-002",
     "K3-THM-006",
+    "K3-MA-THM-001",
+    "K3-LENS-DEF-001",
+    "K3-IFS-THM-001",
+    "K3-SIG-THM-001",
+    "K3-DAG-THM-001",
+    "K3-CAS-THM-003",
     "K3-X-HYP-001",
     "K3-DESCENT-DEF-001",
     "K3-MC5-DEF-004",
@@ -1604,6 +1915,10 @@
     "K3-FN-THM-001",
     "K3-FN-DEF-003",
     "K3-FN-CEX-001",
+    "K3-LENS-THM-001",
+    "K3-LIN-THM-001",
+    "K3-IFS-HYP-001",
+    "K3-DAG-THM-002",
     "K3-MC5-THM-001",
     "K3-MC5-THM-002",
     "K3-MC5-CEX-001",
@@ -1626,22 +1941,22 @@
     "missing_dependencies": [],
     "cycle_blocked_nodes": [],
     "status_counts": {
-      "definition": 34,
-      "proof_written_pending_independent_review": 40,
-      "classical_specialization_pending_independent_review": 12,
+      "definition": 39,
+      "proof_written_pending_independent_review": 51,
+      "classical_specialization_pending_independent_review": 17,
       "catalogue_integrity_pending_ci": 2,
-      "open_hypothesis": 16,
-      "application_model_not_theorem": 2,
+      "open_hypothesis": 17,
+      "application_model_not_theorem": 5,
       "counterexample": 7
     },
     "highest_dependency_fanout": [
       {
         "claim_id": "K3-DEF-001",
-        "dependent_count": 17
+        "dependent_count": 23
       },
       {
         "claim_id": "K3-DEF-002",
-        "dependent_count": 16
+        "dependent_count": 22
       },
       {
         "claim_id": "K3-GCS-DEF-001",
