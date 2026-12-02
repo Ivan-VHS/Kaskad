@@ -12,6 +12,8 @@ const SKIP = new Set([".git", "node_modules", "build", "dist", ".venv", "__pycac
 const MARKDOWN = /\.md$/i;
 const FORBIDDEN = /\\(?:operatorname\*?|DeclareMathOperator|mathrm)\b/g;
 const MATH_SPAN = /\$\$[\s\S]*?\$\$|\$[^$\r\n]+\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g;
+const BACKTICK = String.fromCharCode(96);
+const INLINE_CODE = new RegExp(BACKTICK + "+[^\\r\\n]*?" + BACKTICK + "+", "g");
 
 function walk(directory, output = []) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -30,26 +32,34 @@ function stripCode(markdown) {
   let fenceWidth = 0;
 
   for (const line of lines) {
-    const fence = line.match(/^\s{0,3}(\`{3,}|~{3,})/);
-    if (fence) {
-      const marker = fence[1];
+    const trimmed = line.trimStart();
+    const marker = trimmed[0];
+    const fenceStart = (marker === BACKTICK || marker === "~")
+      ? new RegExp("^" + marker + "{3,}").test(trimmed)
+      : false;
+
+    if (fenceStart) {
+      let width = 0;
+      while (trimmed[width] === marker) width++;
       if (fenceChar === null) {
-        fenceChar = marker[0];
-        fenceWidth = marker.length;
-      } else if (marker[0] === fenceChar && marker.length >= fenceWidth) {
+        fenceChar = marker;
+        fenceWidth = width;
+      } else if (marker === fenceChar && width >= fenceWidth) {
         fenceChar = null;
         fenceWidth = 0;
       }
       visible.push("");
       continue;
     }
+
     if (fenceChar !== null) {
       visible.push("");
       continue;
     }
-    visible.push(line.replace(/(\`+)([\s\S]*?)\1/g, ""));
+    visible.push(line);
   }
-  return visible.join("\n");
+
+  return visible.join("\n").replace(INLINE_CODE, "");
 }
 
 function lineNumber(source, offset) {
