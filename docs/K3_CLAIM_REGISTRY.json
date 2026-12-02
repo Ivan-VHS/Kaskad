@@ -1900,6 +1900,450 @@
       "evidence_status": "application_model_not_theorem",
       "independent_review": "not_recorded",
       "verification_note": "The model does not derive quantum mechanics from the K3 radix or imply physical quantum behavior in data processing."
+    },
+    {
+      "id": "K3-CAS-DEF-001",
+      "kind": "definition",
+      "statement": "The K3 extension architecture separates positional algebra, divisibility and topology, geometry, fractal constructions, information functionals, signal models, graph models and proof evidence by typed domains.",
+      "source": "docs/K3_CASCADE_MATHEMATICAL_ARCHITECTURE.md",
+      "proof_reference": "§§2–9, typed universes and layer contracts",
+      "dependencies": [
+        "K3-DEF-001",
+        "K3-DEF-002"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-CAS-THM-001",
+      "kind": "theorem",
+      "statement": "Polynomial evaluation maps the finite coefficient convolution of two profiles to the product of their integer evaluations at B.",
+      "source": "docs/K3_CONVOLUTION_AND_NORMALIZATION.md",
+      "proof_reference": "§1, polynomial product identity",
+      "dependencies": [
+        "K3-DEF-001",
+        "K3-DEF-002"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite integer coefficient profiles a and b and integer radix B>=2",
+        "assumptions": [
+          "Convolution coefficients are defined by c_k=sum_(i+j=k) a_i*b_j",
+          "Evaluation is the finite weighted sum at B"
+        ],
+        "boundary": "The raw convolution need not be canonical; normalization is a separate operation."
+      }
+    },
+    {
+      "id": "K3-CAS-THM-002",
+      "kind": "theorem",
+      "statement": "The Euclidean carry after processing k low-order positions equals floor(B^(-k) times the weighted sum of those raw coefficients), including signed raw coefficients.",
+      "source": "docs/K3_CONVOLUTION_AND_NORMALIZATION.md",
+      "proof_reference": "§3, Theorem 3.1 and induction proof",
+      "dependencies": [
+        "K3-DEF-001",
+        "K3-DEF-002"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite integer coefficient profiles and integers k>=0",
+        "assumptions": [
+          "B is an integer at least 2",
+          "t_0=0 and each step uses Euclidean quotient floor(s_k/B)"
+        ],
+        "boundary": "For a negative total, continuing the recurrence with zero input coefficients has an eventual infinite B-1 tail; finite signed canonicalization must separate sign and magnitude."
+      }
+    },
+    {
+      "id": "K3-CAS-THM-003",
+      "kind": "theorem",
+      "statement": "The local Euclidean carry recurrence preserves the weighted value on every processed finite prefix.",
+      "source": "docs/K3_CONVOLUTION_AND_NORMALIZATION.md",
+      "proof_reference": "§4, Theorem 4.1 and telescoping proof",
+      "dependencies": [
+        "K3-CAS-THM-002"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite integer raw profiles and every processed prefix length r",
+        "assumptions": [
+          "The recurrence satisfies c_i+t_i=d_i+B*t_(i+1)",
+          "t_0=0"
+        ],
+        "boundary": "The prefix identity does not by itself assert that a negative total has a finite unsigned digit expansion."
+      }
+    },
+    {
+      "id": "K3-COMP-THM-001",
+      "kind": "theorem",
+      "statement": "The divisibility distance induced by powers of B=1000 is an ultrametric on the integers.",
+      "source": "docs/K3_COMPOSITE_RADIX_TOPOLOGY.md",
+      "proof_reference": "§2, Theorem 2.1",
+      "dependencies": [
+        "K3-DEF-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "The integer set Z with nu_B(n)=max{r:B^r divides n} and nu_B(0)=infinity",
+        "assumptions": [
+          "B is an integer at least 2",
+          "d_B(x,y)=0 for x=y and B^(-nu_B(x-y)) otherwise"
+        ],
+        "boundary": "nu_B is not additive on products for composite B; the metric follows from the nested ideal filtration."
+      }
+    },
+    {
+      "id": "K3-COMP-THM-002",
+      "kind": "theorem",
+      "statement": "For u=N mod 8 and v=N mod 125, the canonical residue modulo 1000 is (625u+376v) mod 1000.",
+      "source": "docs/K3_COMPOSITE_RADIX_TOPOLOGY.md",
+      "proof_reference": "§5, explicit inverse CRT formula at r=1",
+      "dependencies": [
+        "K3-DEF-001"
+      ],
+      "evidence_status": "classical_specialization_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Integer residues modulo 1000",
+        "assumptions": [
+          "gcd(8,125)=1",
+          "u and v are the residues of the same integer N modulo 8 and 125"
+        ],
+        "boundary": "The coefficients 625 and 376 apply at level r=1; higher levels require the inverse elements modulo 8^r and 125^r."
+      }
+    },
+    {
+      "id": "K3-LENS-DEF-001",
+      "kind": "definition",
+      "statement": "The K3 radial lens operator scales a displacement from its centre by a dimensionless radial profile Lambda(rho/ell) with a declared reference length ell>0.",
+      "source": "docs/K3_RADIAL_LENSING.md",
+      "proof_reference": "§§1–2, dimensionless profile and operator definition",
+      "dependencies": [
+        "K3-CAS-DEF-001"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-LENS-THM-001",
+      "kind": "theorem",
+      "statement": "At every noncentral point of a differentiable radial K3 lens map, the Jacobian eigenvalues are Lambda in the tangential direction and Lambda+rho*Lambda' in the radial direction.",
+      "source": "docs/K3_RADIAL_LENSING.md",
+      "proof_reference": "§4, radial Jacobian and eigenvalue calculation",
+      "dependencies": [
+        "K3-LENS-DEF-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Points x in R^2 with rho=||x-x_c||>0 and a differentiable radial profile Lambda",
+        "assumptions": [
+          "F(x)=x_c+Lambda(rho/ell)(x-x_c)",
+          "Lambda' denotes derivative with respect to the dimensionful radius rho"
+        ],
+        "boundary": "At rho=0 the Jacobian is defined by its limit when the stated regularity conditions hold; nonzero eigenvalues are needed for local invertibility."
+      }
+    },
+    {
+      "id": "K3-LIN-THM-001",
+      "kind": "theorem",
+      "statement": "For a Hölder continuous transformed curve with exponent alpha in (0,1] and Hölder constant C, its linear chord interpolant on a mesh interval of width h has uniform error at most C*h^alpha.",
+      "source": "docs/K3_PIECEWISE_LINEARIZATION.md",
+      "proof_reference": "§2, Theorem 2.1 and interpolation decomposition",
+      "dependencies": [
+        "K3-LENS-DEF-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "A curve f:[0,1]->R^2 satisfying ||f(t)-f(s)||<=C|t-s|^alpha and a finite partition",
+        "assumptions": [
+          "0<alpha<=1",
+          "The interpolant is the affine chord joining the exact endpoint values"
+        ],
+        "boundary": "The estimate controls uniform position error only; it does not by itself control curvature, arc length or fractal dimension."
+      }
+    },
+    {
+      "id": "K3-IFS-THM-001",
+      "kind": "theorem",
+      "statement": "For a finite system of contracting similarities on R^d satisfying the open set condition, the Hausdorff dimension of its attractor equals the unique similarity dimension s solving sum_j r_j^s=1.",
+      "source": "docs/K3_FRACTAL_IFS_MORAN_DIMENSION.md",
+      "proof_reference": "§3, Theorem 3.1; Hutchinson (1981)",
+      "dependencies": [
+        "K3-CAS-DEF-001"
+      ],
+      "evidence_status": "classical_specialization_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "A finite IFS of contracting similarities on R^d with ratios r_j in (0,1)",
+        "assumptions": [
+          "There are at least two maps",
+          "The IFS satisfies the open set condition"
+        ],
+        "boundary": "Without a separation condition, similarity dimension can exceed Hausdorff dimension; K3 branch counts alone do not define an IFS."
+      }
+    },
+    {
+      "id": "K3-IFS-HYP-001",
+      "kind": "hypothesis",
+      "statement": "A class of geometric embeddings generated from canonical K3 coefficient profiles may admit additional verifiable conditions under which a limiting cascade growth exponent equals the Hausdorff dimension of the attractor.",
+      "source": "docs/K3_FRACTAL_IFS_MORAN_DIMENSION.md",
+      "proof_reference": "§§4–9, open construction and separation obligations",
+      "dependencies": [
+        "K3-IFS-THM-001"
+      ],
+      "evidence_status": "open_hypothesis",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Potential Moran-type embeddings with branch counts derived from K3 coefficients",
+        "assumptions": [
+          "A concrete family of nested compact cells is specified",
+          "A scale and separation condition is proved"
+        ],
+        "boundary": "No universal equality between D_growth and dim_H is claimed."
+      }
+    },
+    {
+      "id": "K3-INFO-DEF-001",
+      "kind": "definition",
+      "statement": "The K3 positional entropy is the Shannon entropy of the normalized nonnegative coefficient mass, computed with logarithm base B.",
+      "source": "docs/K3_INFORMATION_FUNCTIONALS.md",
+      "proof_reference": "§4, positional entropy definition and support bounds",
+      "dependencies": [
+        "K3-DEF-002"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-SIG-THM-001",
+      "kind": "theorem",
+      "statement": "For a linear operator A between finite-dimensional Euclidean or complex Hilbert spaces, the signal energy satisfies E(Ax)<=||A||_2^2 E(x).",
+      "source": "docs/K3_SIGNAL_ENERGY_AND_DETERMINISM.md",
+      "proof_reference": "§2, Theorem 2.1",
+      "dependencies": [
+        "K3-CAS-DEF-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite-dimensional vectors x and a linear operator A",
+        "assumptions": [
+          "E(x)=||x||_2^2",
+          "||A||_2 is the induced operator norm"
+        ],
+        "boundary": "E(Ax)<=E(x) requires ||A||_2<=1; physical energy requires additional unit and system calibration."
+      }
+    },
+    {
+      "id": "K3-DAG-THM-001",
+      "kind": "theorem",
+      "statement": "A loopless simple directed acyclic graph on n vertices has at most n(n-1)/2 directed edges.",
+      "source": "docs/K3_DAG_REACHABILITY_AND_REDUCTION.md",
+      "proof_reference": "§3, maximal transitive orientation in a topological order",
+      "dependencies": [
+        "K3-CAS-DEF-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite loopless simple directed graphs with n>=2",
+        "assumptions": [
+          "The graph is acyclic",
+          "Parallel edges are forbidden"
+        ],
+        "boundary": "The normalized directed density |E|/[n(n-1)] is at most 1/2; this formula does not normalize multigraphs."
+      }
+    },
+    {
+      "id": "K3-DAG-THM-002",
+      "kind": "theorem",
+      "statement": "Every finite DAG has a unique transitive reduction whose transitive closure equals the original graph's reachability relation.",
+      "source": "docs/K3_DAG_REACHABILITY_AND_REDUCTION.md",
+      "proof_reference": "§5, transitive reduction",
+      "dependencies": [
+        "K3-DAG-THM-001"
+      ],
+      "evidence_status": "classical_specialization_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite directed acyclic simple graphs",
+        "assumptions": [
+          "Edges encode only precedence or reachability",
+          "The transitive closure relation is fixed"
+        ],
+        "boundary": "The reduction need not preserve edge weights, provenance, interfaces or other edge semantics."
+      }
+    },
+    {
+      "id": "K3-RP-APP-001",
+      "kind": "application_model",
+      "statement": "The Reaper-Pytyliki mathematicalization programme is organized into four connected blocks: formal Reaper flow semantics, Pytyliki metric and signal analysis, a typed telemetry/control bridge, and cross-project verification.",
+      "source": "docs/REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md",
+      "proof_reference": "§§1–2; machine-readable programme manifest",
+      "dependencies": [
+        "K3-CAS-DEF-001"
+      ],
+      "evidence_status": "application_model_not_theorem",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "The mathematical specification and interface programme for Ivan-VHS/Reaper, Ivan-VHS/Pytyliki and Kaskad",
+        "assumptions": [
+          "Reaper owns source semantics and application policy",
+          "Pytyliki owns bounded native mechanisms and measurements",
+          "Kaskad owns mathematical definitions and evidence status"
+        ],
+        "boundary": "A programme map is not proof of completed runtime integration or full implementation of every upstream catalogue item."
+      }
+    },
+    {
+      "id": "K3-RP-DEF-001",
+      "kind": "definition",
+      "statement": "A Reaper data-dependency flow graph is a finite typed directed multigraph whose edges identify a source node, target node and target input port, with explicit signatures, effects, ownership and resource bounds.",
+      "source": "docs/REAPER_FLOW_FORMAL_SEMANTICS.md",
+      "proof_reference": "§§3–4, typed graph and validity conditions",
+      "dependencies": [
+        "K3-CAS-DEF-001"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-RP-DEF-002",
+      "kind": "definition",
+      "statement": "The localized frontend morphism Phi_ru is the composition of a localized parser, a typed AST lowering map and canonical Reaper rendering on the accepted localized language domain.",
+      "source": "docs/REAPER_FLOW_FORMAL_SEMANTICS.md",
+      "proof_reference": "§2, AST-level localization map",
+      "dependencies": [
+        "K3-RP-APP-001"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-RP-THM-001",
+      "kind": "theorem",
+      "statement": "For a finite pure typed DAG with total deterministic node functions and fixed inputs, every topological evaluation order yields the same node values and graph outputs.",
+      "source": "docs/REAPER_FLOW_FORMAL_SEMANTICS.md",
+      "proof_reference": "§6.3, Theorem 6.1 and induction over topological positions",
+      "dependencies": [
+        "K3-RP-DEF-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite directed acyclic data-dependency graphs with deterministic pure nodes",
+        "assumptions": [
+          "Every node function is total on the declared input domain",
+          "Every node input is supplied by a graph source or a fixed external input",
+          "All topological orders respect the same ordered input ports"
+        ],
+        "boundary": "The theorem does not cover observable side effects, shared mutable state, nondeterministic sources, partial nodes or stream liveness."
+      }
+    },
+    {
+      "id": "K3-RP-THM-002",
+      "kind": "theorem",
+      "statement": "Two simultaneously enabled atomic node transitions commute when their read/write resource sets are disjoint, their guards are unaffected by the other transition and their observable effects commute.",
+      "source": "docs/REAPER_FLOW_FORMAL_SEMANTICS.md",
+      "proof_reference": "§7.1, Theorem 7.1 and local resource-disjointness argument",
+      "dependencies": [
+        "K3-RP-DEF-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Atomic deterministic transitions over a typed stream-graph configuration",
+        "assumptions": [
+          "W(v) is disjoint from R(w) union W(w)",
+          "W(w) is disjoint from R(v) union W(v)",
+          "Both transitions remain enabled after the other step",
+          "External effect traces commute"
+        ],
+        "boundary": "Pairwise commutation of independent steps does not imply that all transitions in an arbitrary graph are confluent or live."
+      }
+    },
+    {
+      "id": "K3-PY-DEF-001",
+      "kind": "definition",
+      "statement": "The Pytyliki measurement state is a typed hybrid product separating numeric telemetry, discrete CPU-feature sets, categorical platform state, provenance and signal sample spaces.",
+      "source": "docs/REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md",
+      "proof_reference": "Block II §§2.1–2.3",
+      "dependencies": [
+        "K3-RP-APP-001"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-RP-BRIDGE-APP-001",
+      "kind": "application_model",
+      "statement": "The Reaper-Pytyliki bridge represents telemetry as versioned typed measurements with units, uncertainty, validity, timestamps and provenance, then maps accepted snapshots into bounded Reaper scheduler policy outputs.",
+      "source": "docs/REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md",
+      "proof_reference": "Block III, telemetry envelope and policy map",
+      "dependencies": [
+        "K3-RP-DEF-001",
+        "K3-PY-DEF-001"
+      ],
+      "evidence_status": "application_model_not_theorem",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Read-only telemetry transfer and bounded scheduler-policy decisions across Reaper and Pytyliki",
+        "assumptions": [
+          "Measurements carry source identity, units, validity and monotonic timestamps",
+          "Reaper policy checks freshness and declared resource budgets",
+          "Hardware-facing operations require separately granted capabilities"
+        ],
+        "boundary": "No automatic hardware control, stage execution or scheduler-stability guarantee is claimed."
+      }
+    },
+    {
+      "id": "K3-RP-BRIDGE-HYP-001",
+      "kind": "hypothesis",
+      "statement": "A specified telemetry-driven Reaper scheduler may satisfy a discrete-time Lyapunov or input-to-state stability condition when the plant, controller, measurement delay, uncertainty and actuator bounds are explicitly constrained.",
+      "source": "docs/REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md",
+      "proof_reference": "Block III §3.1; stability proof obligations",
+      "dependencies": [
+        "K3-RP-BRIDGE-APP-001"
+      ],
+      "evidence_status": "open_hypothesis",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "A future discrete-time adaptive scheduler model",
+        "assumptions": [
+          "The state transition function and control policy are specified",
+          "Measurement age, noise, sampling and saturation are bounded",
+          "A positive-definite Lyapunov candidate and decrease/ISS condition are established"
+        ],
+        "boundary": "No stability theorem is asserted for the current Reaper scheduler or for arbitrary hardware telemetry."
+      }
+    },
+    {
+      "id": "K3-RP-VER-APP-001",
+      "kind": "application_model",
+      "statement": "The four-block verification model separates formal pre/postconditions, inductive invariants, finite property-based checks, IEEE 754 approximation bounds, SIMD dispatch evidence and PCM16 quantization contracts.",
+      "source": "docs/REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md",
+      "proof_reference": "Block IV §§4.1–4.5",
+      "dependencies": [
+        "K3-RP-APP-001",
+        "K3-RP-BRIDGE-APP-001"
+      ],
+      "evidence_status": "application_model_not_theorem",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Verification contracts and reference fixtures owned by Reaper and Pytyliki",
+        "assumptions": [
+          "Every numeric result declares precision, units and rounding semantics",
+          "Every test is scoped to a finite domain and explicit assumptions",
+          "Proof and implementation evidence are stored separately"
+        ],
+        "boundary": "Finite/property-based tests do not prove universal mathematical claims and Kaskad does not gain a new third runtime."
+      }
     }
   ],
   "schema": "schemas/k3-claim-registry.v1.schema.json"

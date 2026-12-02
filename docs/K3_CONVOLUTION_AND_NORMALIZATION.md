@@ -107,11 +107,11 @@ N=sum_(i=0)^(r-1) d_i B^i.
 
 MulRaw(a,b)=a*b — дискретную свёртку коэффициентов;
 
-MulK3(a,b)=Normalize(MulRaw(a,b)).
+MulK3(a,b)=Normalize(MulRaw(a,b)), where Normalize returns a canonical K3 word and decode maps that word back to its integer value.
 
 Тогда:
 
-V_B(MulK3(a,b))=V_B(a)V_B(b),
+V_B(decode(MulK3(a,b)))=V_B(a)V_B(b),
 
 а выход принадлежит каноническому множеству.
 
