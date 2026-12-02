@@ -1,18 +1,24 @@
-![Ivan-VHS / Kaskad](assets/ivan-vhs-brand.svg)
+![Kaskad — mathematical research corpus](assets/kaskad-jade-brand.svg)
 
 # Kaskad
 
 **Mathematics with every assumption in view.**
 
-Kaskad is a structured mathematical research corpus for mathematicians, formal-methods researchers and technical readers who need to trace how an idea becomes a precise claim. Definitions, axioms, hypotheses, proofs, counterexamples, computational observations and source references are connected without pretending they all carry the same level of certainty.
+Kaskad is a versioned mathematical research corpus for mathematicians, independent researchers, formal-methods specialists and scientific editors. Definitions, axioms, hypotheses, theorems, proofs, counterexamples and computational evidence are connected through traceable dependencies, while the assumptions and epistemic status of each claim remain explicit.
 
-**Best for:** research that must distinguish a proved theorem from a conjecture, a finite computation, a numerical estimate or an open proof obligation.
+**The value:** readers can see not only what is claimed, but under which conditions, on what evidence and within which boundaries.
+
+**Signature research cycle:** `Claim → Evidence → Boundaries → Review`
+
+- Trace every claim to its definitions, assumptions, dependencies and source revision.
+- Distinguish mathematical proof from conjecture, finite verification, computational observation and numerical estimate.
+- Preserve counterexamples and open proof obligations as first-class research outcomes.
+
+[Research map](docs/INDEX.md) · [Claim registry](docs/K3_CLAIM_REGISTRY.json) · [Brand and scientific communication](docs/BRAND_POSITIONING_V1.md)
 
 **Signature workflow:** `Claim → Evidence → Boundary`
 
-- Link each claim to its assumptions, domain, dependencies, version and epistemic status.
-- Keep mathematical proof, finite verification, computational observation and approximation distinct.
-- Preserve independent research programmes and their axiom systems unless an explicit mathematical mapping justifies a connection.
+---
 
 [Research map](docs/INDEX.md) · [Claim registry](docs/K3_CLAIM_REGISTRY.json) · [Classical crosswalk](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md)
 

@@ -1,18 +1,26 @@
-![Ivan-VHS / Kaskad](assets/ivan-vhs-brand.svg)
+![Kaskad — математический исследовательский корпус](assets/kaskad-jade-brand.svg)
 
 # Kaskad
 
 **Mathematics with every assumption in view.**
 
-Kaskad is a structured mathematical research corpus for mathematicians, formal-methods researchers and technical readers who need to trace how an idea becomes a precise claim. Definitions, axioms, hypotheses, proofs, counterexamples, computational observations and source references are connected without pretending they all carry the same level of certainty.
+Kaskad — версионируемый математический исследовательский корпус для математиков, независимых исследователей, специалистов по формальным методам и научных редакторов. Здесь определения, аксиомы, гипотезы, теоремы, доказательства, контрпримеры и вычислительные свидетельства связаны прослеживаемыми зависимостями — с сохранением точных предпосылок и статуса каждого утверждения.
 
-**Best for:** research that must distinguish a proved theorem from a conjecture, a finite computation, a numerical estimate or an open proof obligation.
+**Главная ценность:** читатель может понять не только что утверждается, но и на каких условиях, на основании каких источников и с какими ограничениями.
+
+**Фирменный исследовательский цикл:** `Утверждение → Свидетельства → Границы → Пересмотр`
+
+- Прослеживайте каждое утверждение до определений, предпосылок, зависимостей и версии источника.
+- Различайте математическое доказательство, гипотезу, конечную проверку, вычислительное наблюдение и численную оценку.
+- Сохраняйте контрпримеры и открытые обязательства доказательства как часть исследовательского результата.
+
+[Карта исследований](docs/INDEX.md) · [Реестр утверждений](docs/K3_CLAIM_REGISTRY.json) · [Бренд и научная коммуникация](docs/BRAND_POSITIONING_V1.md)
 
 **Signature workflow:** `Claim → Evidence → Boundary`
 
-- Link each claim to its assumptions, domain, dependencies, version and epistemic status.
-- Keep mathematical proof, finite verification, computational observation and approximation distinct.
-- Preserve independent research programmes and their axiom systems unless an explicit mathematical mapping justifies a connection.
+---
+
+## От идеи — к математической структуре
 
 [Research map](docs/INDEX.md) · [Claim registry](docs/K3_CLAIM_REGISTRY.json) · [Classical crosswalk](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md)
 
@@ -155,4 +163,8 @@ Kaskad brings together registries, dependency graphs, data schemas, research mat
 Precision in foundations. Coherence in research. Honesty in proof. Reproducibility in computation.
 
 Before proposing changes, read [CONTRIBUTING.md](CONTRIBUTING.md). Authorship, citation and third-party materials are governed by the [attribution policy](docs/ATTRIBUTION_AND_RIGHTS.md). The corpus is distributed under the [Apache-2.0 License](LICENSE).
+
+Перед изменениями прочитайте [CONTRIBUTING.md](CONTRIBUTING.md). Авторство, цитирование и сторонние материалы регулируются [политикой атрибуции](docs/ATTRIBUTION_AND_RIGHTS.md). Корпус распространяется по [Apache-2.0](LICENSE).
+
+**Kaskad © 2026 Ivan-VHS**
 
