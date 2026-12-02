@@ -32,7 +32,7 @@
 Для композиции отображений требуется:
 
 \[
-\iota_{n,n}=\mathrm{id}_{\mathcal S_n},
+\iota_{n,n}=\text{id}_{\mathcal S_n},
 \qquad
 \iota_{n,m}\circ\iota_{m,k}=\iota_{n,k}
 \quad(n\ge m\ge k).
@@ -145,7 +145,7 @@ J_i(\rho_i(x))=J(x).
 Для целого \(n\) можно рассмотреть:
 
 \[
-\rho_1(n)=\mathrm{Encode}_{K3}(n),
+\rho_1(n)=\text{Encode}_{K3}(n),
 \]
 
 \[

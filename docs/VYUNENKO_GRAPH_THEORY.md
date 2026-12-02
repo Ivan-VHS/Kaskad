@@ -36,7 +36,7 @@ G=(V,E,s,t,\lambda_V,\lambda_E,w),
 Определим
 
 \[
-G_{\mathrm{proof}}=(V_{\mathrm{proof}},E_{\mathrm{proof}}).
+G_{\text{proof}}=(V_{\text{proof}},E_{\text{proof}}).
 \]
 
 Вершины: определения, аксиомы, леммы, теоремы, следствия, гипотезы и вычислительные сертификаты.
@@ -50,15 +50,15 @@ G_{\mathrm{proof}}=(V_{\mathrm{proof}},E_{\mathrm{proof}}).
 
 Граф зависимостей uses и implies для завершённого доказательного ядра должен быть ацикличным. Ребро contradicts не означает логического вывода и может соединять разные ветви исследования.
 
-Если \(T\) — теорема, а \(\mathrm{Pred}(T)\) — её непосредственные зависимости, то проверка статуса \(T\) требует:
+Если \(T\) — теорема, а \(\text{Pred}(T)\) — её непосредственные зависимости, то проверка статуса \(T\) требует:
 
 \[
-\mathrm{Valid}(T)
+\text{Valid}(T)
 =
-\mathrm{ProofValid}(T)
+\text{ProofValid}(T)
 \land
-\bigwedge_{u\in\mathrm{Pred}(T)}
-\mathrm{StatusAcceptable}(u).
+\bigwedge_{u\in\text{Pred}(T)}
+\text{StatusAcceptable}(u).
 \]
 
 ## 3. Дерево остатков K3
@@ -215,7 +215,7 @@ L=D-A.
 Операционный статус узла принадлежит множеству
 
 \[
-S_{\mathrm{node}}=
+S_{\text{node}}=
 \{\mathsf{NEW},\mathsf{DEFERRED},
 \mathsf{BLOCKED\_GUARD},\mathsf{BLOCKED\_CONFLICT},
 \mathsf{CONVERGED}\}.
@@ -462,9 +462,9 @@ if __name__ == "__main__":
 
 Контрольные результаты:
 
-- \(u_{\mathrm{mod6}}\): \(\mathsf{DEFERRED}\to\mathsf{CONVERGED}\), NONZERO_ZERO_DIVISOR;
-- \(u_{\mathrm{crt15}}\): \((14,15)\);
-- \(u_{\mathrm{conflict}}\): \(\mathsf{BLOCKED\_CONFLICT}\), решения нет.
+- \(u_{\text{mod6}}\): \(\mathsf{DEFERRED}\to\mathsf{CONVERGED}\), NONZERO_ZERO_DIVISOR;
+- \(u_{\text{crt15}}\): \((14,15)\);
+- \(u_{\text{conflict}}\): \(\mathsf{BLOCKED\_CONFLICT}\), решения нет.
 
 Пример не доказывает общую аксиому пучка, корректность категориального спуска для произвольного сайта, законы комонады или универсальную остановку графового автомата. Эти свойства остаются самостоятельными доказательными обязательствами.
 

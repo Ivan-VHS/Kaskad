@@ -31,13 +31,13 @@
 Функция значения:
 
 \[
-\mathrm{Val}_{K3}(a)=\sum_{i=0}^{d-1}a_iB^i.
+\text{Val}_{K3}(a)=\sum_{i=0}^{d-1}a_iB^i.
 \]
 
 Диапазон и максимальное значение:
 
 \[
-0\le\mathrm{Val}_{K3}(a)<B^d,
+0\le\text{Val}_{K3}(a)<B^d,
 \qquad
 M_d=B^d-1.
 \]
@@ -246,7 +246,7 @@ x=\sum_{i=0}^{\infty}a_i1000^i,\qquad a_i\in\{0,\ldots,999\},
 Многокомпонентное расширение для конечномерной вещественной алгебры \(A\):
 
 \[
-\mathrm{MultiK3}_A
+\text{MultiK3}_A
 =
 \left\{
 \sum_{j=0}^{n-1}x_je_j:
