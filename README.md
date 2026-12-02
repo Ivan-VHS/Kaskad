@@ -1,87 +1,80 @@
+![Ivan-VHS / Kaskad](assets/ivan-vhs-brand.svg)
+
 # Kaskad
 
-**Математика, которую можно проследить — от первого определения до границ доказательства.**
+**Mathematics with every assumption in view.**
 
-Kaskad — постоянный математический исследовательский корпус, в котором теории, определения, аксиомы, гипотезы, доказательства, контрпримеры и вычислительные свидетельства связаны в единую проверяемую систему. Это архитектура математического знания: у каждого объекта есть контекст, у каждого утверждения — предпосылки и статус, у каждой зависимости — прослеживаемое основание.
+Kaskad is a structured mathematical research corpus for mathematicians, formal-methods researchers and technical readers who need to trace how an idea becomes a precise claim. Definitions, axioms, hypotheses, proofs, counterexamples, computational observations and source references are connected without pretending they all carry the same level of certainty.
 
-В центре корпуса находятся теория Вьюненко и система K3. Рядом развиваются самостоятельные математические направления, формальные исследовательские инструменты, реестры утверждений и редакционная библиотека. Независимые теории сохраняют собственные сигнатуры, предпосылки и обязательства доказательства.
+**Best for:** research that must distinguish a proved theorem from a conjecture, a finite computation, a numerical estimate or an open proof obligation.
 
-[Русский](README.md) · [English](README.en.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md)
+**Signature workflow:** `Claim → Evidence → Boundary`
 
-## От идеи — к математической структуре
+- Link each claim to its assumptions, domain, dependencies, version and epistemic status.
+- Keep mathematical proof, finite verification, computational observation and approximation distinct.
+- Preserve independent research programmes and their axiom systems unless an explicit mathematical mapping justifies a connection.
 
-- **Каноническое ядро K3.** Позиционная система с основанием 1000, каноническими коэффициентами, точным синтаксисом, арифметикой и явно заданной семантикой.
-- **Теория Вьюненко.** Основной исследовательский корпус с определениями, формулами, областями применимости, классическими соответствиями и открытыми вопросами.
-- **Самостоятельные исследовательские программы.** «Море Гаусса», K3-Ω, CV-1 и другие направления не объединяются в одну аксиоматику без явного математического отображения.
-- **Реестры утверждений и зависимостей.** Определения, теоремы, гипотезы, доказательства, контрпримеры и прикладные модели имеют отдельные идентификаторы и статусы.
-- **Научная проверка.** Области определения, типы, размерности, предпосылки, зависимости и контрпримеры являются частью формулировки, а не поздними примечаниями.
-- **Классические соответствия.** Сопоставления фиксируют, где конструкция совпадает с известным результатом, является его специализацией или вводит отдельное определение.
-- **Вычислительные свидетельства.** Эталонные векторы, конечные проверки и воспроизводимые эксперименты подтверждают только явно проверенные случаи.
-- **Математическая библиотека.** Редакционные тома ссылаются на канонические документы и не создают конкурирующую версию теории.
+[Research map](docs/INDEX.md) · [Claim registry](docs/K3_CLAIM_REGISTRY.json) · [Classical crosswalk](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md)
 
-## Строгость — часть архитектуры
+[English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md)
 
-Kaskad различает математическое доказательство, записанный проект доказательства, независимую проверку, формальную проверку, конечный вычислительный эксперимент, эмпирическое наблюдение и программный тест. Успешный тест не становится теоремой; открытая гипотеза не выдаётся за результат; контрпример не удаляется ради удобной интерпретации.
+---
 
-Статус относится к конкретному утверждению, его предпосылкам и идентифицированной версии источника. Математический, вычислительный, программный, эмпирический и внешний научный статусы независимы друг от друга. Отсутствие свидетельства не считается положительным свидетельством.
+## From an idea to mathematical structure
 
-## Математическое ядро и вычислительная архитектура
+- **The theoretical core.** Canonical definitions, formulas, axiomatic foundations and structural constructions of K3 are organized as a connected mathematical system.
+- **V'yunenko Theory.** The central research corpus brings together formulas, domains of applicability, classical correspondences and open questions.
+- **Independent research programs.** Gauss Sea develops a separate axiomatics of event space, memory, topology and dynamics; it is not folded into K3.
+- **Claim registry.** Definitions, written proofs, open conjectures, counterexamples and applied models have distinct, explicit states.
+- **Verification architecture.** Objects, types, dimensions, domains, dependencies, assumptions and counterexamples are treated as part of a mathematical claim—not as footnotes added after the formula.
+- **Classical crosswalks.** Dedicated comparisons identify where a construction matches established mathematics, where it is a specialization, and where it introduces a new definition.
+- **Computational evidence.** Reference vectors, tests, finite checks and a supporting implementation make specific operations reproducible.
+- **Mathematical library.** The editorial layer turns canonical sources into book volumes without creating a competing version of the theory.
 
-Центральная система K3 задаётся основанием и точной полиномиальной оценкой конечного коэффициентного профиля:
+## Rigor is part of the design
 
-\[
-B=1000=2^3\cdot5^3,
-\qquad
-\operatorname{Val}_B(a)=\sum_{i=0}^{m}a_iB^i,
-\qquad a_i\in\{0,\ldots,999\}.
-\]
+Kaskad distinguishes a mathematical proof, a written proof draft, independent review, a finite computational experiment and a software test. A passing test is not called a theorem; an open conjecture is not disguised as a result; a counterexample is not removed to make the picture look cleaner. Status belongs to a specific claim and its assumptions.
 
-Каскадная нормализация сохраняет это значение; CRT-разложение, дивизорная фильтрация, ультраметрика и позиционные инварианты описывают дополнительные алгебраические и топологические уровни. Граф утверждений и свидетельств хранит доказательные зависимости отдельно от числовой семантики.
+This discipline makes the corpus useful to theorists, mathematicians, developers, educators and researchers who need to understand exactly what is being asserted—and on what grounds.
 
-**Сводная математико-вычислительная спецификация:** [KASKAD Mathematical-Computational Core](docs/KASKAD_MATHEMATICAL_COMPUTATIONAL_CORE.md) — 13 моделей K3, формулы, области определения, инварианты и вычислительная архитектура.
+## A mathematical model of repository functionality
 
-**Прикладное расширение:** [Логарифмически-каскадная модель отклика Φ](docs/KASKAD_LOGARITHMIC_CASCADE_PHI_MODEL.md) — 10 форм, аналитические производные, равновесный порог, динамика, стохастика, интегральная и многоканальная версии, а также аудит 20 теоретических направлений.
+KASKAD-RFM describes Kaskad through twenty functional coordinates: typed capabilities, dependencies, resource constraints, implementation states and a multidimensional completeness vector. All coordinates are currently PARTIAL; the parametric profile is UNASSESSED. This does not claim unverified functionality.
 
-## Математическая модель функциональности репозитория
+[Mathematical specification](docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md) · [Machine-readable model](docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json) · [JSON Schema](schemas/kaskad-repository-functional-model.v1.schema.json)
 
-KASKAD-RFM описывает функциональную структуру Kaskad через двадцать координат: типизированные возможности, зависимости, ресурсные ограничения, статусы реализации и вектор полноты. Все координаты пока имеют PARTIAL; параметрический профиль — UNASSESSED. Это не приписывает репозиторию неподтверждённые функции.
+## Begin the research
 
-[Математическая спецификация](docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md) · [Машиночитаемая модель](docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json) · [JSON Schema](schemas/kaskad-repository-functional-model.v1.schema.json)
+Start with the [mathematical materials map](docs/INDEX.md), then explore [V'yunenko Theory](docs/VYUNENKO_THEORY.md), [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md), the [claim registry](docs/K3_CLAIM_REGISTRY.json) and [counterexamples and boundaries](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md).
 
-## Начните исследование
+For the independent research program, see [Gauss Sea Theory](docs/GAUSS_SEA_THEORY.md). For comparisons with established results, use the [classical mathematics crosswalk](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md). Research procedures and the broader architecture are collected in the [documentation index](docs/README.md).
 
-Начните с [карты математических материалов](docs/INDEX.md), затем откройте [Теорию Вьюненко](docs/VYUNENKO_THEORY.md), [канонический синтаксис K3](docs/K3_CANONICAL_SYNTAX.md), [расширенный математический атлас](docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md), [реестр утверждений](docs/K3_CLAIM_REGISTRY.json) и [контрпримеры и границы применимости](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md).
+## Computational reproducibility
 
-Для самостоятельного направления используйте [Теорию Моря Гаусса](docs/GAUSS_SEA_THEORY.md). Для сопоставления с классическими результатами — [карту классических математических соответствий](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md). Исследовательская архитектура, научное управление и навигация собраны в [индексе документации](docs/README.md) и [главной карте материалов](docs/INDEX.md).
+The existing `src/kaskad_k3/` package and Python tests are retained legacy/bootstrap reference material. Under the repository agreement, new executable support logic belongs in Reaper or Pytyliki; do not add Python or JavaScript validators, generators, tests, build logic or runtime dependencies. Existing tools may be retired only after a Reaper/Pytyliki replacement demonstrates equivalent validated output and preserves IDs, links, dependencies and provenance. The command below runs the existing compatibility suite only; it is not evidence of migration completion, production parity or mathematical proof.
 
-## Вычислительная воспроизводимость и границы инструментов
-
-Текущий пакет `src/kaskad_k3/`, Python-тесты и существующие скрипты — сохраняемые legacy/bootstrap-материалы для совместимости и постепенной миграции. Они не являются целевой архитектурой исполнения Kaskad и не меняют математическую семантику.
-
-По соглашению репозитория новая исполняемая логика вспомогательных инструментов может создаваться только на Reaper или Pytyliki. Нельзя добавлять новые Python/JavaScript-валидаторы, генераторы, тесты, build-логику или runtime-зависимости. Существующие инструменты разрешено выводить из эксплуатации только после того, как замена на Reaper/Pytyliki подтвердит эквивалентность проверенных результатов и сохранит идентификаторы, ссылки, зависимости и provenance.
-
-Для запуска именно существующего Python-набора совместимости из корня репозитория:
+Run this legacy compatibility suite from the project root:
 
 ~~~bash
 PYTHONPATH=src python -m unittest discover -s tests -v
 ~~~
 
-Эта команда проверяет только текущие legacy reference cases. Её успешное выполнение не подтверждает завершение миграции, полную реализацию теории, независимую проверку математического утверждения или готовность production-runtime. CI также подтверждает только проверки, реально выполненные для конкретного commit.
+Computational checks support only the cases and domains actually examined. They complement mathematical proof; they do not replace it.
 
-## Связи с экосистемой
+## A research and editorial library
 
-DAK, Reaper, Pytyliki, OPlague и VentuSample могут упоминаться в Kaskad через строго ограниченные типизированные математические модели и crosswalk-документы. Такие соответствия не создают автоматической программной интеграции или runtime-зависимости.
+Kaskad brings together registries, dependency graphs, data schemas, research materials and a book-production layer. Canonical mathematics remains in its primary source documents; indexes and editorial editions point back to those sources instead of introducing competing formulations.
 
-- [Reaper](https://github.com/Ivan-VHS/Reaper) — допустимый язык будущей исследовательской оркестрации, типизированных записей, индексации и отчётов.
-- [Pytyliki](https://github.com/Ivan-VHS/Pytyliki) — допустимая основа будущих точных вычислений, конечного перебора и ограниченных численных ядер.
-- [DAK](https://github.com/Ivan-VHS/DAK), [OPlague](https://github.com/Ivan-VHS/OPlague) и [VentuSample](https://github.com/Ivan-VHS/VentuSample) — источники отдельных прикладных математических моделей, когда соответствие явно описано и обосновано.
+- [Complete materials index](docs/INDEX.md)
+- [K3 scientific consolidation](docs/K3_SCIENTIFIC_CONSOLIDATION.md)
+- [Formal epistemics and proof framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
+- [Reciprocal strengthening program](docs/KASKAD_RECIPROCAL_STRENGTHENING_PROGRAM.md)
+- [Mathematical library](book/README.md)
+- [Authorship and attribution](docs/ATTRIBUTION_AND_RIGHTS.md)
 
-Kaskad остаётся самостоятельным математическим репозиторием и не входит в программную или пакетную федерацию DAK Repository OS. Описание потенциального моста не означает, что он реализован.
+## The Kaskad principle
 
-## Документация и участие
+Precision in foundations. Coherence in research. Honesty in proof. Reproducibility in computation.
 
-[Карта репозитория](docs/REPOSITORY_ARCHITECTURE.md) · [Научная консолидация](docs/KASKAD_CENTRAL_CONSOLIDATION.md) · [Математическая библиотека](book/README.md) · [Авторство и атрибуция](docs/ATTRIBUTION_AND_RIGHTS.md) · [Правила участия](CONTRIBUTING.md)
+Before proposing changes, read [CONTRIBUTING.md](CONTRIBUTING.md). Authorship, citation and third-party materials are governed by the [attribution policy](docs/ATTRIBUTION_AND_RIGHTS.md). The corpus is distributed under the [Apache-2.0 License](LICENSE).
 
-Перед изменениями прочитайте [CONTRIBUTING.md](CONTRIBUTING.md). Авторство, цитирование и сторонние материалы регулируются [политикой атрибуции](docs/ATTRIBUTION_AND_RIGHTS.md). Корпус распространяется по [Apache-2.0](LICENSE).
-
-**Kaskad © 2026 Ivan-VHS**
