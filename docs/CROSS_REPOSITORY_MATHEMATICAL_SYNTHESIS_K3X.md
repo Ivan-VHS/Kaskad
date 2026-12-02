@@ -55,7 +55,7 @@
 \[
 B=1000,\qquad
 0\le a_i\le999,\qquad
-\operatorname{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i.
+\mathrm{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i.
 \]
 
 Символ \(k\) остаётся разделителем позиций. Ни один результат этого документа не разрешает переставлять, удалять или нормализовать структурные нули без сохранения соответствующей семантики.
@@ -383,7 +383,7 @@ I^rI^s\subseteq I^{r+s}.
 **Определение 3.1 (Градуированное кольцо каскадной фильтрации).**
 
 \[
-\operatorname{gr}_{1000}(\mathbb Z)
+\mathrm{gr}_{1000}(\mathbb Z)
 =
 \bigoplus_{r\ge0}I^r/I^{r+1}.
 \]
@@ -394,7 +394,7 @@ I^rI^s\subseteq I^{r+s}.
 
 \[
 \boxed{
-\operatorname{gr}_{1000}(\mathbb Z)
+\mathrm{gr}_{1000}(\mathbb Z)
 \cong
 (\mathbb Z/1000\mathbb Z)[T].
 }
@@ -522,7 +522,7 @@ Pytyliki содержит спецификацию восьмикомпонен�
 \[
 Q_{K3}(a,\delta)
 =
-\operatorname{Val}_{K3}(a)\,U_\delta.
+\mathrm{Val}_{K3}(a)\,U_\delta.
 \]
 
 Все позиционные слагаемые такой величины имеют одну и ту же размерность:
@@ -691,7 +691,7 @@ f_0\to f_1\to\cdots\to f_m,
 
 \[
 N_j=
-\operatorname{round}
+\mathrm{round}
 \left(
 N_{j-1}\frac{f_j}{f_{j-1}}
 \right),
@@ -861,7 +861,7 @@ E\vdash\forall x\,P(x).
 B=1000,\qquad
 D_B=\{0,\ldots,999\},
 \qquad
-\operatorname{Val}_{K3}(a)=\sum_i a_iB^i.
+\mathrm{Val}_{K3}(a)=\sum_i a_iB^i.
 \]
 
 Если новая операция меняет числовую оценку, это отдельная операция, а не нормализация.
