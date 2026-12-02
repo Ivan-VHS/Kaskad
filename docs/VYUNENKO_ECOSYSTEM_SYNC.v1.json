@@ -127,7 +127,7 @@
     "docs/VYUNENKO_LARGE_AND_EXTENDED_NUMBERS.md",
     "docs/CROSS_REPOSITORY_MATHEMATICAL_SYNTHESIS_K3X.md",
     "docs/KASKAD_CENTRAL_CONSOLIDATION.md",
-    "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md"
+    "docs/CHUMNY_VERDICT_THEORY.md"
   ],
   "ecosystem_dependents": [
     {
@@ -211,19 +211,22 @@
   },
   "research_extensions": [
     {
-      "id": "K3-NT-1",
-      "title": "Negative-tendency and defect-propagation model",
-      "status": "proposed_formal_research_model",
-      "source": "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md",
+      "id": "CV-1",
+      "title": "Теория Чумного Вердикта",
+      "version": "1.0.0",
+      "status": "formal_specification",
+      "source": "docs/CHUMNY_VERDICT_THEORY.md",
+      "parameter_domain": "c in Z, c != 0",
+      "primary_relation": "x prec_c y iff x = 0 and y = c",
+      "additive_transition": "x leads_to_c y iff y = x + c",
       "base_semantics_changed": false,
-      "calibration_required": true
-    },
-    {
-      "id": "K3-NT-ZERO-1",
-      "title": "Canonical zero characterization for finite nonnegative K3 vectors",
-      "status": "proved_under_base_K3_assumptions",
-      "source": "docs/VYUNENKO_THEORY.md",
-      "base_semantics_changed": false
+      "notes": [
+        "Ordinary integer identity and arithmetic are unchanged",
+        "The primary directed relation contains exactly one ordered pair (0,c)",
+        "Additive propagation is modelled as a directed translation graph",
+        "Unrestricted multiplication changes the parameter and is not a closure rule for fixed c",
+        "No claim of a new alternative arithmetic of integers is made"
+      ]
     }
   ]
 }

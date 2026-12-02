@@ -161,14 +161,16 @@ r_i=c_i+t_i-1000t_{i+1}.
 | Каноническая теория | [Теория Вьюненко](docs/VYUNENKO_THEORY.md), [канонический синтаксис K3](docs/K3_CANONICAL_SYNTAX.md) |
 | Структура и арифметика | [Структурная семантика и упорядоченные суммы](docs/K3_STRUCTURAL_SEMANTICS_AND_ORDERED_SUMS.md), [каскадный баланс](docs/CHAPTER_II_CASCADE_BALANCE.md), [тензорные суммы и перестановочные инварианты](docs/K3_TENSOR_SUM_AND_PERMUTATION_INVARIANTS.md) |
 | Классические соответствия | [Математический crosswalk](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md), [справочник фундаментальных принципов](docs/MATHEMATICAL_FOUNDATIONS_REFERENCE.md) |
-| Методология и исследования | [Правила разработки теории](docs/THEORY_DEVELOPMENT_RULES.md), [конструктивная дорожная карта](docs/CONSTRUCTIVE_RESEARCH_ROADMAP.md), [главный контур консолидации](docs/KASKAD_CENTRAL_CONSOLIDATION.md) |
-| Расширения | [Программа расширения](docs/VYUNENKO_EXPANSION_PROGRAM.md), [когнитивные функции](docs/VYUNENKO_COGNITIVE_FUNCTIONS.md), [комплекторная логика](docs/COMPLECTOR_LOGIC_AND_PSEUDOFOUNDATIONS.md), [теория графов](docs/VYUNENKO_GRAPH_THEORY.md), [большие и расширенные числа](docs/VYUNENKO_LARGE_AND_EXTENDED_NUMBERS.md), [гиперкомплексная математика](docs/HYPERCOMPLEX_K3_MATHEMATICS.md), [принципы расширения](docs/VYUNENKO_EXTENSION_PRINCIPLES.md), [синтез K3-X](docs/CROSS_REPOSITORY_MATHEMATICAL_SYNTHESIS_K3X.md) |
+| Методология и исследования | [Правила разработки теории](docs/THEORY_DEVELOPMENT_RULES.md), [конструктивная дорожная карта](docs/CONSTRUCTIVE_RESEARCH_ROADMAP.md), [научная ориентация](docs/SWISS_RESEARCH_ALIGNMENT.md), [главный контур консолидации](docs/KASKAD_CENTRAL_CONSOLIDATION.md) |
+| Расширения | [Программа расширения](docs/VYUNENKO_EXPANSION_PROGRAM.md), [когнитивные функции](docs/VYUNENKO_COGNITIVE_FUNCTIONS.md), [комплекторная логика](docs/COMPLECTOR_LOGIC_AND_PSEUDOFOUNDATIONS.md), [Теория Чумного Вердикта](docs/CHUMNY_VERDICT_THEORY.md), [теория графов](docs/VYUNENKO_GRAPH_THEORY.md), [большие и расширенные числа](docs/VYUNENKO_LARGE_AND_EXTENDED_NUMBERS.md), [гиперкомплексная математика](docs/HYPERCOMPLEX_K3_MATHEMATICS.md), [принципы расширения](docs/VYUNENKO_EXTENSION_PRINCIPLES.md), [синтез K3-X](docs/CROSS_REPOSITORY_MATHEMATICAL_SYNTHESIS_K3X.md) |
 | Прикладные соответствия | [Математическая основа Pytyliki](docs/PYTYLIKI_TO_K3_MATHEMATICAL_FOUNDATION.md), [основания OPlague](docs/OPLAGUE_MATHEMATICAL_FOUNDATIONS.md), [OPlague ↔ K3](docs/OPLAGUE_TO_K3_CROSSWALK.md) |
 | Происхождение и права | [Авторство, лицензия и атрибуция](docs/ATTRIBUTION_AND_RIGHTS.md), [LICENSE](LICENSE) |
 
 Главный контур консолидации согласует документы, зависимости, версии, машинные данные и проверки. Он регулирует развитие репозитория, но не добавляет математических аксиом и не меняет семантику K3.
 
-## 10. Авторство и источники
+Теория Чумного Вердикта (CV-1) описывает отдельное направленное отношение нуля к фиксированному ненулевому целому числу. Она не меняет обычное равенство, арифметику или позиционные правила K3; полная модель, доказательства и ограничения приведены в [спецификации CV-1](docs/CHUMNY_VERDICT_THEORY.md).
+
+## 11. Авторство и источники
 
 В корне репозитория находится [Apache License 2.0](LICENSE). При использовании материалов необходимо сохранять исходную атрибуцию, ссылки, версии и условия сторонних источников. Лицензия Kaskad не отменяет самостоятельные права авторов и правообладателей материалов, включённых из других источников.
 
