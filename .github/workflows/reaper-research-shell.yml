@@ -1,0 +1,41 @@
+name: Reaper research shell contracts
+
+on:
+  pull_request:
+    paths:
+      - "research/experience_shell.rpr"
+      - "tests/research_experience_shell.rpr"
+      - ".github/workflows/reaper-research-shell.yml"
+  push:
+    branches: [main, "feat/**"]
+    paths:
+      - "research/experience_shell.rpr"
+      - "tests/research_experience_shell.rpr"
+      - ".github/workflows/reaper-research-shell.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  research-shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Ivan-VHS/Reaper
+          ref: d34e34f3d92a313391e038fd1059559cc04f5587
+          path: _deps/Reaper
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate mathematics-first research shell
+        env:
+          PYTHONPATH: ${{ github.workspace }}/_deps/Reaper
+        run: |
+          set -euo pipefail
+          python -m reaper --check research/experience_shell.rpr
+          python -m reaper --check tests/research_experience_shell.rpr
+          python -m reaper tests/research_experience_shell.rpr | tee research-shell.txt
+          grep -qx "KASKAD_RESEARCH_EXPERIENCE_SHELL:PASS" research-shell.txt
