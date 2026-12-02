@@ -107,7 +107,7 @@ Kaskad/
 | 05 · Crosswalk | docs/05-classical-crosswalk/README.md | Классические соответствия, источники и атрибуция |
 | 06 · Открытые задачи | docs/06-open-problems/README.md | Гипотезы, контрпримеры, ограничения и вопросы |
 | 07 · Прикладные модели | docs/07-applied-models/README.md | DAK, Reaper, Pytyliki, VentuSample и OPlague |
-| 08 · Вычислительные свидетельства | docs/08-computational-evidence/README.md | Векторы, код, тесты, эксперименты и CI |
+| 08 · Вычислительные свидетельства | docs/08-computational-evidence/README.md | Векторы, код, тесты, эксперименты, CI, инженерная прослеживаемость и ADR вычислительных инструментов |
 
 ## 4. Источники истины
 
