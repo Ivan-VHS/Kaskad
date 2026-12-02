@@ -10,7 +10,8 @@
   "include_all_current_head_commit_statuses": true,
   "allow_fork_prs": false,
   "required_workflows": [
-    "Repository structure"
+    "Repository structure",
+    "Workflow Static Analysis"
   ],
   "require_copilot_review": true
 }
