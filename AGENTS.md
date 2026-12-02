@@ -30,3 +30,12 @@ Kaskad is a mathematical research corpus. Its definitions, axioms, claims, theor
 ## Architectural naming
 
 Apply [Infernal Style naming standard](docs/INFERNAL_NAMING_STANDARD.md) to code and repository structure. For every candidate rename, record the A/B/C alternatives, selected name, rationale, compatibility impact and verification. Preserve established language conventions, public contracts and repository-specific boundaries; do not rename for decoration.
+
+
+## Structural and factual engineering
+
+Apply [the structural and factual engineering standard](docs/STRUCTURAL_AND_FACTUAL_ENGINEERING_STANDARD.md) to repository-layout changes, code/documentation audits and changes to data or build contracts. Treat a dated [engineering audit](docs/REPOSITORY_ENGINEERING_AUDIT.md) as a bounded snapshot tied to its exact Git commit, not as a perpetual quality claim.
+
+Before describing a feature, command, module or status as implemented or verified, inspect its actual source and the relevant workflow result. Update the owner document, architecture map, index and dependent contracts together. Preserve the mathematical/evidence boundary: engineering checks do not prove theorems or change claim statuses.
+
+This standard does not relax the Reaper/Pytyliki-only rule for new executable support logic. Do not add new Python or JavaScript validators, generators, tests, build steps or runtime dependencies as a shortcut to automation.
