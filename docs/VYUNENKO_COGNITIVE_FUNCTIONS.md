@@ -72,7 +72,7 @@ F:\Sigma_A\rightharpoonup\Sigma_B.
 Для канонического слова \(w\) определим
 
 \[
-\operatorname{Recognize}_{K3}(w)=
+\mathrm{Recognize}_{K3}(w)=
 \begin{cases}
 1,&w\in L_{K3}^{can},\\
 0,&w\notin L_{K3}^{can}.
@@ -86,7 +86,7 @@ F:\Sigma_A\rightharpoonup\Sigma_B.
 Для конечного сырого вектора коэффициентов \(c=(c_0,\ldots,c_m)\) нормализация строит канонический вектор \(a\):
 
 \[
-\operatorname{Norm}_{1000}(c)=a,
+\mathrm{Norm}_{1000}(c)=a,
 \qquad
 0\le a_i<1000,
 \]
@@ -104,12 +104,12 @@ F:\Sigma_A\rightharpoonup\Sigma_B.
 Для дополненного до длины \(d\) вектора \(a\) определим профиль:
 
 \[
-\operatorname{Feat}_d(a)=
+\mathrm{Feat}_d(a)=
 \left(
 d,\,
 s(a),\,
 z(a),\,
-\operatorname{supp}(a),\,
+\mathrm{supp}(a),\,
 r_0(a),\ldots,r_{d-1}(a)
 \right),
 \]
@@ -119,7 +119,7 @@ r_0(a),\ldots,r_{d-1}(a)
 \[
 s(a)=\sum_{i=0}^{d-1}a_i,\quad
 z(a)=|\{i:a_i=0\}|,\quad
-\operatorname{supp}(a)=\{i:a_i\ne0\},
+\mathrm{supp}(a)=\{i:a_i\ne0\},
 \]
 
 а \(r_j(a)\) — заранее объявленные позиционные признаки, например остаток по модулю \(1000^j\). Профиль зависит от выбранной длины дополнения; её нельзя опускать из метаданных.
@@ -129,11 +129,11 @@ z(a)=|\{i:a_i=0\}|,\quad
 Семантическое сравнение целых K3-значений:
 
 \[
-\operatorname{Cmp}_{K3}(a,b)
+\mathrm{Cmp}_{K3}(a,b)
 =
-\operatorname{sgn}
+\mathrm{sgn}
 \left(
-\operatorname{Val}_{K3}(a)-\operatorname{Val}_{K3}(b)
+\mathrm{Val}_{K3}(a)-\mathrm{Val}_{K3}(b)
 \right)
 \in\{-1,0,1\}.
 \]
@@ -145,7 +145,7 @@ z(a)=|\{i:a_i=0\}|,\quad
 Пусть \(P_1,\ldots,P_n\) — предикаты на пространстве каскадов. Тогда классификатор возвращает множество подтверждённых меток:
 
 \[
-\operatorname{Class}(a)=
+\mathrm{Class}(a)=
 \{j:P_j(a)=\mathrm{true}\}.
 \]
 
@@ -166,9 +166,9 @@ z(a)=|\{i:a_i=0\}|,\quad
 Пусть \(\mathcal R\) — множество явно заданных правил вывода, а \(\Gamma\) — набор предпосылок. Оператор вывода возвращает замыкание предпосылок:
 
 \[
-\operatorname{Infer}_{\mathcal R}(\Gamma)
+\mathrm{Infer}_{\mathcal R}(\Gamma)
 =
-\operatorname{Cl}_{\mathcal R}(\Gamma).
+\mathrm{Cl}_{\mathcal R}(\Gamma).
 \]
 
 Каждое полученное утверждение снабжается трассой происхождения: правило, входные утверждения и версия правил. Сам вывод не считается верным до проверки корректности системы \(\mathcal R\).
@@ -178,7 +178,7 @@ z(a)=|\{i:a_i=0\}|,\quad
 Для вероятностной модели \(M\) и наблюдения \(x\) прогноз задаётся распределением:
 
 \[
-\operatorname{Pred}_M(\,\cdot\mid x).
+\mathrm{Pred}_M(\,\cdot\mid x).
 \]
 
 Он имеет статус вероятностного результата, а не теоремы о каждом объекте. Модель, параметры и предпосылки должны быть записаны.
@@ -222,25 +222,25 @@ G_C=(V_C,E_C,\tau_V,\tau_E),
 **Сохранение значения:**
 
 \[
-\operatorname{Val}_{K3}(\operatorname{Norm}_{1000}(c))
+\mathrm{Val}_{K3}(\mathrm{Norm}_{1000}(c))
 =
-\operatorname{Val}_{K3}(c).
+\mathrm{Val}_{K3}(c).
 \]
 
 **Идемпотентность канонизации:**
 
 \[
-\operatorname{Norm}_{1000}
-(\operatorname{Norm}_{1000}(c))
+\mathrm{Norm}_{1000}
+(\mathrm{Norm}_{1000}(c))
 =
-\operatorname{Norm}_{1000}(c).
+\mathrm{Norm}_{1000}(c).
 \]
 
 **Совместимость декодирования и кодирования:**
 
 \[
-\operatorname{Decode}_{K3}
-(\operatorname{Encode}_{K3}(n))=n.
+\mathrm{Decode}_{K3}
+(\mathrm{Encode}_{K3}(n))=n.
 \]
 
 **Согласованность классификации после семантически эквивалентного преобразования:**
@@ -248,7 +248,7 @@ G_C=(V_C,E_C,\tau_V,\tau_E),
 \[
 P(a)=P(b)
 \quad\text{если}\quad
-\operatorname{Val}_{K3}(a)=\operatorname{Val}_{K3}(b)
+\mathrm{Val}_{K3}(a)=\mathrm{Val}_{K3}(b)
 \]
 
 для любого предиката \(P\), который зависит только от числового значения. Структурные предикаты могут не сохраняться.

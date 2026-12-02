@@ -19,7 +19,7 @@
 **База K3 не меняется.** Во всех позиционных формулах K3 сохраняется
 \[
 B=1000=10^3,\qquad
-\operatorname{Val}_{K3}(a_0,\ldots,a_m)=\sum_{i=0}^{m}a_iB^i,
+\mathrm{Val}_{K3}(a_0,\ldots,a_m)=\sum_{i=0}^{m}a_iB^i,
 \quad 0\le a_i\le 999.
 \]
 Частота дискретизации, число каналов, глубина квантования, количество DSP-моделей и число кадров не становятся новыми основаниями K3. Их связь с K3 задаётся типизированными отображениями в отдельной главе-мосте.
@@ -136,16 +136,16 @@ z_0=x,\qquad z_i=T_i(z_{i-1}).
 \[
 P(x)=\max_j|x_j|,
 \qquad
-\operatorname{RMS}(x)=
+\mathrm{RMS}(x)=
 \sqrt{\frac1M\sum_{j=1}^{M}x_j^2},
 \]
 \[
-\operatorname{DC}(x)=\frac1M\sum_{j=1}^{M}x_j.
+\mathrm{DC}(x)=\frac1M\sum_{j=1}^{M}x_j.
 \]
 Крест-фактор:
 \[
-\operatorname{Crest}_{\mathrm{dB}}(x)=
-20\log_{10}\frac{P(x)}{\operatorname{RMS}(x)}
+\mathrm{Crest}_{\mathrm{dB}}(x)=
+20\log_{10}\frac{P(x)}{\mathrm{RMS}(x)}
 \]
 при положительных пике и RMS. Для тишины результат определяет реализация как нулевое значение.
 
@@ -197,7 +197,7 @@ y_n=\sum_{k=0}^{K-1}h_kx_{n-k}.
 Амплитудный порог \(T>0\), отношение компрессии \(r\ge1\):
 \[
 C(x)=
-\operatorname{sgn}(x)
+\mathrm{sgn}(x)
 \begin{cases}
 |x|,&|x|\le T,\\
 T\left(\frac{|x|}{T}\right)^{1/r},&|x|>T.
@@ -282,10 +282,10 @@ y_m=(1-\lambda_m)x_{\lfloor u_m\rfloor}
 Оконная sinc-интерполяция имеет вид
 \[
 y_m=
-\frac{\sum_j x_j\,c\,\operatorname{sinc}(c(u_m-j))\,w(u_m-j)}
-{\sum_j c\,\operatorname{sinc}(c(u_m-j))\,w(u_m-j)},
+\frac{\sum_j x_j\,c\,\mathrm{sinc}(c(u_m-j))\,w(u_m-j)}
+{\sum_j c\,\mathrm{sinc}(c(u_m-j))\,w(u_m-j)},
 \]
-где \(\operatorname{sinc}(v)=\sin(\pi v)/(\pi v)\), \(w\) — конечное окно Блэкмана, радиус ядра равен 8 отсчётам (16 тапов), а при downsampling cutoff уменьшается пропорционально отношению частот. Нормирование обрезанного ядра компенсирует крайние позиции. Это конкретный конечный 16-tap алгоритм, а не доказательство эквивалентности профессиональным библиотекам ресемплинга.
+где \(\mathrm{sinc}(v)=\sin(\pi v)/(\pi v)\), \(w\) — конечное окно Блэкмана, радиус ядра равен 8 отсчётам (16 тапов), а при downsampling cutoff уменьшается пропорционально отношению частот. Нормирование обрезанного ядра компенсирует крайние позиции. Это конкретный конечный 16-tap алгоритм, а не доказательство эквивалентности профессиональным библиотекам ресемплинга.
 
 ## 8. Математика генерации звукового материала
 
@@ -560,7 +560,7 @@ u_n=\tfrac12+\tfrac12\sin(2\pi r_f n/F_s+0.73v).
 
 **7. Delay.** Для
 \[
-D=\max(1,\operatorname{round}(F_s(0.035+0.52R))),\quad
+D=\max(1,\mathrm{round}(F_s(0.035+0.52R))),\quad
 f=0.06+0.68A
 \]
 рекуррентный delayed-сигнал:
@@ -579,13 +579,13 @@ F=0.18+A(0.56\ \text{или}\ 0.66),
 
 **9. Gate.** Используется огибающая \(e_n\) со скоростями атаки \(30+80R\) Hz и release \(4+28(1-R)\) Hz, порог \(\Theta=0.012+0.22A\). Ниже порога:
 \[
-g_n=\left(\operatorname{clamp}(e_n/\Theta,0,1)\right)^p,
+g_n=\left(\mathrm{clamp}(e_n/\Theta,0,1)\right)^p,
 \]
 где показатель \(p\) зависит от варианта (в одном варианте \(p=3\), обычно \(p=1.7\)); один мягкий вариант ограничивает минимальный gain снизу значением 0.08.
 
 **10. Transient.** Два envelope-состояния \(e_n^{(f)}\) и \(e_n^{(s)}\) используют быструю и медленную временные константы. Контраст:
 \[
-c_n=\operatorname{clamp}(\kappa(e_n^{(f)}-e_n^{(s)}),-0.7,0.7),
+c_n=\mathrm{clamp}(\kappa(e_n^{(f)}-e_n^{(s)}),-0.7,0.7),
 \qquad
 g_n=1+\lambda A c_n.
 \]
@@ -601,7 +601,7 @@ w_r=0.72+0.28\sin(\pi r/G).
 \]
 Выход смешивает исходный отсчёт и выбранный отсчёт зерна с глубиной, зависящей от Amount. Сдвиг не является независимой случайной величиной: при одинаковых входных данных и variant он повторяем.
 
-**12. Resonator.** Частота задаётся \(f_0=55+900T\), задержка \(D=\operatorname{clamp}(F_s/f_0,2,5000)\) кадров, feedback \(\beta=\min(0.88,0.12+0.72A)\):
+**12. Resonator.** Частота задаётся \(f_0=55+900T\), задержка \(D=\mathrm{clamp}(F_s/f_0,2,5000)\) кадров, feedback \(\beta=\min(0.88,0.12+0.72A)\):
 \[
 y_n=x_n+\varepsilon\beta y_{n-D},
 \]
@@ -609,12 +609,12 @@ y_n=x_n+\varepsilon\beta y_{n-D},
 
 **13. Quantizer.** Разрядность:
 \[
-b=\operatorname{clamp}(\operatorname{round}(16-12A),3,16),
+b=\mathrm{clamp}(\mathrm{round}(16-12A),3,16),
 \qquad L=2^{b-1}.
 \]
 Для hold-интервала \(H\) отсчёт считывается в кадре \(n'=n-(n\bmod H)\):
 \[
-y_n=\frac{\operatorname{round}(Lx_{n'})}{L}.
+y_n=\frac{\mathrm{round}(Lx_{n'})}{L}.
 \]
 В чётных вариантах \(H=1\); в других \(H\) увеличивается с Amount до 13 кадров.
 
@@ -651,14 +651,14 @@ f_1=110+120T,\quad f_2=420+300T,\quad f_3=1450+800T.
 
 **19. Synth.** Envelope \(e_n\) отслеживает модуль входной моносоставляющей; базовая частота \(f=42+620T\). Осциллятор использует синусоидальную, saw-подобную или составную гармоническую форму, выбираемую variant. Добавочный слой:
 \[
-u_n=0.42A e_n\,\operatorname{osc}(\phi_n),
+u_n=0.42A e_n\,\mathrm{osc}(\phi_n),
 \qquad
 \phi_{n+1}=\phi_n+\frac{2\pi f}{F_s}.
 \]
 
 **20. Analyzer.** Это не оператор изменения сигнала:
 \[
-\operatorname{Analyzer}:\mathcal X\to\mathcal S,\qquad
+\mathrm{Analyzer}:\mathcal X\to\mathcal S,\qquad
 x_{\mathrm{after}}=x_{\mathrm{before}}.
 \]
 Возвращаются peak/RMS и другие измерения; исходный sample buffer остаётся неизменным.
@@ -700,7 +700,7 @@ M_0(x,T(x))=x.
 
 Для \(g\in\mathbb R\):
 \[
-\operatorname{RMS}(gx)=|g|\operatorname{RMS}(x).
+\mathrm{RMS}(gx)=|g|\mathrm{RMS}(x).
 \]
 **Доказательство.** Подстановка в определение RMS и вынесение постоянного множителя из суммы квадратов. \(\square\)
 
@@ -759,7 +759,7 @@ p_i=B_g\frac{w_i}{W}.
 
 Процентная доля вычисляется целочисленно с отсечением:
 \[
-\operatorname{percentOf}(B_g,p)=
+\mathrm{percentOf}(B_g,p)=
 \left\lfloor\frac{B_gp}{100}\right\rfloor,\quad 0\le p\le100.
 \]
 Число сочетаний:
