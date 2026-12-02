@@ -8,26 +8,28 @@ Kaskad 是一个版本化数学研究语料库。它通过稳定标识符与显�
 
 [维尤年科理论](docs/VYUNENKO_THEORY.md) · [K3 规范语法](docs/K3_CANONICAL_SYNTAX.md) · [主张注册表](docs/K3_CLAIM_REGISTRY.json) · [研究索引](docs/INDEX.md) · [科学文档标准](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [文档索引](docs/README.md)
 
+![Kaskad 数学研究图谱 — 导航图示，并非应用界面截图](assets/kaskad-jade-atlas.svg)
+
 ## 一分钟了解 K3
 
 基础固定为：
 
-[
+$$
 B=1000=10^3.
-]
+$$
 
 规范系数属于集合：
 
-[
+$$
 D_B={0,1,ldots,999}.
-]
+$$
 
 有限级联的定位值由下式定义：
 
-[
+$$
 operatorname{Val}_{K3}(a_m,ldots,a_0)
 =sum_{i=0}^{m}a_icdot1000^i.
-]
+$$
 
 *朗读：* 级联的值等于各个系数分别乘以一千的对应位置次幂后再求和。
 
