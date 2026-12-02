@@ -112,6 +112,19 @@
         "institutional maturity gates without unsupported recognition claims",
         "multilingual institute documentation and consistent navigation"
       ]
+    },
+    {
+      "id": "stage-9-institute-governance",
+      "status": "in_progress",
+      "deliverables": [
+        "Kaskad Institute charter and repository-native governance",
+        "orthogonal mathematical computational implementation and external-recognition status axes",
+        "independent proof-review records and conflict-of-interest disclosures",
+        "claim dependency graph and auditable status-transition history",
+        "commit-scoped reproducibility and external-replication records",
+        "institutional maturity gates without unsupported recognition claims",
+        "multilingual institute documentation and consistent navigation"
+      ]
     }
   ],
   "merge_policy": {
