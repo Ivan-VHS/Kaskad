@@ -1,0 +1,43 @@
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CSS = (ROOT / "site" / "styles.css").read_text(encoding="utf-8")
+HTML = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+CONTRACT = (ROOT / "docs" / "visual-system.v1.json").read_text(encoding="utf-8")
+
+
+def test_kaskad_uses_modern_css_as_progressive_enhancement():
+    for feature in (
+        "@layer reset, legacy, tokens, base, components, utilities;",
+        "@container kaskad-page",
+        "@supports selector(.site-header:has(.mobile-menu[open]))",
+        "color-mix(in oklch",
+        "oklch(from var(--jade)",
+        "grid-template-columns: subgrid",
+        "position-anchor: --kaskad-trigger",
+        "[popover].kaskad-popover",
+        "animation-timeline: scroll(root block)",
+        "@view-transition",
+        "prefers-reduced-motion: reduce",
+        ":focus-visible",
+    ):
+        assert feature in CSS, f"missing progressive CSS feature: {feature}"
+
+
+def test_reading_progress_is_nonsemantic_decoration():
+    assert '<div class="scroll-progress" aria-hidden="true"></div>' in HTML
+    assert ".scroll-progress" in CSS
+    assert "animation-timeline: scroll(root block)" in CSS
+
+
+def test_kaskad_preserves_its_mathematical_editorial_palette():
+    assert "--jade: #b9d7a5" in CSS
+    assert "--violet: #b1a9cf" in CSS
+    assert '"Kaskad": "semantic-html-css"' in CONTRACT
+
+
+def test_shared_geometry_and_accessibility_contract_exists():
+    assert '"spacingScalePx": [\n      4,\n      8,\n      12,\n      16,\n      24,\n      32,\n      48\n    ]' in CONTRACT
+    assert '"minimumInteractiveTargetPx": 44' in CONTRACT
+    assert '"wcagTextContrastNormal": 4.5' in CONTRACT
