@@ -64,5 +64,89 @@ class SharedConformanceVectors(unittest.TestCase):
                     self.assertEqual(actual, vector["depth"])
 
 
+
+    def test_theory_reference_vectors(self):
+        corpus = json.loads(
+            THEORY_VECTORS_PATH.read_text(encoding="utf-8")
+        )
+        self.assertEqual(corpus["schema_version"], "1.2.0")
+        self.assertEqual(corpus["theory"], "K3")
+        self.assertEqual(corpus["radix"], 1000)
+        self.assertEqual(
+            corpus["coefficient_order"],
+            "least_significant_to_most_significant",
+        )
+        self.assertEqual(corpus["canonical_coefficient_range"], [0, 999])
+
+        def decode_operand(operand):
+            mode = operand.get("input_mode", operand.get("mode", "canonical"))
+            if mode == "canonical":
+                return parse_k3(operand["word"])
+            if mode == "K3-PAD":
+                return parse_k3_pad(operand["word"])
+            if mode == "K3-RAW":
+                groups_high_to_low = parse_k3_raw(operand["word"])
+                return evaluate_coefficients(reversed(groups_high_to_low))
+            raise AssertionError(f"unsupported input mode: {mode}")
+
+        seen_ids = set()
+        for vector in corpus["vectors"]:
+            with self.subTest(vector=vector["id"]):
+                self.assertNotIn(vector["id"], seen_ids)
+                seen_ids.add(vector["id"])
+                decoded = {}
+                for key in ("left", "right", "expected"):
+                    if key not in vector:
+                        continue
+                    operand = vector[key]
+                    value = int(operand["decimal"])
+                    if key == "expected":
+                        actual_value = parse_k3(operand["word"])
+                        self.assertEqual(format_k3(value), operand["word"])
+                    else:
+                        actual_value = decode_operand(operand)
+                        canonical_word = operand.get("canonical_word")
+                        if canonical_word is not None:
+                            self.assertEqual(format_k3(value), canonical_word)
+                        elif operand.get("input_mode", operand.get("mode", "canonical")) == "canonical":
+                            self.assertEqual(format_k3(value), operand["word"])
+                    self.assertEqual(actual_value, value)
+                    self.assertEqual(
+                        evaluate_coefficients(operand["coefficients"]),
+                        value,
+                    )
+                    decoded[key] = actual_value
+
+                if vector["operation"] == "add":
+                    actual_value = decoded["left"] + decoded["right"]
+                    self.assertEqual(
+                        format_k3(actual_value),
+                        vector["expected"]["word"],
+                    )
+                elif vector["operation"] == "multiply":
+                    actual_value = decoded["left"] * decoded["right"]
+                    self.assertEqual(
+                        format_k3(actual_value),
+                        vector["expected"]["word"],
+                    )
+                elif vector["operation"] == "identity":
+                    self.assertEqual(decoded["left"], decoded["expected"])
+                else:
+                    self.fail(
+                        f"unsupported reference operation: {vector['operation']}"
+                    )
+
+    def test_explicit_pad_and_raw_modes(self):
+        with self.assertRaises(K3SyntaxError):
+            parse_k3("5k00k")
+        self.assertEqual(parse_k3_pad("5k00k"), 5_000_000)
+        with self.assertRaises(K3SyntaxError):
+            parse_k3_pad("5k0")
+        with self.assertRaises(K3SyntaxError):
+            parse_k3("5k0")
+        self.assertEqual(parse_k3_raw("5k0"), (5, 0))
+        with self.assertRaises(K3SyntaxError):
+            parse_k3_raw("5k0k")
+
 if __name__ == "__main__":
     unittest.main()

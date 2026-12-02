@@ -204,8 +204,7 @@
     "scripts/README.md",
     "docs/CHUMNY_VERDICT_THEORY.md",
     "docs/K3_COMPUTABLE_NUMBERINGS_AND_TCV_BRIDGE.md",
-    "docs/K3_PARADIGMATIC_EROSION_METATHEORY.md",
-    "docs/K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md"
+    "docs/K3_PARADIGMATIC_EROSION_METATHEORY.md"
   ],
   "implementation_state": {
     "status": "architecture_specified_runtime_not_yet_implemented",
