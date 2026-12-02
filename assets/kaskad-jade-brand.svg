@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="480" viewBox="0 0 1600 480" role="img" aria-labelledby="title desc">
+<title id="title">Kaskad — mathematics you can trace</title>
+<desc id="desc">A jade scholarly atlas identity for Kaskad, using linked mathematical claim nodes, proof paths and a graphite, jade, lacquer, ash and gold palette.</desc>
+<defs>
+  <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10131A"/><stop offset=".55" stop-color="#20232C"/><stop offset="1" stop-color="#17151D"/></linearGradient>
+  <linearGradient id="jade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B0DEC0"/><stop offset=".55" stop-color="#4E9B79"/><stop offset="1" stop-color="#247A60"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8CA85"/><stop offset="1" stop-color="#B98239"/></linearGradient>
+  <linearGradient id="lacquer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E16D70"/><stop offset="1" stop-color="#8D263B"/></linearGradient>
+  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#DEBCA1" stroke-opacity=".07"/><circle cx="0" cy="0" r="1.2" fill="#D8AD58" fill-opacity=".18"/></pattern>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="480" rx="24" fill="url(#ground)"/>
+<rect x="1" y="1" width="1598" height="478" rx="23" fill="url(#grid)" stroke="#8BC8A6" stroke-opacity=".36" stroke-width="2"/>
+<ellipse cx="160" cy="230" rx="230" ry="210" fill="#4E9B79" opacity=".08"/>
+<ellipse cx="1450" cy="250" rx="230" ry="230" fill="#8D263B" opacity=".07"/>
+<g transform="translate(178 236)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <circle r="132" stroke="#63394F" stroke-width="3" stroke-dasharray="4 13"/>
+  <circle r="110" stroke="url(#gold)" stroke-width="2" stroke-dasharray="52 14 8 14"/>
+  <circle r="84" stroke="url(#jade)" stroke-width="7"/>
+  <circle r="53" stroke="url(#lacquer)" stroke-width="3"/>
+  <path d="M-95 0H-56M56 0H95M0-95V-56M0 56V95" stroke="#A9ADB4" stroke-width="2" opacity=".5"/>
+  <path d="M-51 16L-14-29L18 0L59-49" stroke="url(#gold)" stroke-width="6"/>
+  <circle cx="-51" cy="16" r="11" fill="#247A60" stroke="#B0DEC0" stroke-width="3"/>
+  <circle cx="-14" cy="-29" r="11" fill="#247A60" stroke="#B0DEC0" stroke-width="3"/>
+  <circle cx="18" cy="0" r="11" fill="#8D263B" stroke="#E16D70" stroke-width="3"/>
+  <circle cx="59" cy="-49" r="13" fill="#D8AD58" stroke="none" filter="url(#glow)"/>
+  <path d="M-116 146L-62 112L-14 132L34 101L82 122L122 85" stroke="#769194" stroke-width="2" opacity=".7"/>
+</g>
+<g font-family="Segoe UI, Arial, sans-serif">
+  <text x="400" y="94" fill="#8BC8A6" font-family="Consolas, monospace" font-size="20" letter-spacing="6">IVAN-VHS / MATHEMATICAL RESEARCH CORPUS</text>
+  <text x="396" y="205" fill="#F0E8D7" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" letter-spacing="2">Kaskad</text>
+  <text x="400" y="267" fill="#D8AD58" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="600">Mathematics you can trace</text>
+  <text x="400" y="317" fill="#DEBCA1" font-family="Consolas, monospace" font-size="20" letter-spacing="1">FROM THE FIRST DEFINITION TO THE LIMITS OF A PROOF</text>
+  <path d="M400 352H1110" stroke="url(#gold)" stroke-width="2"/>
+  <text x="400" y="393" fill="#A9ADB4" font-family="Consolas, monospace" font-size="16" letter-spacing="3">DEFINITIONS / CLAIMS / EVIDENCE / COUNTEREXAMPLES</text>
+  <text x="400" y="430" fill="#8BC8A6" font-family="Consolas, monospace" font-size="15" letter-spacing="4">JADE ATLAS · SCHOLARLY EDITION · 2026</text>
+</g>
+<g transform="translate(1378 238)" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-65-80H-12L23-20H71M-12-80V47L23 88" stroke="url(#jade)"/>
+  <path d="M-65 0H-12L23 34H71" stroke="url(#gold)"/>
+  <circle cx="-65" cy="-80" r="13" fill="#20232C" stroke="#B0DEC0"/>
+  <circle cx="-12" cy="-80" r="13" fill="#20232C" stroke="#B0DEC0"/>
+  <circle cx="23" cy="-20" r="13" fill="#20232C" stroke="#D8AD58"/>
+  <circle cx="71" cy="-20" r="13" fill="#20232C" stroke="#E16D70"/>
+  <circle cx="-65" cy="0" r="9" fill="#D8AD58" stroke="none"/>
+  <circle cx="23" cy="88" r="13" fill="#20232C" stroke="#B0DEC0"/>
+</g>
+</svg>
