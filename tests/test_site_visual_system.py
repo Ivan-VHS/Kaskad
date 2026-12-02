@@ -41,3 +41,14 @@ def test_shared_geometry_and_accessibility_contract_exists():
     assert '"spacingScalePx": [\n      4,\n      8,\n      12,\n      16,\n      24,\n      32,\n      48\n    ]' in CONTRACT
     assert '"minimumInteractiveTargetPx": 44' in CONTRACT
     assert '"wcagTextContrastNormal": 4.5' in CONTRACT
+
+
+def test_kaskad_mora_revival_accent_preserves_jade_identity():
+    assert "--gold: #d8ad58" in CSS
+    assert "--earth: #5d4227" in CSS
+    assert "--jade: #b9d7a5" in CSS
+    assert "--violet: #b1a9cf" in CSS
+    assert ".button-primary { color: #0b130c; background: linear-gradient(110deg, #e6c77e, #d8ad58);" in CSS
+    assert ".mobile-menu > summary { width: 44px; height: 44px; }" in CSS
+    assert ".atlas-number { width: 28px; height: 28px; border-color: rgba(216,173,88,.56); }" in CSS
+    assert "@media (prefers-reduced-motion: reduce)" in CSS
