@@ -41,7 +41,7 @@ K3-MC5 консолидирует пять авторских принципов
 
 \[
 \mathfrak U=
-\left(\mathcal U_\ell,\operatorname{Code}_{\ell\to\ell+1}\right)_{\ell\in\mathbb N}.
+\left(\mathcal U_\ell,\mathrm{Code}_{\ell\to\ell+1}\right)_{\ell\in\mathbb N}.
 \]
 
 Для каждого объявленного активного уровня требуется
@@ -51,23 +51,23 @@ K3-MC5 консолидирует пять авторских принципов
 \]
 
 Здесь \(\mathcal U_\ell\) — универсум объектов уровня \(\ell\), а
-\(\operatorname{Code}_{\ell\to\ell+1}\) — кодирование формальных описаний объектов следующего метауровня.
+\(\mathrm{Code}_{\ell\to\ell+1}\) — кодирование формальных описаний объектов следующего метауровня.
 
 Внутри уровня допускаются отдельные сорта объектов:
 
 \[
-\operatorname{Obj}_\ell=
-\operatorname{Num}_\ell
+\mathrm{Obj}_\ell=
+\mathrm{Num}_\ell
 \sqcup
-\operatorname{Sym}_\ell
+\mathrm{Sym}_\ell
 \sqcup
-\operatorname{Op}_\ell
+\mathrm{Op}_\ell
 \sqcup
-\operatorname{Model}_\ell
+\mathrm{Model}_\ell
 \sqcup
-\operatorname{TheoryCode}_\ell
+\mathrm{TheoryCode}_\ell
 \sqcup
-\operatorname{ProofCode}_\ell.
+\mathrm{ProofCode}_\ell.
 \]
 
 Числа, символы, операторы и модели могут быть объектами своей теории. Теории и доказательства представлены на соответствующем объектном уровне как формальные коды с заданной синтаксической и семантической интерпретацией. Их метаописания относятся к следующему уровню.
@@ -190,7 +190,7 @@ X\xrightarrow{\mathcal O}Y.
 
 \[
 \boxed{
-\operatorname{dist}(\Phi_t(x),K)\longrightarrow0
+\mathrm{dist}(\Phi_t(x),K)\longrightarrow0
 \quad(t\to\infty).
 }
 \]
@@ -297,7 +297,7 @@ C_\Omega(L\Omega R)=R.
 От неё также отличается существующий [K3-RCR](K3_REVERSE_CURSED_ROOT.md): он условно стирает левый информационный канал и сохраняет стандартную позицию:
 
 \[
-(L,S)\longmapsto\operatorname{Erased}(\bot_L,S).
+(L,S)\longmapsto\mathrm{Erased}(\bot_L,S).
 \]
 
 Итак, в математическом корпусе используются четыре разные типизированные сигнатуры:
