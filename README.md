@@ -19,6 +19,7 @@ K3 не объявляется заменой классической ариф�
 - [Теория Вьюненко — фундаментальная математическая теория K3](docs/VYUNENKO_THEORY.md)
 - [Глава II — уравнения каскадного баланса, нормализация и инварианты](docs/CHAPTER_II_CASCADE_BALANCE.md)
 - [Канонический синтаксис K3 и формальная грамматика](docs/K3_CANONICAL_SYNTAX.md)
+- [Позиционная различимость каскадов и направленная композиция](docs/K3_POSITIONAL_DISTINCTION_AND_DIRECTED_COMPOSITION.md)
 - [Классический математический аппарат и терминологическая ревизия](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md)
 - [50 конструктивных блоков развития K3](docs/CONSTRUCTIVE_RESEARCH_ROADMAP.md)
 - [50 правил разработки математической теории](docs/THEORY_DEVELOPMENT_RULES.md)
