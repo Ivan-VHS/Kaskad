@@ -1,134 +1,96 @@
 # Contributing to Kaskad
 
-Kaskad is a permanent mathematical research repository. Its primary output is
-precise mathematical work: definitions, structures, proofs, conjectures,
-counterexamples, and rigorously delimited connections between disciplines.
-Executable tools are auxiliary instruments only.
+Kaskad develops the Vyunenko Theory of K3 cascade numbers. Contributions must
+preserve the fixed base, canonical syntax, exact integer semantics, and the
+distinction between definitions, proved results, conjectures, and research plans.
 
-## Canonical K3 contract
+## Mathematical contract
 
-- Radix: exactly 1000.
-- Factorization: 1000 = 2^3 * 5^3.
-- Canonical coefficient range: 0 through 999.
-- Group separator: lowercase k.
-- Numeric radix symbol: B; k is only a lexical group delimiter.
-- Value: sum(a[i] * B^i).
-- Raw coefficient vectors may contain arbitrary integers.
-- Text groups are shown most-significant first.
-- In-memory coefficient vectors are least-significant first.
-- A terminal k denotes exactly one omitted least-significant zero group.
-- The signed extension uses a leading minus and has one representation of zero.
+The base system is fixed at:
 
-Do not introduce another radix, mixed-radix behavior, fractional groups, or a
-new meaning for k without a reviewed, versioned change to the theory.
+- radix: 1000;
+- coefficient range: 0 through 999;
+- group separator: k;
+- finite positional value: sum of coefficient[i] times 1000 raised to i;
+- coefficient vectors are indexed from the least-significant group in code;
+- a terminal k in canonical text denotes exactly one omitted zero group.
 
-## Mathematical status
+Do not silently introduce another radix, mixed-radix behavior, fractional groups,
+or a new meaning for k. Any change to the mathematical semantics requires an
+explicit versioned specification change and updates across the theory, syntax,
+crosswalk, reference implementation, and tests.
 
-Use the [Kaskad Institute Charter](docs/KASKAD_INSTITUTE_CHARTER.md) and the [current mathematical status record](docs/DEVELOPMENT_STATUS.md#4-mathematical-status).
+## Status discipline
 
-Keep these axes separate:
+Every mathematical statement added to the repository must be identified as one
+of the following where relevant:
 
-- Mathematical: definition, conjecture, proof written, independent proof review, formal proof checking.
-- Computational: procedure specified, executed on an exact commit, finite exhaustive verification, independent reproduction.
-- Implementation: not implemented, specified only, partial, implemented, conformance checked in a stated scope.
-- External reception: preprint, submitted work, peer-reviewed publication, independent use or citation.
-- Institutional/legal: only externally documented registration or accreditation; repository naming does not create it.
+1. definition or convention;
+2. postulate;
+3. theorem with a complete proof;
+4. corollary with its dependency;
+5. conjecture or open problem;
+6. computational observation or finite test result.
 
-A test run is not a proof. A finite enumeration proves a universal claim only when its entire finite domain is exhausted and the checked predicate matches the claim. CI validates only the checks actually executed on the identified commit. An application model does not inherit theorem status from the theory to which it is mapped.
+Passing tests is evidence about the reference implementation, not a proof of
+an unrestricted mathematical theorem. Avoid claims of novelty or superiority
+that are not supported by precise definitions and comparison.
 
-Every theorem needs explicit domains, quantifiers, assumptions, dependencies and a complete proof. Every new construction needs a signature, semantics, examples, edge cases and a classical mathematical crosswalk. Missing independent review must remain visible; an author cannot certify their own work as independently reviewed.
+## Working on the reference implementation
 
-## Institute research workflow
+The implementation uses only the Python standard library.
 
-Kaskad is organized as a repository-native virtual research institute. The charter is an internal governance model, not a claim of legal incorporation, academic accreditation or external scientific recognition.
+Run the test suite from the repository root:
 
-Before proposing a substantial research change:
-
-1. Identify the primary theory and its canonical source. Do not merge independent axiomatics.
-2. State the exact question, domain, assumptions, expected result and possible counterexample.
-3. Search for classical definitions and results before making a novelty or priority claim.
-4. Add or update stable claim IDs, dependencies and proof obligations.
-5. Separate mathematical proof from computational, implementation and empirical evidence.
-6. Request independent review for any status that claims independent verification.
-7. Update the primary document, claim registry, schemas, index, language register and dependent material in the same coordinated change where applicable.
-
-A GitHub pull request review is useful project review, but it is not automatically academic peer review. Preserve the reviewer, date, scope, exact revision and report for every independent assessment. Use the [main consolidation protocol](docs/KASKAD_CENTRAL_CONSOLIDATION.md) when a change affects multiple documents or research tracks.
-
-
-## Legacy reference package and migration boundary
-
-The existing `src/kaskad_k3/` Python package, its tests and the current
-JavaScript/MJS support scripts are retained legacy/bootstrap material. They
-are compatibility references, not the target implementation architecture.
-
-Per `AGENTS.md` and `project-contract.json`, new executable support logic
-must be authored in Reaper or Pytyliki only. Do not add Python or JavaScript
-validators, generators, tests, build logic or runtime dependencies. Existing
-tools must remain available until a Reaper/Pytyliki replacement demonstrates
-equivalent validated output and preserves stable IDs, links, dependencies and
-provenance. Do not delete or silently rewrite legacy behavior before that gate.
-
-The current machine-readable K3 conformance vectors are in
-`tests/vectors/`. The commands below run only the retained Python
-compatibility/reference suite; a passing run is not evidence of Reaper/Pytyliki
-parity, production readiness or a mathematical proof.
-
-Run the legacy compatibility checks from the repository root:
-
-    PYTHONPATH=src python -m unittest discover -s tests -v
-    PYTHONPATH=src python -m compileall -q src tests
+~~~~sh
+PYTHONPATH=src python -m unittest discover -s tests -v
+~~~~
 
 On Windows PowerShell:
 
-    $env:PYTHONPATH = "src"
-    python -m unittest discover -s tests -v
+~~~~powershell
+$env:PYTHONPATH = "src"
+python -m unittest discover -s tests -v
+~~~~
 
-Behavior changes must preserve value invariants and include canonical,
-noncanonical, boundary, signed, carry/borrow, serialization and arithmetic
-cases as applicable. Update the mathematical specification before treating a
-changed behavior as canonical.
+Compile-check the package and tests:
+
+~~~~sh
+PYTHONPATH=src python -m compileall -q src tests
+~~~~
+
+Every behavior change must include tests for:
+- canonical and noncanonical inputs;
+- zero, one-group and multi-group values;
+- negative values and signed intermediate coefficients;
+- carry and borrow across group boundaries;
+- exact preservation of the weighted value;
+- divisibility and residue edge cases when affected.
+
+## Documentation changes
+
+Keep the canonical semantics synchronized across:
+
+- docs/VYUNENKO_THEORY.md;
+- docs/CHAPTER_II_CASCADE_BALANCE.md;
+- docs/K3_CANONICAL_SYNTAX.md;
+- docs/CLASSICAL_MATHEMATICS_CROSSWALK.md;
+- docs/CONSTRUCTIVE_RESEARCH_ROADMAP.md;
+- docs/REFERENCE_IMPLEMENTATION.md.
+
+Use the established mathematical notation and define every new symbol before use.
+State the domain and quantifiers in every theorem. Do not call a statement a
+theorem until its proof is present and its assumptions are explicit.
 
 ## Pull requests
 
-Use focused branches and Conventional Commit titles, for example:
+Use a focused branch and a Conventional Commit title, for example:
 
-- docs: formalize the completion construction
+- docs: clarify the K3 completion construction
 - feat: add a K3 residue operation
-- test: add canonical K3 conformance vectors
-- fix: reject a malformed terminal group
+- test: cover negative carry normalization
+- fix: reject a noncanonical terminal zero group
 
-Describe the mathematical rule, implementation change (if any), evidence,
-tests, and remaining proof obligations. Do not present a software milestone as
-a mathematical theorem or as completion of the overall research programme.
-
-## Independent approval
-
-The [PNO independent approval protocol](docs/INDEPENDENT_APPROVAL_PROTOCOL.md) governs review attestations for repository changes. PNO is a workflow/procedure gate and does not update mathematical claim statuses. A GitHub pull-request review is not automatically academic peer review; proof review, formal proof checking, independent reproduction and external scientific recognition remain separate.
-
-
-## Structural and factual review
-
-For structural refactors and repository audits, follow the [structural and factual engineering standard](docs/STRUCTURAL_AND_FACTUAL_ENGINEERING_STANDARD.md). It covers directory ownership, dependency boundaries, generated artifacts, factual agreement between source and documentation, error behavior, reproducibility, tests, CI, security and Git hygiene.
-
-A structural or factual audit must:
-1. identify the exact base commit and the files actually inspected;
-2. distinguish confirmed defects, risks, conditional recommendations and unverified areas;
-3. compare the architecture map and navigation with the actual Git tree;
-4. verify documentation commands, API names, schemas and implementation claims before marking them current;
-5. report exact checks and CI results, including checks that were not run.
-
-Use [the current repository engineering audit](docs/REPOSITORY_ENGINEERING_AUDIT.md) as a dated evidence snapshot. Do not copy its counts or CI state to a later commit without rechecking them. Preserve Kaskad's research-corpus scope and the Reaper/Pytyliki-only rule for new executable logic.
-
-## Engineering source of truth and traceability
-
-- Canonical mathematics remains in the theory documents, claim registry and the existing numbered documentation layers. Do not create a second root `math/` tree or duplicate canonical chapters.
-- `pyproject.toml` owns legacy reference-package metadata; CI workflow files own the checks actually executed. Update the owning source first, then synchronize README, repository architecture and indexes.
-- [Engineering governance v1](docs/08-computational-evidence/ENGINEERING_GOVERNANCE_V1.md) defines SSOT, file hygiene, CI and release controls.
-- [Implementation traceability](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md) links theory, claim IDs, reference modules, tests and vectors without equating tests with proofs.
-- [Engineering ADRs](docs/08-computational-evidence/adr/README.md) record decisions on mathematics as authority, proof/computation separation and Reaper/Pytyliki migration.
-
-New executable support logic remains Reaper/Pytyliki-only. Existing Python/MJS is legacy/bootstrap material until output, IDs, links, dependencies and provenance are preserved by a verified replacement.
-
-## Naming review
-
-For a naming change, follow [the Infernal naming standard](docs/INFERNAL_NAMING_STANDARD.md). Include the current name, A/B/C alternatives, selected canonical name (or a reason to retain the existing name), semantic rationale, compatibility impact and exact verification evidence in the PR. Keep naming-only changes focused and do not silently break public, persisted or cross-repository contracts.
+A pull request should explain the mathematical rule, implementation change,
+tests added, and any remaining proof obligation. Avoid bundling unrelated
+changes.
