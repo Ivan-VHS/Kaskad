@@ -6,6 +6,11 @@ import unittest
 from kaskad_k3 import (
     K3SyntaxError,
     add,
+    compare,
+    deserialize_k3,
+    divmod_radix,
+    equal,
+    low_groups,
     congruent_mod_radix_power,
     distance_1000,
     evaluate_coefficients,
@@ -14,6 +19,7 @@ from kaskad_k3 import (
     normalize,
     parse_k3,
     residue,
+    serialize_k3,
     subtract,
     to_groups,
     valuation_1000,
@@ -176,6 +182,54 @@ class K3DivisibilityTests(unittest.TestCase):
             residue(10, -1)
         with self.assertRaises(TypeError):
             residue(10, True)
+
+
+class K3InterfaceTests(unittest.TestCase):
+    def test_comparison_and_equality(self):
+        self.assertEqual(compare("999", "1k"), -1)
+        self.assertEqual(compare("-1", "0"), -1)
+        self.assertEqual(compare("50k0k1", "50k0k1"), 0)
+        self.assertTrue(equal("1k0k", "1k0k"))
+        self.assertFalse(equal("1k", "999"))
+
+    def test_euclidean_radix_division(self):
+        self.assertEqual(divmod_radix(1_000), (1, 0))
+        self.assertEqual(divmod_radix(1_005), (1, 5))
+        self.assertEqual(divmod_radix(-1), (-1, 999))
+        self.assertEqual(divmod_radix(-1_005), (-2, 995))
+
+    def test_low_groups_are_magnitude_groups_and_zero_padded(self):
+        self.assertEqual(low_groups(50_000_001, 4), (1, 0, 50, 0))
+        self.assertEqual(low_groups(-1_005, 3), (5, 1, 0))
+        self.assertEqual(low_groups(123, 0), ())
+        with self.assertRaises(ValueError):
+            low_groups(1, -1)
+
+    def test_versioned_serialization_round_trip(self):
+        for value in [0, 1, -1, 1_000, -1_005, 50_000_001, 10**100]:
+            payload = serialize_k3(value)
+            self.assertEqual(deserialize_k3(payload), value)
+            self.assertEqual(serialize_k3(deserialize_k3(payload)), payload)
+
+    def test_versioned_serialization_rejects_invalid_shapes(self):
+        invalid = [
+            "[]",
+            "{}",
+            '{"format":"K3","version":2,"sign":1,"groups":[1]}',
+            '{"format":"K3","version":1.0,"sign":1,"groups":[1]}',
+            '{"format":"K3","version":1,"sign":true,"groups":[1]}',
+            '{"format":"K3","version":1,"sign":1.0,"groups":[1]}',
+            '{"format":"K3","version":1,"sign":0,"groups":[0,0]}',
+            '{"format":"K3","version":1,"sign":1,"groups":[1,0]}',
+            '{"format":"K3","version":1,"sign":-1,"groups":[1000]}',
+            '{"format":"K3","version":1,"sign":1,"groups":[1],"extra":0}',
+            '{"format":"K3","version":1,"sign":1,"groups":[true]}',
+            '{"format":"K3","version":1,"version":1,"sign":1,"groups":[1]}',
+        ]
+        for payload in invalid:
+            with self.subTest(payload=payload):
+                with self.assertRaises(ValueError):
+                    deserialize_k3(payload)
 
 
 if __name__ == "__main__":
