@@ -14,19 +14,19 @@ Its central research route is [V'yunenko Theory](docs/VYUNENKO_THEORY.md) and th
 
 The base is fixed:
 
-$$
+$$$
 B=1000=10^3.
-$$
+$$$$
 
 Canonical coefficients belong to:
 
-$
+$$
 D_B = [0, 999] ∩ ℤ
-$
+$$
 
 The positional value of a finite cascade is:
 
-$
+$$
 Val_K3(a_m, …, a_0) = ∑_{i=0}^{m} a_i · 1000^i
 $
 
