@@ -11,7 +11,7 @@
 - Identifiers use [A-Za-z_][A-Za-z0-9_]*; compact forms such as x0 are preferred to avoid repeated underscore entry.
 - Keywords use lower-case English words.
 
-No source expression requires a Greek character, Cyrillic identifier, Unicode operator, typographic arrow, combining mark, mathematical subscript/superscript or decorative sigil.
+No source expression requires a Greek character, Cyrillic identifier, Unicode operator, typographic arrow, combining mark, mathematical subscript/superscript, ASCII arrow token or decorative sigil. Prefer named calls over operator spellings when they are easier to enter on a phone keyboard.
 
 ## Canonical forms
 
@@ -20,7 +20,7 @@ No source expression requires a Greek character, Cyrillic identifier, Unicode op
 | Summation | sum(values) |
 | Product | product(values) |
 | Power | pow(base, exponent) |
-| Function map | x -> f(x) |
+| Function map | maps_to(x, f) |
 | Composition | compose(a, b) |
 | Tensor product | tensor_product(a, b) |
 | Direct sum | direct_sum(a, b) |
@@ -45,3 +45,4 @@ A source-language implementation must:
 4. Keep source spans stable.
 5. Produce equivalent semantic structures for all supported ASCII spellings.
 6. Keep mathematical display and source tokenization separate.
+7. Use one canonical mobile-friendly spelling for each operation; do not require ASCII arrow tokens such as `->`.
