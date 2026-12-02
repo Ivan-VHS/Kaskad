@@ -1,83 +1,75 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ivan-vhs.github.io/Kaskad/schemas/k3-25-extended-model-conformance.v1.schema.json",
-  "title": "Kaskad K3 extended models published conformance cases v1",
+  "$id": "https://github.com/Ivan-VHS/Kaskad/blob/main/schemas/k3-25-extended-model-conformance.v1.schema.json",
+  "title": "K3-ETM-25 fixtures",
   "type": "object",
   "required": [
     "schema_version",
+    "suite_id",
     "catalogue_id",
-    "source_registry",
-    "semantics",
-    "cases"
+    "status",
+    "tests"
   ],
   "properties": {
     "schema_version": {
       "const": "1.0.0"
     },
+    "suite_id": {
+      "const": "K3-ETM-CONFORMANCE-25"
+    },
     "catalogue_id": {
       "const": "K3-ETM-25"
     },
-    "source_registry": {
-      "const": "docs/K3_25_EXTENDED_MODELS.v1.json"
+    "status": {
+      "const": "fixtures_defined_domain_execution_pending"
     },
-    "semantics": {
-      "const": "published_conformance_cases_not_proof_evidence"
-    },
-    "cases": {
+    "tests": {
       "type": "array",
       "minItems": 25,
       "maxItems": 25,
       "items": {
         "type": "object",
         "required": [
-          "category_id",
+          "test_id",
           "model_id",
-          "id",
           "test_type",
           "assertion",
           "input",
           "expected",
-          "scope_limit"
+          "scope_limit",
+          "verification_status",
+          "finite_check"
         ],
         "properties": {
-          "category_id": {
-            "type": "string",
-            "pattern": "^[A-Z]+$"
+          "test_id": {
+            "type": "string"
           },
           "model_id": {
-            "type": "string",
-            "pattern": "^K3-[A-Z0-9-]+$"
-          },
-          "id": {
-            "type": "string",
-            "pattern": "^K3-ETM-C-[A-Z0-9]+$"
+            "type": "string"
           },
           "test_type": {
-            "enum": [
-              "algebraic_identity",
-              "semantic_guard"
-            ]
+            "type": "string"
           },
           "assertion": {
-            "type": "string",
-            "minLength": 1
+            "type": "string"
           },
           "input": {
-            "type": "string",
-            "minLength": 1
+            "type": "string"
           },
           "expected": {
-            "type": "string",
-            "minLength": 1
+            "type": "string"
           },
           "scope_limit": {
-            "type": "string",
-            "minLength": 1
+            "type": "string"
+          },
+          "verification_status": {
+            "type": "string"
+          },
+          "finite_check": {
+            "type": "object"
           }
-        },
-        "additionalProperties": false
+        }
       }
     }
-  },
-  "additionalProperties": false
+  }
 }

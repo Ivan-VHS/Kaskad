@@ -1,19 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ivan-vhs.github.io/Kaskad/schemas/k3-25-extended-models.v1.schema.json",
-  "title": "Kaskad K3 25 extended mathematical models catalogue v1",
+  "$id": "https://github.com/Ivan-VHS/Kaskad/blob/main/schemas/k3-25-extended-models.v1.schema.json",
+  "title": "K3-ETM-25 catalogue",
   "type": "object",
   "required": [
     "schema_version",
     "catalogue_id",
-    "project",
-    "parent_theory",
-    "revision",
-    "language",
     "registry_role",
     "base",
-    "status_policy",
-    "categories"
+    "categories",
+    "execution_policy"
   ],
   "properties": {
     "schema_version": {
@@ -21,19 +17,6 @@
     },
     "catalogue_id": {
       "const": "K3-ETM-25"
-    },
-    "project": {
-      "const": "Kaskad"
-    },
-    "parent_theory": {
-      "const": "Vyunenko K3"
-    },
-    "revision": {
-      "type": "string",
-      "minLength": 1
-    },
-    "language": {
-      "const": "ru"
     },
     "registry_role": {
       "const": "research_model_catalogue_not_theorem_registry"
@@ -45,8 +28,6 @@
         "coefficient_range",
         "coefficient_order",
         "separator",
-        "separator_semantics",
-        "value_semantics",
         "canonical_core_mutated"
       ],
       "properties": {
@@ -65,216 +46,150 @@
         "separator": {
           "const": "k"
         },
-        "separator_semantics": {
-          "const": "lexical_group_delimiter"
-        },
-        "value_semantics": {
-          "const": "sum(a_i * 1000^i)"
-        },
         "canonical_core_mutated": {
           "const": false
         }
-      },
-      "additionalProperties": false
-    },
-    "status_policy": {
-      "type": "object",
-      "required": [
-        "candidate",
-        "rejected",
-        "promotion"
-      ],
-      "properties": {
-        "candidate": {
-          "type": "string",
-          "minLength": 1
-        },
-        "rejected": {
-          "type": "string",
-          "minLength": 1
-        },
-        "promotion": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "additionalProperties": false
+      }
     },
     "categories": {
       "type": "array",
       "minItems": 5,
       "maxItems": 5,
       "items": {
-        "$ref": "#/$defs/category"
-      }
-    }
-  },
-  "$defs": {
-    "conformanceCase": {
-      "type": "object",
-      "required": [
-        "id",
-        "test_type",
-        "assertion",
-        "input",
-        "expected",
-        "scope_limit"
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "pattern": "^K3-ETM-C-[A-Z0-9]+$"
-        },
-        "test_type": {
-          "enum": [
-            "algebraic_identity",
-            "semantic_guard"
-          ]
-        },
-        "assertion": {
-          "type": "string",
-          "minLength": 1
-        },
-        "input": {
-          "type": "string",
-          "minLength": 1
-        },
-        "expected": {
-          "type": "string",
-          "minLength": 1
-        },
-        "scope_limit": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "additionalProperties": false
-    },
-    "entry": {
-      "type": "object",
-      "required": [
-        "id",
-        "title",
-        "classification",
-        "epistemic_status",
-        "domain",
-        "definition",
-        "formula",
-        "assumptions",
-        "boundary",
-        "classical_crosswalk",
-        "proof_obligations",
-        "conformance_case"
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "pattern": "^K3-[A-Z0-9-]+$"
-        },
-        "title": {
-          "type": "string",
-          "minLength": 1
-        },
-        "classification": {
-          "enum": [
-            "formalizable_with_redefinition",
-            "rejected_as_stated",
-            "corrected_core"
-          ]
-        },
-        "epistemic_status": {
-          "enum": [
-            "proposed_formal_research_model",
-            "rejected"
-          ]
-        },
-        "domain": {
-          "type": "string",
-          "minLength": 1
-        },
-        "definition": {
-          "type": "string",
-          "minLength": 1
-        },
-        "formula": {
-          "type": "string",
-          "minLength": 1
-        },
-        "assumptions": {
-          "oneOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "type": "string",
-                "minLength": 1
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "title",
+          "entries"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "entries": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "formal_contract",
+                "status_record",
+                "finite_check"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "formal_contract": {
+                  "type": "object",
+                  "required": [
+                    "carrier",
+                    "signature",
+                    "codomain",
+                    "well_definedness",
+                    "open_obligation"
+                  ],
+                  "properties": {
+                    "carrier": {
+                      "type": "string"
+                    },
+                    "signature": {
+                      "type": "string"
+                    },
+                    "codomain": {
+                      "type": "string"
+                    },
+                    "well_definedness": {
+                      "type": "string"
+                    },
+                    "open_obligation": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "status_record": {
+                  "type": "object",
+                  "required": [
+                    "proof_status",
+                    "implementation_status",
+                    "independent_review_status"
+                  ],
+                  "properties": {
+                    "proof_status": {
+                      "const": "not_proved"
+                    },
+                    "implementation_status": {
+                      "const": "not_implemented"
+                    },
+                    "independent_review_status": {
+                      "const": "not_reviewed"
+                    }
+                  }
+                },
+                "finite_check": {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "assertion",
+                    "scope_limit",
+                    "computed"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string"
+                    },
+                    "assertion": {
+                      "type": "string"
+                    },
+                    "scope_limit": {
+                      "type": "string"
+                    },
+                    "computed": {
+                      "type": "object"
+                    }
+                  }
+                }
               }
             }
-          ]
-        },
-        "boundary": {
-          "type": "string",
-          "minLength": 1
-        },
-        "classical_crosswalk": {
-          "type": "string",
-          "minLength": 1
-        },
-        "proof_obligations": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string",
-            "minLength": 1
           }
-        },
-        "conformance_case": {
-          "$ref": "#/$defs/conformanceCase"
         }
-      },
-      "additionalProperties": false
+      }
     },
-    "category": {
+    "execution_policy": {
       "type": "object",
       "required": [
-        "id",
-        "code",
-        "title",
-        "scope",
-        "entries"
+        "evidence_scope",
+        "theorem_promotion",
+        "base_invariants_immutable",
+        "statuses_are_orthogonal"
       ],
       "properties": {
-        "id": {
-          "type": "string",
-          "pattern": "^[A-Z]+$"
+        "evidence_scope": {
+          "type": "string"
         },
-        "code": {
-          "type": "string",
-          "minLength": 1
+        "theorem_promotion": {
+          "type": "string"
         },
-        "title": {
-          "type": "string",
-          "minLength": 1
+        "base_invariants_immutable": {
+          "const": true
         },
-        "scope": {
-          "type": "string",
-          "minLength": 1
-        },
-        "entries": {
+        "statuses_are_orthogonal": {
           "type": "array",
-          "minItems": 5,
-          "maxItems": 5,
+          "minItems": 4,
           "items": {
-            "$ref": "#/$defs/entry"
+            "type": "string"
           }
         }
-      },
-      "additionalProperties": false
+      }
     }
-  },
-  "additionalProperties": false
+  }
 }

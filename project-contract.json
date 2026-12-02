@@ -61,7 +61,10 @@
       "typed_K3_reverse_cursed_root_discriminant_gated_left_channel_erasure_model",
       "typed_postfix_terminal_integral_operator_K3_TI",
       "typed_TOPK_total_system_annihilation_and_meta_level_hierarchy",
-      "five_rule_meta_axiomatic_mathematical_cosmology_K3_MC5"
+      "typed_right_zero_word_semigroup_operator",
+      "structured_catalogue_of_64_research_candidates_in_eight_categories",
+      "five_rule_meta_axiomatic_mathematical_cosmology_K3_MC5",
+      "K3_ETM_25_typed_research_catalogue_and_114_stage_evidence_pipeline"
     ]
   },
   "scope": [
@@ -253,7 +256,36 @@
     "docs/K3_REVERSE_CURSED_ROOT.md",
     "docs/K3_TERMINAL_INTEGRAL_OPERATOR.md",
     "docs/TOPK_TOTAL_ANNIHILATION_THEORY.md",
-    "docs/K3_FIVE_FUNDAMENTAL_RULES_MATHEMATICAL_COSMOLOGY.md"
+    "docs/K3_RIGHT_ZERO_WORD_OPERATOR_THEORY.md",
+    "docs/K3_SELF_CREATED_THEORIES_CATALOGUE.md",
+    "docs/K3_SELF_CREATED_THEORIES.v1.json",
+    "schemas/k3-self-created-theories.v1.schema.json",
+    "docs/K3_FIVE_FUNDAMENTAL_RULES_MATHEMATICAL_COSMOLOGY.md",
+    "docs/FRAMEWORK_MATHEMATICS.md",
+    "docs/FRAMEWORK_SYSTEM.v1.json",
+    "schemas/kaskad-framework-system.v1.schema.json",
+    "docs/STRUCTURAL_INVARIANTS_AND_TRANSFORMATIONS.md",
+    "docs/STRUCTURAL_CLAIM_REGISTRY.v1.json",
+    "docs/STRUCTURAL_CLAIM_DEPENDENCY_GRAPH.v1.json",
+    "schemas/kaskad-structural-claim-registry.v1.schema.json",
+    "schemas/kaskad-structural-claim-dependency-graph.v1.schema.json",
+    "scripts/validate-structural-claims.mjs",
+    "scripts/generate-structural-claim-dependency-graph.mjs",
+    "docs/REPOSITORY_FUNCTIONAL_MATHEMATICS.md",
+    "docs/REPOSITORY_FUNCTIONAL_MODEL.v1.json",
+    "schemas/kaskad-repository-functional-model.v1.schema.json",
+    "docs/K3_25_EXTENDED_MODELS.v1.json",
+    "docs/K3_25_EXTENDED_THEORETICAL_MODELS.md",
+    "docs/K3_25_EXTENDED_MODELS_CONFORMANCE.md",
+    "schemas/k3-25-extended-models.v1.schema.json",
+    "schemas/k3-25-extended-model-conformance.v1.schema.json",
+    "tests/vectors/k3-25-extended-models.v1.json",
+    "docs/K3_25_EXTENDED_MODELS_MATHEMATICAL_AUDIT.md",
+    "docs/K3_25_EXTENDED_MODELS_114_STAGE_EXECUTION.md",
+    "docs/K3_25_EXTENDED_MODELS_114_STAGE_PLAN.v1.json",
+    "docs/K3_25_EXTENDED_MODELS_114_STAGE_STATUS.v1.json",
+    "schemas/k3-25-extended-models-114-stage.v1.schema.json",
+    "schemas/k3-25-extended-models-114-stage-status.v1.schema.json"
   ],
   "implementation_state": {
     "status": "architecture_specified_runtime_not_yet_implemented",
@@ -292,7 +324,25 @@
     "K3_MC5_symbolic_normal_forms_require_termination_and_confluence",
     "K3_MC5_annihilation_distinguishes_TOPK_C_Omega_and_K3_RCR",
     "K3_MC5_relative_meta_annihilation_does_not_assume_a_final_meta_level",
-    "K3_MC5_five_rule_derivability_remains_open_until_a_formal_calculus_is_given"
+    "K3_MC5_five_rule_derivability_remains_open_until_a_formal_calculus_is_given",
+    "KFW_registry_covers_all_input_terms_without_duplicate_canonical_entries",
+    "KFW_frame_work_binding_is_type_preserving",
+    "KFW_interface_composition_requires_type_compatibility_and_satisfiable_constraints",
+    "KFW_hierarchy_does_not_postulate_an_absolute_universal_frame",
+    "KFW_remains_axiomatically_separate_from_K3",
+    "KFW_proof_obligations_remain_explicit",
+    "KASKAD_RFM_has_twenty_source_pairs_and_twenty_modules",
+    "repository_capabilities_have_typed_contracts_and_evidence_paths",
+    "repository_capability_status_is_separate_from_mathematical_status",
+    "repository_completeness_is_reported_as_a_multidimensional_vector",
+    "KASKAD_RFM_remains_independent_from_K3_and_KFW",
+    "K3_ETM_25_has_exactly_twenty_five_unique_models_in_five_blocks",
+    "K3_ETM_25_preserves_radix_1000_coefficient_range_and_lexical_separator",
+    "K3_ETM_25_every_model_has_typed_carrier_signature_and_open_obligation",
+    "K3_ETM_25_proof_implementation_and_review_statuses_are_orthogonal",
+    "K3_ETM_114_has_114_stages_for_each_of_25_models",
+    "K3_ETM_114_stage_completion_requires_revision_scoped_evidence",
+    "K3_ETM_finite_fixtures_do_not_promote_universal_claims"
   ],
   "documentation_standard": {
     "edition": "Cascade Edition",
@@ -345,7 +395,13 @@
     "schemas": [
       "schemas/k3-claim-registry.v1.schema.json",
       "schemas/k3-reference-vectors.v1.schema.json"
-    ]
+    ],
+    "extended_model_catalogue": "docs/K3_25_EXTENDED_MODELS.v1.json",
+    "extended_model_specification": "docs/K3_25_EXTENDED_THEORETICAL_MODELS.md",
+    "extended_model_audit": "docs/K3_25_EXTENDED_MODELS_MATHEMATICAL_AUDIT.md",
+    "extended_model_114_plan": "docs/K3_25_EXTENDED_MODELS_114_STAGE_PLAN.v1.json",
+    "extended_model_114_status": "docs/K3_25_EXTENDED_MODELS_114_STAGE_STATUS.v1.json",
+    "extended_model_conformance": "tests/vectors/k3-25-extended-models.v1.json"
   },
   "authorship": {
     "primary_author": "Ivan-VHS",
