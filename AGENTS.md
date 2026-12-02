@@ -39,3 +39,15 @@ Apply [the structural and factual engineering standard](docs/STRUCTURAL_AND_FACT
 Before describing a feature, command, module or status as implemented or verified, inspect its actual source and the relevant workflow result. Update the owner document, architecture map, index and dependent contracts together. Preserve the mathematical/evidence boundary: engineering checks do not prove theorems or change claim statuses.
 
 This standard does not relax the Reaper/Pytyliki-only rule for new executable support logic. Do not add new Python or JavaScript validators, generators, tests, build steps or runtime dependencies as a shortcut to automation.
+
+## VHS Language Fabric v1
+
+The authoritative ecosystem language contract is [VHS Language Fabric](https://github.com/Ivan-VHS/Reaper/blob/main/docs/LANGUAGE_FABRIC_V1.md); this repository's exact ownership and compatibility inventory is `.vhs/language-profile.v1.json`.
+
+- Reaper is the canonical language for new general product logic, domain policy, applications, workflow orchestration and canonical tests.
+- Pytyliki is the canonical language for bounded native mechanisms, target-specific operations, native host supervision and low-level execution services.
+- Kaskad remains mathematics-first and documentation-first. Reaper owns mathematical/symbolic semantics and research workflow; Pytyliki owns bounded exact computation and independent verification. Do not rewrite notation, definitions, proofs, citations or claim statuses as a consequence of software-language unification.
+- Existing bootstrap and compatibility sources may remain only under the repository's declared migration boundary. Do not add new third-language product logic or retire existing implementations without parity evidence.
+- Imported or newly registered foreign-language code is inspect-only until a versioned adapter, compatible runtime, source-map/diagnostic bridge, conformance suite, sandbox and explicit capability policy are verified.
+- A language catalogue entry, syntax parser, installed compiler or successful metadata validation does not by itself establish executable support.
+- Preserve public interfaces, ABI, file formats, numeric semantics, resource bounds, provenance and existing evidence. Any migration must be incremental and independently verifiable.
