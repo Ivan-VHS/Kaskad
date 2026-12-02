@@ -59,8 +59,10 @@ See [K3 Keyboard-First Source Profile v1](docs/K3_SOURCE_KEYBOARD_PROFILE_V1.md)
 
 - Any executable source, expression language, command or custom DSL that a person must type uses ordinary ASCII keyboard characters only.
 - Use lower-case English keywords and identifiers matching [A-Za-z_][A-Za-z0-9_]*. Prefer compact letter/digit names such as x0 where an underscore adds no value.
-- Use +, -, *, /, ==, !=, <=, >=, -> and named calls such as sum(...), product(...), pow(...), compose(...), tensor_product(...) and direct_sum(...).
+- Use +, -, *, /, ==, !=, <= and >= only where they improve clarity; prefer word forms `and`, `or`, `not`, `implies`, `maps_to(...)`, and named calls such as `sum(...)`, `product(...)`, `pow(...)`, `compose(...)`, `tensor_product(...)` and `direct_sum(...)`.
 - Do not require Greek letters, Cyrillic identifiers, Unicode mathematical operators, combining marks, typographic arrows, subscripts, superscripts or decorative sigils in source.
 - UTF-8 remains allowed in strings, comments, citations, documentation, localized UI and rendered mathematical notation.
 - Preserve the authoritative mathematical definitions, formulas, axioms and proofs. A rendered LaTeX formula is a display representation, not a required spelling for source code.
 - The canonical K3 positional word remains ASCII, for example 50k0k. The letter k remains the positional-group separator; this policy does not alter its mathematical meaning.
+
+- Follow the shared [Mobile-Keyboard Source Standard v1](https://github.com/Ivan-VHS/Reaper/blob/feat/mobile-first-source-syntax-2026-12-02/docs/MOBILE_KEYBOARD_SOURCE_STANDARD_V1.md) for all first-party manual-entry source.
