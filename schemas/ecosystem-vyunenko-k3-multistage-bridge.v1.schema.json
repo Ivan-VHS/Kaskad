@@ -16,7 +16,10 @@
     "mapping_profiles",
     "formula_mappings",
     "epistemic_policy",
-    "totals"
+    "totals",
+    "core_claim_relations",
+    "ecosystem_claim_mappings",
+    "claim_sources"
   ],
   "properties": {
     "schema_version": {
@@ -220,7 +223,9 @@
         "formulas",
         "profiles",
         "applied_repositories",
-        "tracked_files"
+        "tracked_files",
+        "k3_claims",
+        "ecosystem_claims"
       ],
       "properties": {
         "formulas": {
@@ -234,8 +239,178 @@
         },
         "tracked_files": {
           "type": "integer"
+        },
+        "k3_claims": {
+          "const": 123
+        },
+        "ecosystem_claims": {
+          "const": 40
         }
       }
+    },
+    "core_claim_relations": {
+      "type": "array",
+      "minItems": 123,
+      "maxItems": 123,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "statement",
+          "source",
+          "dependencies",
+          "evidence_status",
+          "independent_review",
+          "relation_to_k3_core",
+          "declared_dependency_path_to_core",
+          "kfds13_review_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "proof_reference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_status": {
+            "type": "string"
+          },
+          "independent_review": {
+            "type": "string"
+          },
+          "scope": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "relation_to_k3_core": {
+            "type": "string"
+          },
+          "declared_dependency_path_to_core": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kfds13_review_status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ecosystem_claim_mappings": {
+      "type": "array",
+      "minItems": 40,
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "theory_id",
+          "kind",
+          "statement",
+          "status",
+          "independent_review",
+          "related_formula_ids",
+          "related_k3_profiles",
+          "bridge_kind",
+          "k3_transfer_limit"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "theory_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "proof_sketch": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string"
+          },
+          "independent_review": {
+            "type": "string"
+          },
+          "source_refs": {
+            "type": "array"
+          },
+          "related_formula_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "related_k3_profiles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bridge_kind": {
+            "type": "string"
+          },
+          "k3_transfer_limit": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "claim_sources": {
+      "type": "object"
     }
   },
   "additionalProperties": false
