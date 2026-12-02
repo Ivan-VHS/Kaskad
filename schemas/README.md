@@ -30,3 +30,8 @@ Schemas define data shape and contract boundaries; they do not prove mathematica
 - `kaskad-structural-claim-dependency-graph.v1.schema.json` описывает производный ориентированный ациклический граф ссылок.
 
 Реестры KASKAD-SIT отделены от K3 и не изменяют схему канонического K3 claim registry.
+
+
+## AXIOM — вычислительное рассуждение
+
+- axiom-probabilistic-value.v1.schema.json задаёт форму вероятностной величины, единиц, распределения, моментов, вида неопределённости, происхождения и типизированных интервальных свидетельств. Проверка схемы не подтверждает корректность распределения, измерения или физической модели.
