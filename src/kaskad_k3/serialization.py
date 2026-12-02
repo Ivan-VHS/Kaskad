@@ -1,7 +1,7 @@
 """Strict, deterministic JSON codec for the K3 integer representation.
 
 This module owns serialization only. Radix arithmetic and canonical textual
-semantics remain in :mod:`kaskad_k3.core`.
+semantics remain in :mod:`kaskad_k3.syntax`.
 """
 from __future__ import annotations
 
