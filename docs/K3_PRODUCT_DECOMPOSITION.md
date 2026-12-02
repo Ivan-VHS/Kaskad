@@ -271,7 +271,7 @@ A_uC_v
 
 \[
 \boxed{
-\operatorname{Val}_{K3}(a)\operatorname{Val}_{K3}(b)
+\mathrm{Val}_{K3}(a)\mathrm{Val}_{K3}(b)
 =\sum_{s=0}^{m+n}c_sB^s,
 \qquad c_s=\sum_{i+j=s}a_ib_j.
 }
@@ -395,7 +395,7 @@ c_s=
 
 \[
 \boxed{
-\prod_{r=1}^{q}\operatorname{Val}_{K3}(a^{(r)})
+\prod_{r=1}^{q}\mathrm{Val}_{K3}(a^{(r)})
 =\sum_sc_sB^s.
 }
 \]
@@ -590,17 +590,17 @@ AC\bmod D=(rC)\bmod D.
 В дереве арифметических выражений вводится упорядоченный бинарный узел:
 
 \[
-\operatorname{MulExpr}(E_L,E_R).
+\mathrm{MulExpr}(E_L,E_R).
 \]
 
 Его числовая оценка:
 
 \[
-\operatorname{Eval}_{K3}(
-\operatorname{MulExpr}(E_L,E_R))
+\mathrm{Eval}_{K3}(
+\mathrm{MulExpr}(E_L,E_R))
 =
-\operatorname{Eval}_{K3}(E_L)
-\operatorname{Eval}_{K3}(E_R).
+\mathrm{Eval}_{K3}(E_L)
+\mathrm{Eval}_{K3}(E_R).
 \]
 
 Левый и правый потомки сохраняются отдельно. Коммутативность числового умножения не делает исходные деревья структурно одинаковыми.
