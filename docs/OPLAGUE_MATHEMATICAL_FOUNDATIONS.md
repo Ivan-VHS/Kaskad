@@ -103,21 +103,21 @@ e=(u,a,v,s,q,\varepsilon),
 f:X\rightharpoonup Y.
 \]
 
-Его область определения \(\operatorname{Dom}(f)\subseteq X\) задаётся явно. Некорректный формат, превышение лимита или отсутствие необходимого источника дают ошибку/неизвестный результат, а не вымышленный объект.
+Его область определения \(\mathrm{Dom}(f)\subseteq X\) задаётся явно. Некорректный формат, превышение лимита или отсутствие необходимого источника дают ошибку/неизвестный результат, а не вымышленный объект.
 
 Ключевые функции предметной модели:
 
 \[
 \begin{aligned}
-&\operatorname{Inventory}_{OS}:\mathsf{Host}\rightharpoonup
+&\mathrm{Inventory}_{OS}:\mathsf{Host}\rightharpoonup
 \mathcal P(\mathsf{DeviceRecord}),\\
-&\operatorname{Inspect}:\mathsf{Artifact}\rightharpoonup
+&\mathrm{Inspect}:\mathsf{Artifact}\rightharpoonup
 \mathsf{InspectionReport},\\
-&\operatorname{NormalizeID}:\mathsf{RawID}\rightharpoonup\mathsf{CanonicalID},\\
-&\operatorname{BuildCandidates}:
+&\mathrm{NormalizeID}:\mathsf{RawID}\rightharpoonup\mathsf{CanonicalID},\\
+&\mathrm{BuildCandidates}:
 (\mathcal P(\mathsf{Device}),\mathcal P(\mathsf{Package}))
 \to\mathsf{CandidateGraph},\\
-&\operatorname{Measure}:\mathsf{SampleSet}\rightharpoonup\mathsf{MetricRecord}.
+&\mathrm{Measure}:\mathsf{SampleSet}\rightharpoonup\mathsf{MetricRecord}.
 \end{aligned}
 \]
 
@@ -193,7 +193,7 @@ M(d,p)=I_D(d)\cap I_P(p).
 Пусть \(A_H\) — нормализованная архитектура хоста, а \(A_P(p)\) — множество архитектур, явно заявленных в метаданных пакета. Функция проверки возвращает трёхзначный статус:
 
 \[
-\operatorname{ArchCheck}(p,H)\in
+\mathrm{ArchCheck}(p,H)\in
 \{\mathsf{match},\mathsf{nonmatch},\mathsf{unknown}\}.
 \]
 
@@ -229,7 +229,7 @@ M(d,p)=I_D(d)\cap I_P(p).
 Пусть \(b\in\mathsf{Bytes}^*\) — выбранный пользователем артефакт. Инспектор является частичным преобразованием:
 
 \[
-\operatorname{Inspect}(b;L)\rightharpoonup r,
+\mathrm{Inspect}(b;L)\rightharpoonup r,
 \]
 
 где \(L\) — вектор ограничений ресурсов: размер манифеста, количество элементов, максимальный размер файла, общий объём, глубина структуры и другие пределы.
@@ -257,13 +257,13 @@ C:\mathsf{Path}\to\mathsf{Bytes}.
 **Определение 6.1 (Структурно целостный UDRV v1).** Контейнер проходит структурную проверку, если:
 
 \[
-\operatorname{dom}(M)=\operatorname{dom}(C_{\mathrm{payload}})
+\mathrm{dom}(M)=\mathrm{dom}(C_{\mathrm{payload}})
 \]
 
-и для всех \(p\in\operatorname{dom}(M)\)
+и для всех \(p\in\mathrm{dom}(M)\)
 
 \[
-M(p)=\bigl(|C(p)|,\operatorname{SHA256}(C(p))\bigr),
+M(p)=\bigl(|C(p)|,\mathrm{SHA256}(C(p))\bigr),
 \]
 
 а каждый путь и ресурсный параметр удовлетворяет схеме и ограничениям версии 1.
@@ -353,15 +353,15 @@ OPlague владеет предметной частью общей програ
 
 \[
 K(e)=
-(\operatorname{subject}(e),\operatorname{attribute}(e),
-\operatorname{periodStart}(e),\operatorname{periodEnd}(e)).
+(\mathrm{subject}(e),\mathrm{attribute}(e),
+\mathrm{periodStart}(e),\mathrm{periodEnd}(e)).
 \]
 
 Субъект и значения идентификаторов псевдонимизируются с помощью HMAC-SHA-256:
 
 \[
 P_K^d(x)=
-\operatorname{HMAC}_{\mathrm{SHA256}}
+\mathrm{HMAC}_{\mathrm{SHA256}}
 (K,\; \texttt{domain}\parallel d\parallel x),
 \]
 
@@ -407,7 +407,7 @@ v(P)=(t,f)\in\{0,1\}^2.
 Отпечаток отчёта:
 
 \[
-h(x)=\operatorname{SHA256}(J_c(x)).
+h(x)=\mathrm{SHA256}(J_c(x)).
 \]
 
 Одинаковые канонические данные дают одинаковый отпечаток. Изменение содержимого, порядка элементов массива или значимой метаинформации может изменить отпечаток. Хэш предназначен для идентификации содержимого и обнаружения изменений; он не удостоверяет издателя.
@@ -493,10 +493,10 @@ s^2=\frac1{m-1}\sum_{j=1}^{m}(z_j-\bar z)^2,
 Дисперсии независимых компонент можно складывать только при нулевых попарных ковариациях:
 
 \[
-\operatorname{Var}\!\left(\sum_iX_i\right)
-=\sum_i\operatorname{Var}(X_i)
+\mathrm{Var}\!\left(\sum_iX_i\right)
+=\sum_i\mathrm{Var}(X_i)
 \quad\text{если}\quad
-\operatorname{Cov}(X_i,X_j)=0\ (i\ne j).
+\mathrm{Cov}(X_i,X_j)=0\ (i\ne j).
 \]
 
 Без этого условия требуется учитывать ковариационные слагаемые.
@@ -536,9 +536,9 @@ g=(d,t,\pi,\mathbf v,\mu,h),
 Порядок входных отчётов — часть входной структуры. Поэтому композиция не объявляется коммутативной:
 
 \[
-\operatorname{Compose}(r_1,r_2)
+\mathrm{Compose}(r_1,r_2)
 \ne
-\operatorname{Compose}(r_2,r_1)
+\mathrm{Compose}(r_2,r_1)
 \]
 
 в общем случае, если сериализованный порядок сохраняется.
@@ -678,7 +678,7 @@ Capability-строка — описание операции, но не сис�
 **Рекуррентная оценка раннего завершения:**
 
 \[
-F(v)=d(v)+\max_{u\in\operatorname{Pred}(v)}F(u),
+F(v)=d(v)+\max_{u\in\mathrm{Pred}(v)}F(u),
 \]
 
 где максимум по пустому множеству принят равным 0. Длина критического пути:
@@ -771,7 +771,7 @@ P_i\cap P_j=\varnothing\quad(i\ne j),
 и условию целостности всех неделимых компонент. Если важен порядок исходного инвентаря, реконструкция должна восстанавливать не только множество, но и исходную упорядоченную последовательность:
 
 \[
-\operatorname{Reconstruct}(P_1,\ldots,P_k)=F_{\mathrm{ordered}}.
+\mathrm{Reconstruct}(P_1,\ldots,P_k)=F_{\mathrm{ordered}}.
 \]
 
 Верификация реконструкции включает равенство файлового состава, метаданных зависимостей и содержательных хэшей. Разбиение пакета — операция над данными; оно не означает, что фрагменты являются самостоятельно устанавливаемыми драйверами.
@@ -930,7 +930,7 @@ NEXUS Device Evidence Profile задаёт OPlague в роли поставщи�
 Пусть событие/действие \(a\) проходит набор логических проверок:
 
 \[
-\operatorname{Allow}(a)
+\mathrm{Allow}(a)
 =
 I(a)\land P(a)\land C(a)\land H(a),
 \]
@@ -972,7 +972,7 @@ a=(a_m,\ldots,a_0),\qquad a_i\in\{0,\ldots,999\}.
 Значение:
 
 \[
-\operatorname{Val}_{K3}(a)
+\mathrm{Val}_{K3}(a)
 =\sum_{i=0}^{m}a_i1000^i.
 \]
 
@@ -998,7 +998,7 @@ a=(a_m,\ldots,a_0),\qquad a_i\in\{0,\ldots,999\}.
 Преобразование вещественного значения в K3 допустимо только через явно заданный квантователь \(Q_\Delta\) с единицей и погрешностью:
 
 \[
-Q_\Delta(x)=\operatorname{round}(x/\Delta).
+Q_\Delta(x)=\mathrm{round}(x/\Delta).
 \]
 
 При этом \(\Delta\), метод округления, область значений и максимальная ошибка должны храниться рядом с коэффициентом. Квантование не является точным исходным измерением.
@@ -1037,7 +1037,7 @@ OPlague не должен терять различие между:
 
 ## 33. Теоремы и утверждения, которые можно принять при указанных условиях
 
-**Теорема 33.1 (Идемпотентность канонического нормализатора).** Если \(N\) отображает допустимые исходные идентификаторы в фиксированные канонические строки и оставляет каноническую строку неизменной, то \(N(N(x))=N(x)\) для всех \(x\in\operatorname{Dom}(N)\).
+**Теорема 33.1 (Идемпотентность канонического нормализатора).** Если \(N\) отображает допустимые исходные идентификаторы в фиксированные канонические строки и оставляет каноническую строку неизменной, то \(N(N(x))=N(x)\) для всех \(x\in\mathrm{Dom}(N)\).
 
 *Доказательство.* По определению результата \(N(x)\) принадлежит множеству канонических строк. На этом множестве \(N\) действует как тождественное отображение. Следовательно, \(N(N(x))=N(x)\). \(\square\)
 
