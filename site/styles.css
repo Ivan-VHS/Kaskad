@@ -300,7 +300,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--jade-bright); 
   .mobile-menu > summary { width: 37px; height: 37px; }
   .header-link { margin-left: 8px; gap: 6px; font-size: 8px; }
   .hero { padding-top: 119px; gap: 32px; }
-  .eyebrow { font-size: 7px; letter-spacing: .07em; }
+  .eyebrow { font-size: 8px; letter-spacing: .06em; }
   .hero h1 { margin-top: 27px; font-size: clamp(63px, 15.4vw, 83px); }
   .hero-deck { font-size: 20px; }
   .hero-summary { font-size: 11px; }
@@ -308,20 +308,20 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--jade-bright); 
   .button { min-height: 45px; }
   .hero-note { margin-top: 31px; font-size: 6px; }
   .hero-figure { padding: 17px 14px 15px; }
-  .figure-topline, .figure-bottom { font-size: 5px; letter-spacing: .06em; }
+  .figure-topline, .figure-bottom { font-size: 7px; letter-spacing: .04em; }
   .base-lockup { gap: 7px; margin-top: 24px; }
   .base-symbol { font-size: 25px; }
   .base-lockup strong { font-size: 42px; }
   .base-factor { font-size: 10px; }
   .main-formula { font-size: 29px; }
-  .formula-condition { font-size: 7px; }
+  .formula-condition { font-size: 9px; }
   .math-constellation { margin-top: 9px; }
   .example-result strong { font-size: 14px; }
-  .example-detail { font-size: 5px; }
-  .hero-baseline { font-size: 5px; }
+  .example-detail { font-size: 7px; }
+  .hero-baseline { font-size: 7px; }
   .hero-baseline span:nth-child(2) { display: none; }
   .section-pad { padding-top: 84px; padding-bottom: 84px; }
-  .section-kicker { font-size: 6px; }
+  .section-kicker { font-size: 8px; }
   .section-kicker span:last-child { max-width: 46%; text-align: right; }
   .intro-grid, .k3-layout, .map-heading, .theories-heading, .evidence-heading, .library-heading { padding-top: 43px; }
   .display-heading { font-size: clamp(47px, 12.6vw, 68px); }
@@ -338,17 +338,17 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--jade-bright); 
   .k3-word { font-size: 38px; }
   .example-expansion { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
   .example-expansion div:last-child { grid-column: 1 / -1; }
-  .example-expansion small { font-size: 5px; }
+  .example-expansion small { font-size: 7px; }
   .example-expansion strong { font-size: 11px; }
   .atlas-map { margin-top: 48px; }
   .atlas-line { left: 38px; }
   .atlas-stage { grid-template-columns: 39px 57px 1fr 17px; min-height: 91px; padding-right: 4px; }
   .atlas-glyph { width: 39px; height: 39px; font-size: 21px; }
   .atlas-copy strong { font-size: 12px; }
-  .atlas-copy small { font-size: 6px; }
+  .atlas-copy small { font-size: 8px; }
   .theory-list { margin-top: 48px; }
   .theory-row { grid-template-columns: 74px 35px minmax(0,1fr) 15px; gap: 8px; min-height: 94px; }
-  .theory-id { font-size: 5px; letter-spacing: .04em; }
+  .theory-id { font-size: 7px; letter-spacing: .02em; }
   .theory-symbol { font-size: 23px; }
   .theory-text strong { font-size: 11px; }
   .theory-text small { font-size: 8px; }
@@ -358,14 +358,14 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--jade-bright); 
   .metrics-strip div:nth-child(3), .metrics-strip div:nth-child(4) { border-bottom: 0; }
   .metrics-strip div:first-child { padding-left: 12px; }
   .metrics-strip strong { font-size: 42px; }
-  .metrics-strip span { font-size: 6px; }
+  .metrics-strip span { font-size: 8px; }
   .evidence-columns { grid-template-columns: 1fr; gap: 12px; margin-top: 38px; }
   .evidence-block:first-child { grid-column: auto; }
   .evidence-block { padding: 18px 15px; }
   .evidence-block p { min-height: 0; }
   .evidence-block li { grid-template-columns: 7px 1fr auto; font-size: 8px; }
   .evidence-block li b { font-size: 8px; }
-  .evidence-source { font-size: 5px; line-height: 1.7; }
+  .evidence-source { font-size: 7px; line-height: 1.6; }
   .library-grid { grid-template-columns: 1fr; margin-top: 48px; }
   .library-link { min-height: 130px; padding: 16px 17px; }
   .library-link strong { margin-top: 16px; }
