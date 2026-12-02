@@ -100,7 +100,7 @@ h_j(x)=0,\ j=1,\ldots,q\}.
 **Робастная допустимость:**
 
 \[
-\mathcal F_{\mathrm{robust}}=
+\mathcal F_{\text{robust}}=
 \{x\in X:
 g_i(x,\theta,u)\le0
 \ \forall(\theta,u)\in\Omega\}.
@@ -111,7 +111,7 @@ g_i(x,\theta,u)\le0
 **Вероятностная допустимость:**
 
 \[
-\mathcal F_{\mathrm{chance}}=
+\mathcal F_{\text{chance}}=
 \{x\in X:
 \mathbb P(g_i(x,\Theta,U)\le0)\ge1-\alpha_i\}.
 \]
@@ -174,17 +174,17 @@ Q=(v,\delta,u,\mathcal U,\Gamma,\pi,\nu),
 
 \[
 \mathbb U=
-\mathbb U_{\mathrm{exact}}
+\mathbb U_{\text{exact}}
 \sqcup
-\mathbb U_{\mathrm{interval}}
+\mathbb U_{\text{interval}}
 \sqcup
-\mathbb U_{\mathrm{affine}}
+\mathbb U_{\text{affine}}
 \sqcup
-\mathbb U_{\mathrm{prob}}
+\mathbb U_{\text{prob}}
 \sqcup
-\mathbb U_{\mathrm{confidence}}
+\mathbb U_{\text{confidence}}
 \sqcup
-\mathbb U_{\mathrm{empirical}}.
+\mathbb U_{\text{empirical}}.
 \]
 
 **Читается так:** каждая величина имеет один из семантически различных режимов — точный, интервальный, коррелированный интервальный, вероятностный, доверительный или эмпирический.
@@ -295,7 +295,7 @@ h_v=H(\text{input hashes},\text{definition version},
 Для скалярного результата \(y=f(x)\) локальная чувствительность к параметру \(x_i\):
 
 \[
-S_i^{\mathrm{local}}=
+S_i^{\text{local}}=
 \frac{\partial f}{\partial x_i}.
 \]
 
@@ -424,13 +424,13 @@ B_c=(t_{\max},n_{\max},m_{\max},\varepsilon_{\max},p_{\max}),
 Для оптимизационной задачи, где доступны корректные верхняя и нижняя оценки, разрыв оптимальности задаётся:
 
 \[
-\Delta_{\mathrm{opt}}=UB-LB.
+\Delta_{\text{opt}}=UB-LB.
 \]
 
 Для интервального значения \(y\in[\underline y,\overline y]\) ширина оболочки равна:
 
 \[
-\Delta_{\mathrm{interval}}=\overline y-\underline y.
+\Delta_{\text{interval}}=\overline y-\underline y.
 \]
 
 Эти две величины имеют разный смысл и не смешиваются. Остаточный зазор сообщается только тогда, когда метод действительно предоставляет соответствующую границу.
@@ -710,21 +710,21 @@ x=(d,t,\rho,k,\ldots),
 Наблюдаемые/неопределённые входы:
 
 \[
-\theta=(P,T_{\mathrm{amb}},k,\rho,\sigma_{\mathrm{yield}},\ldots).
+\theta=(P,T_{\text{amb}},k,\rho,\sigma_{\text{yield}},\ldots).
 \]
 
 Ограничения:
 
 \[
-g_1(x,\theta)=T_{\mathrm{calc}}(x,\theta)-T_{\max}\le0,
+g_1(x,\theta)=T_{\text{calc}}(x,\theta)-T_{\max}\le0,
 \]
 
 \[
-g_2(x,\theta)=m_{\mathrm{calc}}(x,\theta)-m_{\max}\le0,
+g_2(x,\theta)=m_{\text{calc}}(x,\theta)-m_{\max}\le0,
 \]
 
 \[
-g_3(x,\theta)=SF_{\min}-SF_{\mathrm{calc}}(x,\theta)\le0.
+g_3(x,\theta)=SF_{\min}-SF_{\text{calc}}(x,\theta)\le0.
 \]
 
 **Прочтение:** температура и масса не должны превышать пределы, а рассчитанный коэффициент запаса прочности не должен опускаться ниже допустимого минимума.
