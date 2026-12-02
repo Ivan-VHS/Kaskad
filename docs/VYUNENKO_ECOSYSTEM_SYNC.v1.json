@@ -151,7 +151,20 @@
     "docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md",
     "docs/REFERENCE_IMPLEMENTATION.md",
     "docs/K3_REFERENCE_VECTORS.json",
-    "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md"
+    "docs/CHUMNY_VERDICT_THEORY.md",
+    "docs/PYTYLIKI_TO_K3_MATHEMATICAL_FOUNDATION.md",
+    "docs/PYTYLIKI_TO_K3_MATHEMATICAL_MAP.v1.json",
+    "docs/OPLAGUE_MATHEMATICAL_FOUNDATIONS.md",
+    "docs/OPLAGUE_TO_K3_CROSSWALK.md",
+    "docs/OPLAGUE_K3_MODEL.v1.json",
+    "schemas/oplage-k3-model.v1.schema.json",
+    "docs/VYUNENKO_APPLIED_MATHEMATICAL_ATLAS.md",
+    "docs/RESEARCH_MATURITY_AND_RECOGNITION_PATH.md",
+    "README.en.md",
+    "README.uk.md",
+    "README.zh-CN.md",
+    "docs/CHUMNY_VERDICT_MODEL.v1.json",
+    "schemas/chumny-verdict.v1.schema.json"
   ],
   "ecosystem_dependents": [
     {
@@ -244,7 +257,11 @@
       "docs/VYUNENKO_THEORY.md",
       "docs/K3_CRT_IDEMPOTENTS_AND_INFINITE_CASCADES.md",
       "docs/VYUNENKO_ECOSYSTEM_SYNC.v1.json",
-      "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md"
+      "docs/VYUNENKO_APPLIED_MATHEMATICAL_ATLAS.md",
+      "docs/RESEARCH_MATURITY_AND_RECOGNITION_PATH.md",
+      "docs/CHUMNY_VERDICT_THEORY.md",
+      "docs/CHUMNY_VERDICT_MODEL.v1.json",
+      "schemas/chumny-verdict.v1.schema.json"
     ]
   },
   "research_extensions": [
@@ -254,13 +271,51 @@
       "status": "proposed_formal_research_model",
       "source": "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md",
       "base_semantics_changed": false,
-      "calibration_required": true
+      "notes": [
+        "Ordinary integer identity and arithmetic are unchanged",
+        "The primary directed relation contains exactly one ordered pair (0,c)",
+        "Additive propagation is modelled as a directed translation graph",
+        "Unrestricted multiplication changes the parameter and is not a closure rule for fixed c",
+        "No claim of a new alternative arithmetic of integers is made",
+        "CV-P is an optional idempotent output projection; it preserves the raw integer evaluation and does not alter ordinary equality or K3 positional semantics."
+      ]
+    }
+  ],
+  "compatible_extensions": [
+    {
+      "id": "CV-1",
+      "title": "Теория Чумного Вердикта",
+      "version": "1.1.0",
+      "date": "2026-11-28",
+      "status": "formalized_compatible_extension",
+      "canonical_source": "docs/CHUMNY_VERDICT_THEORY.md",
+      "machine_model": "docs/CHUMNY_VERDICT_MODEL.v1.json",
+      "machine_schema": "schemas/chumny-verdict.v1.schema.json",
+      "parameter": "c",
+      "parameter_domain": "Z excluding 0",
+      "one_parameter_per_instance": true,
+      "primary_relation": "0 prec_c c",
+      "transfer_relation": "x rightsquigarrow_c x+c",
+      "verdict_projection": "P_c(n)=c if n=0; n otherwise",
+      "raw_integer_evaluation_preserved": true,
+      "base_k3_semantics_changed": false,
+      "ordinary_integer_equality_changed": false,
+      "positional_zero_coefficients_changed": false,
+      "note": "CV-P is a separate output projection. It does not replace the primary relation, additive transfer graph, or standard integer evaluation."
     },
     {
-      "id": "K3-NT-ZERO-1",
-      "title": "Zero equality and canonical zero characterization",
-      "status": "proved_under_base_K3_assumptions",
-      "source": "docs/VYUNENKO_THEORY.md#103-zero-as-an-integer"
+      "id": "CV-1-CV-P",
+      "title": "Chumny Verdict idempotent output projection",
+      "version": "1.1.0",
+      "date": "2026-11-28",
+      "status": "formalized_compatible_extension",
+      "canonical_source": "docs/CHUMNY_VERDICT_THEORY.md",
+      "machine_model": "docs/CHUMNY_VERDICT_MODEL.v1.json",
+      "machine_schema": "schemas/chumny-verdict.v1.schema.json",
+      "projection": "P_c(n)=c if n=0; n otherwise",
+      "raw_integer_evaluation_preserved": true,
+      "ordinary_integer_equality_changed": false,
+      "base_k3_semantics_changed": false
     }
   ]
 }

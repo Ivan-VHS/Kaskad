@@ -107,7 +107,14 @@ Kaskad 不设置“整个理论已证明”或“整个语料库已验证”这�
 
 仓库保留参考向量、schema、测试和 legacy/bootstrap 工具。它们用于复现具体计算检查，但不定义理论，也不能替代证明。现有 reference 测试集可通过以下命令运行：
 
-<pre><code>PYTHONPATH=src python -m unittest discover -s tests -v</code></pre>
+- [维尤年科 K3 理论——基础规范](docs/VYUNENKO_THEORY.md)
+- [瘟疫裁决理论——CV-1](docs/CHUMNY_VERDICT_THEORY.md)
+- [级联平衡、规范化与不变量](docs/CHAPTER_II_CASCADE_BALANCE.md)
+- [K3 规范语法与形式文法](docs/K3_CANONICAL_SYNTAX.md)
+- [K3 规范基础、代数与语义](docs/K3_CANONICAL_FOUNDATIONS_AND_ALGEBRA.md)
+- [K3 复合基数算术](docs/K3_COMPOSITE_RADIX_ARITHMETIC.md)
+- [经典数学与术语对应表](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md)
+- [基础数学原理参考手册](docs/MATHEMATICAL_FOUNDATIONS_REFERENCE.md)
 
 该命令只确认实际执行的 reference 测试。它不能证明整个理论、完成迁移或证明 production runtime 已存在。已验证范围记录在 [DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md)。新的可执行辅助逻辑不应让 Kaskad 偏离其数学研究定位。
 
@@ -129,6 +136,51 @@ Kaskad 不设置“整个理论已证明”或“整个语料库已验证”这�
 
 ---
 
-<p align="center">
-  <strong>定义求精确。证明求严谨。证据求透明。</strong>
-</p>
+Workflow 使用标签为 ubuntu-latest 的 GitHub 托管运行器、
+actions/checkout v4 和 actions/setup-node v4。这是对当前 CI 配置的说明，
+并非为数值研究实验完全锁定的环境。未来研究计算应记录工具的准确版本、
+源代码修订、精度与舍入设置、输入数据及 SHA-256 校验和；随机过程还应
+记录 PRNG 和 seed。
+
+## 数据与实验结果
+
+在所检查的仓库树中，没有已发布的数据集、实验测量档案、benchmark 表格
+或相应数据校验和。仓库的主要内容是数学理论研究。因此，本 README 不会
+编造数据集链接、模型训练结果、运行次数或统计区间。
+
+未来任何计算或经验结果至少应包含：实验标识、理论版本、Git revision、
+算法版本、运行环境、输入校验和、参数、精度与舍入模式、PRNG 和 seed、
+时间戳、输出工件以及验证状态。原始数据、派生数据和分析结果应分别保存。
+
+## 指标与硬件要求
+
+理论结果的主要评价标准是定义的正确性、假设的完整性、证明的有效性以及
+经典数学对应关系的准确性。凡引入物理量或数值量，均应明确其单位。
+
+本版本没有报告硬件测量、模型训练、推理时间、算法性能，也没有与 SOTA
+或基线方法进行比较。理论结果不适用硬件性能指标；未来计算实验应随具体
+实验协议一并公布硬件信息。
+
+## 集成数学扩展（2026-11-28）
+
+Kaskad 研究文档库现已纳入 K3 有序算术专著、定向位置组合、基数 \(1000=2^3\cdot5^3\) 的双通道几何，以及 K3-M 的十层有限系数轮廓形态学。瘟疫裁决理论 CV-1 1.1.0 还定义了幂等投影 (P_c)，同时保留原始整数求值结果和普通相等关系。
+
+相关应用数学来源分别记录：[DAK](docs/DAK_SYSTEM_MATHEMATICS.md)、[Reaper](docs/REAPER_MATHEMATICAL_FOUNDATIONS.md) 和 [VentuSample 音频数学](docs/VYUNENKO_AUDIO_MATHEMATICS.md)。这些内容是数学模型与对应关系，不表示 Kaskad 实现了这些源项目。
+
+请参阅[CRT 完备化与无限级联](docs/K3_CRT_IDEMPOTENTS_AND_INFINITE_CASCADES.md)、[科学文档标准](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)、[完整文档目录](docs/INDEX.md)和[语言状态登记册](docs/LANGUAGE_REGISTER.md)。K3 的规范基数、系数范围、分隔符和零位置语义均保持不变。
+
+## 许可证与署名
+
+仓库包含 [Apache License 2.0](LICENSE)。当前目录中没有单独声明数据集
+或模型许可证。第三方材料的权利与使用条件必须另行注明。
+
+引用时请使用上方 BibTeX 条目，并记录所用文档版本对应的 commit hash。
+在 DOI、SWHID 或归档版本标识实际注册之前，不应填写这些编号。
+
+## 参与贡献与问题报告
+
+报告数学问题时，请提供具体文档与章节、待讨论命题、全部假设，以及最小
+反例或可检查的推导过程。报告计算问题时，请提供 Git revision、输入数据
+或安全的最小示例、参数、准确环境和实际观察结果。
+
+贡献与审查规则见 [CONTRIBUTING.md](CONTRIBUTING.md)，漏洞报告见 [SECURITY.md](SECURITY.md)。数学建议应明确列出假设并提供可检查的论证；未经独立证明，不得将猜想提升为定理。

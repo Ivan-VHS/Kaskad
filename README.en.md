@@ -108,7 +108,14 @@ The [Kaskad web atlas](site/index.html) provides visual navigation. Canonical de
 
 The repository retains reference vectors, schemas, tests and legacy/bootstrap tools. They help reproduce specific computational checks; they do not define the theory and do not replace a proof. The existing reference test suite can be run with:
 
-<pre><code>PYTHONPATH=src python -m unittest discover -s tests -v</code></pre>
+- [Vyunenko Theory of K3 — foundational specification](docs/VYUNENKO_THEORY.md)
+- [Chumny Verdict Theory — CV-1](docs/CHUMNY_VERDICT_THEORY.md)
+- [Cascade balance, normalization, and invariants](docs/CHAPTER_II_CASCADE_BALANCE.md)
+- [Canonical K3 syntax and formal grammar](docs/K3_CANONICAL_SYNTAX.md)
+- [Canonical foundations, algebra, and semantics](docs/K3_CANONICAL_FOUNDATIONS_AND_ALGEBRA.md)
+- [Composite-radix arithmetic in K3](docs/K3_COMPOSITE_RADIX_ARITHMETIC.md)
+- [Classical mathematics and terminology crosswalk](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md)
+- [Reference of fundamental mathematical principles](docs/MATHEMATICAL_FOUNDATIONS_REFERENCE.md)
 
 This confirms only the reference tests that actually execute. It does not prove the whole theory, complete the migration or establish a production runtime. The verified scope is recorded in [DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md). New executable support logic must not expand Kaskad beyond its mathematical role.
 
@@ -130,6 +137,64 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before changes. Security is governed by 
 
 ---
 
-<p align="center">
-  <strong>Precision in definitions. Rigor in proof. Transparency in evidence.</strong>
-</p>
+The workflow uses a GitHub-hosted runner labelled ubuntu-latest,
+actions/checkout v4, and actions/setup-node v4. This documents the current
+CI configuration; it is not a fully locked environment for a numerical
+research experiment. Research computations should record exact tool
+versions, source revision, precision and rounding settings, input data and
+SHA-256 checksums, plus the PRNG and seed for stochastic procedures.
+
+## Data and experimental results
+
+The inspected repository tree contains no published dataset, archive of
+experimental measurements, benchmark tables, or checksums for such data. The
+primary work is mathematical and theoretical. Therefore, this README does
+not invent dataset links, training results, run counts, or statistical
+intervals.
+
+Any future computational or empirical result should include at least:
+experiment identifier, theory version, Git revision, algorithm version,
+environment, input checksum, parameters, precision and rounding mode, PRNG
+and seed, timestamp, output artifacts, and verification status. Raw data,
+derived data, and analysis results should be stored separately.
+
+## Metrics and hardware requirements
+
+For theoretical results, the primary criteria are correctness of definitions,
+completeness of assumptions, validity of proofs, and accuracy of classical
+correspondences. Units must be stated wherever physical or numerical
+quantities are introduced.
+
+This revision reports no hardware measurements, model training, inference
+time, algorithm performance, or comparison against SOTA and baseline
+methods. Hardware specifications are not applicable to the theoretical
+results; future computational experiments must publish hardware details
+together with the relevant protocol.
+
+## Integrated mathematical extensions (2026-11-28)
+
+The Kaskad corpus now includes the ordered K3 arithmetic monograph, directed positional composition, the two-channel \(2^3\times5^3\) geometry of radix 1000, and the ten-layer K3-M profile morphology. Chumny Verdict CV-1 1.1.0 adds an idempotent projection (P_c) while preserving the raw integer evaluation and ordinary equality.
+
+Applied mathematical sources are documented separately: [DAK](docs/DAK_SYSTEM_MATHEMATICS.md), [Reaper](docs/REAPER_MATHEMATICAL_FOUNDATIONS.md), and [VentuSample audio mathematics](docs/VYUNENKO_AUDIO_MATHEMATICS.md). These are mathematical models and crosswalks, not claims that their source projects are implemented in Kaskad.
+
+See the [CRT completion and infinite cascades](docs/K3_CRT_IDEMPOTENTS_AND_INFINITE_CASCADES.md), the [scientific documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md), the [full document register](docs/INDEX.md), and the [language register](docs/LANGUAGE_REGISTER.md). The canonical K3 radix, coefficient domain, separator and positional-zero semantics are unchanged.
+
+## License and attribution
+
+The repository contains the [Apache License 2.0](LICENSE). Separate dataset
+or model licences are not declared in the current tree. Rights and terms for
+third-party materials must be identified separately.
+
+Use the BibTeX entry above for citation and record the commit hash that
+corresponds to the document version used. Do not provide a DOI, SWHID, or
+archived-version identifier until one has actually been registered.
+
+## Contributing and reporting issues
+
+For a mathematical issue, include the exact document and section, the
+statement under discussion, all assumptions, and either a minimal
+counterexample or a checkable derivation. For a computational issue, include
+the Git revision, input data or a safe minimal example, parameters, exact
+environment, and observed result.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and review guidance and [SECURITY.md](SECURITY.md) for vulnerability reporting. Submit mathematical suggestions with explicit assumptions and checkable reasoning; do not promote a conjecture to a theorem without a separate proof.

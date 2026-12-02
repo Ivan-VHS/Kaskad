@@ -40,7 +40,7 @@
       "finite_profile_morphology_and_moment_layers",
       "directed_block_composition_separate_from_addition",
       "typed_applied_mathematical_models_DAK_Reaper_VentuSample",
-      "negative_tendency_invariant_defect_cascade_and_twenty_threshold_levels"
+      "chumny_verdict_directed_relation_and_value_projection"
     ]
   },
   "scope": [
@@ -157,7 +157,9 @@
     "docs/VYUNENKO_VENTUSAMPLE_SCOPE_MATRIX.md",
     "docs/K3_CRT_IDEMPOTENTS_AND_INFINITE_CASCADES.md",
     "docs/VYUNENKO_ECOSYSTEM_SYNC.v1.json",
-    "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md"
+    "docs/CHUMNY_VERDICT_THEORY.md",
+    "docs/CHUMNY_VERDICT_MODEL.v1.json",
+    "schemas/chumny-verdict.v1.schema.json"
   ],
   "implementation_state": {
     "status": "architecture_specified_runtime_not_yet_implemented",
