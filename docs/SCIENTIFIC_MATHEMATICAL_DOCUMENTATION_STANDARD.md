@@ -22,7 +22,7 @@ Kaskad — математический исследовательский ко�
 | \(k\) | Лексический разделитель соседних групп | Символ грамматики; не основание |
 | \(S_B\) | Отдельно определяемый оператор позиционного сдвига | Сдвиг на одну позицию основания \(B\) |
 | \(a_i\) | \(0\le a_i\le999\) в канонической форме | Коэффициент позиции \(i\) |
-| \(\mathrm{Val}_{K3}(a)\) | \(\sum_{i=0}^{m}a_iB^i\) | Числовая оценка конечного каскада |
+| \(\text{Val}_{K3}(a)\) | \(\sum_{i=0}^{m}a_iB^i\) | Числовая оценка конечного каскада |
 
 Индексы коэффициентного вектора возрастают от младшей позиции к старшей; текстовая запись определяется грамматикой K3 в документе K3_CANONICAL_SYNTAX.md. Записи \(k=1000\) и \(k\equiv1000\) запрещены: они смешивают разделитель и основание.
 
@@ -109,7 +109,7 @@ Python, NumPy, SymPy, pytest, Docker, Nix и GPU не являются обяз�
 
 本标准适用于 Kaskad 的全部科学文档：README、数学章节、形式化规范、研究综述、方法论文档、模板、数据表和图形。它是科研编辑与方法规范，不是 K3 公理，也不构成数学证明。不适用的要求必须标记为“不适用”；尚未核实的内容必须标记为“未核实”或“尚未确定”。
 
-**K3 符号约定：** \(B=1000=10^3=2^3\cdot5^3\) 是数值基数；符号 **k** 是相邻分组之间的词法分隔符；\(S_B\) 是单独定义的位置移位算子。禁止写作 \(k=1000\) 或 \(k\equiv1000\)。系数向量的索引从最低位递增到最高位，规范系数满足 \(0\le a_i\le999\)，数值定义为 \(\mathrm{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i\)。**50k0k** 表示 \(50\cdot1000^2=50\,000\,000\)，其低位到高位系数向量为 \((0,0,50)\)。
+**K3 符号约定：** \(B=1000=10^3=2^3\cdot5^3\) 是数值基数；符号 **k** 是相邻分组之间的词法分隔符；\(S_B\) 是单独定义的位置移位算子。禁止写作 \(k=1000\) 或 \(k\equiv1000\)。系数向量的索引从最低位递增到最高位，规范系数满足 \(0\le a_i\le999\)，数值定义为 \(\text{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i\)。**50k0k** 表示 \(50\cdot1000^2=50\,000\,000\)，其低位到高位系数向量为 \((0,0,50)\)。
 
 ### 十项强制规则
 
@@ -143,7 +143,7 @@ Python, NumPy, SymPy, pytest, Docker, Nix и GPU не являются обяз�
 
 This standard governs the entire Kaskad research corpus: README files, mathematical chapters, formal specifications, research reviews, methodological documents, templates, tables and figures. It is a scholarly editorial and methodological standard, not an axiom system for K3 and not a mathematical proof. A non-applicable requirement must be marked “not applicable”; missing evidence must be marked “not verified” or “not established.”
 
-**Canonical K3 notation:** \(B=1000=10^3=2^3\cdot5^3\) is the numerical radix; **k** is the lexical separator between adjacent groups; \(S_B\) is a separately defined positional-shift operator. The forms \(k=1000\) and \(k\equiv1000\) are prohibited. Coefficient-vector indices increase from the least significant position to the most significant position; canonical coefficients satisfy \(0\le a_i\le999\), and \(\mathrm{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i\). **50k0k** denotes \(50\cdot1000^2=50\,000\,000\), with low-to-high coefficient vector \((0,0,50)\).
+**Canonical K3 notation:** \(B=1000=10^3=2^3\cdot5^3\) is the numerical radix; **k** is the lexical separator between adjacent groups; \(S_B\) is a separately defined positional-shift operator. The forms \(k=1000\) and \(k\equiv1000\) are prohibited. Coefficient-vector indices increase from the least significant position to the most significant position; canonical coefficients satisfy \(0\le a_i\le999\), and \(\text{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i\). **50k0k** denotes \(50\cdot1000^2=50\,000\,000\), with low-to-high coefficient vector \((0,0,50)\).
 
 ### Ten mandatory rules
 
