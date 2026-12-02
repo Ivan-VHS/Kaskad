@@ -1,0 +1,2516 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "ivan-vhs-ecosystem-vyunenko-k3-multistage-bridge-v1",
+  "title": "Многоступенчатый реестр 69 формульных связей с Теорией Вьюненко K3",
+  "snapshot_date": "2026-12-02",
+  "central_theory": {
+    "repository": "Ivan-VHS/Kaskad",
+    "document": "docs/VYUNENKO_THEORY.md",
+    "radix": 1000,
+    "coefficient_min": 0,
+    "coefficient_max": 999,
+    "value_formula": "Val(a)=Σᵢ aᵢ·1000ⁱ"
+  },
+  "source_catalogue": {
+    "repository": "Ivan-VHS/Kaskad",
+    "path": "docs/ECOSYSTEM_FORMULA_CATALOGUE.v1.json",
+    "sha": "5fc8b0e703777f2a5399a588de281df0eae09edf",
+    "formula_count": 69,
+    "tracked_files": 2525
+  },
+  "method_standard": {
+    "repository": "Ivan-VHS/Kaskad",
+    "path": "docs/KASKAD_FORMULA_DEEPENING_STANDARD_KFDS13.md",
+    "layer_count": 13
+  },
+  "kfds13_layers": [
+    {
+      "layer": "L1",
+      "name": "L1 canonical form",
+      "requirement": "Preserve original formula ID, spelling and source revision."
+    },
+    {
+      "layer": "L2",
+      "name": "L2 typed signature",
+      "requirement": "Declare carrier, argument/result types and structured components."
+    },
+    {
+      "layer": "L3",
+      "name": "L3 domain and partiality",
+      "requirement": "Specify domain, codomain, partial cases and rejected inputs."
+    },
+    {
+      "layer": "L4",
+      "name": "L4 quantifiers and assumptions",
+      "requirement": "Write quantifiers, premises, axioms and environmental assumptions."
+    },
+    {
+      "layer": "L5",
+      "name": "L5 parameters and indices",
+      "requirement": "Record all parameters, indices, dimensions, units and ranges."
+    },
+    {
+      "layer": "L6",
+      "name": "L6 decomposition",
+      "requirement": "Decompose the formula into operands, operators and substructures."
+    },
+    {
+      "layer": "L7",
+      "name": "L7 operators and relations",
+      "requirement": "State the relevant function, relation, graph, automaton or recurrence."
+    },
+    {
+      "layer": "L8",
+      "name": "L8 K3 representation",
+      "requirement": "Encode only compatible integer fields; preserve all other typed carriers."
+    },
+    {
+      "layer": "L9",
+      "name": "L9 invariants",
+      "requirement": "List invariants actually proved under the declared premises."
+    },
+    {
+      "layer": "L10",
+      "name": "L10 boundaries",
+      "requirement": "Cover zero, empty, maximum, overflow, missing and degenerate cases."
+    },
+    {
+      "layer": "L11",
+      "name": "L11 specialization",
+      "requirement": "State generalization/specialization map and conditions for recovery."
+    },
+    {
+      "layer": "L12",
+      "name": "L12 proof graph",
+      "requirement": "Link proof dependencies and distinguish theorem from obligation."
+    },
+    {
+      "layer": "L13",
+      "name": "L13 KVA certificate",
+      "requirement": "Pin test vectors, negative tests, verification scope and independent review."
+    }
+  ],
+  "repositories": {
+    "Ivan-VHS/Pytyliki": {
+      "main_source_commit": "0ee72aa955717aefea1ff501a522febbeff98b53",
+      "main_source_tree": "ad7715180ee1b73c7dc0b0d2177c19e70c04a58b",
+      "formalization_branch": "research/full-math-formalization-2026-12",
+      "formalization_branch_head": "1f94f3488dc3736e5a797697e6a76ef5a4cf0f1d",
+      "tracked_files": 658,
+      "formula_count": 12,
+      "local_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_coverage": "docs/MATHEMATICAL_FORMALIZATION_COVERAGE.v1.json",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "merge_state": "crosswalk_committed_on_formalization_branch_not_merged_to_main"
+    },
+    "Ivan-VHS/Reaper": {
+      "main_source_commit": "3a6aee013ba83a03c484f2f79bd88f879079f8f0",
+      "main_source_tree": "be1fe988d6a7b9798d8ff2790c97bbaa92740663",
+      "formalization_branch": "research/full-math-formalization-2026-12",
+      "formalization_branch_head": "257bf301c7e0dfc1d3f590fa8910627cfe2e2115",
+      "tracked_files": 694,
+      "formula_count": 12,
+      "local_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_coverage": "docs/MATHEMATICAL_FORMALIZATION_COVERAGE.v1.json",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "merge_state": "crosswalk_committed_on_formalization_branch_not_merged_to_main"
+    },
+    "Ivan-VHS/OPlague": {
+      "main_source_commit": "22be7b49f0fb51e388e4a1983528d7fee8b11735",
+      "main_source_tree": "e4cefbdfc3b83428726f9758f7218d2eefeecfa8",
+      "formalization_branch": "research/full-math-formalization-2026-12",
+      "formalization_branch_head": "d0092c83f9a06876a3b85b2d5a4853e7b2be79e8",
+      "tracked_files": 372,
+      "formula_count": 12,
+      "local_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_coverage": "docs/MATHEMATICAL_FORMALIZATION_COVERAGE.v1.json",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "merge_state": "crosswalk_committed_on_formalization_branch_not_merged_to_main"
+    },
+    "Ivan-VHS/VentuSample": {
+      "main_source_commit": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "main_source_tree": "69b0178801bd9187fdece5b13e4e2527662b637b",
+      "formalization_branch": "research/full-math-formalization-2026-12",
+      "formalization_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "tracked_files": 376,
+      "formula_count": 15,
+      "local_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_coverage": "docs/MATHEMATICAL_FORMALIZATION_COVERAGE.v1.json",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "merge_state": "crosswalk_committed_on_formalization_branch_not_merged_to_main"
+    },
+    "Ivan-VHS/DAK": {
+      "main_source_commit": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "main_source_tree": "bcb967d352e0f0ce605c6aba5f16f24f33ccecbd",
+      "formalization_branch": "research/full-math-formalization-2026-12",
+      "formalization_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "tracked_files": 425,
+      "formula_count": 18,
+      "local_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_coverage": "docs/MATHEMATICAL_FORMALIZATION_COVERAGE.v1.json",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "merge_state": "crosswalk_committed_on_formalization_branch_not_merged_to_main"
+    }
+  },
+  "mapping_profiles": [
+    {
+      "id": "exact_integer",
+      "carrier": "Целое значение ℤ/ℕ₀",
+      "encoding": "Знак отдельно; модуль в каноническом профиле K3.",
+      "preserved_invariants": "Точное значение и знак.",
+      "transfer_limits": "Overflow и машинный диапазон не устраняются кодировкой.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "partition",
+      "carrier": "Конечное множество и упорядоченные полуинтервалы",
+      "encoding": "Размеры, индексы и границы — целые K3-поля; сегменты остаются упорядоченной коллекцией.",
+      "preserved_invariants": "Полное покрытие, непересечение, смежность и порядок.",
+      "transfer_limits": "Свойства разбиения следуют из формулы границ, а не из самого кодирования.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "rational",
+      "carrier": "Рациональное число p/q",
+      "encoding": "Два профиля K3; q>0 и gcd(|p|,q)=1.",
+      "preserved_invariants": "Точное дробное значение.",
+      "transfer_limits": "Не округлять рациональное значение до целого.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "vector",
+      "carrier": "Упорядоченный конечномерный вектор/матрица",
+      "encoding": "Каждая координата кодируется отдельно; форма и порядок координат явны.",
+      "preserved_invariants": "Размерность, порядок и координатные значения.",
+      "transfer_limits": "Корни, вещественные значения и нормы имеют отдельную численную семантику.",
+      "k3_theorem_refs": [
+        "K3-THM-005",
+        "K3-MA-THM-001"
+      ]
+    },
+    {
+      "id": "statistics",
+      "carrier": "Конечная выборка и моменты",
+      "encoding": "N, суммы и суммы квадратов кодируются точно; рациональные моменты — парами.",
+      "preserved_invariants": "Точные целочисленные агрегаты и выбранная нормировка.",
+      "transfer_limits": "RMS и другие корни требуют интервалов или declared precision.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "memory_range",
+      "carrier": "Адресный view и полуоткрытый диапазон",
+      "encoding": "Смещение, длина, stride и extent — целые поля K3.",
+      "preserved_invariants": "Арифметическое условие границ.",
+      "transfer_limits": "Не доказывает pointer provenance, lifetime или фактическую доступность памяти.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002"
+      ]
+    },
+    {
+      "id": "audio_measurement",
+      "carrier": "Конечный сигнал и измерительные агрегаты",
+      "encoding": "Индексы и integer PCM — K3; float samples требуют масштаба и error model.",
+      "preserved_invariants": "Число кадров/каналов и точные суммы для integer samples.",
+      "transfer_limits": "RMS/crest и аппаратная точность не выводятся из представления.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005",
+        "K3-MA-THM-002"
+      ]
+    },
+    {
+      "id": "evidence_tuple",
+      "carrier": "Типизированный кортеж наблюдения и происхождения",
+      "encoding": "Числовые поля — K3; source/time/unit/uncertainty/platform сохраняются отдельными полями.",
+      "preserved_invariants": "Числа, единицы, время и provenance.",
+      "transfer_limits": "Кодировка не удостоверяет датчик, достоверность или право управления.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "generation_guard",
+      "carrier": "Поколение и условная фиксация",
+      "encoding": "Generation/version — точные K3-целые; commit-state остаётся транзакционным.",
+      "preserved_invariants": "Точное сравнение и счётчик поколений.",
+      "transfer_limits": "Атомарность и отсутствие гонок требуют отдельной реализации/модели памяти.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002"
+      ]
+    },
+    {
+      "id": "typed_semantics",
+      "carrier": "Типизированные выражения, окружения и эффекты",
+      "encoding": "Кодируются числовые индексы; AST/judgment/эффекты остаются типизированной структурой.",
+      "preserved_invariants": "Структура синтаксиса и типовые метки.",
+      "transfer_limits": "K3 не выводит typing/effect rules.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "transition_trace",
+      "carrier": "Система переходов и трасса",
+      "encoding": "Числовые поля состояния и step counters — K3; трасса остаётся упорядоченной.",
+      "preserved_invariants": "Значения полей и порядок переходов.",
+      "transfer_limits": "Допустимость перехода определяется собственной operational semantics.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "ir_graph",
+      "carrier": "IR-модуль или конечный граф",
+      "encoding": "Block IDs и числовые операнды — K3; блоки, вершины и рёбра сохраняются.",
+      "preserved_invariants": "Ссылочная целостность ID и инцидентность графа.",
+      "transfer_limits": "Кодировка не доказывает SSA, dominance, CFG soundness или DAG без дополнительных условий.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "source_coordinates",
+      "carrier": "Полуоткрытый source span",
+      "encoding": "start/end/source_length — натуральные поля K3.",
+      "preserved_invariants": "Точные целочисленные границы.",
+      "transfer_limits": "Codepoint, UTF-8 byte и UTF-16 offsets различны.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "semantic_equivalence",
+      "carrier": "Наблюдаемая эквивалентность source/target",
+      "encoding": "Числовые наблюдения кодируются K3; observation — типизированный кортеж.",
+      "preserved_invariants": "Точные дискретные результаты и состав наблюдений.",
+      "transfer_limits": "K3 не доказывает compiler correctness; domain ограничивается supported subset.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "lifetime_graph",
+      "carrier": "Граф регионов, владения и заимствования",
+      "encoding": "Region IDs, offsets, generations — K3; ownership relations остаются графом/отношением.",
+      "preserved_invariants": "Идентификаторы и ссылочная структура.",
+      "transfer_limits": "Alias/exclusivity/lifetime safety требуют собственной модели и доказательств.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "abi_frame",
+      "carrier": "Версионированный ABI frame",
+      "encoding": "Version, opcode, size, alignment, offsets — K3; category tags сохраняются отдельно.",
+      "preserved_invariants": "Числовые ABI-поля и различия тегов.",
+      "transfer_limits": "Не доказывает фактическую calling convention или бинарную совместимость.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "diagnostic_record",
+      "carrier": "Структурированная диагностика",
+      "encoding": "Числовой code/span — K3; stable IDs и локализованный текст разнесены.",
+      "preserved_invariants": "Код и source span.",
+      "transfer_limits": "Текст сообщения не является стабильной идентичностью.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "string_sequence",
+      "carrier": "Строка как последовательность Unicode scalar values или bytes",
+      "encoding": "Длина/индексы — K3; последовательность символов/байтов остаётся исходной.",
+      "preserved_invariants": "Порядок, длина и версия нормализатора.",
+      "transfer_limits": "K3-число не заменяет строковую нормализацию и equality.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "candidate_graph",
+      "carrier": "Двудольный граф точных кандидатов",
+      "encoding": "Числовые IDs могут быть K3; vertex sets/edges сохраняются явно.",
+      "preserved_invariants": "Точные рёбра между типами сущностей.",
+      "transfer_limits": "Сходство не равно идентичности; candidate edge не является разрешением установки.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "manifest_map",
+      "carrier": "Сопоставление отображений path→metadata",
+      "encoding": "Размеры/counts — K3; paths/digests остаются ключами и payload.",
+      "preserved_invariants": "Домены путей, размеры и digest per path.",
+      "transfer_limits": "Структурное совпадение не равно безопасности контейнера.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "digest_bytes",
+      "carrier": "Фиксированная последовательность 32 digest bytes",
+      "encoding": "Сохранять 32 bytes; integer packing допускается лишь с exact width/endian.",
+      "preserved_invariants": "Все биты, ведущие нулевые байты и порядок.",
+      "transfer_limits": "K3 не доказывает криптостойкость или авторство.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "weighted_metric",
+      "carrier": "Взвешенное конечномерное пространство",
+      "encoding": "Рациональные координаты/веса — пары; fixed-point хранит масштаб.",
+      "preserved_invariants": "Размерность и точные rational terms.",
+      "transfer_limits": "Корень и свойства метрики зависят от знака весов и численной точности.",
+      "k3_theorem_refs": [
+        "K3-THM-005",
+        "K3-MA-THM-001"
+      ]
+    },
+    {
+      "id": "ordered_maximum",
+      "carrier": "Конечное множество операций с полным лексикографическим порядком",
+      "encoding": "Timestamp/sequence — K3; actor/op ID остаются кортежем.",
+      "preserved_invariants": "Приоритет полей и deterministic tie-break.",
+      "transfer_limits": "Нельзя заменять кортеж суммой полей.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "partial_value",
+      "carrier": "Частичное значение ℝ∪{⊥}",
+      "encoding": "Payload кодируется только при наличии; ⊥ — отдельный tag.",
+      "preserved_invariants": "Различие missing и numeric zero.",
+      "transfer_limits": "Unknown не кодируется нулём.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "bounded_resource",
+      "carrier": "Ограниченный resource tuple",
+      "encoding": "Bytes/count/depth/time — точные натуральные K3-поля.",
+      "preserved_invariants": "Точные лимиты и сравнения границ.",
+      "transfer_limits": "Политика лимитов и безопасность парсера/обработчика независимы.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002"
+      ]
+    },
+    {
+      "id": "verdict_vector",
+      "carrier": "Набор независимых координат доверия и совместимости",
+      "encoding": "Enum IDs и булевы поля — отдельные tagged values; axes не агрегируются.",
+      "preserved_invariants": "Раздельность verdict axes и unknown states.",
+      "transfer_limits": "Один score не выводится из исходной модели.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "discrete_signal",
+      "carrier": "Дискретный многоканальный сигнал",
+      "encoding": "n/c/N/C/Fs — целые K3-поля; samples хранят собственный формат.",
+      "preserved_invariants": "Порядок отсчётов/каналов и число кадров.",
+      "transfer_limits": "Вещественные samples требуют scale/error model.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "pcm_quantization",
+      "carrier": "Знаковый PCM16 code и нормализованное значение",
+      "encoding": "q — signed integer; scale=32768 и clipping state явны.",
+      "preserved_invariants": "Точный PCM code и declared scale.",
+      "transfer_limits": "Rounding/clipping policy не доказывается K3.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "stereo_transform",
+      "carrier": "Два канала и линейная mid/side трансформация",
+      "encoding": "Целые L/R — K3; M/S — rational pairs со знаменателем 2.",
+      "preserved_invariants": "Обратимость L=M+S, R=M−S при точной рациональной арифметике.",
+      "transfer_limits": "Округление к целым может уничтожить обратимость.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "correlation",
+      "carrier": "Два центрированных ненулевых конечномерных вектора",
+      "encoding": "Суммы/произведения точны для rational samples; корень — interval.",
+      "preserved_invariants": "Точный числитель и размерность.",
+      "transfer_limits": "Zero variance makes coefficient undefined; root interval needed.",
+      "k3_theorem_refs": [
+        "K3-THM-005",
+        "K3-MA-THM-001"
+      ]
+    },
+    {
+      "id": "dsp_recurrence",
+      "carrier": "Конечная DSP-рекурсия",
+      "encoding": "State/index — K3; coefficients may be rational/fixed-point with scale.",
+      "preserved_invariants": "Порядок recurrence и state continuity.",
+      "transfer_limits": "Stability and accumulated rounding error remain separate.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "dft_spectrum",
+      "carrier": "Комплексный спектр конечной DFT",
+      "encoding": "k-index — K3; real/imag are separate rational/fixed-point/interval values.",
+      "preserved_invariants": "Индексы bins and declared normalization.",
+      "transfer_limits": "Roots of unity are not generally integers.",
+      "k3_theorem_refs": [
+        "K3-MA-THM-002",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "resampling",
+      "carrier": "Рациональная временная сетка и reconstruction filter",
+      "encoding": "Timestamps/frequency ratios — rational K3 pairs; taps fixed-point/interval.",
+      "preserved_invariants": "Exact rational timestamps and index map.",
+      "transfer_limits": "Filter error, cutoff, phase and support require independent analysis.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "feature_vector",
+      "carrier": "Многомерный feature vector with units",
+      "encoding": "Each coordinate encoded separately; labels/order/units remain explicit.",
+      "preserved_invariants": "Dimension, ordering, units.",
+      "transfer_limits": "Incommensurable features cannot be collapsed to one sum.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "midi_sequence",
+      "carrier": "Упорядоченная последовательность MIDI events",
+      "encoding": "Ticks and numeric event fields — K3; status/order remain typed.",
+      "preserved_invariants": "Exact ticks and event order.",
+      "transfer_limits": "Coincident-event tie order remains explicit.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "transaction_chain",
+      "carrier": "Композиция стадий с all-or-nothing commit",
+      "encoding": "Stage IDs/counts/buffer sizes/generation — K3; composition order explicit.",
+      "preserved_invariants": "Stage order and visible-state rollback property.",
+      "transfer_limits": "Failure atomicity requires implementation tests.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "deterministic_render",
+      "carrier": "Render function over pinned snapshot and PRNG state",
+      "encoding": "Seed/counters/versions — exact K3 fields; asset bytes remain external.",
+      "preserved_invariants": "Exact seed/call counters and parameter ordering.",
+      "transfer_limits": "Determinism limited to declared environment/snapshot.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "kernel_transition",
+      "carrier": "Типизированная система переходов ядра",
+      "encoding": "State/action IDs/resources — K3; transition relation/reachable set remain structures.",
+      "preserved_invariants": "State identity and numeric bounds.",
+      "transfer_limits": "Safety and liveness differ; liveness needs fairness/progress.",
+      "k3_theorem_refs": [
+        "K3-THM-005",
+        "K3-X-THM-004"
+      ]
+    },
+    {
+      "id": "resource_partition",
+      "carrier": "Разбиение managed resources на disjoint classes",
+      "encoding": "Cardinalities are exact K3 naturals; sets remain explicit.",
+      "preserved_invariants": "Count balance with disjoint/exhaustive premises.",
+      "transfer_limits": "Equation without partition premises is insufficient.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "address_alignment",
+      "carrier": "Полуоткрытый интервал и выравнивание",
+      "encoding": "Base/end/size/x/q/remainder — exact K3 integers.",
+      "preserved_invariants": "Range arithmetic, congruence and minimum aligned value.",
+      "transfer_limits": "Overflow, positive q, permissions/mapping remain separate.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002"
+      ]
+    },
+    {
+      "id": "queue_fifo",
+      "carrier": "Ограниченная упорядоченная очередь",
+      "encoding": "Capacity/length/indices — K3; payload ordering stays sequence.",
+      "preserved_invariants": "Capacity bound and relative FIFO order.",
+      "transfer_limits": "Concurrent linearization requires separate evidence.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "wait_graph",
+      "carrier": "Ориентированный граф ожидания",
+      "encoding": "Thread IDs/endpoints — K3; edges and cycles remain graph structure.",
+      "preserved_invariants": "Incidence and cycle predicate.",
+      "transfer_limits": "Deadlock conclusion depends on complete wait-edge semantics.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "capability_set",
+      "carrier": "Вложенные множества capabilities",
+      "encoding": "IDs — K3 elements; each process stores explicit token set.",
+      "preserved_invariants": "Subset inclusion and its transitivity.",
+      "transfer_limits": "Set inclusion cannot be replaced by scalar addition.",
+      "k3_theorem_refs": [
+        "K3-THM-005",
+        "K3-X-THM-004"
+      ]
+    },
+    {
+      "id": "temporal_budget",
+      "carrier": "Task/deadline/budget profile",
+      "encoding": "Ticks and counters — K3; periods can be rational pairs.",
+      "preserved_invariants": "Exact discrete timing values.",
+      "transfer_limits": "WCET/schedulability needs measured bounds and platform model.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "journal_sequence",
+      "carrier": "Finite journal with monotone sequence number",
+      "encoding": "Sequence is a K3 natural.",
+      "preserved_invariants": "Expected sequence 1…n under guarded commit.",
+      "transfer_limits": "Durability/crash consistency remain storage properties.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002"
+      ]
+    },
+    {
+      "id": "boot_automaton",
+      "carrier": "Finite-state boot automaton",
+      "encoding": "Phase IDs and transition counters — K3; state machine remains typed.",
+      "preserved_invariants": "Phase identity and declared normal edge order.",
+      "transfer_limits": "Fault and recovery edges are separate.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "access_predicate",
+      "carrier": "Authorization predicate over process, range, operation and owner",
+      "encoding": "Numeric addresses/ranges/alignment — K3; predicates/capabilities remain separate.",
+      "preserved_invariants": "Exact numeric range checks.",
+      "transfer_limits": "Encoding never grants access; privileged boundary rechecks authority.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "dma_contract",
+      "carrier": "DMA buffer contract",
+      "encoding": "Addresses/lengths/alignment — K3; direction/ownership/cache policy tagged.",
+      "preserved_invariants": "Numeric bounds and alignment.",
+      "transfer_limits": "IOMMU/bus/cache constraints are platform-specific.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "ipc_message",
+      "carrier": "Bounded typed IPC message",
+      "encoding": "Length/version/sequence — K3; payload remains schema-governed.",
+      "preserved_invariants": "Exact size bound and sequence.",
+      "transfer_limits": "Schema validity and sender authorization both required.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "crdt_order",
+      "carrier": "LWW operations under a deterministic total order",
+      "encoding": "Timestamp/sequence — K3; actor/op IDs remain tuple members.",
+      "preserved_invariants": "Lexicographic precedence and deterministic winner.",
+      "transfer_limits": "Tie order must be total and unique.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "thermal_ode",
+      "carrier": "Continuous thermal ODE and discrete observation model",
+      "encoding": "Time steps and measurements may be fixed-point K3 with scale/uncertainty.",
+      "preserved_invariants": "Exact discrete sample indices and declared quantized values.",
+      "transfer_limits": "Continuous solution, calibration and physical accuracy are not inferred.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    },
+    {
+      "id": "ui_state",
+      "carrier": "UI state/event transition with geometry",
+      "encoding": "State/event IDs and pixel dimensions — K3; state/layout/accessibility remain structured.",
+      "preserved_invariants": "Discrete geometry and state identity.",
+      "transfer_limits": "Usability/accessibility are not consequences of numeric encoding.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ]
+    }
+  ],
+  "formula_mappings": [
+    {
+      "id": "PYT-F-001",
+      "name": "Euclidean division",
+      "original_formula": "a=bq+r, b≠0, 0≤r<|b|",
+      "conditions": [
+        "signed integer domain",
+        "zero divisor rejected",
+        "INT64_MIN / -1 rejected as overflow"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Pytyliki",
+      "source_revision": "0ee72aa955717aefea1ff501a522febbeff98b53",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "1f94f3488dc3736e5a797697e6a76ef5a4cf0f1d",
+      "mapping_profile": "exact_integer",
+      "k3_relation": "Знак отдельно; модуль в каноническом профиле K3.",
+      "preserves": "Точное значение и знак.",
+      "transfer_limits": "Overflow и машинный диапазон не устраняются кодировкой.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "PYT-F-002",
+      "name": "Balanced contiguous partition",
+      "original_formula": "q=⌊n/k⌋, r=n mod k; |G_i|=q+1 for i<r, otherwise q",
+      "conditions": [
+        "n≥0",
+        "k>0"
+      ],
+      "invariants": [
+        "G_i contiguous",
+        "G_i∩G_j=∅",
+        "⋃G_i=X",
+        "Σ|G_i|=n",
+        "max|G_i|−min|G_i|≤1"
+      ],
+      "source_repository": "Ivan-VHS/Pytyliki",
+      "source_revision": "0ee72aa955717aefea1ff501a522febbeff98b53",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "1f94f3488dc3736e5a797697e6a76ef5a4cf0f1d",
+      "mapping_profile": "partition",
+      "k3_relation": "Размеры, индексы и границы — целые K3-поля; сегменты остаются упорядоченной коллекцией.",
+      "preserves": "Полное покрытие, непересечение, смежность и порядок.",
+      "transfer_limits": "Свойства разбиения следуют из формулы границ, а не из самого кодирования.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "PYT-F-003",
+      "name": "Largest-remainder apportionment",
+      "original_formula": "a_i=Tw_i/W; b_i=⌊a_i⌋; L=T−Σb_i; x_i=b_i+1_{i∈Top_L(frac(a))}",
+      "conditions": [
+        "T≥0",
+        "w_i≥0",
+        "W=Σw_i>0",
+        "stable tie order"
+      ],
+      "invariants": [
+        "Σx_i=T",
+        "x_i∈{⌊a_i⌋,⌈a_i⌉}"
+      ],
+      "source_repository": "Ivan-VHS/Pytyliki",
+      "source_revision": "0ee72aa955717aefea1ff501a522febbeff98b53",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "1f94f3488dc3736e5a797697e6a76ef5a4cf0f1d",
+      "mapping_profile": "rational",
+      "k3_relation": "Два профиля K3; q>0 и gcd(|p|,q)=1.",
+      "preserves": "Точное дробное значение.",
+      "transfer_limits": "Не округлять рациональное значение до целого.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "PYT-F-004",
+      "name": "Integer percentage",
+      "original_formula": "percent(n,d)=⌊100n/d⌋",
+      "conditions": [
+        "d>0",
+        "overflow-safe intermediate arithmetic"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Pytyliki",
+      "source_revision": "0ee72aa955717aefea1ff501a522febbeff98b53",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "1f94f3488dc3736e5a797697e6a76ef5a4cf0f1d",
+      "mapping_profile": "exact_integer",
+      "k3_relation": "Знак отдельно; модуль в каноническом профиле K3.",
+      "preserves": "Точное значение и знак.",
+      "transfer_limits": "Overflow и машинный диапазон не устраняются кодировкой.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "PYT-F-005",
+      "name": "Combinations",
+      "original_formula": "C(n,k)=n!/[k!(n−k)!]",
+      "conditions": [
+        "0≤k≤n",
+        "result fits declared u64 range"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Pytyliki",
+      "source_revision": "0ee72aa955717aefea1ff501a522febbeff98b53",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "1f94f3488dc3736e5a797697e6a76ef5a4cf0f1d",
+      "mapping_profile": "exact_integer",
+      "k3_relation": "Знак отдельно; модуль в каноническом профиле K3.",
+      "preserves": "Точное значение и знак.",
+      "transfer_limits": "Overflow и машинный диапазон не устраняются кодировкой.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "PYT-F-006",
+      "name": "Vector metric",
+      "original_formula": "dot(x,y)=Σx_i y_i; norm₂(x)=√dot(x,x); dist₂(x,y)=norm₂(x−y)",
+      "conditions": [
+        "same finite dimension",
+        "finite numeric inputs"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Pytyliki",
+      "source_revision": "0ee72aa955717aefea1ff501a522febbeff98b53",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "1f94f3488dc3736e5a797697e6a76ef5a4cf0f1d",
+      "mapping_profile": "vector",
+      "k3_relation": "Каждая координата кодируется отдельно; форма и порядок координат явны.",
+      "preserves": "Размерность, порядок и координатные значения.",
+      "transfer_limits": "Корни, вещественные значения и нормы имеют отдельную численную семантику.",
+      "k3_theorem_refs": [
+        "K3-THM-005",
+        "K3-MA-THM-001"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "PYT-F-007",
+      "name": "Orthogonality",
+      "original_formula": "x⊥y ⇔ dot(x,y)=0; approximate: |dot(x,y)|≤ε||x||||y||",
+      "conditions": [
+        "approximate mode declares ε and precision"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Pytyliki",
+      "source_revision": "0ee72aa955717aefea1ff501a522febbeff98b53",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "1f94f3488dc3736e5a797697e6a76ef5a4cf0f1d",
+      "mapping_profile": "vector",
+      "k3_relation": "Каждая координата кодируется отдельно; форма и порядок координат явны.",
+      "preserves": "Размерность, порядок и координатные значения.",
+      "transfer_limits": "Корни, вещественные значения и нормы имеют отдельную численную семантику.",
+      "k3_theorem_refs": [
+        "K3-THM-005",
+        "K3-MA-THM-001"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "PYT-F-008",
+      "name": "Vector statistics",
+      "original_formula": "mean=N⁻¹Σx_i; variance=N⁻¹Σ(x_i−mean)²; RMS=√(N⁻¹Σx_i²)",
+      "conditions": [
+        "N>0",
+        "variance convention explicit"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Pytyliki",
+      "source_revision": "0ee72aa955717aefea1ff501a522febbeff98b53",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "1f94f3488dc3736e5a797697e6a76ef5a4cf0f1d",
+      "mapping_profile": "statistics",
+      "k3_relation": "N, суммы и суммы квадратов кодируются точно; рациональные моменты — парами.",
+      "preserves": "Точные целочисленные агрегаты и выбранная нормировка.",
+      "transfer_limits": "RMS и другие корни требуют интервалов или declared precision.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "PYT-F-009",
+      "name": "Memory view bounds",
+      "original_formula": "b≤E ∧ n>0 ∧ s≥0 ∧ e>0 ∧ (n−1)s+e≤E−b",
+      "conditions": [
+        "checked integer arithmetic",
+        "raw pointer allocation separately guaranteed"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Pytyliki",
+      "source_revision": "0ee72aa955717aefea1ff501a522febbeff98b53",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "1f94f3488dc3736e5a797697e6a76ef5a4cf0f1d",
+      "mapping_profile": "memory_range",
+      "k3_relation": "Смещение, длина, stride и extent — целые поля K3.",
+      "preserves": "Арифметическое условие границ.",
+      "transfer_limits": "Не доказывает pointer provenance, lifetime или фактическую доступность памяти.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "PYT-F-010",
+      "name": "Offline audio analysis",
+      "original_formula": "peak=max|x_n|; RMS=√mean(x_n²); crest=peak/RMS when RMS>0; DC=mean(x_n)",
+      "conditions": [
+        "sample rate 8kHz–192kHz",
+        "mono/stereo interleaved float",
+        "finite samples",
+        "frame bound enforced"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Pytyliki",
+      "source_revision": "0ee72aa955717aefea1ff501a522febbeff98b53",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "1f94f3488dc3736e5a797697e6a76ef5a4cf0f1d",
+      "mapping_profile": "audio_measurement",
+      "k3_relation": "Индексы и integer PCM — K3; float samples требуют масштаба и error model.",
+      "preserves": "Число кадров/каналов и точные суммы для integer samples.",
+      "transfer_limits": "RMS/crest и аппаратная точность не выводятся из представления.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005",
+        "K3-MA-THM-002"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "PYT-F-011",
+      "name": "Read-only hardware evidence",
+      "original_formula": "Evidence=(observation,source,time,unit,uncertainty,platform_profile); Observe≠Control",
+      "conditions": [
+        "discovery/read-only mode"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Pytyliki",
+      "source_revision": "0ee72aa955717aefea1ff501a522febbeff98b53",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "1f94f3488dc3736e5a797697e6a76ef5a4cf0f1d",
+      "mapping_profile": "evidence_tuple",
+      "k3_relation": "Числовые поля — K3; source/time/unit/uncertainty/platform сохраняются отдельными полями.",
+      "preserves": "Числа, единицы, время и provenance.",
+      "transfer_limits": "Кодировка не удостоверяет датчик, достоверность или право управления.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "PYT-F-012",
+      "name": "Transactional generation guard",
+      "original_formula": "commit(snapshot,g) succeeds iff g=current_generation; success sets generation←g+1",
+      "conditions": [
+        "comparison and commit atomic",
+        "generation overflow handled"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Pytyliki",
+      "source_revision": "0ee72aa955717aefea1ff501a522febbeff98b53",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "1f94f3488dc3736e5a797697e6a76ef5a4cf0f1d",
+      "mapping_profile": "generation_guard",
+      "k3_relation": "Generation/version — точные K3-целые; commit-state остаётся транзакционным.",
+      "preserves": "Точное сравнение и счётчик поколений.",
+      "transfer_limits": "Атомарность и отсутствие гонок требуют отдельной реализации/модели памяти.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "RPR-F-001",
+      "name": "Typed effect judgment",
+      "original_formula": "Γ⊢e:τ ! ε",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Reaper",
+      "source_revision": "3a6aee013ba83a03c484f2f79bd88f879079f8f0",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "257bf301c7e0dfc1d3f590fa8910627cfe2e2115",
+      "mapping_profile": "typed_semantics",
+      "k3_relation": "Кодируются числовые индексы; AST/judgment/эффекты остаются типизированной структурой.",
+      "preserves": "Структура синтаксиса и типовые метки.",
+      "transfer_limits": "K3 не выводит typing/effect rules.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "RPR-F-002",
+      "name": "Small-step operational semantics",
+      "original_formula": "⟨e,σ⟩→⟨e',σ'⟩; evaluation is a finite sequence of permitted steps",
+      "conditions": [
+        "evaluation order specified",
+        "failure transitions explicit",
+        "effects bounded by ε"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Reaper",
+      "source_revision": "3a6aee013ba83a03c484f2f79bd88f879079f8f0",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "257bf301c7e0dfc1d3f590fa8910627cfe2e2115",
+      "mapping_profile": "transition_trace",
+      "k3_relation": "Числовые поля состояния и step counters — K3; трасса остаётся упорядоченной.",
+      "preserves": "Значения полей и порядок переходов.",
+      "transfer_limits": "Допустимость перехода определяется собственной operational semantics.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "RPR-F-003",
+      "name": "Euclidean integer division",
+      "original_formula": "a=bq+r, b≠0, 0≤r<|b|",
+      "conditions": [
+        "checked machine range",
+        "zero divisor and signed overflow rejected"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Reaper",
+      "source_revision": "3a6aee013ba83a03c484f2f79bd88f879079f8f0",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "257bf301c7e0dfc1d3f590fa8910627cfe2e2115",
+      "mapping_profile": "exact_integer",
+      "k3_relation": "Знак отдельно; модуль в каноническом профиле K3.",
+      "preserves": "Точное значение и знак.",
+      "transfer_limits": "Overflow и машинный диапазон не устраняются кодировкой.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "RPR-F-004",
+      "name": "Balanced collection partition",
+      "original_formula": "q=⌊n/k⌋, r=n mod k; |G_i|∈{q,q+1}; Σ|G_i|=n",
+      "conditions": [
+        "n≥0",
+        "k>0",
+        "stable contiguous order"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Reaper",
+      "source_revision": "3a6aee013ba83a03c484f2f79bd88f879079f8f0",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "257bf301c7e0dfc1d3f590fa8910627cfe2e2115",
+      "mapping_profile": "partition",
+      "k3_relation": "Размеры, индексы и границы — целые K3-поля; сегменты остаются упорядоченной коллекцией.",
+      "preserves": "Полное покрытие, непересечение, смежность и порядок.",
+      "transfer_limits": "Свойства разбиения следуют из формулы границ, а не из самого кодирования.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "RPR-F-005",
+      "name": "IR module well-formedness",
+      "original_formula": "Module=(tag,name,entry,blocks); entry∈Blocks; IDs unique; ∀b∈Blocks, TermCount(b)=1 ∧ last(b)=Terminator",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Reaper",
+      "source_revision": "3a6aee013ba83a03c484f2f79bd88f879079f8f0",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "257bf301c7e0dfc1d3f590fa8910627cfe2e2115",
+      "mapping_profile": "ir_graph",
+      "k3_relation": "Block IDs и числовые операнды — K3; блоки, вершины и рёбра сохраняются.",
+      "preserves": "Ссылочная целостность ID и инцидентность графа.",
+      "transfer_limits": "Кодировка не доказывает SSA, dominance, CFG soundness или DAG без дополнительных условий.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "RPR-F-006",
+      "name": "CFG target integrity",
+      "original_formula": "∀(b,t)∈Edges(CFG): t∈BlockIDs(Module)",
+      "conditions": [
+        "CFG successor extraction follows terminator operand schema"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Reaper",
+      "source_revision": "3a6aee013ba83a03c484f2f79bd88f879079f8f0",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "257bf301c7e0dfc1d3f590fa8910627cfe2e2115",
+      "mapping_profile": "ir_graph",
+      "k3_relation": "Block IDs и числовые операнды — K3; блоки, вершины и рёбра сохраняются.",
+      "preserves": "Ссылочная целостность ID и инцидентность графа.",
+      "transfer_limits": "Кодировка не доказывает SSA, dominance, CFG soundness или DAG без дополнительных условий.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "RPR-F-007",
+      "name": "Source span validity",
+      "original_formula": "0≤start≤end≤source_length",
+      "conditions": [
+        "v1 coordinates are codepoint offsets; not canonical UTF-8 byte offsets"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Reaper",
+      "source_revision": "3a6aee013ba83a03c484f2f79bd88f879079f8f0",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "257bf301c7e0dfc1d3f590fa8910627cfe2e2115",
+      "mapping_profile": "source_coordinates",
+      "k3_relation": "start/end/source_length — натуральные поля K3.",
+      "preserves": "Точные целочисленные границы.",
+      "transfer_limits": "Codepoint, UTF-8 byte и UTF-16 offsets различны.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "RPR-F-008",
+      "name": "Compiler semantic preservation obligation",
+      "original_formula": "∀x∈D_supported: Obs(Exec_source(x))=Obs(Exec_target(Compile(x)))",
+      "conditions": [
+        "same observable outputs, errors, order and side effects",
+        "explicitly restricted source subset",
+        "not yet asserted for every backend"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Reaper",
+      "source_revision": "3a6aee013ba83a03c484f2f79bd88f879079f8f0",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "257bf301c7e0dfc1d3f590fa8910627cfe2e2115",
+      "mapping_profile": "semantic_equivalence",
+      "k3_relation": "Числовые наблюдения кодируются K3; observation — типизированный кортеж.",
+      "preserves": "Точные дискретные результаты и состав наблюдений.",
+      "transfer_limits": "K3 не доказывает compiler correctness; domain ограничивается supported subset.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "RPR-F-009",
+      "name": "Region lifetime safety",
+      "original_formula": "Access(p,r)⇒OwnedOrBorrowed(p,r)∧Live(r); Free(r)⇒¬Live(r)",
+      "conditions": [
+        "region graph, borrow exclusivity and aliasing semantics must be defined"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Reaper",
+      "source_revision": "3a6aee013ba83a03c484f2f79bd88f879079f8f0",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "257bf301c7e0dfc1d3f590fa8910627cfe2e2115",
+      "mapping_profile": "lifetime_graph",
+      "k3_relation": "Region IDs, offsets, generations — K3; ownership relations остаются графом/отношением.",
+      "preserves": "Идентификаторы и ссылочная структура.",
+      "transfer_limits": "Alias/exclusivity/lifetime safety требуют собственной модели и доказательств.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "RPR-F-010",
+      "name": "Module graph validity",
+      "original_formula": "G=(V,E); each resolved dependency edge (u,v) has u,v∈V; DAG condition where acyclic module loading is required",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Reaper",
+      "source_revision": "3a6aee013ba83a03c484f2f79bd88f879079f8f0",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "257bf301c7e0dfc1d3f590fa8910627cfe2e2115",
+      "mapping_profile": "ir_graph",
+      "k3_relation": "Block IDs и числовые операнды — K3; блоки, вершины и рёбра сохраняются.",
+      "preserves": "Ссылочная целостность ID и инцидентность графа.",
+      "transfer_limits": "Кодировка не доказывает SSA, dominance, CFG soundness или DAG без дополнительных условий.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "RPR-F-011",
+      "name": "ABI frame compatibility",
+      "original_formula": "Compatible(F,ABI)⇔version,operation,size,alignment,endianness,ownership,capability and status fields satisfy ABI profile",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Reaper",
+      "source_revision": "3a6aee013ba83a03c484f2f79bd88f879079f8f0",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "257bf301c7e0dfc1d3f590fa8910627cfe2e2115",
+      "mapping_profile": "abi_frame",
+      "k3_relation": "Version, opcode, size, alignment, offsets — K3; category tags сохраняются отдельно.",
+      "preserves": "Числовые ABI-поля и различия тегов.",
+      "transfer_limits": "Не доказывает фактическую calling convention или бинарную совместимость.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "RPR-F-012",
+      "name": "Stable diagnostics",
+      "original_formula": "Diagnostic=(code,severity,source_id,primary_span,message_id); stable identity is independent of localized wording",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/Reaper",
+      "source_revision": "3a6aee013ba83a03c484f2f79bd88f879079f8f0",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "257bf301c7e0dfc1d3f590fa8910627cfe2e2115",
+      "mapping_profile": "diagnostic_record",
+      "k3_relation": "Числовой code/span — K3; stable IDs и локализованный текст разнесены.",
+      "preserves": "Код и source span.",
+      "transfer_limits": "Текст сообщения не является стабильной идентичностью.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "OPL-F-001",
+      "name": "Typed evidence universe",
+      "original_formula": "D=device instances; P=packages; H=hardware identifiers; S=sensors; E=evidence records",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/OPlague",
+      "source_revision": "22be7b49f0fb51e388e4a1983528d7fee8b11735",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "d0092c83f9a06876a3b85b2d5a4853e7b2be79e8",
+      "mapping_profile": "evidence_tuple",
+      "k3_relation": "Числовые поля — K3; source/time/unit/uncertainty/platform сохраняются отдельными полями.",
+      "preserves": "Числа, единицы, время и provenance.",
+      "transfer_limits": "Кодировка не удостоверяет датчик, достоверность или право управления.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "OPL-F-002",
+      "name": "Identifier normalizer idempotence",
+      "original_formula": "N(N(x))=N(x)",
+      "conditions": [
+        "N maps supported raw IDs into a canonical subset",
+        "N is identity on canonical IDs"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/OPlague",
+      "source_revision": "22be7b49f0fb51e388e4a1983528d7fee8b11735",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "d0092c83f9a06876a3b85b2d5a4853e7b2be79e8",
+      "mapping_profile": "string_sequence",
+      "k3_relation": "Длина/индексы — K3; последовательность символов/байтов остаётся исходной.",
+      "preserves": "Порядок, длина и версия нормализатора.",
+      "transfer_limits": "K3-число не заменяет строковую нормализацию и equality.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "OPL-F-003",
+      "name": "Exact candidate graph",
+      "original_formula": "G=(D∪P,E); (d,p)∈E ⇔ N(IDs(d))∩N(Models(p))≠∅",
+      "conditions": [
+        "full normalized identifier equality",
+        "prefix/name similarity does not create an edge"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/OPlague",
+      "source_revision": "22be7b49f0fb51e388e4a1983528d7fee8b11735",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "d0092c83f9a06876a3b85b2d5a4853e7b2be79e8",
+      "mapping_profile": "candidate_graph",
+      "k3_relation": "Числовые IDs могут быть K3; vertex sets/edges сохраняются явно.",
+      "preserves": "Точные рёбра между типами сущностей.",
+      "transfer_limits": "Сходство не равно идентичности; candidate edge не является разрешением установки.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "OPL-F-004",
+      "name": "Architecture applicability",
+      "original_formula": "ArchMatch(host,targets)=true iff normalized host token is explicitly in supported decorated target set",
+      "conditions": [
+        "unknown architecture remains unknown",
+        "generic undecorated sections are checked separately"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/OPlague",
+      "source_revision": "22be7b49f0fb51e388e4a1983528d7fee8b11735",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "d0092c83f9a06876a3b85b2d5a4853e7b2be79e8",
+      "mapping_profile": "candidate_graph",
+      "k3_relation": "Числовые IDs могут быть K3; vertex sets/edges сохраняются явно.",
+      "preserves": "Точные рёбра между типами сущностей.",
+      "transfer_limits": "Сходство не равно идентичности; candidate edge не является разрешением установки.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "OPL-F-005",
+      "name": "Manifest/container structural correspondence",
+      "original_formula": "dom(M)=dom(C) ∧ ∀p∈dom(M): size_M(p)=size_C(p) ∧ digest_M(p)=digest_C(p)",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/OPlague",
+      "source_revision": "22be7b49f0fb51e388e4a1983528d7fee8b11735",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "d0092c83f9a06876a3b85b2d5a4853e7b2be79e8",
+      "mapping_profile": "manifest_map",
+      "k3_relation": "Размеры/counts — K3; paths/digests остаются ключами и payload.",
+      "preserves": "Домены путей, размеры и digest per path.",
+      "transfer_limits": "Структурное совпадение не равно безопасности контейнера.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "OPL-F-006",
+      "name": "Digest construction",
+      "original_formula": "h=SHA256(CanonicalJSON(payload_without_digest))",
+      "conditions": [
+        "canonical JSON serialization is pinned"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/OPlague",
+      "source_revision": "22be7b49f0fb51e388e4a1983528d7fee8b11735",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "d0092c83f9a06876a3b85b2d5a4853e7b2be79e8",
+      "mapping_profile": "digest_bytes",
+      "k3_relation": "Сохранять 32 bytes; integer packing допускается лишь с exact width/endian.",
+      "preserves": "Все биты, ведущие нулевые байты и порядок.",
+      "transfer_limits": "K3 не доказывает криптостойкость или авторство.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "OPL-F-007",
+      "name": "Weighted profile metric",
+      "original_formula": "d_w(x,y)=√(Σ_i w_i(x_i−y_i)²)",
+      "conditions": [
+        "w_i>0 for metric; w_i≥0 for pseudometric"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/OPlague",
+      "source_revision": "22be7b49f0fb51e388e4a1983528d7fee8b11735",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "d0092c83f9a06876a3b85b2d5a4853e7b2be79e8",
+      "mapping_profile": "weighted_metric",
+      "k3_relation": "Рациональные координаты/веса — пары; fixed-point хранит масштаб.",
+      "preserves": "Размерность и точные rational terms.",
+      "transfer_limits": "Корень и свойства метрики зависят от знака весов и численной точности.",
+      "k3_theorem_refs": [
+        "K3-THM-005",
+        "K3-MA-THM-001"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "OPL-F-008",
+      "name": "LWW deterministic maximum",
+      "original_formula": "winner(S)=max_{≺} S",
+      "conditions": [
+        "S finite and nonempty",
+        "≺ is a total strict lexicographic order",
+        "operation IDs unique"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/OPlague",
+      "source_revision": "22be7b49f0fb51e388e4a1983528d7fee8b11735",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "d0092c83f9a06876a3b85b2d5a4853e7b2be79e8",
+      "mapping_profile": "ordered_maximum",
+      "k3_relation": "Timestamp/sequence — K3; actor/op ID остаются кортежем.",
+      "preserves": "Приоритет полей и deterministic tie-break.",
+      "transfer_limits": "Нельзя заменять кортеж суммой полей.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "OPL-F-009",
+      "name": "Partial telemetry values",
+      "original_formula": "sensor_value∈R∪{⊥}; unavailable(s)=⊥",
+      "conditions": [
+        "unit and provider attached to each sample"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/OPlague",
+      "source_revision": "22be7b49f0fb51e388e4a1983528d7fee8b11735",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "d0092c83f9a06876a3b85b2d5a4853e7b2be79e8",
+      "mapping_profile": "partial_value",
+      "k3_relation": "Payload кодируется только при наличии; ⊥ — отдельный tag.",
+      "preserves": "Различие missing и numeric zero.",
+      "transfer_limits": "Unknown не кодируется нулём.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "OPL-F-010",
+      "name": "Read-only non-interference contract",
+      "original_formula": "Inspect(x,system_state)=(evidence,system_state)",
+      "conditions": [
+        "no install/load/extract/execute/registry writes/device controls"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/OPlague",
+      "source_revision": "22be7b49f0fb51e388e4a1983528d7fee8b11735",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "d0092c83f9a06876a3b85b2d5a4853e7b2be79e8",
+      "mapping_profile": "evidence_tuple",
+      "k3_relation": "Числовые поля — K3; source/time/unit/uncertainty/platform сохраняются отдельными полями.",
+      "preserves": "Числа, единицы, время и provenance.",
+      "transfer_limits": "Кодировка не удостоверяет датчик, достоверность или право управления.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "OPL-F-011",
+      "name": "Bounded artifact processing",
+      "original_formula": "bytes≤B_max ∧ entries≤N_max ∧ depth≤D_max ∧ time≤T_max",
+      "conditions": [
+        "limits derive from versioned inspection policy"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/OPlague",
+      "source_revision": "22be7b49f0fb51e388e4a1983528d7fee8b11735",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "d0092c83f9a06876a3b85b2d5a4853e7b2be79e8",
+      "mapping_profile": "bounded_resource",
+      "k3_relation": "Bytes/count/depth/time — точные натуральные K3-поля.",
+      "preserves": "Точные лимиты и сравнения границ.",
+      "transfer_limits": "Политика лимитов и безопасность парсера/обработчика независимы.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "OPL-F-012",
+      "name": "Epistemic separation of verdicts",
+      "original_formula": "Evidence axes=(integrity, authenticity, architecture_match, device_match, OS_compatibility, safety, authorization)",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/OPlague",
+      "source_revision": "22be7b49f0fb51e388e4a1983528d7fee8b11735",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "d0092c83f9a06876a3b85b2d5a4853e7b2be79e8",
+      "mapping_profile": "verdict_vector",
+      "k3_relation": "Enum IDs и булевы поля — отдельные tagged values; axes не агрегируются.",
+      "preserves": "Раздельность verdict axes и unknown states.",
+      "transfer_limits": "Один score не выводится из исходной модели.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "VNT-F-001",
+      "name": "Discrete audio signal",
+      "original_formula": "x[n,c], 0≤n<N, 0≤c<C; t_n=n/F_s",
+      "conditions": [
+        "F_s>0",
+        "C and N bounded",
+        "channel layout explicit"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/VentuSample",
+      "source_revision": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "mapping_profile": "discrete_signal",
+      "k3_relation": "n/c/N/C/Fs — целые K3-поля; samples хранят собственный формат.",
+      "preserves": "Порядок отсчётов/каналов и число кадров.",
+      "transfer_limits": "Вещественные samples требуют scale/error model.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "VNT-F-002",
+      "name": "PCM16 quantization",
+      "original_formula": "q=clamp(round(x·32768),−32768,32767); x̂=q/32768",
+      "conditions": [
+        "rounding mode pinned",
+        "clipping count reported",
+        "float-to-integer conversion checked"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/VentuSample",
+      "source_revision": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "mapping_profile": "pcm_quantization",
+      "k3_relation": "q — signed integer; scale=32768 и clipping state явны.",
+      "preserves": "Точный PCM code и declared scale.",
+      "transfer_limits": "Rounding/clipping policy не доказывается K3.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "VNT-F-003",
+      "name": "Peak, RMS and crest factor",
+      "original_formula": "Peak=max_n|x[n]|; RMS=√(N⁻¹Σx[n]²); Crest=Peak/RMS for RMS>0",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/VentuSample",
+      "source_revision": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "mapping_profile": "statistics",
+      "k3_relation": "N, суммы и суммы квадратов кодируются точно; рациональные моменты — парами.",
+      "preserves": "Точные целочисленные агрегаты и выбранная нормировка.",
+      "transfer_limits": "RMS и другие корни требуют интервалов или declared precision.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "VNT-F-004",
+      "name": "DC and stereo mid/side",
+      "original_formula": "DC_c=N⁻¹Σ_n x[n,c]; M=(L+R)/2; S=(L−R)/2",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/VentuSample",
+      "source_revision": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "mapping_profile": "stereo_transform",
+      "k3_relation": "Целые L/R — K3; M/S — rational pairs со знаменателем 2.",
+      "preserves": "Обратимость L=M+S, R=M−S при точной рациональной арифметике.",
+      "transfer_limits": "Округление к целым может уничтожить обратимость.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "VNT-F-005",
+      "name": "Stereo correlation",
+      "original_formula": "ρ_LR=Σ(L−μ_L)(R−μ_R)/√(Σ(L−μ_L)²Σ(R−μ_R)²)",
+      "conditions": [
+        "both variance denominators positive",
+        "silence/mono has explicit validity state"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/VentuSample",
+      "source_revision": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "mapping_profile": "correlation",
+      "k3_relation": "Суммы/произведения точны для rational samples; корень — interval.",
+      "preserves": "Точный числитель и размерность.",
+      "transfer_limits": "Zero variance makes coefficient undefined; root interval needed.",
+      "k3_theorem_refs": [
+        "K3-THM-005",
+        "K3-MA-THM-001"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "VNT-F-006",
+      "name": "Dry/wet mix",
+      "original_formula": "y=(1−m)x+mT(x), 0≤m≤1",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/VentuSample",
+      "source_revision": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "mapping_profile": "dsp_recurrence",
+      "k3_relation": "State/index — K3; coefficients may be rational/fixed-point with scale.",
+      "preserves": "Порядок recurrence и state continuity.",
+      "transfer_limits": "Stability and accumulated rounding error remain separate.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "VNT-F-007",
+      "name": "One-pole smoothing",
+      "original_formula": "y[n]=αx[n]+(1−α)y[n−1], 0≤α≤1",
+      "conditions": [
+        "initial state y[−1] declared",
+        "coefficient/units fixed per algorithm profile"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/VentuSample",
+      "source_revision": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "mapping_profile": "dsp_recurrence",
+      "k3_relation": "State/index — K3; coefficients may be rational/fixed-point with scale.",
+      "preserves": "Порядок recurrence и state continuity.",
+      "transfer_limits": "Stability and accumulated rounding error remain separate.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "VNT-F-008",
+      "name": "FIR filter",
+      "original_formula": "y[n]=Σ_{k=0}^{M−1}h[k]x[n−k]",
+      "conditions": [
+        "tap order and boundary extension explicit"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/VentuSample",
+      "source_revision": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "mapping_profile": "dsp_recurrence",
+      "k3_relation": "State/index — K3; coefficients may be rational/fixed-point with scale.",
+      "preserves": "Порядок recurrence и state continuity.",
+      "transfer_limits": "Stability and accumulated rounding error remain separate.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "VNT-F-009",
+      "name": "Biquad recurrence",
+      "original_formula": "y[n]=b₀x[n]+b₁x[n−1]+b₂x[n−2]−a₁y[n−1]−a₂y[n−2]",
+      "conditions": [
+        "coefficient normalization a₀=1 or division explicit",
+        "stability region and state initialization checked"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/VentuSample",
+      "source_revision": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "mapping_profile": "dsp_recurrence",
+      "k3_relation": "State/index — K3; coefficients may be rational/fixed-point with scale.",
+      "preserves": "Порядок recurrence и state continuity.",
+      "transfer_limits": "Stability and accumulated rounding error remain separate.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "VNT-F-010",
+      "name": "Discrete Fourier transform",
+      "original_formula": "X[k]=Σ_{n=0}^{N−1}x[n]e^{−i2πkn/N}",
+      "conditions": [
+        "normalization convention and window function explicit"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/VentuSample",
+      "source_revision": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "mapping_profile": "dft_spectrum",
+      "k3_relation": "k-index — K3; real/imag are separate rational/fixed-point/interval values.",
+      "preserves": "Индексы bins and declared normalization.",
+      "transfer_limits": "Roots of unity are not generally integers.",
+      "k3_theorem_refs": [
+        "K3-MA-THM-002",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "VNT-F-011",
+      "name": "Resampling index map",
+      "original_formula": "t_m=m/F_out; x_out[m]=Σ_n x[n]h(t_m−n/F_in)",
+      "conditions": [
+        "filter support, cutoff, phase and edge policy explicit"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/VentuSample",
+      "source_revision": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "mapping_profile": "resampling",
+      "k3_relation": "Timestamps/frequency ratios — rational K3 pairs; taps fixed-point/interval.",
+      "preserves": "Exact rational timestamps and index map.",
+      "transfer_limits": "Filter error, cutoff, phase and support require independent analysis.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "VNT-F-012",
+      "name": "Genre envelope",
+      "original_formula": "z=(tempo,swing,density,energy,aggression,brightness,sampleAffinity); strict mode requires z∈E_profile",
+      "conditions": [
+        "profile version pinned",
+        "feature extraction formula pinned",
+        "profile is authoring guidance, not genre ontology"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/VentuSample",
+      "source_revision": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "mapping_profile": "feature_vector",
+      "k3_relation": "Each coordinate encoded separately; labels/order/units remain explicit.",
+      "preserves": "Dimension, ordering, units.",
+      "transfer_limits": "Incommensurable features cannot be collapsed to one sum.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "VNT-F-013",
+      "name": "MIDI event sequence",
+      "original_formula": "E=(e₁,…,e_m), e_i=(tick_i,status_i,data_i); tick_i≥0",
+      "conditions": [
+        "stable event ordering",
+        "ticks-per-quarter and quantization grid declared"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/VentuSample",
+      "source_revision": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "mapping_profile": "midi_sequence",
+      "k3_relation": "Ticks and numeric event fields — K3; status/order remain typed.",
+      "preserves": "Exact ticks and event order.",
+      "transfer_limits": "Coincident-event tie order remains explicit.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "VNT-F-014",
+      "name": "Transactional DSP chain",
+      "original_formula": "T=T_n∘…∘T_1; buffer_out=buffer_in unless ∀i, T_i succeeds",
+      "conditions": [
+        "private intermediate buffer",
+        "failure leaves caller-visible audio unchanged"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/VentuSample",
+      "source_revision": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "mapping_profile": "transaction_chain",
+      "k3_relation": "Stage IDs/counts/buffer sizes/generation — K3; composition order explicit.",
+      "preserves": "Stage order and visible-state rollback property.",
+      "transfer_limits": "Failure atomicity requires implementation tests.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "VNT-F-015",
+      "name": "Seeded deterministic render",
+      "original_formula": "Render=F(seed,parameters,algorithm_version,PRNG_call_order,input_assets)",
+      "conditions": [
+        "full snapshot pinned",
+        "platform/compiler determinism scope explicitly declared"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/VentuSample",
+      "source_revision": "cacdd953ffb8169b797d9a67f4ec6bf0afae7abd",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "802a2819421927e3e68ac0aa944159908cc458bb",
+      "mapping_profile": "deterministic_render",
+      "k3_relation": "Seed/counters/versions — exact K3 fields; asset bytes remain external.",
+      "preserves": "Exact seed/call counters and parameter ordering.",
+      "transfer_limits": "Determinism limited to declared environment/snapshot.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-001",
+      "name": "Kernel transition system",
+      "original_formula": "M=(S,A,δ,s₀,I); δ⊆S×A×S; SafeRun(π) iff every reachable state satisfies I",
+      "conditions": [
+        "state fields and actions typed",
+        "fault/recovery transitions explicit"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "kernel_transition",
+      "k3_relation": "State/action IDs/resources — K3; transition relation/reachable set remain structures.",
+      "preserves": "State identity and numeric bounds.",
+      "transfer_limits": "Safety and liveness differ; liveness needs fairness/progress.",
+      "k3_theorem_refs": [
+        "K3-THM-005",
+        "K3-X-THM-004"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-002",
+      "name": "Physical page accounting",
+      "original_formula": "FreePages+UsedPages+ReservedPages=ManagedPages",
+      "conditions": [
+        "sets disjoint",
+        "all managed pages represented exactly once",
+        "transition updates atomic"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "resource_partition",
+      "k3_relation": "Cardinalities are exact K3 naturals; sets remain explicit.",
+      "preserves": "Count balance with disjoint/exhaustive premises.",
+      "transfer_limits": "Equation without partition premises is insufficient.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-003",
+      "name": "Half-open address ranges",
+      "original_formula": "R=[b,e), size(R)=e−b; [b,c)∩[c,e)=∅",
+      "conditions": [
+        "b≤c≤e",
+        "overflow-safe range arithmetic"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "address_alignment",
+      "k3_relation": "Base/end/size/x/q/remainder — exact K3 integers.",
+      "preserves": "Range arithmetic, congruence and minimum aligned value.",
+      "transfer_limits": "Overflow, positive q, permissions/mapping remain separate.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-004",
+      "name": "Alignment",
+      "original_formula": "align_q(x)=x if x mod q=0 else x+q−(x mod q)",
+      "conditions": [
+        "x≥0",
+        "q>0",
+        "result does not overflow"
+      ],
+      "invariants": [
+        "align_q(x)≥x",
+        "align_q(x) mod q=0"
+      ],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "address_alignment",
+      "k3_relation": "Base/end/size/x/q/remainder — exact K3 integers.",
+      "preserves": "Range arithmetic, congruence and minimum aligned value.",
+      "transfer_limits": "Overflow, positive q, permissions/mapping remain separate.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-005",
+      "name": "Bounded queue",
+      "original_formula": "|Q₀|≤C; send accepted only if |Q|<C; receive decreases |Q| by 1",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "queue_fifo",
+      "k3_relation": "Capacity/length/indices — K3; payload ordering stays sequence.",
+      "preserves": "Capacity bound and relative FIFO order.",
+      "transfer_limits": "Concurrent linearization requires separate evidence.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-006",
+      "name": "FIFO preservation",
+      "original_formula": "append(Q,x)=Q⋅[x]; receive(Q) removes head(Q)",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "queue_fifo",
+      "k3_relation": "Capacity/length/indices — K3; payload ordering stays sequence.",
+      "preserves": "Capacity bound and relative FIFO order.",
+      "transfer_limits": "Concurrent linearization requires separate evidence.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-007",
+      "name": "Wait-for graph",
+      "original_formula": "G_wait=(T,E); deadlock-free sufficient condition: G_wait acyclic",
+      "conditions": [
+        "edges describe current wait dependencies",
+        "dynamic graph is rechecked at relevant admission points"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "wait_graph",
+      "k3_relation": "Thread IDs/endpoints — K3; edges and cycles remain graph structure.",
+      "preserves": "Incidence and cycle predicate.",
+      "transfer_limits": "Deadlock conclusion depends on complete wait-edge semantics.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-008",
+      "name": "Capability monotonicity",
+      "original_formula": "C_child⊆C_parent; hence C_n⊆…⊆C_0",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "capability_set",
+      "k3_relation": "IDs — K3 elements; each process stores explicit token set.",
+      "preserves": "Subset inclusion and its transitivity.",
+      "transfer_limits": "Set inclusion cannot be replaced by scalar addition.",
+      "k3_theorem_refs": [
+        "K3-THM-005",
+        "K3-X-THM-004"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-009",
+      "name": "Deadline admission",
+      "original_formula": "admit(task) only if declared budget/deadline feasibility predicate holds for current schedule",
+      "conditions": [
+        "execution-time bounds and clock source measured for target",
+        "not a real-time guarantee without WCET and schedulability analysis"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "temporal_budget",
+      "k3_relation": "Ticks and counters — K3; periods can be rational pairs.",
+      "preserves": "Exact discrete timing values.",
+      "transfer_limits": "WCET/schedulability needs measured bounds and platform model.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-010",
+      "name": "Monotonic time",
+      "original_formula": "∀t₂≥t₁: mono(t₂)≥mono(t₁); UTC_wall is a separate presentation clock",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "temporal_budget",
+      "k3_relation": "Ticks and counters — K3; periods can be rational pairs.",
+      "preserves": "Exact discrete timing values.",
+      "transfer_limits": "WCET/schedulability needs measured bounds and platform model.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-011",
+      "name": "Journal sequencing",
+      "original_formula": "seq₁=1; seq_{i+1}=seq_i+1",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "journal_sequence",
+      "k3_relation": "Sequence is a K3 natural.",
+      "preserves": "Expected sequence 1…n under guarded commit.",
+      "transfer_limits": "Durability/crash consistency remain storage properties.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-012",
+      "name": "Boot phase automaton",
+      "original_formula": "B=(Q,Σ,δ,q₀,F); normal edge only B_i→B_{i+1}",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "boot_automaton",
+      "k3_relation": "Phase IDs and transition counters — K3; state machine remains typed.",
+      "preserves": "Phase identity and declared normal edge order.",
+      "transfer_limits": "Fault and recovery edges are separate.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-013",
+      "name": "MMIO authorization",
+      "original_formula": "MMIOAccess(p,r,op) allowed iff capability(p,r,op) ∧ range_valid(r) ∧ alignment_valid(r) ∧ device_owner_valid",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "access_predicate",
+      "k3_relation": "Numeric addresses/ranges/alignment — K3; predicates/capabilities remain separate.",
+      "preserves": "Exact numeric range checks.",
+      "transfer_limits": "Encoding never grants access; privileged boundary rechecks authority.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-014",
+      "name": "DMA buffer contract",
+      "original_formula": "DMA buffer satisfies addressability ∧ alignment ∧ length_bounds ∧ direction ∧ ownership ∧ cache_coherency(profile)",
+      "conditions": [
+        "IOMMU/device constraints are target-specific"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "dma_contract",
+      "k3_relation": "Addresses/lengths/alignment — K3; direction/ownership/cache policy tagged.",
+      "preserves": "Numeric bounds and alignment.",
+      "transfer_limits": "IOMMU/bus/cache constraints are platform-specific.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-015",
+      "name": "IPC bounded payload",
+      "original_formula": "accept(msg) iff schema_valid(msg) ∧ bytes(msg)≤B_max ∧ capability(sender,service)",
+      "conditions": [],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "ipc_message",
+      "k3_relation": "Length/version/sequence — K3; payload remains schema-governed.",
+      "preserves": "Exact size bound and sequence.",
+      "transfer_limits": "Schema validity and sender authorization both required.",
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-016",
+      "name": "LWW register merge",
+      "original_formula": "merge(x,y)=max_≺(x,y)",
+      "conditions": [
+        "≺ is a deterministic total order over timestamp, actor and unique operation ID",
+        "duplicate IDs cannot carry conflicting payloads"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "crdt_order",
+      "k3_relation": "Timestamp/sequence — K3; actor/op IDs remain tuple members.",
+      "preserves": "Lexicographic precedence and deterministic winner.",
+      "transfer_limits": "Tie order must be total and unique.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-017",
+      "name": "Thermal balance model",
+      "original_formula": "C_th·dT/dt=P_in−P_out",
+      "conditions": [
+        "C_th and power terms measured/derived for platform profile",
+        "model uncertainty and sample interval explicit"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "thermal_ode",
+      "k3_relation": "Time steps and measurements may be fixed-point K3 with scale/uncertainty.",
+      "preserves": "Exact discrete sample indices and declared quantized values.",
+      "transfer_limits": "Continuous solution, calibration and physical accuracy are not inferred.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    },
+    {
+      "id": "DAK-F-018",
+      "name": "UI state transition",
+      "original_formula": "S_{t+1}=δ(S_t,event_t); layout(S,viewport) satisfies min/max bounds and accessibility invariants",
+      "conditions": [
+        "reduced-motion and input modality states are explicit"
+      ],
+      "invariants": [],
+      "source_repository": "Ivan-VHS/DAK",
+      "source_revision": "ff5daa99c9a49c46cbd4bcfabe6824fba999cb3e",
+      "source_atlas": "docs/MATHEMATICAL_FORMALIZATION_ATLAS.md",
+      "local_crosswalk": "docs/VYUNENKO_K3_MULTISTAGE_CROSSWALK.md",
+      "crosswalk_branch": "research/full-math-formalization-2026-12",
+      "crosswalk_branch_head": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
+      "mapping_profile": "ui_state",
+      "k3_relation": "State/event IDs and pixel dimensions — K3; state/layout/accessibility remain structured.",
+      "preserves": "Discrete geometry and state identity.",
+      "transfer_limits": "Usability/accessibility are not consequences of numeric encoding.",
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "original_epistemic_status": "requires_source_conformance_and_independent_review",
+      "kfds13_layers": "L1-L13",
+      "passport_state": "typed_bridge_specified_formula_proof_and_source_conformance_remain_separate"
+    }
+  ],
+  "epistemic_policy": "Mapping is a typed representation bridge, not a proof that a domain formula follows from K3. The source formula status is preserved. Proof of an application theorem, implementation conformance and independent review remain separate.",
+  "totals": {
+    "formulas": 69,
+    "profiles": 52,
+    "applied_repositories": 5,
+    "tracked_files": 2525
+  }
+}
