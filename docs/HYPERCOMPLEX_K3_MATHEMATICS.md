@@ -34,7 +34,7 @@ a=(a_0,\ldots,a_m),\qquad 0\le a_i<1000,
 значение равно
 
 \[
-\operatorname{Val}_{K3}(a)
+\mathrm{Val}_{K3}(a)
 =
 \sum_{i=0}^{m}a_i1000^i.
 \]
@@ -195,7 +195,7 @@ e_i e_j+e_j e_i=2g_{ij}\,1,
 **Многокаскадным числом** в рамках Kaskad предлагается называть координатное представление элемента выбранной конечномерной алгебры:
 
 \[
-\operatorname{MultiK3}_{A}(x_0,\ldots,x_{n-1})
+\mathrm{MultiK3}_{A}(x_0,\ldots,x_{n-1})
 =
 \sum_{i=0}^{n-1}x_i e_i.
 \]
