@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ivan-vhs.github.io/Kaskad/schemas/k3-25-extended-model-conformance.v1.schema.json",
+  "title": "Kaskad K3 extended models published conformance cases v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalogue_id",
+    "source_registry",
+    "semantics",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "catalogue_id": {
+      "const": "K3-ETM-25"
+    },
+    "source_registry": {
+      "const": "docs/K3_25_EXTENDED_MODELS.v1.json"
+    },
+    "semantics": {
+      "const": "published_conformance_cases_not_proof_evidence"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 25,
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "required": [
+          "category_id",
+          "model_id",
+          "id",
+          "test_type",
+          "assertion",
+          "input",
+          "expected",
+          "scope_limit"
+        ],
+        "properties": {
+          "category_id": {
+            "type": "string",
+            "pattern": "^[A-Z]+$"
+          },
+          "model_id": {
+            "type": "string",
+            "pattern": "^K3-[A-Z0-9-]+$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^K3-ETM-C-[A-Z0-9]+$"
+          },
+          "test_type": {
+            "enum": [
+              "algebraic_identity",
+              "semantic_guard"
+            ]
+          },
+          "assertion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "input": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope_limit": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

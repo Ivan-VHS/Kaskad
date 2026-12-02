@@ -1,0 +1,258 @@
+{
+  "schema_version": "1.0.0",
+  "catalogue_id": "K3-ETM-25",
+  "source_registry": "docs/K3_25_EXTENDED_MODELS.v1.json",
+  "semantics": "published_conformance_cases_not_proof_evidence",
+  "cases": [
+    {
+      "category_id": "GEO",
+      "model_id": "K3-FD",
+      "id": "K3-ETM-C-FD",
+      "test_type": "algebraic_identity",
+      "assertion": "dim_H(G)=0",
+      "input": "G={(0,1),(1,3),(2,2)}",
+      "expected": "dim_H(G)=0",
+      "scope_limit": "Только конечный профиль."
+    },
+    {
+      "category_id": "GEO",
+      "model_id": "K3-TS",
+      "id": "K3-ETM-C-TS",
+      "test_type": "algebraic_identity",
+      "assertion": "β₁=0",
+      "input": "|V|=3; |E|=2; c=1",
+      "expected": "β₁=0",
+      "scope_limit": "Проверка графовой формулы."
+    },
+    {
+      "category_id": "GEO",
+      "model_id": "K3-DC",
+      "id": "K3-ETM-C-DC",
+      "test_type": "algebraic_identity",
+      "assertion": "A=0 ⇒ κ=0",
+      "input": "p₀=(0,0); p₁=(1,1); p₂=(2,2)",
+      "expected": "A=0 ⇒ κ=0",
+      "scope_limit": "Геометрический пример."
+    },
+    {
+      "category_id": "GEO",
+      "model_id": "K3-MCF",
+      "id": "K3-ETM-C-MCF",
+      "test_type": "algebraic_identity",
+      "assertion": "d_H=1",
+      "input": "a=[1,2]; b=[1,3]",
+      "expected": "d_H=1",
+      "scope_limit": "Конечная метрика."
+    },
+    {
+      "category_id": "GEO",
+      "model_id": "K3-KT",
+      "id": "K3-ETM-C-KT",
+      "test_type": "algebraic_identity",
+      "assertion": "Jones polynomial undefined",
+      "input": "trace=carry events; closure=none",
+      "expected": "Jones polynomial undefined",
+      "scope_limit": "Открытая трасса не является замкнутым link."
+    },
+    {
+      "category_id": "LENS",
+      "model_id": "K3-OM",
+      "id": "K3-ETM-C-OM",
+      "test_type": "algebraic_identity",
+      "assertion": "Lη(a)=[6,4]",
+      "input": "η=[2,1]; a=[3,4]",
+      "expected": "Lη(a)=[6,4]",
+      "scope_limit": "Обратимость признакового отображения."
+    },
+    {
+      "category_id": "LENS",
+      "model_id": "K3-HA",
+      "id": "K3-ETM-C-HA",
+      "test_type": "semantic_guard",
+      "assertion": "TV=10; нужен DFT",
+      "input": "a=[10,0,0,0]",
+      "expected": "TV=10; нужен DFT",
+      "scope_limit": "Амплитудный скачок не равен высокой частоте."
+    },
+    {
+      "category_id": "LENS",
+      "model_id": "K3-GF",
+      "id": "K3-ETM-C-GF",
+      "test_type": "algebraic_identity",
+      "assertion": "U₀=−2G",
+      "input": "m₀=1; m₁=2; dist=1",
+      "expected": "U₀=−2G",
+      "scope_limit": "Проверка определения, не физического действия."
+    },
+    {
+      "category_id": "LENS",
+      "model_id": "K3-CD",
+      "id": "K3-ETM-C-CD",
+      "test_type": "algebraic_identity",
+      "assertion": "Pr+Pg+Pb=I",
+      "input": "Ir⊔Ig⊔Ib=all indices",
+      "expected": "Pr+Pg+Pb=I",
+      "scope_limit": "Алгебраическое разложение."
+    },
+    {
+      "category_id": "LENS",
+      "model_id": "K3-SZ",
+      "id": "K3-ETM-C-SZ",
+      "test_type": "semantic_guard",
+      "assertion": "Val=2000001; ⊥≠0",
+      "input": "a=[1,0,2]",
+      "expected": "Val=2000001; ⊥≠0",
+      "scope_limit": "Различие нуля и пропуска."
+    },
+    {
+      "category_id": "DYN",
+      "model_id": "K3-ED",
+      "id": "K3-ETM-C-ED",
+      "test_type": "algebraic_identity",
+      "assertion": "I(A;Y₂)≤I(A;Y₁)",
+      "input": "A→Y₁→Y₂ Markov",
+      "expected": "I(A;Y₂)≤I(A;Y₁)",
+      "scope_limit": "Не утверждает монотонность H(Yt)."
+    },
+    {
+      "category_id": "DYN",
+      "model_id": "K3-NA",
+      "id": "K3-ETM-C-NA",
+      "test_type": "algebraic_identity",
+      "assertion": "Π(raw)=[0,1]; Π²=Π",
+      "input": "raw=[1000]",
+      "expected": "Π(raw)=[0,1]; Π²=Π",
+      "scope_limit": "Конечный свидетель."
+    },
+    {
+      "category_id": "DYN",
+      "model_id": "K3-CC",
+      "id": "K3-ETM-C-CC",
+      "test_type": "algebraic_identity",
+      "assertion": "carry=[1,1,1,1]",
+      "input": "a=[999,999,999,999]; b=[1,0,0,0]",
+      "expected": "carry=[1,1,1,1]",
+      "scope_limit": "Пример длинной цепи, не хаос."
+    },
+    {
+      "category_id": "DYN",
+      "model_id": "K3-BR",
+      "id": "K3-ETM-C-BR",
+      "test_type": "semantic_guard",
+      "assertion": "Пик DFT ≠ доказательство resonance",
+      "input": "n=8; xᵢ=aᵢ−ā",
+      "expected": "Пик DFT ≠ доказательство resonance",
+      "scope_limit": "Нужно уравнение отклика."
+    },
+    {
+      "category_id": "DYN",
+      "model_id": "K3-QF",
+      "id": "K3-ETM-C-QF",
+      "test_type": "semantic_guard",
+      "assertion": "ΔVal=1000000",
+      "input": "i=2; Δa₂=1",
+      "expected": "ΔVal=1000000",
+      "scope_limit": "Позиционный вес, не физический квант."
+    },
+    {
+      "category_id": "ALG",
+      "model_id": "K3-MT",
+      "id": "K3-ETM-C-MT",
+      "test_type": "algebraic_identity",
+      "assertion": "π₂(x)=567234",
+      "input": "x=1002567234; n=2",
+      "expected": "π₂(x)=567234",
+      "scope_limit": "Проверка конечной проекции."
+    },
+    {
+      "category_id": "ALG",
+      "model_id": "K3-SS",
+      "id": "K3-ETM-C-SS",
+      "test_type": "semantic_guard",
+      "assertion": "sgn(x)=−1,0,+1",
+      "input": "x=−7,0,7",
+      "expected": "sgn(x)=−1,0,+1",
+      "scope_limit": "Проверка скалярного знака."
+    },
+    {
+      "category_id": "ALG",
+      "model_id": "K3-LP",
+      "id": "K3-ETM-C-LP",
+      "test_type": "algebraic_identity",
+      "assertion": "|S₃|=6",
+      "input": "n=3",
+      "expected": "|S₃|=6",
+      "scope_limit": "Конечная группа, не Lie algebra."
+    },
+    {
+      "category_id": "ALG",
+      "model_id": "K3-HE",
+      "id": "K3-ETM-C-HE",
+      "test_type": "algebraic_identity",
+      "assertion": "−3000+3·1000=0",
+      "input": "Δc₀=−3000; Δc₁=3",
+      "expected": "−3000+3·1000=0",
+      "scope_limit": "Проверяется локальный инвариант."
+    },
+    {
+      "category_id": "ALG",
+      "model_id": "K3-CS",
+      "id": "K3-ETM-C-CS",
+      "test_type": "algebraic_identity",
+      "assertion": "F(gf)=F(g)F(f); F(id)=id",
+      "input": "f:X→Y; g:Y→Z",
+      "expected": "F(gf)=F(g)F(f); F(id)=id",
+      "scope_limit": "Проверяется определение функтора."
+    },
+    {
+      "category_id": "INFO",
+      "model_id": "K3-TH",
+      "id": "K3-ETM-C-TH",
+      "test_type": "semantic_guard",
+      "assertion": "Qmin=8·kB·T·ln2",
+      "input": "Nerase=8; T=T",
+      "expected": "Qmin=8·kB·T·ln2",
+      "scope_limit": "Физическое стирание, не carry count."
+    },
+    {
+      "category_id": "INFO",
+      "model_id": "K3-ID",
+      "id": "K3-ETM-C-ID",
+      "test_type": "algebraic_identity",
+      "assertion": "H=log₂(1000)≈9.9657842847",
+      "input": "pᵢ(x)=1/1000 on 0…999",
+      "expected": "H=log₂(1000)≈9.9657842847",
+      "scope_limit": "Верхняя граница алфавита."
+    },
+    {
+      "category_id": "INFO",
+      "model_id": "K3-CP",
+      "id": "K3-ETM-C-CP",
+      "test_type": "algebraic_identity",
+      "assertion": "schedule respects dependency",
+      "input": "carry_i→carry_i+1",
+      "expected": "schedule respects dependency",
+      "scope_limit": "Проверяется порядок зависимостей."
+    },
+    {
+      "category_id": "INFO",
+      "model_id": "K3-ZT",
+      "id": "K3-ETM-C-ZT",
+      "test_type": "semantic_guard",
+      "assertion": "RLE=[(1,1),(0,3),(4,1)]; Decode(RLE)=a",
+      "input": "a=[1,0,0,0,4]",
+      "expected": "RLE=[(1,1),(0,3),(4,1)]; Decode(RLE)=a",
+      "scope_limit": "Проверяется обратимое сжатие."
+    },
+    {
+      "category_id": "INFO",
+      "model_id": "K3-HP",
+      "id": "K3-ETM-C-HP",
+      "test_type": "semantic_guard",
+      "assertion": "∂a=∂b=(1,2), Val differs by 7000",
+      "input": "a=[1,0,2]; b=[1,7,2]",
+      "expected": "∂a=∂b=(1,2), Val differs by 7000",
+      "scope_limit": "Контрпример отвергает безусловную реконструкцию."
+    }
+  ]
+}
