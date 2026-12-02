@@ -45,14 +45,14 @@
 
 **Ложное обобщение:** одинаковая числовая оценка означает тождественность упорядоченных деревьев выражений.
 
-Пусть \(A=50k\), \(B=\operatorname{K3\text{-}RAW}(5k0)\). Тогда \(\operatorname{Val}(A)=50\,000\), \(\operatorname{Val}(B)=5\,000\), и
+Пусть \(A=50k\), \(B=\mathrm{K3\text{-}RAW}(5k0)\). Тогда \(\mathrm{Val}(A)=50\,000\), \(\mathrm{Val}(B)=5\,000\), и
 \[
-\operatorname{Val}(\operatorname{Add}(A,B))
+\mathrm{Val}(\mathrm{Add}(A,B))
 =
-\operatorname{Val}(\operatorname{Add}(B,A))
+\mathrm{Val}(\mathrm{Add}(B,A))
 =55\,000.
 \]
-Деревья \(\operatorname{Add}(A,B)\) и \(\operatorname{Add}(B,A)\) различны по порядку дочерних узлов. Числовая коммутативность сложения при этом не меняется.
+Деревья \(\mathrm{Add}(A,B)\) и \(\mathrm{Add}(B,A)\) различны по порядку дочерних узлов. Числовая коммутативность сложения при этом не меняется.
 
 ## Статус и область каталога
 

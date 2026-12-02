@@ -469,7 +469,7 @@ C'=\left\lfloor\frac{A+D+c}{B}\right\rfloor.
 \[
 \mathbb E[R\mid c]=\frac{B-1}{2},
 \qquad
-\operatorname{Var}(R\mid c)=\frac{B^2-1}{12},
+\mathrm{Var}(R\mid c)=\frac{B^2-1}{12},
 \]
 
 \[
@@ -477,14 +477,14 @@ C'=\left\lfloor\frac{A+D+c}{B}\right\rfloor.
 =
 \frac{B-1+2c}{2B},
 \qquad
-\operatorname{Var}(C'\mid c)
+\mathrm{Var}(C'\mid c)
 =
 \frac{B^2-1}{4B^2},
 \]
 
 \[
 \boxed{
-\operatorname{Cov}(R,C'\mid c)
+\mathrm{Cov}(R,C'\mid c)
 =
 -\frac{B^2-1}{12B},
 }
@@ -494,7 +494,7 @@ C'=\left\lfloor\frac{A+D+c}{B}\right\rfloor.
 
 \[
 \boxed{
-\operatorname{Corr}(R,C'\mid c)
+\mathrm{Corr}(R,C'\mid c)
 =
 -\frac1{\sqrt3}.
 }
@@ -533,7 +533,7 @@ C'=\left\lfloor\frac{A+D+c}{B}\right\rfloor.
 Подстановка соответствующих средних в определение ковариации в обоих случаях даёт
 
 \[
-\operatorname{Cov}(R,C'\mid c)
+\mathrm{Cov}(R,C'\mid c)
 =-\frac{B^2-1}{12B}.
 \]
 
@@ -541,7 +541,7 @@ C'=\left\lfloor\frac{A+D+c}{B}\right\rfloor.
 
 \[
 \sqrt{
-\operatorname{Var}(R\mid c)\operatorname{Var}(C'\mid c)
+\mathrm{Var}(R\mid c)\mathrm{Var}(C'\mid c)
 }
 =
 \frac{B^2-1}{2B\sqrt{12}}.
@@ -554,7 +554,7 @@ C'=\left\lfloor\frac{A+D+c}{B}\right\rfloor.
 Введём не новую независимую константу, а обозначение коэффициента сопряжения:
 
 \[
-\kappa_{\mathrm{carry}}:=\left|\operatorname{Corr}(R,C'\mid c)\right|=\frac1{\sqrt3}.
+\kappa_{\mathrm{carry}}:=\left|\mathrm{Corr}(R,C'\mid c)\right|=\frac1{\sqrt3}.
 \]
 
 Это безразмерный инвариант данной вероятностной модели; он одинаков для всех оснований \(B\ge2\).
@@ -570,12 +570,12 @@ C'=\left\lfloor\frac{A+D+c}{B}\right\rfloor.
 \]
 
 \[
-\operatorname{Cov}(R,C'\mid c)
+\mathrm{Cov}(R,C'\mid c)
 =-\frac{999999}{12000},
 \]
 
 \[
-\operatorname{Corr}(R,C'\mid c)
+\mathrm{Corr}(R,C'\mid c)
 =-\frac1{\sqrt3}
 \approx-0.577350269.
 \]
