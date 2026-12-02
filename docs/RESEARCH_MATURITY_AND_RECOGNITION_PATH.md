@@ -105,7 +105,7 @@ a=(a_0,a_1,\ldots,a_m),\qquad a_i\in D_B,
 \]
 
 \[
-\operatorname{Val}_{K3}(a)
+\mathrm{Val}_{K3}(a)
 =\sum_{i=0}^{m}a_i1000^i.
 \]
 
