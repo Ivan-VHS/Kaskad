@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   request-copilot-review:
-    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft && !github.event.pull_request.draft
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -22,16 +22,12 @@ jobs:
     steps:
       - name: Request Copilot review for the exact current head
         env:
-          GH_TOKEN: ${{ secrets.COPILOT_REVIEW_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
-          if [[ -z "${GH_TOKEN:-}" ]]; then
-            echo "::error::Missing COPILOT_REVIEW_TOKEN. Configure this repository Actions secret with a fine-grained PAT owned by a Copilot Code Review-eligible account and grant Pull requests: write."
-            exit 1
-          fi
           current_head="$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" --jq '.head.sha')"
           if [[ "$current_head" != "$PR_HEAD_SHA" ]]; then
             echo "::notice::The PR head changed before review dispatch; the latest synchronize event will request the current review."
@@ -44,6 +40,8 @@ jobs:
             exit 0
           elif grep -Eiq 'HTTP(/[^[:space:]]+)?[[:space:]]+409|409[[:space:]]+Conflict|status[^0-9]*409' <<< "$response"; then
             echo "::notice::A Copilot review is already pending for this pull request."
+          elif grep -Eiq 'ACTOR_INELIGIBLE|does not have a Copilot license that includes code review' <<< "$response"; then
+            echo "::notice::Copilot code review is unavailable for this actor; no Copilot approval was produced. Independent human approval and PNO review remain mandatory."
           else
             printf '%s\n' "$response" >&2
             exit 1
