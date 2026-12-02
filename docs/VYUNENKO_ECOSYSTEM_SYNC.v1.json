@@ -3,7 +3,7 @@
   "theory": {
     "id": "K3",
     "title": "Теория Вьюненко",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "canonical_source": "docs/VYUNENKO_THEORY.md",
     "canonical_documentation_index": "docs/INDEX.md",
     "license": "Apache-2.0",
@@ -26,8 +26,7 @@
       "Added the ten-layer K3-M finite-profile morphology, with open questions and finite-catalogue limitations retained",
       "Added explicit ordered expression and directed block composition semantics, separate from integer addition",
       "Added typed applied mathematical models and traceability for DAK, Reaper and VentuSample without claiming source-project implementation",
-      "Added a 41-record claim/evidence registry, JSON Schema and CI contract validator for syntax modes, theorem scope, dependencies and the 4685-record catalogue.",
-      "Added guarded ecosystem documentation synchronization that opens reviewable Draft PRs for five allowlisted repositories; secret availability and external dispatch remain unverified."
+      "Added K3-NT, a documentation-only research model of invariant-violation load, weakly connected defect clusters, directed dependency propagation and twenty threshold-based metaphorical levels; empirical calibration remains open."
     ]
   },
   "results": [
@@ -130,8 +129,29 @@
     "docs/VYUNENKO_LARGE_AND_EXTENDED_NUMBERS.md",
     "docs/CROSS_REPOSITORY_MATHEMATICAL_SYNTHESIS_K3X.md",
     "docs/KASKAD_CENTRAL_CONSOLIDATION.md",
-    "docs/CHUMNY_VERDICT_THEORY.md",
-    "docs/K3_QUANTUM_COMMA_JUMPS.md"
+    "docs/VYUNENKO_ORDERED_CASCADE_ARITHMETIC.md",
+    "docs/K3_POSITIONAL_DISTINCTION_AND_DIRECTED_COMPOSITION.md",
+    "docs/K3_EXPRESSION_LANGUAGE.md",
+    "docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md",
+    "docs/K3_STRATIFIED_MATHEMATICS.md",
+    "docs/K3_MATHEMATICAL_FOUNDATIONS_AND_4685_INSTANCES.md",
+    "docs/K3_ORIGINAL_CASCADE_FORMULAS.md",
+    "docs/DAK_SYSTEM_MATHEMATICS.md",
+    "docs/DAK_FORMAL_CONTRACTS.md",
+    "docs/DAK_K3_ALIGNMENT_AND_TRACEABILITY.md",
+    "docs/DAK_REPOSITORY_MATHEMATICAL_INVENTORY.md",
+    "docs/REAPER_MATHEMATICAL_FOUNDATIONS.md",
+    "docs/REAPER_K3_INTEGRATION.md",
+    "docs/REAPER_MATHEMATICAL_SOURCE_REGISTER.json",
+    "docs/VYUNENKO_AUDIO_MATHEMATICS.md",
+    "docs/VYUNENKO_AUDIO_CATALOGUE.md",
+    "docs/VYUNENKO_K3_AUDIO_BRIDGE.md",
+    "docs/VYUNENKO_VENTUSAMPLE_PROVENANCE.md",
+    "docs/VYUNENKO_VENTUSAMPLE_SCOPE_MATRIX.md",
+    "docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md",
+    "docs/REFERENCE_IMPLEMENTATION.md",
+    "docs/K3_REFERENCE_VECTORS.json",
+    "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md"
   ],
   "ecosystem_dependents": [
     {
@@ -210,38 +230,37 @@
     "external_license_changes": false,
     "credential_requirement": "A GitHub App installation token or a narrowly scoped token with contents:write and pull_requests:write in each dependent repository is required for unattended future dispatch.",
     "unattended_dispatch_secret_name": "IVAN_VHS_SYNC_TOKEN",
-    "automation_status": "not_assessed",
-    "note": "This manifest is a machine-readable dependency and synchronization registry. It does not itself execute GitHub writes, schedule background work, or prove that a cross-repository automation credential is configured."
+    "automation_status": "workflow_implemented_secret_unverified",
+    "note": "Workflow and synchronizer are committed. Continuous cross-repository writes are not confirmed until IVAN_VHS_SYNC_TOKEN is configured and the workflow completes successfully.",
+    "workflow_path": ".github/workflows/vyunenko-ecosystem-sync.yml",
+    "script_path": "scripts/sync_vyunenko_docs.mjs",
+    "required_secret": "IVAN_VHS_SYNC_TOKEN",
+    "required_token_permissions": [
+      "contents:write",
+      "pull_requests:write"
+    ],
+    "merge_policy": "draft_pull_request_only",
+    "trigger_paths": [
+      "docs/VYUNENKO_THEORY.md",
+      "docs/K3_CRT_IDEMPOTENTS_AND_INFINITE_CASCADES.md",
+      "docs/VYUNENKO_ECOSYSTEM_SYNC.v1.json",
+      "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md"
+    ]
   },
   "research_extensions": [
     {
-      "id": "TCV-0.1.0",
-      "title": "Теория Чумного Вердикта",
-      "status": "compatible_research_specification",
-      "source": "docs/CHUMNY_VERDICT_THEORY.md",
+      "id": "K3-NT-1",
+      "title": "Negative-tendency and defect-propagation model",
+      "status": "proposed_formal_research_model",
+      "source": "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md",
       "base_semantics_changed": false,
-      "summary": [
-        "Separates integer membership from equality to the unique additive identity",
-        "Defines an exact zero-verdict map for integers and evaluated K3 objects",
-        "Proves the zero criterion for finite nonnegative K3 coefficient vectors",
-        "Distinguishes zero coefficients, zero values, and structural zero representations",
-        "Records the zero-divisor boundary between Z and Z/1000^r Z"
-      ]
+      "calibration_required": true
     },
     {
-      "id": "K3-QCJ-0.1.0",
-      "title": "Квантовые скачки запятой",
-      "status": "compatible_research_specification",
-      "source": "docs/K3_QUANTUM_COMMA_JUMPS.md",
-      "base_semantics_changed": false,
-      "summary": [
-        "Defines decimal values as coefficient-scale pairs (m,d)",
-        "Defines signed decimal comma shifts J_k(x)=10^k x and their composition",
-        "Defines comma erasure E(m,d)=m with scale metadata",
-        "Audits the 100 Chuma-stage expressions and separates arithmetic, representation, and symbolic transitions",
-        "Proves that finite powers-of-ten scaling preserves zero status",
-        "Connects three decimal shifts to one K3 radix-1000 position without equating the notations"
-      ]
+      "id": "K3-NT-ZERO-1",
+      "title": "Zero equality and canonical zero characterization",
+      "status": "proved_under_base_K3_assumptions",
+      "source": "docs/VYUNENKO_THEORY.md#103-zero-as-an-integer"
     }
   ]
 }

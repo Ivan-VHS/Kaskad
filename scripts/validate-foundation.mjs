@@ -31,6 +31,10 @@ const evolution = readJson("engineering-evolution.v1.json");
 if (project) {
   if (project.project?.id !== "KASKAD") fail("project-contract.json: project.id must be KASKAD");
   if (project.theory?.id !== "K3") fail("project-contract.json: theory.id must be K3");
+
+  if (project.theory?.specification_version !== "0.6.0") {
+    fail("project-contract.json: theory.specification_version must match the integrated K3 theory 0.6.0");
+  }
   if (project.theory?.radix !== 1000) fail("project-contract.json: K3 radix must be 1000");
   if (project.theory?.radix_factorization?.["2"] !== 3 || project.theory?.radix_factorization?.["5"] !== 3) {
     fail("project-contract.json: radix factorization must be 2^3 * 5^3");
@@ -78,6 +82,84 @@ if (mathematics) {
   if (mathematics.forbidden?.empirical_observation_as_universal_proof !== true) {
     fail("Empirical observations must never be accepted as universal proof");
   }
+
+  const notation = mathematics.k3_constraints?.notation_and_semantics;
+  if (notation?.radix_symbol !== "B" || notation?.radix_value !== 1000) {
+    fail("K3 numerical radix must be B=1000");
+  }
+  if (notation?.separator_symbol !== "k" || notation?.separator_role !== "lexical_group_delimiter") {
+    fail("K3 k must remain the lexical group delimiter");
+  }
+  if (notation?.numeric_shift_operator !== "S_B") {
+    fail("K3 positional shift must use the separately defined S_B operator");
+  }
+  if (notation?.raw_coefficient_domain !== "Z" || notation?.canonical_coefficient_range !== "0..999") {
+    fail("K3 raw and canonical coefficient domains must remain distinct");
+  }
+  if (notation?.canonical_zero_word !== "0" || notation?.empty_word_is_canonical !== false) {
+    fail("K3 must have one canonical zero word and reject the empty word");
+  }
+  if (notation?.evaluation_kernel !== "(X-1000)") {
+    fail("K3 polynomial evaluation kernel must be (X-1000)");
+  }
+  if (notation?.empty_sum !== 0 || notation?.empty_product !== 1 || notation?.undefined_marker !== "outside_Z") {
+    fail("K3 empty-object and undefined-value semantics are inconsistent");
+  }
+  if (mathematics.forbidden?.using_k_as_both_numeric_radix_and_word_separator !== true ||
+      mathematics.forbidden?.treating_empty_word_as_canonical_zero !== true ||
+      mathematics.forbidden?.identifying_null_or_undefined_with_integer_zero !== true) {
+    fail("K3 notation and value-type distinctions must be enforced");
+  }
+
+  const composite = mathematics.k3_constraints?.composite_radix_arithmetic;
+  if (JSON.stringify(composite?.crt_components) !== JSON.stringify(["2^(3r)", "5^(3r)"])) {
+    fail("K3 CRT components must be 2^(3r) and 5^(3r)");
+  }
+  if (composite?.unit_criterion !== "gcd(n,1000)=1") {
+    fail("K3 modular units must use the gcd(n,1000)=1 criterion");
+  }
+  if (composite?.unit_count !== "(2/5)*1000^r") {
+    fail("K3 unit count must be (2/5)*1000^r");
+  }
+  if (composite?.nonzero_zero_divisor_count !== "(3/5)*1000^r-1") {
+    fail("K3 nonzero zero-divisor count is inconsistent");
+  }
+  const branching = composite?.residue_tree_branching;
+  if (branching?.["2_primary_branch_factor"] !== 8 ||
+      branching?.["5_primary_branch_factor"] !== 125 ||
+      branching?.total !== 1000) {
+    fail("K3 residue branching must factor as 8 * 125 = 1000");
+  }
+  if (mathematics.forbidden?.assuming_nu_1000_zero_implies_unit !== true) {
+    fail("The contract must forbid treating nu_1000(n)=0 as a unit test");
+  }
+
+  const k3ntMandatory = [
+    "defect_load_requires_explicit_invariant_registry",
+    "defect_load_requires_complete_fixed_observation_coverage",
+    "unassessed_observations_are_not_zero",
+    "negative_tendency_levels_require_predeclared_thresholds",
+    "dependency_clusters_declare_weak_connectivity",
+    "directed_propagation_is_distinct_from_cluster_connectivity",
+    "normalized_local_defect_load_is_bounded",
+    "medical_metaphors_are_not_medical_claims"
+  ];
+  for (const key of k3ntMandatory) {
+    if (mathematics.mandatory?.[key] !== true) fail("K3-NT mathematical quality rule is missing: " + key);
+  }
+  const k3ntForbidden = [
+    "treating_a_zero_group_as_a_defect_without_an_invariant_violation",
+    "treating_a_negative_integer_as_a_defect_by_sign_alone",
+    "treating_unassessed_nodes_as_zero_load",
+    "claiming_empirical_thresholds_without_calibration",
+    "interpreting_metaphorical_levels_as_epidemiological_results"
+  ];
+  for (const key of k3ntForbidden) {
+    if (mathematics.forbidden?.[key] !== true) fail("K3-NT forbidden interpretation is not recorded: " + key);
+  }
+  if (mathematics.review?.threshold_calibration_review_required !== true) {
+    fail("K3-NT threshold calibration review must be required");
+  }
 }
 
 if (computation) {
@@ -111,6 +193,64 @@ if (!existsSync(readmePath)) {
     const href = match[1].split("#")[0];
     if (!href || href.startsWith("https://") || href.startsWith("http://") || href.startsWith("mailto:")) continue;
     if (!existsSync(resolve(root, href))) fail("README contains a broken local link: " + match[1]);
+  }
+}
+
+const docsPath = resolve(root, "docs");
+if (existsSync(docsPath)) {
+  for (const fileName of readdirSync(docsPath)) {
+    if (!fileName.endsWith(".md")) continue;
+    const fileText = readFileSync(resolve(docsPath, fileName), "utf8");
+    if (!fileText.includes("Cascade Edition 1.0.0")) {
+      fail("Scientific document is missing the Cascade Edition header: docs/" + fileName);
+    }
+  }
+}
+
+const standardPath = resolve(root, "docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md");
+if (existsSync(standardPath)) {
+  const standardText = readFileSync(standardPath, "utf8");
+  for (const ruleHeading of [
+    "### 1.", "### 2.", "### 3.", "### 4.", "### 5.",
+    "### 6.", "### 7.", "### 8.", "### 9.", "### 10."
+  ]) {
+    if (!standardText.includes(ruleHeading)) fail("Cascade standard is missing rule section " + ruleHeading);
+  }
+  for (const languageMarker of ["## 中文", "## English", "## Русский", "## Українська"]) {
+    if (!standardText.includes(languageMarker)) fail("Cascade standard is missing language section " + languageMarker);
+  }
+}
+
+
+
+
+const k3ntPath = resolve(root, "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md");
+if (existsSync(k3ntPath)) {
+  const k3ntText = readFileSync(k3ntPath, "utf8");
+  const stageRows = [...k3ntText.matchAll(/^\|\s*(?:[1-9]|1[0-9]|20)\s*\|[^\n]*$/gm)];
+  const formulaRows = stageRows.filter(match => match[0].includes("\\Psi_t") && match[0].includes("\\tau_"));
+  if (stageRows.length !== 20 || formulaRows.length !== 20) {
+    fail("K3-NT must define exactly twenty numbered stages, each with an interval formula");
+  }
+  for (const required of [
+    "0\\in\\mathbb Z",
+    "0=n\\iff n=0",
+    "неоценённый",
+    "компонента слабой связности",
+    "\\min\\{1,",
+    "не является эпидемиологической или медицинской моделью"
+  ]) {
+    if (!k3ntText.includes(required)) fail("K3-NT specification is missing required semantic guard: " + required);
+  }
+} else {
+  fail("Missing K3-NT mathematical specification");
+}
+
+const theoryPath = resolve(root, "docs/VYUNENKO_THEORY.md");
+if (existsSync(theoryPath)) {
+  const theoryText = readFileSync(theoryPath, "utf8");
+  for (const section of ["# ЧАСТЬ XIX.", "# ЧАСТЬ XX.", "# ЧАСТЬ XXI.", "# ЧАСТЬ XXII.", "# ЧАСТЬ XXIII.", "# ЧАСТЬ XXIV.", "## 99.", "## 103.", "## 107."]) {
+    if (!theoryText.includes(section)) fail("Integrated Vyunenko Theory is missing section " + section);
   }
 }
 

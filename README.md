@@ -6,9 +6,8 @@ Kaskad — математический исследовательский ре�
 **Основание:** \(B=1000=10^3=2^3\cdot5^3\).  
 **Допустимый коэффициент канонической группы:** \(0\le a_i\le999\).  
 **Разделитель групп:** \(k\).  
-**Канонический источник:** [Теория Вьюненко K3](docs/VYUNENKO_THEORY.md), версия спецификации 0.5.0.
-**Исследовательское расширение:** [Теория Чумного Вердикта K3](docs/THEORY_OF_THE_PLAGUE_VERDICT.md) — типизированный нуль, позиционное равенство и алгебраические вердикты; базовое ядро K3 не изменяется.
-**Совместимые расширения 0.5.0:** CRT-идемпотенты и бесконечная позиционная запись, двухканальная арифметика и геометрия \(2^3\times5^3\), морфология профилей K3-M, направленная композиция и типизированные прикладные математические модели; конечное ядро K3 не изменено.
+**Канонический источник:** [Теория Вьюненко K3](docs/VYUNENKO_THEORY.md), версия спецификации 0.6.0.
+**Совместимые расширения 0.6.0:** CRT-идемпотенты и бесконечная позиционная запись, двухканальная арифметика, морфология K3-M, направленная композиция, прикладные математические модели и [K3-NT](docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md) — формальный анализ нагрузки нарушений, кластеров и распространения по графу зависимостей. Базовая арифметика K3 не изменена.
 
 ## 1. Задача и принцип работы
 
@@ -188,18 +187,18 @@ r_i=c_i+t_i-1000t_{i+1}.
 
 **Структурная семантика:** K3-PAD сохраняет текст группы, её числовое значение и ширину токена; поэтому 0, 00 и 000 могут отличаться структурно, не отличаясь числовым коэффициентом. Операционный след хранит исходные формы и промежуточные состояния отдельно от итогового числа.
 
-Kaskad is a mathematical research repository for the Vyunenko Theory of K3 cascade numbers. K3 uses the fixed radix \(B=1000\), integer group coefficients from 0 to 999, and the separator \(k\) to mark adjacent positional groups. A finite coefficient vector is evaluated by \(\sum_i a_i1000^i\). Zero groups retain their positions. The repository distinguishes canonical syntax, explicit padded import, raw structural input, numeric equality, ordered expressions, proofs, computational checks, proposals, and open problems. K3 provides a positional representation of ordinary integers; it does not claim a separate arithmetic of integers.
+Kaskad is a mathematical research repository for the Vyunenko Theory of K3 cascade numbers. The finite system uses radix \(B=1000\), integer group coefficients from 0 to 999, and the separator \(k\). Version 0.6.0 retains the compatible completion \(\widehat{\mathbb Z}_{1000}\cong\mathbb Z_2\times\mathbb Z_5\), two-channel arithmetic, K3-M morphology and directed composition, and adds K3-NT: a documentation-only model of invariant violations, normalized defect load, dependency clusters and twenty threshold-based levels. Zero remains an integer equal only to zero; an isolated zero group may belong to a nonzero cascade. K3-NT is not a medical or epidemiological model. Canonical syntax, structural semantics, proofs, computational checks and open problems remain distinct.
 
 ## Описание
 
 ## Принципы научной строгости
 
-Kaskad — математичний дослідницький репозиторій Теорії В'юненка каскадних чисел K3. Система використовує фіксовану основу \(B=1000\), цілі коефіцієнти груп від 0 до 999 та роздільник \(k\) для позначення сусідніх позицій. Скінченний вектор коефіцієнтів обчислюється за формулою \(\sum_i a_i1000^i\). Нульові групи зберігають свої позиції. У репозиторії розмежовано канонічний синтаксис, явний режим доповненого імпорту, структурний вхід, числову рівність, упорядковані вирази, доведення, обчислювальні перевірки, пропозиції та відкриті задачі. K3 задає позиційний спосіб подання звичайних цілих чисел, а не окрему арифметику цілих чисел.
+Kaskad — математичний дослідницький репозиторій Теорії В'юненка каскадних чисел K3. Скінченна система використовує основу \(B=1000\), цілі коефіцієнти груп від 0 до 999 і роздільник \(k\); нульові групи зберігають свої позиції. Версія 0.6.0 зберігає сумісне поповнення \(\widehat{\mathbb Z}_{1000}\cong\mathbb Z_2\times\mathbb Z_5\), двоканальну арифметику, морфологію K3-M і спрямовану композицію та додає K3-NT — документаційну модель порушень інваріантів, дефектного навантаження, кластерів залежностей і двадцяти рівнів за пороговим індексом. Нуль є цілим числом і дорівнює лише нулю; нульова група може входити до ненульового каскаду. K3-NT не є медичною чи епідеміологічною моделлю.
 
 ## Состояние реализации
 
 Текущая ветка формирует архитектурную и исследовательскую спецификацию, машинно-читаемые контракты и CI-проверку целостности документов. Полноценный вычислительный рантайм, символьный решатель, геометрический движок, статистический пакет и формальный доказчик не объявляются реализованными до появления соответствующего кода и тестов.
 
-Kaskad 是维尤年科 K3 级联数理论的数学研究仓库。K3 使用固定基数 \(B=1000\)，每组整数系数取值为 0 至 999，并以分隔符 \(k\) 标记相邻的位置组。有限系数向量按 \(\sum_i a_i1000^i\) 求值。零组保留其位置。仓库明确区分规范语法、显式补零导入、原始结构输入、数值相等、有序表达式、证明、计算检查、提案和开放问题。K3 提供普通整数的位置表示方法，并不声称建立了独立的整数算术体系。
+Kaskad 是维尤年科 K3 级联数理论的数学研究仓库。有限 K3 系统使用基数 \(B=1000\)、取值为 0 至 999 的整数系数，以及分隔符 \(k\)；零组保留其位置。0.6.0 版保留兼容完备化 \(\widehat{\mathbb Z}_{1000}\cong\mathbb Z_2\times\mathbb Z_5\)、双通道算术、K3-M 形态学和有向组合，并增加 K3-NT：用于描述不变量违反、缺陷负荷、依赖簇及二十个阈值等级的文档研究模型。零是整数且只等于零；零系数组可以出现在非零级联中。K3-NT 不是医学或流行病学模型。
 
 </details>

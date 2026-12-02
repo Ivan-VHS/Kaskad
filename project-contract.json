@@ -10,7 +10,7 @@
   "theory": {
     "id": "K3",
     "name": "Теория Вьюненко",
-    "specification_version": "0.1.0",
+    "specification_version": "0.6.0",
     "radix": 1000,
     "radix_factorization": {
       "2": 3,
@@ -29,7 +29,19 @@
     "composite_radix": true,
     "divisor_function_is_multiplicative": false,
     "completion": "inverse_limit_Z_mod_1000_power_r",
-    "completion_ring": "Z_2 x Z_5"
+    "completion_ring": "Z_2 x Z_5",
+    "zero_word": "0",
+    "empty_word_is_canonical": false,
+    "separator_semantics": "lexical_group_delimiter",
+    "shift_operator": "S_B",
+    "extensions": [
+      "1000_adic_inverse_limit_and_compatible_CRT_idempotents",
+      "biprime_residue_geometry_and_carry_distribution",
+      "finite_profile_morphology_and_moment_layers",
+      "directed_block_composition_separate_from_addition",
+      "typed_applied_mathematical_models_DAK_Reaper_VentuSample",
+      "negative_tendency_invariant_defect_cascade_and_twenty_threshold_levels"
+    ]
   },
   "scope": [
     "mathematical_logic_and_axiomatics",
@@ -53,10 +65,15 @@
     "logic_and_axiomatic_foundations",
     "canonical_k3_core",
     "fundamental_mathematical_structures",
-    "discipline_engines",
-    "exact_and_numerical_computation",
-    "experimental_research_laboratory",
-    "proof_and_evidence_registry"
+    "mathematical_disciplines_and_models",
+    "optional_supporting_exact_and_numerical_methods",
+    "experimental_mathematics_methodology",
+    "proof_and_evidence_registry",
+    "two_channel_composite_radix_geometry",
+    "finite_profile_morphology",
+    "directed_expression_composition",
+    "typed_applied_mathematical_models",
+    "negative_tendency_and_dependency_defect_model"
   ],
   "epistemic_statuses": [
     "axiom",
@@ -72,7 +89,13 @@
     "empirical_observation",
     "numerical_estimate",
     "heuristic",
-    "rejected"
+    "rejected",
+    "conditional_result",
+    "research_program",
+    "speculative_model",
+    "metaphorical_interpretation",
+    "not_formulated",
+    "proposed_formal_research_model"
   ],
   "numerical_policy": {
     "exact_integer_arithmetic": "required_for_discrete_core",
@@ -134,11 +157,7 @@
     "docs/VYUNENKO_VENTUSAMPLE_SCOPE_MATRIX.md",
     "docs/K3_CRT_IDEMPOTENTS_AND_INFINITE_CASCADES.md",
     "docs/VYUNENKO_ECOSYSTEM_SYNC.v1.json",
-    "scripts/validate-k3-contract.mjs",
-    ".github/workflows/k3-contract-validation.yml",
-    "docs/VYUNENKO_AUTOMATION_SETUP.md",
-    "scripts/sync_vyunenko_docs.mjs",
-    ".github/workflows/vyunenko-ecosystem-sync.yml"
+    "docs/K3_NEGATIVE_TENDENCIES_AND_DEFECT_CASCADE.md"
   ],
   "implementation_state": {
     "status": "architecture_specified_runtime_not_yet_implemented",
@@ -156,11 +175,7 @@
     "canonical_K3_core_invariants_preserved",
     "open_proof_obligations_remain_explicit",
     "previous_CRT_completion_and_infinite_expansion_results_preserved",
-    "claim_registry_ci_validates_sources_dependencies_theorem_scope_and_catalogue_rows",
-    "ecosystem_sync_uses_a_fixed_repository_allowlist_and_safe_documentation_paths",
-    "ecosystem_sync_never_writes_directly_to_dependent_default_branches",
-    "cross_repository_sync_is_skipped_when_IVAN_VHS_SYNC_TOKEN_is_unavailable",
-    "each_dependent_repository_reviews_and_merges_its_own_documentation_PR"
+    "negative_tendency_model_has_complete_observation_coverage_and_predeclared_thresholds"
   ],
   "documentation_standard": {
     "edition": "Cascade Edition",
