@@ -97,33 +97,11 @@
         "VentuSample discrete signal and DSP mathematics",
         "K3 typed bridges with explicit domains and limitations",
         "open proof obligations retained in the registry",
-        "K3 paradigmatic-erosion metatheory specification and proof-obligation registry"
-      ]
-    },
-    {
-      "id": "stage-9-institute-governance",
-      "status": "in_progress",
-      "deliverables": [
-        "Kaskad Institute charter and repository-native governance",
-        "orthogonal mathematical computational implementation and external-recognition status axes",
-        "independent proof-review records and conflict-of-interest disclosures",
-        "claim dependency graph and auditable status-transition history",
-        "commit-scoped reproducibility and external-replication records",
-        "institutional maturity gates without unsupported recognition claims",
-        "multilingual institute documentation and consistent navigation"
-      ]
-    },
-    {
-      "id": "stage-9-institute-governance",
-      "status": "in_progress",
-      "deliverables": [
-        "Kaskad Institute charter and repository-native governance",
-        "orthogonal mathematical computational implementation and external-recognition status axes",
-        "independent proof-review records and conflict-of-interest disclosures",
-        "claim dependency graph and auditable status-transition history",
-        "commit-scoped reproducibility and external-replication records",
-        "institutional maturity gates without unsupported recognition claims",
-        "multilingual institute documentation and consistent navigation"
+        "K3 graph-category-semiotic passport presheaf with explicit site and restriction laws",
+        "sheaf-of-passport-classes versus category-valued stack descent boundary",
+        "cascade short-circuit/state/writer effect stack with explicit monad operations",
+        "local dependency-context comonad candidate with verified counit and coassociativity laws",
+        "wave-limit and finite-termination criteria kept separate from successful convergence"
       ]
     }
   ],
