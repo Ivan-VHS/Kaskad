@@ -20,16 +20,15 @@ $$
 
 Canonical coefficients belong to:
 
-$$
-D_B={0,1,ldots,999}.
-$$
+$
+D_B = [0, 999] ∩ ℤ
+$
 
 The positional value of a finite cascade is:
 
-$$
-operatorname{Val}_{K3}(a_m,ldots,a_0)
-=sum_{i=0}^{m}a_icdot1000^i.
-$$
+$
+Val_K3(a_m, …, a_0) = ∑_{i=0}^{m} a_i · 1000^i
+$
 
 *Read aloud:* the value of the cascade is the sum of each coefficient multiplied by one thousand raised to the power of its position.
 
