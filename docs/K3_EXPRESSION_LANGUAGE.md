@@ -1,6 +1,6 @@
 > **Cascade Edition 1.0.0 — Scientific documentation standard.** Claims retain their explicitly stated epistemic status.
 
-# Язык арифметических выражений K3
+# Язык арифметических выражений Теории Вьюненко
 
 ## Формальная грамматика, упорядоченные деревья и числовая семантика
 
@@ -9,6 +9,7 @@
 **Основание:** \(B=1000\)  
 **Версия:** 1.1.0  
 **Статус:** математическая спецификация языка выражений
+**Паспорт формул:** [шаблон v1](MATHEMATICAL_FORMULA_PASSPORT_TEMPLATE_V1.md) и [JSON Schema](../schemas/mathematical-formula-passport.v1.schema.json).
 
 ---
 

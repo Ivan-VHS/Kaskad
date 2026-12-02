@@ -1,11 +1,12 @@
 <div align="center">
   <img src="assets/kaskad-jade-atlas.svg" alt="Нефритовый математический атлас Kaskad" width="100%" />
   <p><strong>МАТЕМАТИКА · ОПРЕДЕЛЕНИЯ · ДОКАЗАТЕЛЬСТВА</strong></p>
-  <p><sub>КАНОН K3 · ИССЛЕДОВАТЕЛЬСКИЕ ПРОГРАММЫ · ПРОСЛЕЖИВАЕМЫЕ СВИДЕТЕЛЬСТВА</sub></p>
+  <p><sub>ТЕОРИЯ ВЬЮНЕНКО · ИССЛЕДОВАТЕЛЬСКИЕ ПРОГРАММЫ · ПРОСЛЕЖИВАЕМЫЕ СВИДЕТЕЛЬСТВА</sub></p>
 </div>
 
 <p align="center">
   <a href="docs/INDEX.md">КАРТА ИССЛЕДОВАНИЙ</a> ·
+  <a href="docs/KASKAD_MATHEMATICAL_SYSTEM_ARCHITECTURE_V1.md">МАТЕМАТИЧЕСКАЯ АРХИТЕКТУРА</a> ·
   <a href="site/index.html">ВЕБ-АТЛАС</a> ·
   <a href="docs/VYUNENKO_THEORY.md">ТЕОРИЯ ВЬЮНЕНКО</a> ·
   <a href="docs/K3_CANONICAL_SYNTAX.md">СИНТАКСИС K3</a>
@@ -27,7 +28,7 @@ Kaskad — версионируемый математический иссле�
 
 ## Центральный математический источник
 
-**Теория Вьюненко K3** — центральный математический предмет Kaskad. Начинайте с [канонического трактата](docs/VYUNENKO_THEORY.md), затем используйте [академическую архитектуру и карту источников истины](docs/THEORY_ARCHITECTURE.md), [канонический синтаксис](docs/K3_CANONICAL_SYNTAX.md) и [реестр утверждений](docs/K3_CLAIM_REGISTRY.json).
+**Теория Вьюненко** — центральный математический предмет Kaskad. Начинайте с [канонического трактата](docs/VYUNENKO_THEORY.md), затем используйте [математическую архитектуру корпуса](docs/KASKAD_MATHEMATICAL_SYSTEM_ARCHITECTURE_V1.md), [академическую архитектуру и карту источников истины](docs/THEORY_ARCHITECTURE.md), [канонический синтаксис](docs/K3_CANONICAL_SYNTAX.md) и [реестр утверждений](docs/K3_CLAIM_REGISTRY.json).
 
 Ядро K3, совместимые расширения, самостоятельные исследовательские системы, прикладные модели и вычислительные свидетельства — разные классы материалов. Тест или CI подтверждает только выполненную проверку на конкретной ревизии; он не доказывает математическую теорему.
 
@@ -96,7 +97,7 @@ $$
 | Разобрать K3 | [Канонический синтаксис](docs/K3_CANONICAL_SYNTAX.md) · [Математико-вычислительное ядро](docs/KASKAD_MATHEMATICAL_COMPUTATIONAL_CORE.md) |
 | Проверить формулировки | [Реестр утверждений](docs/K3_CLAIM_REGISTRY.json) · [Контрпримеры и границы](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md) |
 | Изучить методологию | [Формальная эпистемика](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) · [Стандарт научной документации](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) |
-| Изучить целевую архитектуру языка и IDE | [Математический языковой профиль и Kaskad Studio](docs/KASKAD_MATHEMATICAL_LANGUAGE_AND_WORKBENCH.md) |
+| Изучить целевую архитектуру математического языка и исследовательской среды | [Математический языковой профиль и Kaskad Studio](docs/KASKAD_MATHEMATICAL_LANGUAGE_AND_WORKBENCH.md) |
 | Проверить состояние | [Development status](docs/DEVELOPMENT_STATUS.md) |
 
 ## Полная карта математических документов
