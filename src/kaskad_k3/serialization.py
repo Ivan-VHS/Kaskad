@@ -1,13 +1,13 @@
 """Strict, deterministic JSON codec for the K3 integer representation.
 
 This module owns serialization only. Radix arithmetic and canonical textual
-semantics remain in :mod:`kaskad_k3.core`.
+semantics remain in :mod:`kaskad_k3.syntax`.
 """
 from __future__ import annotations
 
 import json
 
-from .core import GROUP_MAX, GROUP_MIN, RADIX, _require_int, to_groups
+from .syntax import GROUP_MAX, GROUP_MIN, RADIX, _require_int, to_groups
 
 def _unique_json_object(pairs):
     result = {}
