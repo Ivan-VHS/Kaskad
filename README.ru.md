@@ -8,20 +8,22 @@ Kaskad — версионируемый математический иссле�
 
 [Теория Вьюненко](docs/VYUNENKO_THEORY.md) · [Канонический синтаксис K3](docs/K3_CANONICAL_SYNTAX.md) · [Реестр утверждений](docs/K3_CLAIM_REGISTRY.json) · [Карта исследований](docs/INDEX.md) · [Научный стандарт](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [Документация](docs/README.md)
 
+![Математический атлас Kaskad — навигационная схема, а не снимок интерфейса приложения](assets/kaskad-jade-atlas.svg)
+
 ## K3: основание и позиционное значение
 
-[
+$$
 B=1000=10^3.
-]
+$$
 
-[
+$$
 D_B={0,1,ldots,999}.
-]
+$$
 
-[
+$$
 operatorname{Val}_{K3}(a_m,ldots,a_0)
 =sum_{i=0}^{m}a_icdot1000^i.
-]
+$$
 
 *Чтение формулы:* значение каскада — сумма всех коэффициентов, умноженных на основание 1000 в степени их позиции.
 
