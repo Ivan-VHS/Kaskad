@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 
-from .core import GROUP_MAX, GROUP_MIN, RADIX, _require_int, to_groups
+from .syntax import GROUP_MAX, GROUP_MIN, RADIX, _require_int, to_groups
 
 def _unique_json_object(pairs):
     result = {}
