@@ -1,7 +1,5 @@
 # Двухканальная геометрия K3 и закон сопряжения группы с переносом
 
-> **Cascade Edition 1.0.0 · Mathematical research chapter.**
-
 **Теория:** Вьюненко K3  
 **Документ:** исследовательская глава 0.1.0  
 **Дата:** 2026-11-28  
@@ -469,7 +467,7 @@ C'=\left\lfloor\frac{A+D+c}{B}\right\rfloor.
 \[
 \mathbb E[R\mid c]=\frac{B-1}{2},
 \qquad
-\text{Var}(R\mid c)=\frac{B^2-1}{12},
+\operatorname{Var}(R\mid c)=\frac{B^2-1}{12},
 \]
 
 \[
@@ -477,14 +475,14 @@ C'=\left\lfloor\frac{A+D+c}{B}\right\rfloor.
 =
 \frac{B-1+2c}{2B},
 \qquad
-\text{Var}(C'\mid c)
+\operatorname{Var}(C'\mid c)
 =
 \frac{B^2-1}{4B^2},
 \]
 
 \[
 \boxed{
-\text{Cov}(R,C'\mid c)
+\operatorname{Cov}(R,C'\mid c)
 =
 -\frac{B^2-1}{12B},
 }
@@ -494,7 +492,7 @@ C'=\left\lfloor\frac{A+D+c}{B}\right\rfloor.
 
 \[
 \boxed{
-\text{Corr}(R,C'\mid c)
+\operatorname{Corr}(R,C'\mid c)
 =
 -\frac1{\sqrt3}.
 }
@@ -533,7 +531,7 @@ C'=\left\lfloor\frac{A+D+c}{B}\right\rfloor.
 Подстановка соответствующих средних в определение ковариации в обоих случаях даёт
 
 \[
-\text{Cov}(R,C'\mid c)
+\operatorname{Cov}(R,C'\mid c)
 =-\frac{B^2-1}{12B}.
 \]
 
@@ -541,7 +539,7 @@ C'=\left\lfloor\frac{A+D+c}{B}\right\rfloor.
 
 \[
 \sqrt{
-\text{Var}(R\mid c)\text{Var}(C'\mid c)
+\operatorname{Var}(R\mid c)\operatorname{Var}(C'\mid c)
 }
 =
 \frac{B^2-1}{2B\sqrt{12}}.
@@ -554,7 +552,7 @@ C'=\left\lfloor\frac{A+D+c}{B}\right\rfloor.
 Введём не новую независимую константу, а обозначение коэффициента сопряжения:
 
 \[
-\kappa_{\text{carry}}:=\left|\text{Corr}(R,C'\mid c)\right|=\frac1{\sqrt3}.
+\kappa_{\mathrm{carry}}:=\left|\operatorname{Corr}(R,C'\mid c)\right|=\frac1{\sqrt3}.
 \]
 
 Это безразмерный инвариант данной вероятностной модели; он одинаков для всех оснований \(B\ge2\).
@@ -570,12 +568,12 @@ C'=\left\lfloor\frac{A+D+c}{B}\right\rfloor.
 \]
 
 \[
-\text{Cov}(R,C'\mid c)
+\operatorname{Cov}(R,C'\mid c)
 =-\frac{999999}{12000},
 \]
 
 \[
-\text{Corr}(R,C'\mid c)
+\operatorname{Corr}(R,C'\mid c)
 =-\frac1{\sqrt3}
 \approx-0.577350269.
 \]
@@ -699,8 +697,3 @@ F:X\rightharpoonup Y
 - для случайного сложения выводится точное сопряжение выходной группы с переносом и универсальная условная корреляция \(-1/\sqrt3\).
 
 Новые результаты оформлены как определения и доказанные теоремы, а не как произвольный список аксиом. Это сохраняет логическую строгость Теории Вьюненко и создаёт проверяемую основу для следующих математических расширений Kaskad.
-
-
-## Нормативная связь: доказательство двухканальной кратности
-
-Все утверждения этой главы о \(v_2\), \(v_5\), \(\nu_B\), делимости и компенсации при умножении должны сопровождаться типизированным паспортом [K3-IME 1.0.0](K3_INTEGER_MULTIPLICITY_EVIDENCE_STANDARD.md). В частности, область ненулевых множителей у точного закона произведения указывается явно, а компенсационный член \(\chi_B\) не опускается.
