@@ -119,7 +119,57 @@ r_i=c_i+t_i-1000t_{i+1}.
 
 Прикладные математические модели Pytyliki и OPlague вынесены в отдельные документы. Они сопоставляют типизированные данные и инварианты с математикой K3, но не переносят исходную программную реализацию и не меняют каноническое основание.
 
-## 6. Что считается доказанным
+Для размерностной работы с парсеками, угловым параллаксом и квантованием измеренных расстояний добавлена отдельная [типизированная спецификация K3-PCQ](docs/VYUNENKO_PARSEC_QUANTIZATION.md). Она сохраняет точное целочисленное ядро K3 и отделяет физические единицы, геометрию и неопределённость от целочисленной мантиссы.
+
+## 6. Бесконечные каскады и CRT-разложение
+
+Версия 0.4.0 добавляет к конечному K3 отдельное топологическое расширение. Оно рассматривает согласованные классы остатков по модулям \(1000^r\), а не заменяет конечные каскады.
+
+Для \(r\ge1\) положим:
+
+\[
+R_r=\mathbb Z/1000^r\mathbb Z.
+\]
+
+Естественные отображения редукции \(R_{r+1}\to R_r\) задают завершённое кольцо:
+
+\[
+\widehat{\mathbb Z}_{1000}
+=\varprojlim_{r\ge1}\mathbb Z/1000^r\mathbb Z.
+\]
+
+Поскольку \(1000^r=2^{3r}5^{3r}\) и множители взаимно просты, китайская теорема об остатках даёт согласованное разложение:
+
+\[
+\widehat{\mathbb Z}_{1000}\cong\mathbb Z_2\times\mathbb Z_5.
+\]
+
+На первом уровне CRT-проекторы имеют значения:
+
+\[
+e_2=625\pmod{1000},\qquad e_5=376\pmod{1000}.
+\]
+
+Они удовлетворяют \(e_2^2=e_2\), \(e_5^2=e_5\), \(e_2e_5=0\) и \(e_2+e_5=1\). Их назначение — выделять две компоненты CRT-разложения; они не меняют коэффициентный алфавит K3 и не создают отдельную запись групп.
+
+Бесконечный каскад — последовательность
+
+\[
+(a_0,a_1,a_2,\ldots),\qquad a_i\in\{0,\ldots,999\},
+\]
+
+где \(a_i\) относится к позиции \(1000^i\). Теорема K3-CRT-T2 устанавливает биекцию таких последовательностей с \(\widehat{\mathbb Z}_{1000}\). Частичные суммы согласованы по модулю \(1000^r\), а коэффициенты единственны.
+
+Для обычных целых в этом представлении действуют два критерия:
+
+- неотрицательное целое имеет конечную поддержку коэффициентов, после которой идут нули;
+- отрицательное целое начиная с некоторой позиции имеет только коэффициенты \(999\).
+
+Например, бесконечная последовательность из одних \(999\) представляет \(-1\). Последовательности с иными хвостами задают элементы пополнения, не являющиеся обычными целыми числами.
+
+CRT-разложение и бесконечная запись — доказанные следствия классической китайской теоремы об остатках и теории обратных пределов, применённые к основанию \(1000\). Исторический приоритет не заявляется. Полный вывод, предпосылки и контрольные вычисления приведены в [документе о CRT-идемпотентах и бесконечных каскадах](docs/K3_CRT_IDEMPOTENTS_AND_INFINITE_CASCADES.md).
+
+## 7. Что считается доказанным
 
 Репозиторий разделяет математический статус утверждения и факт его вычислительной проверки.
 
@@ -164,8 +214,9 @@ r_i=c_i+t_i-1000t_{i+1}.
 | Каноническая теория | [Теория Вьюненко](docs/VYUNENKO_THEORY.md), [канонический синтаксис K3](docs/K3_CANONICAL_SYNTAX.md) |
 | Структура и арифметика | [Структурная семантика и упорядоченные суммы](docs/K3_STRUCTURAL_SEMANTICS_AND_ORDERED_SUMS.md), [каскадный баланс](docs/CHAPTER_II_CASCADE_BALANCE.md), [тензорные суммы и перестановочные инварианты](docs/K3_TENSOR_SUM_AND_PERMUTATION_INVARIANTS.md) |
 | Классические соответствия | [Математический crosswalk](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md), [справочник фундаментальных принципов](docs/MATHEMATICAL_FOUNDATIONS_REFERENCE.md) |
-| Методология и исследования | [Правила разработки теории](docs/THEORY_DEVELOPMENT_RULES.md), [конструктивная дорожная карта](docs/CONSTRUCTIVE_RESEARCH_ROADMAP.md), [научная ориентация](docs/SWISS_RESEARCH_ALIGNMENT.md), [главный контур консолидации](docs/KASKAD_CENTRAL_CONSOLIDATION.md) |
-| Расширения | [Программа расширения](docs/VYUNENKO_EXPANSION_PROGRAM.md), [когнитивные функции](docs/VYUNENKO_COGNITIVE_FUNCTIONS.md), [комплекторная логика](docs/COMPLECTOR_LOGIC_AND_PSEUDOFOUNDATIONS.md), [теория графов](docs/VYUNENKO_GRAPH_THEORY.md), [большие и расширенные числа](docs/VYUNENKO_LARGE_AND_EXTENDED_NUMBERS.md), [гиперкомплексная математика](docs/HYPERCOMPLEX_K3_MATHEMATICS.md), [принципы расширения](docs/VYUNENKO_EXTENSION_PRINCIPLES.md), [синтез K3-X](docs/CROSS_REPOSITORY_MATHEMATICAL_SYNTHESIS_K3X.md), [Теория Чумного Вердикта](docs/CHUMNY_VERDICT_THEORY.md), [Квантовые скачки запятой QCJ](docs/K3_QUANTUM_COMMA_JUMPS.md) |
+| Методология и исследования | [Путь исследовательского утверждения](docs/RESEARCH_MATURITY_AND_RECOGNITION_PATH.md), [правила разработки теории](docs/THEORY_DEVELOPMENT_RULES.md), [конструктивная дорожная карта](docs/CONSTRUCTIVE_RESEARCH_ROADMAP.md), [научная ориентация](docs/SWISS_RESEARCH_ALIGNMENT.md), [главный контур консолидации](docs/KASKAD_CENTRAL_CONSOLIDATION.md) |
+| Расширения | [Программа расширения](docs/VYUNENKO_EXPANSION_PROGRAM.md), [когнитивные функции](docs/VYUNENKO_COGNITIVE_FUNCTIONS.md), [комплекторная логика](docs/COMPLECTOR_LOGIC_AND_PSEUDOFOUNDATIONS.md), [Теория Чумного Вердикта](docs/CHUMNY_VERDICT_THEORY.md), [теория графов](docs/VYUNENKO_GRAPH_THEORY.md), [большие и расширенные числа](docs/VYUNENKO_LARGE_AND_EXTENDED_NUMBERS.md), [гиперкомплексная математика](docs/HYPERCOMPLEX_K3_MATHEMATICS.md), [принципы расширения](docs/VYUNENKO_EXTENSION_PRINCIPLES.md), [синтез K3-X](docs/CROSS_REPOSITORY_MATHEMATICAL_SYNTHESIS_K3X.md), [квантование парсековых величин](docs/VYUNENKO_PARSEC_QUANTIZATION.md) |
+| Сводная карта прикладной математики | [Единый прикладной математический атлас](docs/VYUNENKO_APPLIED_MATHEMATICAL_ATLAS.md) — согласование всех пяти прикладных доменов с K3 |
 | Прикладные соответствия | [Математическая основа Pytyliki](docs/PYTYLIKI_TO_K3_MATHEMATICAL_FOUNDATION.md), [основания OPlague](docs/OPLAGUE_MATHEMATICAL_FOUNDATIONS.md), [OPlague ↔ K3](docs/OPLAGUE_TO_K3_CROSSWALK.md) |
 | Расширенная арифметика и геометрия K3 | [Упорядоченная каскадная арифметика](docs/VYUNENKO_ORDERED_CASCADE_ARITHMETIC.md), [двухканальная геометрия и закон переноса](docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md), [позиционное различие и направленная композиция](docs/K3_POSITIONAL_DISTINCTION_AND_DIRECTED_COMPOSITION.md), [язык выражений](docs/K3_EXPRESSION_LANGUAGE.md) |
 | Морфология профилей K3-M | [Десятислойная математика](docs/K3_STRATIFIED_MATHEMATICS.md), [каталог 4685 экземпляров](docs/K3_MATHEMATICAL_FOUNDATIONS_AND_4685_INSTANCES.md), [исходные формулы](docs/K3_ORIGINAL_CASCADE_FORMULAS.md) |
