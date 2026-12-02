@@ -98,6 +98,7 @@ Mathematical, computational, engineering and external scientific status are trac
 | Study K3 | [Canonical syntax](docs/K3_CANONICAL_SYNTAX.md) · [Mathematical-computational core](docs/KASKAD_MATHEMATICAL_COMPUTATIONAL_CORE.md) |
 | Check claims | [Claim registry](docs/K3_CLAIM_REGISTRY.json) · [Counterexamples and boundaries](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md) |
 | Study methodology | [Formal epistemics](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) · [Scientific documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) |
+| Review the target language and IDE architecture | [Mathematical language profile and Kaskad Studio](docs/KASKAD_MATHEMATICAL_LANGUAGE_AND_WORKBENCH.md) |
 | Check implementation | [Development status](docs/DEVELOPMENT_STATUS.md) |
 
 The [Kaskad web atlas](site/index.html) provides visual navigation. Canonical definitions, proofs and claim statuses remain in the source documents and registries.
