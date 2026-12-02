@@ -7,3 +7,5 @@
 - [ADR-0003 — Reaper/Pytyliki-only tool migration](0003-reaper-pytyliki-tool-migration.md)
 
 Новые решения добавляются отдельными записями с контекстом, статусом, последствиями и точным verification gate. Не переписывайте принятые решения незаметно.
+
+- [ADR-0004 — Uncertainty is an evidence layer, not a K3 axiom](0004-uncertainty-is-evidence-not-axiom.md)
