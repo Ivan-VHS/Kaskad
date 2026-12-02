@@ -3,22 +3,18 @@
 > **Cascade Edition 1.0.0 · Status record.** This document reports bounded repository evidence and does not certify the whole mathematical corpus.
 
 > **Document type:** repository status and verification-boundary record.  
-> **Revision date:** 2026-11-28.  
-> **Initial inspected main revision:** `e68fbb1e84041eeb175b5feb63dbbda7adc9c910`.  
-> **Status:** finite reference implementation and tests are present; this record does not certify current-main CI.  
-> **References:** [scientific documentation standard](SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md), [reference implementation](REFERENCE_IMPLEMENTATION.md), [project contract](../project-contract.json), [60-point scientific review gate](SCIENTIFIC_REVIEW_GATE.md).
+> **Revision date:** 2026-12-02.  
+> **Current inspected main revision:** `25aca69eabf8ee61e367d767d3da6798781e8005`.  
+> **Status:** finite reference implementation and tests are present; current-main CI was not verified at this snapshot.  
+> **References:** [scientific documentation standard](SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md), [structural and factual engineering standard](STRUCTURAL_AND_FACTUAL_ENGINEERING_STANDARD.md), [bounded repository engineering audit](REPOSITORY_ENGINEERING_AUDIT.md), [reference implementation](REFERENCE_IMPLEMENTATION.md), [project contract](../project-contract.json), [60-point scientific review gate](SCIENTIFIC_REVIEW_GATE.md).
 
-This document reports repository evidence, not mathematical proof. Its statements are tied to the inspected tree and must be refreshed when source, tests or workflows change.
+This document reports repository evidence, not mathematical proof. Its statements are tied to the inspected tree at `25aca69eabf8ee61e367d767d3da6798781e8005` and must be refreshed when source, tests or workflows change.
 
 ## 1. Repository evidence
 
-The inspected revision contains:
+The inspected main revision `25aca69eabf8ee61e367d767d3da6798781e8005` contains 280 tracked files. The Git tree records 162 files under `docs/`, 21 schemas, 20 files under `scripts/`, 20 GitHub Actions workflows, five modules in `src/kaskad_k3/` and nine files under `tests/` (seven test modules, the README and the vector fixture).
 
-- the auxiliary package in `src/kaskad_k3/`;
-- unit and conformance tests in `tests/`;
-- shared vectors in `tests/vectors/k3-vectors.json`;
-- the K3 reference workflow in `.github/workflows/ci.yml`;
-- the foundation-validation workflow in `.github/workflows/foundation-validation.yml`.
+The reference package contains the canonical codec, exact arithmetic, divisibility/metric functions, serialization, terminal integration, right-zero word operation and claim-review frontier. The test tree includes the Python compatibility suite and one MJS mathematics test. The package and tests remain legacy/reference support under the Reaper/Pytyliki-only migration policy.
 
 The reference workflow compiles the package and tests, then runs unittest discovery on Python 3.11, 3.12, 3.13 and 3.14. A configured workflow is not evidence of a passing run for every revision.
 
@@ -39,15 +35,20 @@ The source and tests are inspectable artifacts. Their presence does not prove co
 
 ## 3. Current verification status
 
-The combined GitHub commit-status query for inspected revision `e68fbb1e84041eeb175b5feb63dbbda7adc9c910` returned no status entries. This record therefore reports current-main CI as **not verified**, not passed or failed.
+For the inspected main revision `25aca69eabf8ee61e367d767d3da6798781e8005`, the combined GitHub commit-status query returned no status entries. At the time of the audit, seven push-triggered workflow runs associated with this revision were present and all seven were `queued`; no completed conclusion was available in the inspected run set.
 
-Older run identifiers recorded for revision `2fc0468572926a672167edd219092174e15fccd2` are historical evidence for that exact revision only. They must not be transferred to another commit or treated as certification of the unrestricted theory.
+The current-main CI state is therefore **NOT VERIFIED**. This means neither pass nor failure. Relevant run records at audit time:
 
-To verify a revision, inspect its Actions runs and record the exact commit, workflow, matrix and result. Locally:
+- [K3 reference checks](https://github.com/Ivan-VHS/Kaskad/actions/runs/46775226975).
+- [Repository structure](https://github.com/Ivan-VHS/Kaskad/actions/runs/46775227110).
+
+When a run completes, record its exact commit SHA, workflow, job/matrix, timestamp and conclusion. Do not carry a result to another revision. Locally, the retained compatibility suite can be invoked from the repository root:
+
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
+A successful run checks only the finite tests executed by that command; it does not establish mathematical truth, Reaper/Pytyliki migration parity or production readiness.
 ## 4. Mathematical status
 
 ### 4.1. Status of the whole corpus

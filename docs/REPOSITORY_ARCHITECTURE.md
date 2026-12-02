@@ -12,75 +12,87 @@
 
 ## 2. Дерево слоёв
 
-Канонические документы пока сохраняют исторические пути в docs/. Вложенные каталоги ниже — навигационные входы к ним, а не копии теории. Это исключает массовое перемещение файлов и разрыв ссылок в активных PR.
+Канонические документы сохраняют установленные пути в docs/. Вложенные каталоги 01–08 — навигационные входы к ним, а не копии теории. Дерево ниже — проверенная карта ключевых артефактов в текущей ревизии документа; оно намеренно не перечисляет все файлы docs/ и все схемы. Количественные срезы и статусы CI всегда нужно читать вместе с SHA датированного аудита, поскольку они относятся к отдельной ревизии.
 
 ~~~text
 Kaskad/
-├── .github/workflows/
-│   ├── ci.yml
-│   ├── framework-mathematics-validation.yml
-│   ├── foundation-validation.yml
-│   ├── k3-contract-validation.yml
-│   └── vyunenko-ecosystem-sync.yml
+├── .github/
+│   ├── workflows/                         # 20 workflows на снимке аудита
+│   └── scripts/
+├── assets/
+├── book/
+│   ├── edition.v1.json
+│   ├── edition.v1.schema.json
+│   └── ...                                 # редакционные источники и правила
 ├── docs/
-│   ├── 01-foundations/README.md
-│   ├── 02-core-theory/README.md
-│   ├── 03-proofs-and-theorems/README.md
-│   ├── 04-algebra-and-topology/README.md
-│   ├── 05-classical-crosswalk/README.md
-│   ├── 06-open-problems/README.md
-│   ├── 07-applied-models/README.md
-│   ├── 08-computational-evidence/README.md
+│   ├── 01-foundations/ ... 08-computational-evidence/
 │   ├── VYUNENKO_THEORY.md
-│   ├── K3_HIGHER_STRUCTURES_AND_SEMANTIC_LAYERS.md
-│   ├── VYUNENKO_GRAPH_THEORY.md
-│   ├── K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md
 │   ├── K3_CANONICAL_SYNTAX.md
-│   ├── CHAPTER_II_CASCADE_BALANCE.md
 │   ├── K3_CLAIM_REGISTRY.json
-│   ├── K3_CLAIM_DEPENDENCY_GRAPH.v1.json
-│   ├── K3_PARADIGMATIC_EROSION_METATHEORY.md
-│   ├── K3_COUNTEREXAMPLES_AND_BOUNDARIES.md
 │   ├── K3_REFERENCE_VECTORS.json
+│   ├── REPOSITORY_ARCHITECTURE.md
+│   ├── REPOSITORY_STRUCTURE_PROFILE.md
+│   ├── STRUCTURAL_AND_FACTUAL_ENGINEERING_STANDARD.md
+│   ├── REPOSITORY_ENGINEERING_AUDIT.md
 │   └── INDEX.md
-├── formal/README.md
+├── federation/
+├── formal/
+│   └── README.md
+├── research/
+│   └── nijenhuis/
 ├── schemas/
 │   ├── k3-claim-registry.v1.schema.json
-│   └── k3-claim-dependency-graph.v1.schema.json
+│   ├── k3-claim-dependency-graph.v1.schema.json
 │   ├── k3-reference-vectors.v1.schema.json
-│   └── oplague-k3-model.v1.schema.json
-├── src/kaskad_k3/
-│   ├── __init__.py
-│   ├── core.py
-│   └── proof_frontier.py
-├── tests/
-│   ├── vectors/k3-vectors.json
-│   ├── test_core.py
-│   ├── test_vectors.py
-│   └── test_review_frontier.py
-│   └── README.md
+│   └── ...                                 # остальные версионированные схемы
 ├── scripts/
-│   ├── validate-foundation.mjs
-│   ├── validate-k3-contract.mjs
+│   ├── generate-k3-claim-dependency-graph.mjs
+│   ├── generate-structural-claim-dependency-graph.mjs
 │   ├── sync-vyunenko-docs.mjs
+│   ├── sync_vyunenko_docs.mjs              # legacy wrapper
 │   ├── validate-book-edition.mjs
-│   └── verify-repository-structure.sh
-│   └── generate-k3-claim-dependency-graph.mjs
+│   ├── validate-foundation.mjs
+│   ├── validate-framework-mathematics.mjs
+│   ├── validate-gauss-sea.mjs
+│   ├── validate-integer-multiplicity-evidence.mjs
+│   ├── validate-k3-contract.mjs
+│   ├── validate-kaskad-konyaev-crosswalk.mjs
+│   ├── validate-leibniz-kaskad-crosswalk.mjs
+│   ├── validate-omega-framework.mjs
+│   ├── validate-scientific-review-gate.mjs
+│   ├── validate-structural-claims.mjs
+│   ├── validate_book_edition.mjs           # legacy wrapper
+│   ├── validate_k3_claim_graph.py          # legacy/bootstrap
+│   ├── verify-repository-structure.sh
+│   ├── verify_repository_structure.sh       # legacy wrapper
 │   └── README.md
-├── assets/
 ├── site/
-│   ├── index.html
-│   └── styles.css
+├── src/
+│   └── kaskad_k3/
+│       ├── __init__.py
+│       ├── core.py
+│       ├── proof_frontier.py
+│       ├── right_zero_words.py
+│       └── terminal.py
+├── tests/
+│   ├── framework-mathematics.test.mjs
+│   ├── test_core.py
+│   ├── test_k3_claim_graph.py
+│   ├── test_review_frontier.py
+│   ├── test_right_zero_words.py
+│   ├── test_terminal.py
+│   ├── test_vectors.py
+│   ├── vectors/k3-vectors.json
+│   └── README.md
+├── AUTHORS.md
 ├── CITATION.cff
 ├── CITATION.bib
 ├── CONTRIBUTING.md
-├── SECURITY.md
 ├── LICENSE
 ├── project-contract.json
-├── quality-mathematics.json
 ├── quality-computation.json
-├── engineering-evolution.v1.json
-├── pyproject.toml
+├── quality-mathematics.json
+├── SECURITY.md
 └── README.md
 ~~~
 
