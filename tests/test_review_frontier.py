@@ -3,6 +3,7 @@ from __future__ import annotations
 import unittest
 
 from kaskad_k3 import build_proof_frontier, build_review_frontier
+from kaskad_k3.proof_frontier import build_proof_frontier as legacy_module_entry
 
 
 CLAIM_STATUSES = [
@@ -38,8 +39,9 @@ def claim_registry():
 
 
 class ReviewFrontierTests(unittest.TestCase):
-    def test_legacy_function_name_remains_an_identity_alias(self):
+    def test_legacy_names_remain_compatible(self):
         self.assertIs(build_proof_frontier, build_review_frontier)
+        self.assertIs(legacy_module_entry, build_review_frontier)
 
     def test_claims_with_closed_dependencies_enter_review_frontier(self):
         report = build_review_frontier(claim_registry())

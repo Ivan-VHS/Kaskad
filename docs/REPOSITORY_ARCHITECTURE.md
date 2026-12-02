@@ -55,7 +55,18 @@ Kaskad/
 │   ├── k3-claim-registry.v1.schema.json
 │   ├── k3-claim-dependency-graph.v1.schema.json
 │   ├── k3-reference-vectors.v1.schema.json
-│   └── ...                                 # остальные версионированные схемы
+│   └── oplague-k3-model.v1.schema.json
+├── src/kaskad_k3/
+│   ├── __init__.py
+│   ├── core.py
+│   ├── review_frontier.py
+│   └── proof_frontier.py  # compatibility import
+├── tests/
+│   ├── vectors/k3-vectors.json
+│   ├── test_core.py
+│   ├── test_vectors.py
+│   └── test_review_frontier.py
+│   └── README.md
 ├── scripts/
 │   ├── generate-k3-claim-dependency-graph.mjs
 │   ├── generate-structural-claim-dependency-graph.mjs
@@ -67,15 +78,10 @@ Kaskad/
 │   ├── validate-gauss-sea.mjs
 │   ├── validate-integer-multiplicity-evidence.mjs
 │   ├── validate-k3-contract.mjs
-│   ├── validate-kaskad-konyaev-crosswalk.mjs
-│   ├── validate-leibniz-kaskad-crosswalk.mjs
-│   ├── validate-omega-framework.mjs
-│   ├── validate-scientific-review-gate.mjs
-│   ├── validate-structural-claims.mjs
-│   ├── validate_book_edition.mjs           # legacy wrapper
-│   ├── validate_k3_claim_graph.py          # legacy/bootstrap
-│   ├── verify-repository-structure.sh
-│   ├── verify_repository_structure.sh       # legacy wrapper
+│   ├── sync-vyunenko-docs.mjs
+│   ├── validate-book-edition.mjs
+│   └── verify-repository-structure.sh
+│   └── generate-k3-claim-dependency-graph.mjs
 │   └── README.md
 ├── site/
 ├── src/
