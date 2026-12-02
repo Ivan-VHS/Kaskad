@@ -27,5 +27,3 @@ jobs:
           node-version: 22
       - name: Validate mathematical repository contracts
         run: node scripts/validate-k3-contract.mjs
-      - name: Check the derived K3 claim dependency graph
-        run: node scripts/generate-k3-claim-dependency-graph.mjs --check

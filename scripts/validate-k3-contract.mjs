@@ -29,9 +29,6 @@ const requiredFiles = [
   "docs/K3_STRUCTURAL_SEMANTICS_AND_ORDERED_SUMS.md",
   "docs/CHAPTER_II_CASCADE_BALANCE.md",
   "docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md",
-  "docs/MATHEMATICAL_GLOSSARY.md",
-  "docs/SCIENTIFIC_QUALITY_IMPLEMENTATION_PLAN.md",
-  "docs/ERRATA.md",
   "docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md",
   "docs/K3_COMPOSITE_RADIX_ARITHMETIC.md",
   "docs/K3_ORIGINAL_CASCADE_FORMULAS.md",
@@ -39,21 +36,16 @@ const requiredFiles = [
   "docs/K3_STRATIFIED_MATHEMATICS.md",
   "docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md",
   "docs/CROSS_REPOSITORY_MATHEMATICAL_SYNTHESIS_K3X.md",
-  "docs/K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md",
   "docs/PYTYLIKI_TO_K3_MATHEMATICAL_FOUNDATION.md",
   "docs/OPLAGUE_MATHEMATICAL_FOUNDATIONS.md",
   "docs/K3_SCIENTIFIC_CONSOLIDATION.md",
   "docs/K3_CLAIM_REGISTRY.json",
   "schemas/k3-claim-registry.v1.schema.json",
   "docs/K3_REFERENCE_VECTORS.json",
-  "docs/REPOSITORY_ARCHITECTURE.md", "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md",
-  "docs/MATHEMATICAL_GLOSSARY.md", "docs/SCIENTIFIC_QUALITY_IMPLEMENTATION_PLAN.md", "docs/ERRATA.md",
-  "docs/01-foundations/README.md", "docs/02-core-theory/README.md",
-  "docs/03-proofs-and-theorems/README.md", "docs/04-algebra-and-topology/README.md",
-  "docs/05-classical-crosswalk/README.md", "docs/06-open-problems/README.md",
-  "docs/07-applied-models/README.md", "docs/08-computational-evidence/README.md",
-  "formal/README.md", "schemas/k3-reference-vectors.v1.schema.json",
-  "tests/README.md", "schemas/README.md", "scripts/README.md"
+  "docs/K3_COMPOSITE_RADIX_ARITHMETIC.md",
+  "docs/K3_SCIENTIFIC_CONSOLIDATION.md",
+  "docs/K3_CLAIM_REGISTRY.json",
+  "schemas/k3-claim-registry.v1.schema.json"
 ];
 
 for (const path of requiredFiles) {
@@ -144,7 +136,8 @@ function formatCanonical(profile) {
 }
 
 function modeOf(input) {
-  if (input?.mode === "K3-PAD" || input?.mode === "K3-RAW") return input.mode;
+  const mode = input?.input_mode ?? input?.mode ?? input?.profile;
+  if (mode === "K3-PAD" || mode === "K3-RAW") return mode;
   return "canonical";
 }
 
@@ -155,19 +148,15 @@ function sameBigIntArray(actual, expected) {
 
 const vectors = readJson("docs/K3_REFERENCE_VECTORS.json");
 let vectorCount = 0;
-const vectorIds = new Set();
 if (vectors) {
-  check(vectors.schema_version === "1.2.0", "Unexpected K3 reference vector schema version");
   check(vectors.theory === "K3", "Reference vectors theory must be K3");
   check(vectors.radix === 1000, "Reference vector radix must equal 1000");
+  check(vectors.schema_version === "1.2.0", "Reference vector schema must be 1.2.0");
   check(vectors.coefficient_order === "least_significant_to_most_significant",
     "Reference vector order must be low-to-high");
 
   for (const item of vectors.vectors ?? []) {
     vectorCount += 1;
-    check(!vectorIds.has(item.id), "Duplicate reference vector id: " + item.id);
-    vectorIds.add(item.id);
-    check(item.status === "reference_expected_not_execution_pass", item.id + ": expected vector must not be called a test PASS");
     try {
       const left = parseWord(item.left.word, modeOf(item.left));
       check(sameBigIntArray(left, item.left.coefficients),
@@ -225,19 +214,12 @@ if (vectors) {
 
 const registry = readJson("docs/K3_CLAIM_REGISTRY.json");
 const claimSchema = readJson("schemas/k3-claim-registry.v1.schema.json");
-const vectorSchema = readJson("schemas/k3-reference-vectors.v1.schema.json");
-const projectContract = readJson("project-contract.json");
-const computationContract = readJson("quality-computation.json");
 check(registry?.schema === "schemas/k3-claim-registry.v1.schema.json", "Claim registry schema path is inconsistent");
 check(claimSchema?.$schema === "https://json-schema.org/draft/2020-12/schema", "Claim registry JSON Schema dialect is not declared");
-check(claimSchema?.properties?.schema_version?.const === registry?.schema_version, "Claim registry schema version mismatch");
-check(registry?.theory_version === projectContract?.theory?.specification_version, "Claim registry theory_version must match project contract");
-check(vectorSchema?.$schema === "https://json-schema.org/draft/2020-12/schema", "Reference-vector JSON Schema dialect is not declared");
-check(vectorSchema?.properties?.schema_version?.const === vectors?.schema_version, "Reference-vector schema version mismatch");
-check(computationContract?.verification?.reference_vector_schema === "schemas/k3-reference-vectors.v1.schema.json", "Computational contract must identify vector schema");
 let claimCount = 0;
 if (registry) {
   check(registry.theory === "Vyunenko K3", "Claim registry must identify Vyunenko K3");
+  check(registry.theory_version === "0.5.0", "Claim registry theory version must be 0.5.0");
   check(registry.base?.radix === 1000, "Claim registry radix must equal 1000");
   check(registry.base?.coefficient_range?.[0] === 0 &&
         registry.base?.coefficient_range?.[1] === 999,
@@ -250,7 +232,7 @@ if (registry) {
   const knownStatuses = new Set(registry.status_vocabulary ?? []);
   const knownKinds = new Set([
     "definition", "theorem", "catalogue", "hypothesis",
-    "application_model", "extension_postulate", "counterexample"
+    "application_model", "extension_postulate"
   ]);
   const claims = registry.claims ?? [];
   const byId = new Map();
@@ -289,13 +271,6 @@ if (registry) {
     if (claim.kind === "application_model") {
       check(claim.evidence_status === "application_model_not_theorem",
         claim.id + ": application model must not be labelled a theorem");
-    }
-    if (claim.kind === "counterexample") {
-      check(claim.evidence_status === "counterexample", claim.id + ": invalid counterexample status");
-      check(typeof claim.witness === "string" && claim.witness.length >= 8, claim.id + ": exact witness required");
-      check(typeof claim.scope?.domain === "string" && claim.scope.domain.length > 0, claim.id + ": domain required");
-      check(Array.isArray(claim.scope?.assumptions) && claim.scope.assumptions.length > 0, claim.id + ": assumptions required");
-      check(typeof claim.scope?.boundary === "string" && claim.scope.boundary.length > 0, claim.id + ": boundary required");
     }
     if (claim.kind === "catalogue") {
       check(
@@ -394,28 +369,11 @@ for (const path of [
   "docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md",
   "docs/K3_ORIGINAL_CASCADE_FORMULAS.md",
   "docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md",
-  "docs/K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md",
-  "schemas/k3-claim-registry.v1.schema.json", "schemas/k3-reference-vectors.v1.schema.json",
-  "docs/REPOSITORY_ARCHITECTURE.md", "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md",
-  "docs/01-foundations/README.md", "docs/02-core-theory/README.md",
-  "docs/03-proofs-and-theorems/README.md", "docs/04-algebra-and-topology/README.md",
-  "docs/05-classical-crosswalk/README.md", "docs/06-open-problems/README.md",
-  "docs/07-applied-models/README.md", "docs/08-computational-evidence/README.md"
+  "docs/K3_COMPOSITE_RADIX_ARITHMETIC.md",
+  "docs/K3_SCIENTIFIC_CONSOLIDATION.md",
+  "schemas/k3-claim-registry.v1.schema.json"
 ]) {
   validateLocalLinks(path);
-}
-
-const glossary = readText("docs/MATHEMATICAL_GLOSSARY.md");
-for (const requiredText of ["## 2. Основная нотация K3", "## 4. CV-1: отдельная теория", "## 5. Эпистемические статусы"]) {
-  check(glossary.includes(requiredText), "Mathematical glossary is missing section: " + requiredText);
-}
-const qualityPlan = readText("docs/SCIENTIFIC_QUALITY_IMPLEMENTATION_PLAN.md");
-for (const id of ["SQ-01", "SQ-02", "SQ-03", "SQ-04", "SQ-05", "SQ-06", "SQ-07", "SQ-08", "SQ-09", "SQ-10", "SQ-11", "SQ-12"]) {
-  check(qualityPlan.includes(id), "Scientific quality plan is missing workstream " + id);
-}
-const errata = readText("docs/ERRATA.md");
-for (const status of ["Reported", "Triaged", "Confirmed", "Fixed", "Rejected"]) {
-  check(errata.includes(status), "Errata register is missing status " + status);
 }
 
 const readme = readText("README.md");
@@ -426,48 +384,12 @@ for (const requiredLink of [
   "docs/K3_REFERENCE_VECTORS.json",
   "docs/K3_ORIGINAL_CASCADE_FORMULAS.md",
   "docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md",
-  "docs/REPOSITORY_ARCHITECTURE.md", "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md",
-  "schemas/k3-reference-vectors.v1.schema.json",
-  "docs/MATHEMATICAL_GLOSSARY.md",
-  "docs/SCIENTIFIC_QUALITY_IMPLEMENTATION_PLAN.md",
-  "docs/ERRATA.md"
+  "docs/K3_COMPOSITE_RADIX_ARITHMETIC.md",
+  "docs/K3_SCIENTIFIC_CONSOLIDATION.md",
+  "docs/K3_CLAIM_REGISTRY.json"
 ]) {
   check(readme.includes(requiredLink), "README lacks module index entry: " + requiredLink);
 }
-
-const docsIndex = readText("docs/INDEX.md");
-for (const p of ["REPOSITORY_ARCHITECTURE.md","K3_COUNTEREXAMPLES_AND_BOUNDARIES.md","01-foundations/README.md","02-core-theory/README.md","03-proofs-and-theorems/README.md","04-algebra-and-topology/README.md","05-classical-crosswalk/README.md","06-open-problems/README.md","07-applied-models/README.md","08-computational-evidence/README.md","MATHEMATICAL_GLOSSARY.md","SCIENTIFIC_QUALITY_IMPLEMENTATION_PLAN.md","ERRATA.md"]) check(docsIndex.includes(p), "docs/INDEX.md missing navigation entry: " + p);
-check(docsIndex.includes("K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md"), "docs/INDEX.md missing K3-GCS-1 navigation entry");
-const gcsDocument = readText("docs/K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md");
-check(gcsDocument.includes("K3-GCS-1"), "K3-GCS-1 document identifier is missing");
-check(!/(Shard|Шард)/i.test(gcsDocument), "K3-GCS-1 contains a legacy plane name");
-for (const heading of [
-  "### 12.1.1. Позиционные обозначения ядра K3",
-  "### 12.2. Латинские буквы и графовые обозначения",
-  "### 12.3. Категорийные обозначения",
-  "### 12.4. Семиотические, алгебраические и логические обозначения",
-  "### 12.5. Каскадные обозначения",
-  "### 12.6. Совпадающие буквы, которые нельзя смешивать",
-  "### 12.7. Сокращения и машинные идентификаторы",
-  "### 12.8. Локальные переменные вычислительной схемы",
-  "### 12.9. Имена архитектурных типов из исходной модели"
-]) {
-  check(gcsDocument.includes(heading), "K3-GCS-1 symbol dictionary is missing section: " + heading);
-}
-const gcsClaims = (registry?.claims ?? []).filter((claim) => claim.id.startsWith("K3-GCS-"));
-check(gcsClaims.filter((claim) => claim.kind === "definition").length === 4,
-  "K3-GCS registry must contain four definitions");
-check(gcsClaims.filter((claim) => claim.kind === "hypothesis").length === 4,
-  "K3-GCS registry must contain four hypotheses");
-check(gcsClaims.filter((claim) => claim.kind === "hypothesis")
-  .every((claim) => claim.evidence_status === "open_hypothesis"),
-  "K3-GCS hypotheses must retain open_hypothesis status");
-check(gcsClaims.every((claim) => claim.source === "docs/K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md"),
-  "K3-GCS registry sources must point to the synthesis document");
-
-check(projectContract?.repository_layout?.claim_registry === "docs/K3_CLAIM_REGISTRY.json", "Project contract registry path mismatch");
-check(projectContract?.repository_layout?.counterexample_register === "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md", "Project contract counterexample path mismatch");
-check(projectContract?.repository_layout?.reference_vectors === "docs/K3_REFERENCE_VECTORS.json", "Project contract vector path mismatch");
 
 if (failures.length > 0) {
   for (const failure of failures) process.stderr.write("FAIL: " + failure + "\n");

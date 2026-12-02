@@ -1,5 +1,7 @@
 # K3 Scientific Consolidation — Design
 
+> **Cascade Edition 1.0.0 · Scientific integrity:** Mathematical claims retain their declared status; presentation and computation do not substitute for proof.
+
 **Date:** 2026-11-28  
 **Decision:** canonical core plus typed mathematical modules  
 **Status:** approved direction; implementation is performed on an isolated review branch

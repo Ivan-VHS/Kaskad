@@ -1,5 +1,7 @@
 # K3 Scientific Consolidation Implementation Plan
 
+> **Cascade Edition 1.0.0 · Scientific integrity:** Mathematical claims retain their declared status; presentation and computation do not substitute for proof.
+
 **Goal:** Establish one canonical K3 core, a typed module map, an explicit claim/proof registry and reproducible CI checks without changing K3 mathematics.
 
 **Architecture:** Keep the fundamental theory as the sole source of base semantics. Organize syntax, arithmetic, structural semantics and research extensions as focused modules. Record claims and evidence machine-readably; validate only concrete machine-checkable contracts.

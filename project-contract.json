@@ -107,7 +107,38 @@
     "docs/COMPUTATIONAL_RESEARCH_ARCHITECTURE.md",
     "docs/EXPERIMENTAL_EMPIRICAL_METHOD.md",
     "docs/RESEARCH_PLATFORM_ROADMAP.md",
-    "docs/RESEARCH_RECORD_TEMPLATE.md"
+    "docs/RESEARCH_RECORD_TEMPLATE.md",
+    "docs/K_SUFFIX_SPECULATIVE_RESEARCH_REVIEW.md",
+    "docs/COOPERATIVE_VITRUVIAN_FORMULA_SYNTHESIS.md",
+    "docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md",
+    "docs/LANGUAGE_REGISTER.md",
+    "docs/K3_REFERENCE_VECTORS.json",
+    "docs/VYUNENKO_ORDERED_CASCADE_ARITHMETIC.md",
+    "docs/K3_POSITIONAL_DISTINCTION_AND_DIRECTED_COMPOSITION.md",
+    "docs/K3_EXPRESSION_LANGUAGE.md",
+    "docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md",
+    "docs/K3_STRATIFIED_MATHEMATICS.md",
+    "docs/K3_MATHEMATICAL_FOUNDATIONS_AND_4685_INSTANCES.md",
+    "docs/K3_ORIGINAL_CASCADE_FORMULAS.md",
+    "docs/DAK_SYSTEM_MATHEMATICS.md",
+    "docs/DAK_FORMAL_CONTRACTS.md",
+    "docs/DAK_K3_ALIGNMENT_AND_TRACEABILITY.md",
+    "docs/DAK_REPOSITORY_MATHEMATICAL_INVENTORY.md",
+    "docs/REAPER_MATHEMATICAL_FOUNDATIONS.md",
+    "docs/REAPER_K3_INTEGRATION.md",
+    "docs/REAPER_MATHEMATICAL_SOURCE_REGISTER.json",
+    "docs/VYUNENKO_AUDIO_MATHEMATICS.md",
+    "docs/VYUNENKO_AUDIO_CATALOGUE.md",
+    "docs/VYUNENKO_K3_AUDIO_BRIDGE.md",
+    "docs/VYUNENKO_VENTUSAMPLE_PROVENANCE.md",
+    "docs/VYUNENKO_VENTUSAMPLE_SCOPE_MATRIX.md",
+    "docs/K3_CRT_IDEMPOTENTS_AND_INFINITE_CASCADES.md",
+    "docs/VYUNENKO_ECOSYSTEM_SYNC.v1.json",
+    "scripts/validate-k3-contract.mjs",
+    ".github/workflows/k3-contract-validation.yml",
+    "docs/VYUNENKO_AUTOMATION_SETUP.md",
+    "scripts/sync_vyunenko_docs.mjs",
+    ".github/workflows/vyunenko-ecosystem-sync.yml"
   ],
   "implementation_state": {
     "status": "architecture_specified_runtime_not_yet_implemented",
@@ -120,6 +151,46 @@
     "independent_tests",
     "numeric_error_contracts",
     "reproducible_research_artifacts",
-    "documentation_and_migration_review"
-  ]
+    "documentation_and_migration_review",
+    "cross_domain_type_and_provenance_review",
+    "canonical_K3_core_invariants_preserved",
+    "open_proof_obligations_remain_explicit",
+    "previous_CRT_completion_and_infinite_expansion_results_preserved",
+    "claim_registry_ci_validates_sources_dependencies_theorem_scope_and_catalogue_rows",
+    "ecosystem_sync_uses_a_fixed_repository_allowlist_and_safe_documentation_paths",
+    "ecosystem_sync_never_writes_directly_to_dependent_default_branches",
+    "cross_repository_sync_is_skipped_when_IVAN_VHS_SYNC_TOKEN_is_unavailable",
+    "each_dependent_repository_reviews_and_merges_its_own_documentation_PR"
+  ],
+  "documentation_standard": {
+    "edition": "Cascade Edition",
+    "version": "1.0.0",
+    "normative_document": "docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md",
+    "language_register": "docs/LANGUAGE_REGISTER.md",
+    "required_rules": [
+      "scientific_identity_and_citation",
+      "formal_problem_scope_and_assumptions",
+      "unified_notation_indexing_and_terminology",
+      "theorems_proofs_and_epistemic_status",
+      "exact_theory_approximation_and_discretization",
+      "algorithmic_transparency_and_complexity",
+      "reproducibility_determinism_and_data_provenance",
+      "reference_examples_tests_and_checksums",
+      "numerical_stability_complexity_and_figures",
+      "multilingual_equivalence_neutral_style_and_open_problems"
+    ],
+    "public_languages": [
+      "zh-CN",
+      "en",
+      "ru",
+      "uk"
+    ],
+    "citation_files": [
+      "CITATION.cff",
+      "CITATION.bib"
+    ],
+    "doi_policy": "Do not claim a DOI or arXiv identifier unless one has actually been assigned.",
+    "license_policy": "Respect the existing Apache-2.0 LICENSE; do not imply a separate license without an explicit license file.",
+    "environment_policy": "Record only tools and versions actually used; do not impose a default Python or runtime dependency."
+  }
 }
