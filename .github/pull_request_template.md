@@ -1,5 +1,7 @@
 ## Kaskad scientific change dossier
 
+**Branch family:** `research/<claim-id>` / `proof/<theorem-id>` / `vectors/<domain>` / `crosswalk/<source>` / `publication/<surface>`
+
 **Change class:** definition / axiom / notation / claim / proof / theorem / counterexample / conjecture / computation / reference vector / crosswalk / publication  
 **Epistemic class:** formal proof / exhaustive finite check / computational observation / numerical approximation / editorial only
 
