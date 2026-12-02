@@ -100,3 +100,59 @@ The machine-readable `invariants` array is normative. In particular:
 This v1 contract defines structural types and resolution rules. It does not rename files, rewrite imports, claim symbol-level coverage, or change runtime behavior. Future inventory expansion must add exact paths and identities from inspected source, preserve ownership, and update the schema/manifest together.
 
 A schema or identifier-format change requires a new contract version or a compatibility-preserving migration. Consumers must reject unknown major versions rather than guessing their meaning.
+
+
+## 9. Kaskad research topology
+
+Kaskad is a mathematical corpus. The tree must preserve the distinction between scientific statements, proof objects, computational evidence and published presentation.
+
+~~~text
+docs/01-foundations/       definitions, notation, base structures and axioms
+          │
+          ▼
+docs/02-core-theory/       core constructions and dependency statements
+          │
+          ▼
+docs/03-proofs-and-theorems/
+          │                 proof obligations, lemmas, theorems and counterexamples
+          ▼
+research/                  source research records, datasets and literature provenance
+          │
+          ▼
+formal/ + src/kaskad_k3/   formalized representations and optional computational core
+          │
+          ▼
+schemas/ + tests/vectors/  typed claim registries, exact vectors and regression evidence
+          │
+          ▼
+docs/04..08/               domain crosswalks, open problems, applications and computational evidence
+          │
+          ▼
+book/ + site/              curated publication surfaces; never the sole authority
+~~~
+
+The eight numbered documentation areas are subject-oriented navigation, not an instruction to move every existing document into a new folder. Preserve established source paths, claim IDs, citation keys, theorem/proof text and provenance. A content move requires a complete inbound/outbound link map and an explicit redirect or stable alias.
+
+### Kaskad epistemic boundaries
+
+- Definitions, axioms, claims, proofs, counterexamples and citations are the scientific source of truth.
+- A conjecture remains a conjecture until an accepted proof is reviewed; software and finite computation cannot promote it.
+- Exact arithmetic is required for discrete claims. Numerical estimates include units, precision, rounding and error bounds.
+- Evidence classes remain separate: formal proof, exhaustive finite verification, computational observation and numerical approximation.
+- Crosswalks to external mathematics must state whether the relation is identity, analogy, specialization, embedding or unresolved comparison.
+- Editorial, book and website changes cannot silently rewrite the canonical research statement.
+
+## 10. Kaskad pull-request anatomy
+
+A Kaskad PR is a scientific change dossier:
+
+| PR class | Required review packet |
+|---|---|
+| Definition/axiom/notation | canonical statement, prerequisites, notation glossary, consistency impact and cross-reference map |
+| Proof/theorem | claim IDs, proof text, dependency graph, complete obligations, counterexample search and independent review |
+| Conjecture/open problem | exact claim status, supporting/contradicting evidence, scope and explicit unresolved questions |
+| Computation/reference vectors | exact algorithm, arithmetic domain, input/output vectors, bounds and reproducibility metadata |
+| Crosswalk/literature | primary citations, relation type, attribution, source version and limits of correspondence |
+| Book/site/editorial | canonical source links, generated/manual distinction, link integrity and proof-text parity |
+
+A research PR must identify the affected claim IDs and state explicitly whether any proof, theorem, axiom or epistemic status changes. A change that only improves presentation must say so. Never use a green software workflow as mathematical proof. The Kaskad-specific form is [.github/pull_request_template.md](../.github/pull_request_template.md).
