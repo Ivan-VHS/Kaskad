@@ -94,7 +94,8 @@
             "discrete",
             "convolution",
             "moment_only",
-            "unknown"
+            "unknown",
+            "degenerate"
           ]
         },
         "parameters": {
