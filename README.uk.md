@@ -5,11 +5,13 @@
 </div>
 
 <p align="center">
-  <a href="docs/INDEX.md">КАРТА ДОСЛІДЖЕНЬ</a> ·
-  <a href="docs/KASKAD_MATHEMATICAL_SYSTEM_ARCHITECTURE_V1.md">МАТЕМАТИЧНА АРХІТЕКТУРА</a> ·
-  <a href="site/index.html">ВЕБ-АТЛАС</a> ·
-  <a href="docs/VYUNENKO_THEORY.md">ТЕОРІЯ В'ЮНЕНКА</a> ·
-  <a href="docs/K3_CANONICAL_SYNTAX.md">СИНТАКСИС K3</a>
+  <a href="README.md">RU</a> · <a href="README.en.md">EN</a> · <strong>UA</strong> · <a href="README.zh-CN.md">中文</a>
+  <br />
+  <a href="docs/INDEX.md">МАПА ДОКУМЕНТІВ</a> ·
+  <a href="docs/KASKAD_INSTITUTE_CHARTER.md">ІНСТИТУТ KASKAD</a> ·
+  <a href="docs/VYUNENKO_THEORY.md">ТЕОРІЯ K3</a> ·
+  <a href="docs/CHUMNY_VERDICT_THEORY.md">ТЕОРІЯ CV-1</a> ·
+  <a href="CONTRIBUTING.md">ЯК ДОЛУЧИТИСЯ</a>
 </p>
 
 # Kaskad
@@ -39,6 +41,8 @@ Kaskad — версіонований математичний дослідни�
 ## 02 · Про проєкт
 
 **Kaskad** — це не одна формула й не одна теорія. Це впорядкований науковий корпус, у якому зібрано самостійні математичні напрями, їхні основні документи, результати, обчислювальні свідчення та дослідницькі питання.
+
+Kaskad також розвиває внутрішню модель цифрового дослідницького інституту. [Статут Інституту саморозвивальної математики](docs/KASKAD_INSTITUTE_CHARTER.md) визначає координацію досліджень, незалежну перевірку та керування свідченнями. Це організаційна модель репозиторію, а не твердження про юридичну реєстрацію, акредитацію чи зовнішнє наукове визнання.
 
 Проєкт допомагає:
 - описувати математичні об'єкти та зв'язки між ними;
