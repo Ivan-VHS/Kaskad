@@ -1,11 +1,12 @@
 <div align="center">
   <img src="assets/kaskad-jade-atlas.svg" alt="Нефритовий математичний атлас Kaskad" width="100%" />
   <p><strong>МАТЕМАТИКА · ВИЗНАЧЕННЯ · ДОВЕДЕННЯ</strong></p>
-  <p><sub>КАНОН K3 · ДОСЛІДНИЦЬКІ ПРОГРАМИ · ПРОСТЕЖУВАНІ СВІДЧЕННЯ</sub></p>
+  <p><sub>ТЕОРІЯ В'ЮНЕНКА · ДОСЛІДНИЦЬКІ ПРОГРАМИ · ПРОСТЕЖУВАНІ СВІДЧЕННЯ</sub></p>
 </div>
 
 <p align="center">
   <a href="docs/INDEX.md">КАРТА ДОСЛІДЖЕНЬ</a> ·
+  <a href="docs/KASKAD_MATHEMATICAL_SYSTEM_ARCHITECTURE_V1.md">МАТЕМАТИЧНА АРХІТЕКТУРА</a> ·
   <a href="site/index.html">ВЕБ-АТЛАС</a> ·
   <a href="docs/VYUNENKO_THEORY.md">ТЕОРІЯ В'ЮНЕНКА</a> ·
   <a href="docs/K3_CANONICAL_SYNTAX.md">СИНТАКСИС K3</a>

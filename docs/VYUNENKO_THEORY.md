@@ -1,20 +1,21 @@
 <div align="center">
-  <img src="../assets/kaskad-jade-atlas.svg" alt="Нефритовый атлас Kaskad — Теория Вьюненко K3" width="100%" />
-  <p><strong>НЕФРИТОВЫЙ АТЛАС · ТЕОРИЯ ВЬЮНЕНКО K3</strong></p>
+  <img src="../assets/kaskad-jade-atlas.svg" alt="Нефритовый атлас Kaskad — Теория Вьюненко" width="100%" />
+  <p><strong>НЕФРИТОВЫЙ АТЛАС · ТЕОРИЯ ВЬЮНЕНКО</strong></p>
   <p><sub>ОСНОВАНИЕ B = 1000 · МАТЕМАТИЧЕСКИЙ ДОКУМЕНТ</sub></p>
 </div>
 
-<p align="center"><a href="../README.md">ГЛАВНАЯ</a> · <a href="INDEX.md">КАРТА ДОКУМЕНТОВ</a> · <a href="VYUNENKO_THEORY.md">КАНОН K3</a> · <a href="JADE_ATLAS_STYLE.md">СТИЛЬ</a> · <a href="ATTRIBUTION_AND_RIGHTS.md">ПРАВА И ИСТОЧНИКИ</a></p>
+<p align="center"><a href="../README.md">ГЛАВНАЯ</a> · <a href="INDEX.md">КАРТА ДОКУМЕНТОВ</a> · <a href="VYUNENKO_THEORY.md">ТЕОРИЯ ВЬЮНЕНКО</a> · <a href="JADE_ATLAS_STYLE.md">СТИЛЬ</a> · <a href="ATTRIBUTION_AND_RIGHTS.md">ПРАВА И ИСТОЧНИКИ</a></p>
 
 ---
 
 > **Cascade Edition 1.0.0 · Scientific integrity:** Mathematical claims retain their declared status; presentation and computation do not substitute for proof.
 
 # Теория Вьюненко
-## Фундаментальная математическая теория каскадно-тысячных чисел K3
+## Фундаментальная математическая теория каскадно-тысячных чисел
 
 **Идентификатор теории:** K3  
 **Авторское название:** Теория Вьюненко  
+**Архитектура математического корпуса:** [Kaskad Mathematical System Architecture v1](KASKAD_MATHEMATICAL_SYSTEM_ARCHITECTURE_V1.md).  
 **Автор теории:** Ivan-VHS  
 **Версия:** 0.8.1 — совместимое расширение канонического позиционного ядра K3; добавлена Теорема Вьюненко о выделенном нуле и знаковом разбиении целых чисел (K3-THM-006), базовая арифметика не изменена
 **Базовое основание:** \(B=1000=10^3\)  
@@ -3637,7 +3638,7 @@ B=1000,\qquad D_B=\{0,\ldots,999\},
 
 Подробные определения, числовые вычисления, геометрическая модель, условия применения и открытые доказательные обязательства приведены в [K3-MWS-1](K3_MANN_WHITNEY_SPIELBERG_WHITNEY_SYNTHESIS.md); машиночитаемые контрольные данные — в [K3_MWS_VERIFICATION_VECTOR.v1.json](K3_MWS_VERIFICATION_VECTOR.v1.json). Настоящее приложение является навигационно-методологическим дополнением и не вводит новых аксиом K3.
 
-<p align="center"><sub>KASKAD · ТЕОРИЯ ВЬЮНЕНКО K3 · Редакционное оформление не меняет математический статус утверждений. См. <a href="INDEX.md">карту документации</a> и <a href="ATTRIBUTION_AND_RIGHTS.md">правила атрибуции</a>.</sub></p>
+<p align="center"><sub>KASKAD · ТЕОРИЯ ВЬЮНЕНКО · Редакционное оформление не меняет математический статус утверждений. См. <a href="INDEX.md">карту документации</a> и <a href="ATTRIBUTION_AND_RIGHTS.md">правила атрибуции</a>.</sub></p>
 
 # ПРИЛОЖЕНИЕ C. ТИПИЗИРОВАННАЯ ЧИСЛОВАЯ СЕМАНТИКА K3-NS
 

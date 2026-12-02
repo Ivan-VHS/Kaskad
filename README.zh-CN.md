@@ -1,11 +1,12 @@
 <div align="center">
   <img src="assets/kaskad-jade-atlas.svg" alt="Kaskad 翡翠数学图谱" width="100%" />
   <p><strong>数学 · 定义 · 证明</strong></p>
-  <p><sub>K3 规范 · 独立研究计划 · 可追溯证据</sub></p>
+  <p><sub>V'YUNENKO 理论 · 独立研究计划 · 可追溯证据</sub></p>
 </div>
 
 <p align="center">
   <a href="docs/INDEX.md">研究地图</a> ·
+  <a href="docs/KASKAD_MATHEMATICAL_SYSTEM_ARCHITECTURE_V1.md">数学架构</a> ·
   <a href="site/index.html">网页图谱</a> ·
   <a href="docs/VYUNENKO_THEORY.md">V'yunenko 理论</a> ·
   <a href="docs/K3_CANONICAL_SYNTAX.md">K3 语法</a>
@@ -29,7 +30,7 @@ Kaskad 是一个版本化数学研究语料库。它连接定义、公式、公�
 
 ## 核心数学来源
 
-**V'yunenko Theory K3** 是 Kaskad 的核心数学研究对象。请从[规范理论专著](docs/VYUNENKO_THEORY.md)开始，再查阅[学术架构与事实来源图](docs/THEORY_ARCHITECTURE.md)、[规范语法](docs/K3_CANONICAL_SYNTAX.md)和[主张登记库](docs/K3_CLAIM_REGISTRY.json)。
+**V'yunenko Theory** 是 Kaskad 的核心数学研究对象。请从[规范理论专著](docs/VYUNENKO_THEORY.md)开始，再查阅[数学系统架构](docs/KASKAD_MATHEMATICAL_SYSTEM_ARCHITECTURE_V1.md)、[学术架构与事实来源图](docs/THEORY_ARCHITECTURE.md)、[规范语法](docs/K3_CANONICAL_SYNTAX.md)和[主张登记库](docs/K3_CLAIM_REGISTRY.json)。
 
 K3 核心、兼容扩展、独立研究计划、应用模型和计算证据属于不同类别。测试或 CI 只能支持特定修订版本上实际执行的检查，不能代替数学证明。
 

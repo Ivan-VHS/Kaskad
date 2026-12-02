@@ -1,11 +1,12 @@
 <div align="center">
   <img src="assets/kaskad-jade-atlas.svg" alt="Kaskad jade mathematical atlas" width="100%" />
   <p><strong>MATHEMATICS · DEFINITIONS · PROOFS</strong></p>
-  <p><sub>K3 CANON · RESEARCH PROGRAMS · TRACEABLE EVIDENCE</sub></p>
+  <p><sub>V'YUNENKO THEORY · RESEARCH PROGRAMS · TRACEABLE EVIDENCE</sub></p>
 </div>
 
 <p align="center">
   <a href="docs/INDEX.md">RESEARCH MAP</a> ·
+  <a href="docs/KASKAD_MATHEMATICAL_SYSTEM_ARCHITECTURE_V1.md">MATHEMATICAL ARCHITECTURE</a> ·
   <a href="site/index.html">WEB ATLAS</a> ·
   <a href="docs/VYUNENKO_THEORY.md">V'YUNENKO THEORY</a> ·
   <a href="docs/K3_CANONICAL_SYNTAX.md">K3 SYNTAX</a>
@@ -29,7 +30,7 @@ Kaskad is a versioned mathematical research corpus. It connects definitions, for
 
 ## Central mathematical source
 
-**V'yunenko Theory K3** is the central mathematical subject of Kaskad. Start with the [canonical treatise](docs/VYUNENKO_THEORY.md), then consult the [academic architecture and source-of-truth map](docs/THEORY_ARCHITECTURE.md), the [canonical syntax](docs/K3_CANONICAL_SYNTAX.md), and the [claim registry](docs/K3_CLAIM_REGISTRY.json).
+**V'yunenko Theory** is the central mathematical subject of Kaskad. Start with the [canonical treatise](docs/VYUNENKO_THEORY.md), then consult the [mathematical system architecture](docs/KASKAD_MATHEMATICAL_SYSTEM_ARCHITECTURE_V1.md), the [academic architecture and source-of-truth map](docs/THEORY_ARCHITECTURE.md), the [canonical syntax](docs/K3_CANONICAL_SYNTAX.md), and the [claim registry](docs/K3_CLAIM_REGISTRY.json).
 
 The K3 core, compatible extensions, independent research programs, applied models, and computational evidence are distinct classes of material. A test or CI run supports only the checks executed on a specific revision; it does not prove a mathematical theorem.
 
@@ -98,7 +99,7 @@ Mathematical, computational, engineering and external scientific status are trac
 | Study K3 | [Canonical syntax](docs/K3_CANONICAL_SYNTAX.md) · [Mathematical-computational core](docs/KASKAD_MATHEMATICAL_COMPUTATIONAL_CORE.md) |
 | Check claims | [Claim registry](docs/K3_CLAIM_REGISTRY.json) · [Counterexamples and boundaries](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md) |
 | Study methodology | [Formal epistemics](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) · [Scientific documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) |
-| Review the target language and IDE architecture | [Mathematical language profile and Kaskad Studio](docs/KASKAD_MATHEMATICAL_LANGUAGE_AND_WORKBENCH.md) |
+| Review the target mathematical-language workbench architecture | [Mathematical language profile and Kaskad Studio](docs/KASKAD_MATHEMATICAL_LANGUAGE_AND_WORKBENCH.md) |
 | Check implementation | [Development status](docs/DEVELOPMENT_STATUS.md) |
 
 The [Kaskad web atlas](site/index.html) provides visual navigation. Canonical definitions, proofs and claim statuses remain in the source documents and registries.
