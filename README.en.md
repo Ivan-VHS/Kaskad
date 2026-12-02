@@ -12,23 +12,13 @@ Its central research route is [V'yunenko Theory](docs/VYUNENKO_THEORY.md) and th
 
 ## K3 in one minute
 
-The base is fixed:
+**Base:** `B = 1000 = 10³`.
 
-$$$
-B=1000=10^3.
-$$$$
+**Canonical coefficients:** `D_B = {0, 1, …, 999}`.
 
-Canonical coefficients belong to:
+**Positional value of a finite cascade:**
 
-$$
-D_B = [0, 999] ∩ ℤ
-$$
-
-The positional value of a finite cascade is:
-
-$$
-Val_K3(a_m, …, a_0) = ∑_{i=0}^{m} a_i · 1000^i
-$
+`Val_K3(a_m, …, a_0) = Σ_{i=0}^{m} a_i × 1000^i`
 
 *Read aloud:* the value of the cascade is the sum of each coefficient multiplied by one thousand raised to the power of its position.
 
