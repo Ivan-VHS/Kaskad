@@ -20,7 +20,7 @@ K3 не объявляется заменой классической ариф�
 - [Структурная семантика и упорядоченные суммы K3](docs/K3_STRUCTURAL_SEMANTICS_AND_ORDERED_SUMS.md) — различие числового и структурного равенства, нулевое заполнение, порядок операндов и операционные следы.
 - [Глава II — уравнения каскадного баланса, нормализация и инварианты](docs/CHAPTER_II_CASCADE_BALANCE.md)
 - [Канонический синтаксис K3 и формальная грамматика](docs/K3_CANONICAL_SYNTAX.md)
-- [Язык арифметических выражений K3](docs/K3_EXPRESSION_LANGUAGE.md)
+- [Позиционная различимость K3 и направленная композиция каскадных блоков](docs/K3_POSITIONAL_DISTINCTION_AND_DIRECTED_COMPOSITION.md)
 - [Классический математический аппарат и терминологическая ревизия](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md)
 - [50 конструктивных блоков развития K3](docs/CONSTRUCTIVE_RESEARCH_ROADMAP.md)
 - [50 правил разработки математической теории](docs/THEORY_DEVELOPMENT_RULES.md)
