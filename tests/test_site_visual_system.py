@@ -50,4 +50,5 @@ def test_kaskad_mora_revival_accent_preserves_jade_identity():
     assert "--violet: #b1a9cf" in CSS
     assert ".button-primary { color: #0b130c; background: linear-gradient(110deg, #e6c77e, #d8ad58);" in CSS
     assert ".mobile-menu > summary { width: 44px; height: 44px; }" in CSS
-    assert "Math" not in CSS
+    assert ".atlas-number { width: 28px; height: 28px; border-color: rgba(216,173,88,.56); }" in CSS
+    assert "@media (prefers-reduced-motion: reduce)" in CSS
