@@ -131,7 +131,54 @@
             "type": "string"
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "family": {
+                "const": "normal"
+              }
+            },
+            "required": [
+              "family"
+            ]
+          },
+          "then": {
+            "properties": {
+              "mean": {
+                "type": "number"
+              },
+              "variance": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "family": {
+                "const": "degenerate"
+              }
+            },
+            "required": [
+              "family"
+            ]
+          },
+          "then": {
+            "properties": {
+              "mean": {
+                "type": "number"
+              },
+              "variance": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
     },
     "uncertainty": {
       "type": "object",
