@@ -8,10 +8,24 @@ on:
     types: [submitted, edited, dismissed]
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
-  pull_request_target:
-    branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+    paths:
+      - ".github/auto-merge-omega.sh"
+      - ".github/auto-merge-omega-policy.v1.json"
+      - ".github/AUTO_MERGE_OMEGA.md"
+      - ".github/workflows/verified-auto-merge.yml"
+      - ".github/workflows/copilot-auto-review.yml"
+
+  workflow_run:
+    workflows:
+      - "K3 reference checks"
+      - "Repository structure"
+      - "Independent Review Gate"
+      - "Scientific review gate"
+      - "Repository quality"
+      - "Secret history scan"
+      - "Workflow Static Analysis"
+      - "Automatic Copilot code review"
+    types: [completed]
 
 permissions:
   contents: read
