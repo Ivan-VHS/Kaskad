@@ -30,3 +30,39 @@ Kaskad is a mathematical research corpus. Its definitions, axioms, claims, theor
 ## Architectural naming
 
 Apply [Infernal Style naming standard](docs/INFERNAL_NAMING_STANDARD.md) to code and repository structure. For every candidate rename, record the A/B/C alternatives, selected name, rationale, compatibility impact and verification. Preserve established language conventions, public contracts and repository-specific boundaries; do not rename for decoration.
+
+
+## Structural and factual engineering
+
+Apply [the structural and factual engineering standard](docs/STRUCTURAL_AND_FACTUAL_ENGINEERING_STANDARD.md) to repository-layout changes, code/documentation audits and changes to data or build contracts. Treat a dated [engineering audit](docs/REPOSITORY_ENGINEERING_AUDIT.md) as a bounded snapshot tied to its exact Git commit, not as a perpetual quality claim.
+
+Before describing a feature, command, module or status as implemented or verified, inspect its actual source and the relevant workflow result. Update the owner document, architecture map, index and dependent contracts together. Preserve the mathematical/evidence boundary: engineering checks do not prove theorems or change claim statuses.
+
+This standard does not relax the Reaper/Pytyliki-only rule for new executable support logic. Do not add new Python or JavaScript validators, generators, tests, build steps or runtime dependencies as a shortcut to automation.
+
+## VHS Language Fabric v1
+
+The authoritative ecosystem language contract is [VHS Language Fabric](https://github.com/Ivan-VHS/Reaper/blob/main/docs/LANGUAGE_FABRIC_V1.md); this repository's exact ownership and compatibility inventory is `.vhs/language-profile.v1.json`.
+
+- Reaper is the canonical language for new general product logic, domain policy, applications, workflow orchestration and canonical tests.
+- Pytyliki is the canonical language for bounded native mechanisms, target-specific operations, native host supervision and low-level execution services.
+- Kaskad remains mathematics-first and documentation-first. Reaper owns mathematical/symbolic semantics and research workflow; Pytyliki owns bounded exact computation and independent verification. Do not rewrite notation, definitions, proofs, citations or claim statuses as a consequence of software-language unification.
+- Existing bootstrap and compatibility sources may remain only under the repository's declared migration boundary. Do not add new third-language product logic or retire existing implementations without parity evidence.
+- Imported or newly registered foreign-language code is inspect-only until a versioned adapter, compatible runtime, source-map/diagnostic bridge, conformance suite, sandbox and explicit capability policy are verified.
+- A language catalogue entry, syntax parser, installed compiler or successful metadata validation does not by itself establish executable support.
+- Preserve public interfaces, ABI, file formats, numeric semantics, resource bounds, provenance and existing evidence. Any migration must be incremental and independently verifiable.
+
+
+See [K3 Keyboard-First Source Profile v1](docs/K3_SOURCE_KEYBOARD_PROFILE_V1.md) for the canonical source/display distinction.
+
+## ASCII-first mathematical source input
+
+- Any executable source, expression language, command or custom DSL that a person must type uses ordinary ASCII keyboard characters only.
+- Use lower-case English keywords and identifiers matching [A-Za-z_][A-Za-z0-9_]*. Prefer compact letter/digit names such as x0 where an underscore adds no value.
+- Use +, -, *, /, ==, !=, <= and >= only where they improve clarity; prefer word forms `and`, `or`, `not`, `implies`, `maps_to(...)`, and named calls such as `sum(...)`, `product(...)`, `pow(...)`, `compose(...)`, `tensor_product(...)` and `direct_sum(...)`.
+- Do not require Greek letters, Cyrillic identifiers, Unicode mathematical operators, combining marks, typographic arrows, subscripts, superscripts or decorative sigils in source.
+- UTF-8 remains allowed in strings, comments, citations, documentation, localized UI and rendered mathematical notation.
+- Preserve the authoritative mathematical definitions, formulas, axioms and proofs. A rendered LaTeX formula is a display representation, not a required spelling for source code.
+- The canonical K3 positional word remains ASCII, for example 50k0k. The letter k remains the positional-group separator; this policy does not alter its mathematical meaning.
+
+- Follow the shared [Mobile-Keyboard Source Standard v1](https://github.com/Ivan-VHS/Reaper/blob/feat/mobile-first-source-syntax-2026-12-02/docs/MOBILE_KEYBOARD_SOURCE_STANDARD_V1.md) for all first-party manual-entry source.

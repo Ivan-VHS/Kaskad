@@ -251,3 +251,17 @@ Kaskad IDE должна быть специализированной матем
 | 6 — native closure | Удаление legacy после миграции | Все migration gates из native policy пройдены |
 
 **Текущий статус:** K3 имеет спецификацию числовой грамматики и reference implementation; в репозитории есть математические документы, реестры, тестовые векторы и валидаторы. Полноценный KMIR, proof kernel и Kaskad Studio этим документом не объявляются реализованными. Native-only миграция остаётся открытым обязательством, а существующая reference-реализация не объявляется production runtime или proof assistant.
+
+## 16. Mobile-first source input
+
+Every executable Kaskad/Reaper expression, future mathematical DSL and command entered by a researcher must be directly typeable on an ordinary phone keyboard. This is a source rule, not a restriction on scientific typography.
+
+- Use lowercase English keywords and ASCII identifiers; prefer compact names such as `x0` or lower-case `snake_case`.
+- Prefer `sum(values)`, `product(values)`, `pow(base, exponent)`, `compose(a, b)`, `tensor_product(a, b)`, `direct_sum(a, b)` and `maps_to(x, f)`.
+- Prefer word operators `and`, `or`, `not` and `implies` rather than mathematical glyphs or arrow syntax.
+- Use `==`, `!=`, `<=` and `>=` only where common punctuation is clearer than named predicates.
+- Never require Greek/Cyrillic identifiers, Unicode mathematical operators, arrows, superscripts, subscripts, combining marks or decorative markers in source.
+- Preserve UTF-8 in comments and string literals. Preserve conventional mathematical notation in rendered formulas, LaTeX, publications and documentation.
+- K3's canonical numeric words, including `50k0k`, remain unchanged; `k` retains its existing mathematical meaning.
+
+The parser, formatter, LSP, examples and conformance fixtures must all agree on the same accepted source forms. This document describes a target profile; it does not claim a KML parser or Kaskad Studio is implemented.
