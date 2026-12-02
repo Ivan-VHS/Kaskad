@@ -21,17 +21,3 @@ Schemas define data shape and contract boundaries; they do not prove mathematica
 - scientific-review-gate.v1.schema.json describes the auditable 60-criterion scientific-readiness register, its evidence references, statuses and readiness gates.
 
 - k3-self-created-theories.v1.schema.json describes the eight-category, 64-entry K3-SCT-01 research catalogue; schema validation checks data shape, not mathematical maturity.
-- gauss-sea-claim-registry.v1.schema.json describes the independent Gauss Sea discipline's typed axioms, definitions, theorem claims, classical imports, and open research problems; schema validation checks registry shape, not mathematical truth.
-
-
-## KASKAD-SIT — структурные утверждения
-
-- `kaskad-structural-claim-registry.v1.schema.json` описывает версионированный реестр определений, аксиом, теорем, гипотез и контрпримеров.
-- `kaskad-structural-claim-dependency-graph.v1.schema.json` описывает производный ориентированный ациклический граф ссылок.
-
-Реестры KASKAD-SIT отделены от K3 и не изменяют схему канонического K3 claim registry.
-
-
-## AXIOM — вычислительное рассуждение
-
-- axiom-probabilistic-value.v1.schema.json задаёт форму вероятностной величины, единиц, распределения, моментов, вида неопределённости, происхождения и типизированных интервальных свидетельств. Проверка схемы не подтверждает корректность распределения, измерения или физической модели.
