@@ -211,7 +211,7 @@ L\in\mathcal L,\qquad R\in\mathcal R.
 Результат полной аннигиляции содержит только специальный маркер утраты и идентификатор фиксированной среды:
 
 \[
-\Xi_{\mathcal E}:=(\bot_{LR},\mathrm{id}(\mathcal E)).
+\Xi_{\mathcal E}:=(\bot_{LR},\text{id}(\mathcal E)).
 \]
 
 Маркер и идентификатор среды не являются исходными входными данными. Дополнительный журнал аудита, если он нужен, хранится отдельно и не входит в математическое значение \(\Xi_{\mathcal E}\).
@@ -258,15 +258,15 @@ L\in\mathcal L,\qquad R\in\mathcal R.
 
 \[
 \mathcal O_{\mathcal E}:=
-\mathrm{Kept}(\mathcal L\times\mathcal R)
+\text{Kept}(\mathcal L\times\mathcal R)
 \sqcup
-\mathrm{Partial}(\mathcal P)
+\text{Partial}(\mathcal P)
 \sqcup
-\mathrm{Annihilated}(\Xi_{\mathcal E})
+\text{Annihilated}(\Xi_{\mathcal E})
 \sqcup
-\mathrm{Undetermined}(\mathcal U)
+\text{Undetermined}(\mathcal U)
 \sqcup
-\mathrm{Rejected}(\mathcal J).
+\text{Rejected}(\mathcal J).
 \]
 
 Знак \(\sqcup\) обозначает дизъюнктное объединение типов: одинаковое написание полезной нагрузки и маркера не делает исходы одним состоянием.
@@ -277,17 +277,17 @@ L\in\mathcal L,\qquad R\in\mathcal R.
 \boxed{
 \mathsf A_{\mathcal E}(L,R)=
 \begin{cases}
-\mathrm{Annihilated}(\Xi_{\mathcal E}),
+\text{Annihilated}(\Xi_{\mathcal E}),
 & \Gamma_{\mathcal E}(L,R)=\mathbf T,\\[1mm]
-\mathrm{Kept}(L,R),
+\text{Kept}(L,R),
 & \Gamma_{\mathcal E}(L,R)=\mathbf F,\\[1mm]
-\mathrm{Undetermined}(L,R),
+\text{Undetermined}(L,R),
 & \Gamma_{\mathcal E}(L,R)=\mathbf U.
 \end{cases}
 }
 \]
 
-Ветка \(\mathrm{Partial}\) задаётся отдельным оператором частичного стирания и не подменяется полной аннигиляцией.
+Ветка \(\text{Partial}\) задаётся отдельным оператором частичного стирания и не подменяется полной аннигиляцией.
 
 ### 5.4. Уточнение прежних формул
 
@@ -672,11 +672,11 @@ d\left(\bigotimes_{j=1}^{n}\mu_j\right).
 Пусть \(m(x)\ge0\) — измеримая плотность сохранённой информации, \(e(x)\ge0\) — измеримая плотность потери, \(c(x)\ge0\) — измеримая мера вклада нормальной формы. Тогда:
 
 \[
-\mathsf I_{\mathrm{mem}}(m)=\int_{\mathcal X}m\,d\mu,
+\mathsf I_{\text{mem}}(m)=\int_{\mathcal X}m\,d\mu,
 \qquad
-\mathsf I_{\mathrm{forget}}(e)=\int_{\mathcal X}e\,d\mu,
+\mathsf I_{\text{forget}}(e)=\int_{\mathcal X}e\,d\mu,
 \qquad
-\mathsf I_{\mathrm{cryst}}(c)=\int_{\mathcal X}c\,d\mu.
+\mathsf I_{\text{cryst}}(c)=\int_{\mathcal X}c\,d\mu.
 \]
 
 Названия функций не задают их значения: метод измерения, единицы и допустимый диапазон должны быть определены в каждой прикладной модели. Информационная энтропия, вероятность сохранения, количество элементов и геометрическая площадь — разные величины и не подменяют друг друга.
@@ -688,7 +688,7 @@ d\left(\bigotimes_{j=1}^{n}\mu_j\right).
 Пусть \(\mathbb T\) — множество кодированных формальных теорий, снабжённое \(\sigma\)-алгеброй \(\Sigma_{\mathbb T}\) и мерой \(\nu\). Для измеримой функциональной характеристики \(q:\mathbb T\to\mathbb R\) может быть определено:
 
 \[
-\mathsf I_{\mathrm{theory}}(q)
+\mathsf I_{\text{theory}}(q)
 =
 \int_{\mathbb T}q(\mathcal T)\,d\nu(\mathcal T).
 \]
@@ -722,11 +722,11 @@ d\left(\bigotimes_{j=1}^{n}\mu_j\right).
 \[
 \mathcal O_{\mathcal E}
 =
-O_{\mathrm{keep}}
-\sqcup O_{\mathrm{partial}}
-\sqcup O_{\mathrm{ann}}
-\sqcup O_{\mathrm{unknown}}
-\sqcup O_{\mathrm{reject}}.
+O_{\text{keep}}
+\sqcup O_{\text{partial}}
+\sqcup O_{\text{ann}}
+\sqcup O_{\text{unknown}}
+\sqcup O_{\text{reject}}.
 \]
 
 Нельзя складывать элементы разных компонент без отдельной операции, согласованной с их типами.
@@ -775,7 +775,7 @@ J(Tx)=J(x)
 Для расширенного оператора \(\widehat{\mathsf A}\), действующего на пространстве результатов, множество неподвижных точек:
 
 \[
-\mathrm{Fix}(\widehat{\mathsf A})
+\text{Fix}(\widehat{\mathsf A})
 =
 \{x:\widehat{\mathsf A}(x)=x\}.
 \]
@@ -801,7 +801,7 @@ P^2=P
 Пусть \(d\) — метрика на входном пространстве и \(d'\) — метрика на выходном. Для отображения \(T\) можно оценить:
 
 \[
-\mathrm{Lip}(T)
+\text{Lip}(T)
 =
 \sup_{x\ne y}
 \frac{d'(Tx,Ty)}{d(x,y)}.
@@ -853,10 +853,10 @@ P^2=P
 =
 \mathsf A_{\mathcal E}(y)
 =
-\mathrm{Annihilated}(\Xi_{\mathcal E}).
+\text{Annihilated}(\Xi_{\mathcal E}).
 \]
 
-**Доказательство.** По определению оператора на любом входе с истинным триггером возвращается один и тот же типизированный объект \(\mathrm{Annihilated}(\Xi_{\mathcal E})\). Остаток зависит только от фиксированной среды \(\mathcal E\), а не от \(x\) или \(y\). Следовательно, выходы равны. \(\square\)
+**Доказательство.** По определению оператора на любом входе с истинным триггером возвращается один и тот же типизированный объект \(\text{Annihilated}(\Xi_{\mathcal E})\). Остаток зависит только от фиксированной среды \(\mathcal E\), а не от \(x\) или \(y\). Следовательно, выходы равны. \(\square\)
 
 **Граница.** Теорема не доказывает, что триггер истинен на всех входах.
 
@@ -875,7 +875,7 @@ P^2=P
 
 для каждого входа, который переводится в полную аннигиляцию.
 
-**Доказательство.** Первый запуск возвращает \(\mathrm{Annihilated}(\Xi_{\mathcal E})\). По определению расширенного оператора уже аннигилированный результат отображается в себя. Повторное применение не меняет выход. \(\square\)
+**Доказательство.** Первый запуск возвращает \(\text{Annihilated}(\Xi_{\mathcal E})\). По определению расширенного оператора уже аннигилированный результат отображается в себя. Повторное применение не меняет выход. \(\square\)
 
 ### Теорема SAA-T3. Необратимость на аннигилированном слое
 
@@ -1027,7 +1027,7 @@ flowchart TD
 но
 
 \[
-\mathsf A_{\mathcal E}(a,v)=\mathrm{Kept}(a,v).
+\mathsf A_{\mathcal E}(a,v)=\text{Kept}(a,v).
 \]
 
 Это пример двух входов, схлопывающихся в один остаток, и одного входа, который сохраняется. Он демонстрирует определения, но не доказывает универсальность условия.

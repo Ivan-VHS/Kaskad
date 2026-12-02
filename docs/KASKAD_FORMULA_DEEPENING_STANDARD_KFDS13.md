@@ -137,11 +137,11 @@ f:X\to Y.
 \mathsf{FP}_{13}(F)=
 \left(
 \begin{array}{l}
-\mathrm{id},\mathrm{version},\mathrm{statement},\mathrm{signature},\mathrm{carrier},\\
-\mathrm{domain},\mathrm{codomain},\mathrm{quantifiers},\mathrm{assumptions},\\
-\mathrm{parameters},\mathrm{decomposition},\mathrm{operators},\mathrm{relations},\\
-\mathrm{representations},\mathrm{invariants},\mathrm{boundaries},\mathrm{generalizations},\\
-\mathrm{proofs},\mathrm{dependencies},\mathrm{KVA},\mathrm{statuses}
+\text{id},\text{version},\text{statement},\text{signature},\text{carrier},\\
+\text{domain},\text{codomain},\text{quantifiers},\text{assumptions},\\
+\text{parameters},\text{decomposition},\text{operators},\text{relations},\\
+\text{representations},\text{invariants},\text{boundaries},\text{generalizations},\\
+\text{proofs},\text{dependencies},\text{KVA},\text{statuses}
 \end{array}
 \right).
 \]
@@ -186,7 +186,7 @@ n=\sum_{i=0}^{m}a_iB^i,
 1. Каноническую запись суммы без изменения порядка коэффициентов.
 2. Типизированную функцию оценки конечного профиля:
    \[
-   \mathrm{Eval}_{1000}:A_{1000}^{m+1}\to\mathbb N_0,
+   \text{Eval}_{1000}:A_{1000}^{m+1}\to\mathbb N_0,
    \quad A_{1000}=\{0,\ldots,999\}.
    \]
 3. Явное указание конечной длины \(m+1\), носителя коэффициентов и области неотрицательных целых значений.
@@ -201,9 +201,9 @@ n=\sum_{i=0}^{m}a_iB^i,
 8. Полиномиальное представление \(A(X)=\sum_{i=0}^{m}a_iX^i\) и оценку \(A(1000)\).
 9. Инвариант сохранения значения при переносе и нормализации:
    \[
-   \mathrm{Eval}_{1000}(a')
+   \text{Eval}_{1000}(a')
    =
-   \mathrm{Eval}_{1000}(a).
+   \text{Eval}_{1000}(a).
    \]
 10. Разбор нулевого числа, профиля длины один, ведущих нулей, пустого профиля и выхода коэффициента за канонический диапазон.
 11. Обобщение на произвольное целое основание \(B\geq2\) с коэффициентами \(0,\ldots,B-1\), при сохранении K3 как специализации \(B=1000\).
