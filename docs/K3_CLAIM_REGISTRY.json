@@ -1420,6 +1420,486 @@
         ],
         "boundary": "The current five formulas alone do not establish that almost all mathematics is derivable."
       }
+    },
+    {
+      "id": "K3-FN-DEF-001",
+      "kind": "definition",
+      "statement": "A finite K3 coefficient profile of length n is embedded as a point of the ambient smooth space R^n, while the digital carrier remains D_B^n with D_B={0,...,999}.",
+      "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
+      "proof_reference": "§0.1, Definition of the ambient profile space",
+      "dependencies": [
+        "K3-DEF-001",
+        "K3-DEF-002"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded",
+      "verification_note": "The embedding separates the finite digital carrier from the smooth ambient manifold; it does not change the K3 alphabet."
+    },
+    {
+      "id": "K3-FN-DEF-002",
+      "kind": "definition",
+      "statement": "The positionwise product on A_n=R^n is (x star y)_i=x_i*y_i, with unit 1_n and weighted bilinear form b_B,n(x,y)=sum_i B^i*x_i*y_i.",
+      "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
+      "proof_reference": "§1–§2, Definitions 1.1 and 2.1",
+      "dependencies": [
+        "K3-FN-DEF-001"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-FN-THM-001",
+      "kind": "theorem",
+      "statement": "The positionwise algebra (R^n, star, 1_n, b_B,n) is a finite-dimensional commutative associative Frobenius algebra, and its regular representation is faithful and diagonal.",
+      "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
+      "proof_reference": "§1–§2, Lemma 1.1, Theorem 2.1 and §2.2",
+      "dependencies": [
+        "K3-FN-DEF-001",
+        "K3-FN-DEF-002"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "The real vector space A_n=R^n for any fixed integer n>=1 with coordinatewise multiplication and weights B^i, B=1000",
+        "assumptions": [
+          "The scalar field is R",
+          "The coordinatewise product and unit are defined as in §1",
+          "The bilinear form has strictly positive weights B^i"
+        ],
+        "boundary": "This Frobenius product is positionwise and is not the numerical multiplication of K3 integers, which is defined by coefficient convolution followed by normalization."
+      }
+    },
+    {
+      "id": "K3-FN-DEF-003",
+      "kind": "definition",
+      "statement": "On R^n with the coordinatewise tangent multiplication, the operator field L defined by L(X)=E circle X for E=sum_i x_i partial_i is diagonal with entries x_i.",
+      "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
+      "proof_reference": "§3, equations (3.1)–(3.5)",
+      "dependencies": [
+        "K3-FN-DEF-001",
+        "K3-FN-DEF-002"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-FN-THM-002",
+      "kind": "theorem",
+      "statement": "The diagonal coordinate operator L=diag(x_0,...,x_{n-1}) has identically zero Nijenhuis torsion and therefore identically zero Haantjes torsion.",
+      "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
+      "proof_reference": "§4–§5, Lemma 4.1 and Theorem 4.1",
+      "dependencies": [
+        "K3-FN-DEF-003"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "The smooth operator field L on M_n=R^n with flat coordinates x_0,...,x_(n-1)",
+        "assumptions": [
+          "The Lie bracket is the standard bracket of smooth vector fields",
+          "L(partial_i)=x_i*partial_i",
+          "The Nijenhuis and Haantjes tensors use the definitions stated in §4 and §5"
+        ],
+        "boundary": "The proof applies to this diagonal coordinate field; it does not imply that arbitrary matrices, filters or DSP operators are Nijenhuis."
+      }
+    },
+    {
+      "id": "K3-FN-THM-003",
+      "kind": "theorem",
+      "statement": "For the coordinatewise tangent product and unity e=sum_i partial_i, the associated diagonal operator L satisfies the Nijenhuis-unity identity Lie_e L=Id.",
+      "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
+      "proof_reference": "§6, Theorem 6.1",
+      "dependencies": [
+        "K3-FN-DEF-003",
+        "K3-FN-THM-002"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "The smooth coordinate model M_n=R^n",
+        "assumptions": [
+          "The unity field is e=sum_i partial_i",
+          "The operator field is L(partial_i)=x_i*partial_i",
+          "The Lie derivative of an endomorphism is defined by (Lie_e L)(X)=[e,LX]-L[e,X]"
+        ],
+        "boundary": "The identity belongs to the specified coordinate model and is not asserted for arbitrary operator fields."
+      }
+    },
+    {
+      "id": "K3-FN-THM-004",
+      "kind": "theorem",
+      "statement": "For a digital profile a in D_B^n, the diagonal operator L_a has simple spectrum and a cyclic unity vector exactly when all coefficients are pairwise distinct; this is equivalent to gl-regularity in this diagonalizable case.",
+      "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
+      "proof_reference": "§7, Theorem 7.1 and the Vandermonde determinant (7.5)",
+      "dependencies": [
+        "K3-FN-DEF-003",
+        "K3-FN-THM-003"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Diagonal operators L_a=diag(a_0,...,a_(n-1)) with a_i in {0,...,999}",
+        "assumptions": [
+          "The unity vector is e=(1,...,1)^T",
+          "Geometric multiplicity is measured over R (or C after scalar extension)",
+          "gl-regular means each eigenvalue has geometric multiplicity one"
+        ],
+        "boundary": "The criterion classifies the diagonal profile model; it does not classify non-diagonal Haantjes or Nijenhuis operators."
+      }
+    },
+    {
+      "id": "K3-FN-THM-005",
+      "kind": "theorem",
+      "statement": "The number of length-n digital K3 profiles with pairwise distinct coefficients is (1000)_n for n<=1000 and zero for n>1000; for positive canonical profiles the count is 999*(999)_(n-1).",
+      "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
+      "proof_reference": "§8, Theorem 8.1",
+      "dependencies": [
+        "K3-FN-THM-004",
+        "K3-DEF-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite coefficient vectors of length n over D_B={0,...,999}, with the positive canonical subfamily defined by a_(n-1)>0",
+        "assumptions": [
+          "Every coordinate is selected from the 1000-element digit set",
+          "A simple spectrum requires pairwise distinct coordinates",
+          "The falling factorial (q)_r counts injections from an r-element ordered index set into a q-element set"
+        ],
+        "boundary": "This is an exact finite combinatorial count for the digit carrier; it is not a probability claim about an unspecified random distribution."
+      }
+    },
+    {
+      "id": "K3-FN-THM-006",
+      "kind": "theorem",
+      "statement": "The position shift S_B(x)=(0,x_0,...,x_(n-1)) embeds the positionwise algebra as the ideal with local unit (0,1,...,1), scales the weighted value and form by B, and appends one zero eigenvalue.",
+      "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
+      "proof_reference": "§9, Theorem 9.1, Corollary 9.1 and Theorem 9.2",
+      "dependencies": [
+        "K3-FN-THM-001",
+        "K3-FN-THM-004",
+        "K3-DEF-002"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "The position shift S_B:R^n->R^(n+1), B=1000, on finite real coefficient profiles",
+        "assumptions": [
+          "The source and target algebras use coordinatewise multiplication",
+          "The target ideal is J_0={z:z_0=0} with local unit q=(0,1,...,1)",
+          "The regular representation is the diagonal matrix of profile coordinates"
+        ],
+        "boundary": "The appended zero may destroy simple spectrum if the original profile already contains zero; the shift is not spectrally neutral."
+      }
+    },
+    {
+      "id": "K3-FN-CEX-001",
+      "kind": "counterexample",
+      "statement": "The K3 value functional is not multiplicative for the positionwise Frobenius product.",
+      "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
+      "proof_reference": "§10, explicit two-coordinate counterexample",
+      "dependencies": [
+        "K3-FN-DEF-002"
+      ],
+      "evidence_status": "counterexample",
+      "independent_review": "not_recorded",
+      "witness": "Take a=c=(1,1). Then V_B(a star c)=1001, whereas V_B(a)*V_B(c)=1001^2=1002001.",
+      "scope": {
+        "domain": "The positionwise algebra A_2 with B=1000",
+        "assumptions": [
+          "The value functional is V_B(x)=x_0+B*x_1",
+          "The product is coordinatewise"
+        ],
+        "boundary": "The example refutes multiplicativity only for the value functional paired with the coordinatewise product; the usual K3 integer multiplication remains valid through polynomial convolution and normalization."
+      }
+    },
+    {
+      "id": "K3-FN-THM-007",
+      "kind": "theorem",
+      "statement": "On the positive orthant U=(0,infinity)^n, the diagonal K3-coordinate operator is nondegenerate, and the small Nijenhuis cohomology is R in degree zero and zero in positive degrees by the nondegenerate-operator comparison with de Rham cohomology.",
+      "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
+      "proof_reference": "§12.1, application of the Kogan–Konyaev small Nijenhuis cohomology isomorphism",
+      "dependencies": [
+        "K3-FN-THM-002"
+      ],
+      "evidence_status": "classical_specialization_pending_independent_review",
+      "independent_review": "not_recorded",
+      "classical_context": "Kogan, E. S.; Konyaev, A. Yu., Small Nijenhuis cohomologies and their properties, Matematicheskii Sbornik (2026), DOI 10.1070/SM10373.",
+      "scope": {
+        "domain": "The smooth positive orthant U=(0,infinity)^n with L=diag(x_0,...,x_(n-1))",
+        "assumptions": [
+          "Every coordinate x_i is strictly positive, so L is pointwise invertible",
+          "L is a Nijenhuis operator as proved in §4",
+          "The nondegenerate small Nijenhuis cohomology/de Rham isomorphism theorem applies",
+          "U is contractible and connected"
+        ],
+        "boundary": "This applies to the smooth positive orthant, not directly to the finite digital set D_B^n or to strata where some coordinate is zero."
+      }
+    },
+    {
+      "id": "K3-FN-HYP-001",
+      "kind": "hypothesis",
+      "statement": "Selected non-diagonal or block-diagonal extensions of K3 profile operators may admit a Haantjes description compatible with position-indexed blocks and preserve a useful K3 traceability invariant.",
+      "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
+      "proof_reference": "§5.2 and Part VI, H2",
+      "dependencies": [
+        "K3-FN-THM-002",
+        "K3-FN-THM-004"
+      ],
+      "evidence_status": "open_hypothesis",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "A future explicitly defined family of smooth block-operator fields on an ambient profile manifold",
+        "assumptions": [
+          "Each block has a declared mapping to one or more K3 coefficient positions",
+          "The Haantjes tensor is defined on the same smooth manifold",
+          "The allowed block transformations and traceability invariant are fixed"
+        ],
+        "boundary": "No existence or classification theorem for such K3 block extensions is claimed in this version."
+      }
+    },
+    {
+      "id": "K3-FN-HYP-002",
+      "kind": "hypothesis",
+      "statement": "The singular cohomology of the K3 diagonal operator near coordinate-zero strata may be describable by logarithmic or relative Nijenhuis cohomology, with separate behavior on spectral-collision strata.",
+      "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
+      "proof_reference": "§12.2 and Part VI, H5",
+      "dependencies": [
+        "K3-FN-THM-007"
+      ],
+      "evidence_status": "open_hypothesis",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Neighbourhoods in R^n of the coordinate hyperplanes x_i=0 and collision hyperplanes x_i=x_j",
+        "assumptions": [
+          "A precise cohomology theory for the singular restriction is specified",
+          "Coordinate-zero and eigenvalue-collision strata are kept distinct",
+          "Local coefficient systems and boundary conditions are declared"
+        ],
+        "boundary": "The current comparison theorem covers only the nondegenerate smooth locus and does not calculate these singular strata."
+      }
+    },
+    {
+      "id": "K3-FN-THM-008",
+      "kind": "theorem",
+      "statement": "For a differentiable matrix family satisfying the Lax equation dot(A)=[P,A], every trace power tr(A^r) is constant; for a diagonal K3 profile these traces are the unweighted coefficient power sums and the first n determine the characteristic polynomial.",
+      "source": "docs/K3_FROBENIUS_NIJENHUIS_GEOMETRY.md",
+      "proof_reference": "§8.2, Theorem 8.2, Corollary 8.2 and Newton identities (8.8)",
+      "dependencies": [
+        "K3-FN-DEF-003",
+        "K3-FN-THM-004"
+      ],
+      "evidence_status": "classical_specialization_pending_independent_review",
+      "independent_review": "not_recorded",
+      "classical_context": "The Lax equation and isospectral conservation are standard; see Konyaev and Matveev, Lax Pairs for BKM Hierarchy, Studies in Applied Mathematics 157(3), e70314 (2026), DOI 10.1111/sapm.70314.",
+      "scope": {
+        "domain": "Differentiable finite-dimensional matrix family A(t) satisfying dot(A)=[P(t),A(t)] on an interval, with K3 specialization A(0)=diag(a_0,...,a_(n-1))",
+        "assumptions": [
+          "A(t) and P(t) are square matrices of the same fixed finite size",
+          "A(t) is differentiable and satisfies the Lax equation",
+          "Trace is the ordinary matrix trace over a field of characteristic zero",
+          "The first n Newton identities are applied to an n-dimensional matrix"
+        ],
+        "boundary": "The trace invariants determine the spectral multiset/characteristic polynomial, not the labelled order of K3 positions; this statement does not establish a Lax pair or integrability for an arbitrary K3 or DSP system."
+      }
+    },
+    {
+      "id": "K3-DEF-005",
+      "kind": "definition",
+      "statement": "The signed K3 encoding maps n in Z to the canonical nonnegative encoding of n when n>=0 and to the negative of the encoding of -n when n<0; zero is written without a sign.",
+      "source": "docs/VYUNENKO_THEORY.md",
+      "proof_reference": "§14, signed K3 representation",
+      "dependencies": [
+        "K3-DEF-002"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_applicable_definition"
+    },
+    {
+      "id": "K3-THM-006",
+      "kind": "theorem",
+      "statement": "Under signed canonical K3 encoding, the unique zero code is the canonical word '0'; for every n in Z, K3(n) equals that word iff n=0, and Z is the disjoint union of Z_<0, {0}, and Z_>0.",
+      "source": "docs/VYUNENKO_THEORY.md",
+      "proof_reference": "§14.1; full statement and proof in docs/VYUNENKO_ZERO_INTEGER_THEOREM.md",
+      "dependencies": [
+        "K3-DEF-005",
+        "K3-THM-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Canonical signed K3 encodings of integer values in Z.",
+        "assumptions": [
+          "The standard total order on Z satisfies trichotomy.",
+          "The signed encoding is the one defined in §14: nonnegative magnitudes are encoded canonically and a minus sign is used exactly for negative values.",
+          "Every nonnegative integer has a unique canonical K3 representation (Theorem 6.1)."
+        ],
+        "boundary": "This does not claim every integer is positive. It distinguishes encoded words from decoded integer values and concerns canonical signed words, not arbitrary signed coefficient vectors whose terms may cancel."
+      },
+      "classical_context": "Integer zero uniqueness, ring zero laws and order trichotomy are classical. The K3-specific result records their exact compatibility with the signed canonical encoding."
+    },
+    {
+      "id": "K3-MA-DEF-001",
+      "kind": "definition",
+      "statement": "For N aligned finite profiles of length D, the feature matrix A in R^(N x D) has positional Gram matrix G_pos=A^T A and row-similarity Gram matrix G_row=A A^T; the two matrices encode different pairings.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§1.1, definitions of positional and row Gram matrices",
+      "dependencies": [
+        "K3-DEF-002"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded",
+      "verification_note": "Alignment, orientation and preprocessing must be specified before forming A; this definition does not alter the canonical K3 tensor W."
+    },
+    {
+      "id": "K3-MA-THM-001",
+      "kind": "theorem",
+      "statement": "For every finite real matrix A, G=A^T A is symmetric positive semidefinite, tr(G)=||A||_F^2, and (P A)^T(P A)=A^T A for every row-permutation matrix P; hence its spectrum is invariant under row permutations.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§1.2, quadratic-form identity and permutation proof",
+      "dependencies": [
+        "K3-MA-DEF-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite matrices A in R^(N x D) and N x N permutation matrices P.",
+        "assumptions": [
+          "A has finite real entries.",
+          "P is an orthogonal permutation matrix, so P^T P=I."
+        ],
+        "boundary": "The Gram spectrum does not uniquely recover A and is not a covariance/correlation spectrum unless centering and normalization are separately applied."
+      },
+      "verification_note": "Proof follows from z^T A^T A z=||Az||^2 and P^T P=I; no implementation or numerical experiment is claimed."
+    },
+    {
+      "id": "K3-MA-THM-002",
+      "kind": "theorem",
+      "statement": "For the unnormalized length-L complex DFT a_hat_m=sum_n a_n exp(-2 pi i mn/L), Parseval's identity is sum_m |a_hat_m|^2=L sum_n |a_n|^2.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§4.2, orthogonality of characters and Parseval identity",
+      "dependencies": [],
+      "evidence_status": "classical_specialization_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite complex sequences of length L>=1 with indices in Z/LZ.",
+        "assumptions": [
+          "The forward transform is unnormalized as displayed.",
+          "The inverse transform uses the factor 1/L."
+        ],
+        "boundary": "Different DFT normalization conventions change the factor; the identity is not an assertion that high-frequency components are noise."
+      },
+      "classical_context": "Orthogonality of characters of the finite cyclic group Z/LZ.",
+      "verification_note": "The Fourier matrix F satisfies F*F=L I; therefore ||Fa||_2^2=L||a||_2^2."
+    },
+    {
+      "id": "K3-MA-DEF-002",
+      "kind": "definition",
+      "statement": "For samples a_i=f(ih) on a uniform grid with h>0, the atlas defines a central-difference graph-curvature estimator from D_h a_i and D_h^2 a_i.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§5.1, discrete curvature estimator",
+      "dependencies": [],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded",
+      "verification_note": "The estimator is scale-dependent and requires a geometric interpretation of both axes."
+    },
+    {
+      "id": "K3-MA-THM-003",
+      "kind": "theorem",
+      "statement": "If f is C^4 near an interior grid point, the central-difference estimator in §5.1 converges to the Euclidean graph curvature |f''|/(1+(f')^2)^(3/2) with error O(h^2) as h tends to zero.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§5.1, Taylor expansion of central first and second differences",
+      "dependencies": [
+        "K3-MA-DEF-002"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Uniform samples of a real-valued function at an interior point.",
+        "assumptions": [
+          "f is four times continuously differentiable in a neighborhood of the point.",
+          "The grid spacing h tends to zero.",
+          "The graph is interpreted in the Euclidean plane with the stated coordinate scales."
+        ],
+        "boundary": "The result does not establish an intrinsic complexity measure for a finite K3 coefficient vector without an explicit embedding and scale."
+      },
+      "verification_note": "Taylor expansion gives D_h f=f'+O(h^2) and D_h^2 f=f''+O(h^2); continuity of the curvature expression yields the stated order."
+    },
+    {
+      "id": "K3-MA-THM-004",
+      "kind": "theorem",
+      "statement": "When adding m>=1 finite nonnegative base-B coefficient profiles with digits in {0,...,B-1}, the positional carry recurrence with initial carry zero has 0<=c_i<=m-1 at every position.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§8.2, induction on the carry recurrence",
+      "dependencies": [
+        "K3-DEF-001",
+        "K3-DEF-002"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite collections of m nonnegative base-B coefficient profiles, with B=1000 for K3.",
+        "assumptions": [
+          "Every input digit is an integer from 0 through B-1.",
+          "The initial carry c_0 is zero.",
+          "Each position uses Euclidean quotient and remainder."
+        ],
+        "boundary": "The bound does not cover arbitrary signed raw coefficients or every possible normalization algorithm; it does not imply chaos or a positive Lyapunov exponent."
+      },
+      "verification_note": "If c_i<=m-1 then s_i<=m(B-1)+(m-1)=mB-1, so floor(s_i/B)<=m-1; induction starts at c_0=0."
+    },
+    {
+      "id": "K3-MA-THM-005",
+      "kind": "theorem",
+      "statement": "For a discrete random variable X with finite Shannon entropy and a deterministic mapping Y=f(X), H(Y)<=H(X), with equality gap H(X)-H(Y)=H(X|Y).",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§8.3, Shannon chain rule for deterministic mappings",
+      "dependencies": [],
+      "evidence_status": "classical_specialization_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Discrete random variables X and deterministic Y=f(X) with finite H(X).",
+        "assumptions": [
+          "The same logarithm base is used in all entropy terms.",
+          "The conditional entropy H(X|Y) is well-defined."
+        ],
+        "boundary": "This is an information-theoretic result for a declared distribution; it does not imply a universal differential entropy-decay law for all K3 computations."
+      },
+      "classical_context": "Shannon entropy chain rule and non-negativity of conditional entropy.",
+      "verification_note": "H(X,Y)=H(X)=H(Y)+H(X|Y), since H(Y|X)=0."
+    },
+    {
+      "id": "K3-MA-APP-001",
+      "kind": "application_model",
+      "statement": "Persistent homology of a Kaskad dependency graph is an application model requiring an explicit weighted graph, simplicial-complex construction, filtration rule and coefficient field.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§7, graph homology and persistent filtration",
+      "dependencies": [],
+      "evidence_status": "application_model_not_theorem",
+      "independent_review": "not_recorded",
+      "verification_note": "A one-dimensional graph has H_0 and H_1 only; higher-dimensional homology requires explicitly added higher simplices."
+    },
+    {
+      "id": "K3-MA-APP-002",
+      "kind": "application_model",
+      "statement": "A queueing-theoretic latency model for a computing workload is an application model whose guarantees depend on the declared arrival, service, scheduling and stability assumptions.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§10, M/M/1 illustrative model and limitations",
+      "dependencies": [],
+      "evidence_status": "application_model_not_theorem",
+      "independent_review": "not_recorded",
+      "verification_note": "The M/M/1 formula is only an illustrative idealized model; no Kaskad performance measurement is claimed."
+    },
+    {
+      "id": "K3-MA-APP-003",
+      "kind": "application_model",
+      "statement": "A quantum operator extension of K3 is a separate Hilbert-space model requiring a specified state space, self-adjoint Hamiltonian or unitary update, and measurement rule.",
+      "source": "docs/K3_MATHEMATICAL_ATLAS_EXTENSIONS.md",
+      "proof_reference": "§9, operator dynamics and measurement conditions",
+      "dependencies": [],
+      "evidence_status": "application_model_not_theorem",
+      "independent_review": "not_recorded",
+      "verification_note": "The model does not derive quantum mechanics from the K3 radix or imply physical quantum behavior in data processing."
     }
   ],
   "schema": "schemas/k3-claim-registry.v1.schema.json"
