@@ -37,11 +37,11 @@ w^{(s)}
 
 Для каждого блока зададим его целочисленное значение
 \[
-\beta_{s,j}=\operatorname{val}(B_{s,j}).
+\beta_{s,j}=\mathrm{val}(B_{s,j}).
 \]
 Для K3 допустимы блоки со значениями \(0,\ldots,999\). Пустой блок \(\varepsilon\) допускается только в последней позиции слова, заканчивающегося на \(k\), и по соглашению имеет значение
 \[
-\operatorname{val}(\varepsilon)=0.
+\mathrm{val}(\varepsilon)=0.
 \]
 Пустые промежуточные блоки запрещены.
 
@@ -113,7 +113,7 @@ G_{ab}=x_ax_b.
 \]
 Матрица \(\mathbf G\) — тензор второго порядка, то есть матрица попарных произведений значений. Её ранг удовлетворяет
 \[
-\operatorname{rank}(\mathbf G)\le1.
+\mathrm{rank}(\mathbf G)\le1.
 \]
 Если \(\mathbf x\ne0\), ранг равен ровно единице; если \(\mathbf x=0\), ранг равен нулю. Называть её «тензором ранга два» без уточнения не следует: здесь «второй порядок» означает число индексов, а «ранг матрицы» — отдельную характеристику.
 
@@ -322,8 +322,8 @@ P_\tau\mathbf x\ne\mathbf x,
 
 Перестановка слагаемых не меняет спектр матрицы \(\mathbf G\):
 \[
-\operatorname{spec}(P_\sigma\mathbf G P_\sigma^\top)
-=\operatorname{spec}(\mathbf G).
+\mathrm{spec}(P_\sigma\mathbf G P_\sigma^\top)
+=\mathrm{spec}(\mathbf G).
 \]
 Если \(\mathbf x\ne0\), её собственные значения равны
 \[
@@ -339,9 +339,9 @@ P_\tau\mathbf x\ne\mathbf x,
 
 Сохраняются:
 \[
-\operatorname{tr}(G)=\|\mathbf x\|_2^2,
+\mathrm{tr}(G)=\|\mathbf x\|_2^2,
 \qquad
-\operatorname{rank}(G)\le1,
+\mathrm{rank}(G)\le1,
 \qquad
 \|G\|_F=\|\mathbf x\|_2^2,
 \]
