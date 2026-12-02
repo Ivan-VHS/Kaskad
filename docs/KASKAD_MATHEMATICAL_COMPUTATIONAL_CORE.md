@@ -59,9 +59,9 @@ a=(a_0,a_1,\ldots,a_m)\in D_B^{m+1},
 **Определение 1.1 — полиномиальная оценка.** Отображение значения
 
 \[
-\operatorname{Val}_B:\mathcal A_B\longrightarrow\mathbb N_0,
+\mathrm{Val}_B:\mathcal A_B\longrightarrow\mathbb N_0,
 \qquad
-\boxed{\operatorname{Val}_B(a)=\sum_{i=0}^{m}a_iB^i}
+\boxed{\mathrm{Val}_B(a)=\sum_{i=0}^{m}a_iB^i}
 \tag{K3-1}
 \]
 
@@ -72,7 +72,7 @@ a=(a_0,a_1,\ldots,a_m)\in D_B^{m+1},
 \[
 P_a(X)=\sum_{i=0}^{m}a_iX^i,
 \qquad
-\operatorname{Val}_B(a)=P_a(B).
+\mathrm{Val}_B(a)=P_a(B).
 \tag{K3-2}
 \]
 
@@ -86,14 +86,14 @@ P_a(X)=\sum_{i=0}^{m}a_iX^i,
 \]
 и отображение
 \[
-\operatorname{Val}^{\pm}_B(s,a)=s\operatorname{Val}_B(a).
+\mathrm{Val}^{\pm}_B(s,a)=s\mathrm{Val}_B(a).
 \]
 Канонизатор конечного сырого профиля имеет сигнатуру
 \[
 \boxed{
-\operatorname{Can}_B:\mathbb Z^{<\omega}\to\mathcal K3^{\pm},
+\mathrm{Can}_B:\mathbb Z^{<\omega}\to\mathcal K3^{\pm},
 \qquad
-\operatorname{Val}^{\pm}_B(\operatorname{Can}_B(c))
+\mathrm{Val}^{\pm}_B(\mathrm{Can}_B(c))
 =
 \sum_i c_iB^i,
 \qquad
@@ -103,7 +103,7 @@ P_a(X)=\sum_{i=0}^{m}a_iX^i,
 \]
 Таким образом, знак и канонический профиль модуля — раздельные поля типизированного значения; нулю соответствует только пара \((0,(0))\).
 
-Коэффициентный профиль и его числовое значение — разные типы объектов. Отображение \(\operatorname{Val}_B\) забывает часть структурной информации, если аргументом выступает дерево выражения или неканонический структурный операнд.
+Коэффициентный профиль и его числовое значение — разные типы объектов. Отображение \(\mathrm{Val}_B\) забывает часть структурной информации, если аргументом выступает дерево выражения или неканонический структурный операнд.
 
 ### 1.2. Каноническая запись K3
 
@@ -113,10 +113,10 @@ P_a(X)=\sum_{i=0}^{m}a_iX^i,
 
 \[
 \begin{aligned}
-\operatorname{Val}(1k)&=1\cdot B,\\
-\operatorname{Val}(1k5)&=1\cdot B+5,\\
-\operatorname{Val}(1k0k)&=1\cdot B^2,\\
-\operatorname{Val}(50k0k1)&=50B^2+1.
+\mathrm{Val}(1k)&=1\cdot B,\\
+\mathrm{Val}(1k5)&=1\cdot B+5,\\
+\mathrm{Val}(1k0k)&=1\cdot B^2,\\
+\mathrm{Val}(50k0k1)&=50B^2+1.
 \end{aligned}
 \]
 
@@ -180,7 +180,7 @@ n_{i+1}=\left\lfloor\frac{n_i}{B}\right\rfloor,
 N=\sum_{i=0}^{m}c_iB^i.
 \]
 
-Если \(N=0\), результатом служит \((0)\). Иначе положим \(\varepsilon=\operatorname{sgn}(N)\), \(d_i=\varepsilon c_i\) и \(|N|=\sum_i d_iB^i\). Для \(q_{-1}=0\) зададим локальный баланс
+Если \(N=0\), результатом служит \((0)\). Иначе положим \(\varepsilon=\mathrm{sgn}(N)\), \(d_i=\varepsilon c_i\) и \(|N|=\sum_i d_iB^i\). Для \(q_{-1}=0\) зададим локальный баланс
 
 \[
 \boxed{
@@ -224,33 +224,33 @@ d_i+q_{i-1}=a_i+Bq_i.
 \[
 a\oplus_B b
 :=
-\operatorname{Can}_B\bigl((a_i+b_i)_{i\ge0}\bigr),
+\mathrm{Can}_B\bigl((a_i+b_i)_{i\ge0}\bigr),
 \tag{K3-8}
 \]
 
-где \(\operatorname{Can}_B\) — нормализация по (K3-6).
+где \(\mathrm{Can}_B\) — нормализация по (K3-6).
 
 Умножение задаётся свёрткой коэффициентов:
 
 \[
 c_r=\sum_{\substack{i,j\ge0\\i+j=r}}a_ib_j,
 \qquad
-a\otimes_B b:=\operatorname{Can}_B(c).
+a\otimes_B b:=\mathrm{Can}_B(c).
 \tag{K3-9}
 \]
 
 **Алгебраические инварианты:**
 
 \[
-\operatorname{Val}(a\oplus_B b)
+\mathrm{Val}(a\oplus_B b)
 =
-\operatorname{Val}(a)+\operatorname{Val}(b),
+\mathrm{Val}(a)+\mathrm{Val}(b),
 \]
 
 \[
-\operatorname{Val}(a\otimes_B b)
+\mathrm{Val}(a\otimes_B b)
 =
-\operatorname{Val}(a)\operatorname{Val}(b).
+\mathrm{Val}(a)\mathrm{Val}(b).
 \tag{K3-10}
 \]
 
@@ -272,7 +272,7 @@ S_s(a)
 Тогда
 
 \[
-\boxed{\operatorname{Val}(S_s(a))=B^s\operatorname{Val}(a).}
+\boxed{\mathrm{Val}(S_s(a))=B^s\mathrm{Val}(a).}
 \tag{K3-12}
 \]
 
@@ -303,8 +303,8 @@ M_r(S_s(a))
 Евклидов представитель остатка:
 
 \[
-\operatorname{res}_r(n)=n\bmod B^r,
-\qquad 0\le\operatorname{res}_r(n)<B^r.
+\mathrm{res}_r(n)=n\bmod B^r,
+\qquad 0\le\mathrm{res}_r(n)<B^r.
 \tag{K3-15}
 \]
 
@@ -583,7 +583,7 @@ H_q(a)=\bigl(M_{p+s}(a)\bigr)_{p,s=0}^{q},
 \[
 \Delta_q(a)>0
 \iff
-|\operatorname{supp}(a)|\ge q+1.
+|\mathrm{supp}(a)|\ge q+1.
 \tag{K3-37}
 \]
 
@@ -605,7 +605,7 @@ Z_a(X,Y)=
 
 Каждый моном кодирует начало и длину одной максимальной нулевой серии. Объединение интервалов, закодированных всеми мономами, в точности восстанавливает множество нулевых позиций.
 
-**Граница:** \(Z_a\) восстанавливает только нулевую маску; он не кодирует величины ненулевых коэффициентов и не заменяет \(\operatorname{Val}_B(a)\). Для канонического нуля применяется отдельное соглашение, зафиксированное в нормативном документе позиционной морфологии.
+**Граница:** \(Z_a\) восстанавливает только нулевую маску; он не кодирует величины ненулевых коэффициентов и не заменяет \(\mathrm{Val}_B(a)\). Для канонического нуля применяется отдельное соглашение, зафиксированное в нормативном документе позиционной морфологии.
 
 ### Модель 12. Лаговый спектр межпозиционного взаимодействия
 
@@ -686,7 +686,7 @@ K_{a,b}(1)=\sum_{i=0}^{d-1}c_{i+1}
 Глобальный баланс локальных равенств даёт
 \[
 \boxed{
-\operatorname{Val}_B(a)+\operatorname{Val}_B(b)
+\mathrm{Val}_B(a)+\mathrm{Val}_B(b)
 =
 \sum_{i=0}^{d-1}r_iB^i+c_dB^d.
 }
@@ -737,7 +737,7 @@ K_{a,b}(1)=\sum_{i=0}^{d-1}c_{i+1}
 
 \[
 \boxed{
-\operatorname{State}(c)=
+\mathrm{State}(c)=
 (s_{\mathrm{kind}},s_{\mathrm{proof}},s_{\mathrm{comp}},
 s_{\mathrm{impl}},s_{\mathrm{review}}).
 }
@@ -779,9 +779,9 @@ s_{\mathrm{impl}},s_{\mathrm{review}}).
 
 \[
 \boxed{
-\operatorname{Cons}(T)
+\mathrm{Cons}(T)
 \iff
-\neg\exists\varphi\in\operatorname{Sent}(L):
+\neg\exists\varphi\in\mathrm{Sent}(L):
 (T\vdash\varphi\land T\vdash\neg\varphi).
 }
 \tag{KAS-5}
@@ -793,7 +793,7 @@ s_{\mathrm{impl}},s_{\mathrm{review}}).
 
 \[
 \boxed{
-\forall\varphi\in\operatorname{Sent}(L):
+\forall\varphi\in\mathrm{Sent}(L):
 (T\vdash\varphi)\lor(T\vdash\neg\varphi).
 }
 \tag{KAS-6}
@@ -812,11 +812,11 @@ s_{\mathrm{impl}},s_{\mathrm{review}}).
 \longrightarrow
 \text{parse}
 \longrightarrow
-\operatorname{Val}_B
+\mathrm{Val}_B
 \longrightarrow
 \text{exact operator}
 \longrightarrow
-\operatorname{Can}_B
+\mathrm{Can}_B
 \longrightarrow
 \text{invariant certificate}.
 \tag{KAS-7}
@@ -837,11 +837,11 @@ s_{\mathrm{impl}},s_{\mathrm{review}}).
 | Объект | Инвариант | Область действия |
 |---|---|---|
 | Канонический профиль | \(a_i\in[0,B-1]\); старшая группа положительна, кроме нуля | Конечные канонические профили |
-| Оценка | \(\operatorname{Val}_B(\operatorname{Can}_B(c))=\sum_i c_iB^i\) | Любой допустимый конечный сырой профиль |
+| Оценка | \(\mathrm{Val}_B(\mathrm{Can}_B(c))=\sum_i c_iB^i\) | Любой допустимый конечный сырой профиль |
 | Перенос | \(d_i+q_{i-1}=a_i+Bq_i\) | Каждый обработанный разряд нормализации |
 | Сложение двух профилей | \(c_i\in\{0,1\}\) | Только сложение двух неотрицательных канонических профилей |
-| Сдвиг | \(\operatorname{Val}(S_s(a))=B^s\operatorname{Val}(a)\) | \(s\in\mathbb N_0\) |
-| Остаток | \(0\le\operatorname{res}_r(n)<B^r\) | \(r\ge0,\ n\in\mathbb Z\) |
+| Сдвиг | \(\mathrm{Val}(S_s(a))=B^s\mathrm{Val}(a)\) | \(s\in\mathbb N_0\) |
+| Остаток | \(0\le\mathrm{res}_r(n)<B^r\) | \(r\ge0,\ n\in\mathbb Z\) |
 | CRT | \(e_2+e_5=1,\ e_2e_5=0,\ e_i^2=e_i\) | Каждый конечный уровень \(r\ge1\) |
 | Ультраметрика | \(d_B(x,z)\le\max(d_B(x,y),d_B(y,z))\) | \(x,y,z\in\mathbb Z\) |
 | Моментный спектр | \(\Delta_q(a)\ge0\) и критерий носителя (K3-37) | Конечные профили \(a_i\ge0\) |
@@ -923,7 +923,7 @@ I(X;Z)\le I(X;Y).
 
 ### 7.2. Критерий спектральной устойчивости имеет ограниченный домен
 
-Для автономной линейной дискретной системы \(x_{k+1}=Ax_k\) асимптотическая устойчивость эквивалентна \(\rho(A)<1\). Для автономной непрерывной системы \(x'=Ax\) — условию \(\max_i\operatorname{Re}\lambda_i(A)<0\).
+Для автономной линейной дискретной системы \(x_{k+1}=Ax_k\) асимптотическая устойчивость эквивалентна \(\rho(A)<1\). Для автономной непрерывной системы \(x'=Ax\) — условию \(\max_i\mathrm{Re}\lambda_i(A)<0\).
 
 Эти критерии нельзя без доказательства переносить на нелинейные, переключаемые или произвольно меняющиеся во времени системы. Для них нужны отдельные условия (например, ляпуновские функции, равномерные оценки или анализ матрицы перехода).
 
@@ -1007,7 +1007,7 @@ Y(z)=X(z)\prod_{k=1}^{M}H_k(z)
 
 ## 10. План математико-вычислительного развития
 
-1. **Зафиксировать канон обозначений.** Единые имена \(B,D_B,a_i,\operatorname{Val}_B,\operatorname{Can}_B,\nu_B,\pi_r\); не переиспользовать один символ для коэффициента, вероятности и графового веса.
+1. **Зафиксировать канон обозначений.** Единые имена \(B,D_B,a_i,\mathrm{Val}_B,\mathrm{Can}_B,\nu_B,\pi_r\); не переиспользовать один символ для коэффициента, вероятности и графового веса.
 2. **Унифицировать паспорта формул.** Для каждой модели хранить тип, область определения, кванторы, предпосылки, единицы/точность, инвариант, контрпример и ссылку на реестр claim.
 3. **Согласовать доказательные состояния.** Развести тип математического утверждения, статус доказательства, конечное вычислительное свидетельство, реализацию и независимую рецензию.
 4. **Свести первичные K3-модели без копирования.** Основные уравнения ссылать на канонические главы; формулы моментов, нулевых серий, лагов и переноса оставить расширениями позиционного ядра.

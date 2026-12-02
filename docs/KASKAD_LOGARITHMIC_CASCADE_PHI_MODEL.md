@@ -281,7 +281,7 @@ V(q)+dV_q(\delta q)
 Если ввести метрику \(g\) на \(\mathcal M\), градиент определяется равенством
 
 \[
-dV_q(v)=g_q(\operatorname{grad}_gV,v).
+dV_q(v)=g_q(\mathrm{grad}_gV,v).
 \]
 
 **Уточнение:** исходное выражение \(V+\nabla V\cdot dx\) корректно читать как приближение нового значения потенциала в смещённой точке, а не как новый независимый универсальный лагранжиан. Для лагранжиана требуется действие и зависимость от обобщённых координат и скоростей, например \(\mathscr L(q,\dot q,t)\).
@@ -916,25 +916,25 @@ y_i-\Phi_\theta(E_i,l_i,r_i,\Delta x_i)
 Модель естественно раскладывается на чистые вычислительные отображения:
 
 \[
-\operatorname{NormalizeEnergy}(E,E_0)=E/E_0,
+\mathrm{NormalizeEnergy}(E,E_0)=E/E_0,
 \]
 
 \[
-\operatorname{LogResponse}(\eta)=\ln\eta,
+\mathrm{LogResponse}(\eta)=\ln\eta,
 \]
 
 \[
-\operatorname{Gain}(G,K,H)=GK/(2H),
+\mathrm{Gain}(G,K,H)=GK/(2H),
 \]
 
 \[
-\operatorname{Outflow}(R,r)=Rr,
+\mathrm{Outflow}(R,r)=Rr,
 \]
 
 \[
-\operatorname{Response}(E,l,r,\Delta x)=
-\operatorname{Gain}\cdot\operatorname{LogResponse}
--\operatorname{Outflow}+\Delta x.
+\mathrm{Response}(E,l,r,\Delta x)=
+\mathrm{Gain}\cdot\mathrm{LogResponse}
+-\mathrm{Outflow}+\Delta x.
 \tag{LCPHI-36}
 \]
 
