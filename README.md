@@ -89,3 +89,10 @@ Kaskad — математический корпус, а не операцион
 Kaskad распространяется по [Apache-2.0 License](LICENSE). Сохраняйте авторство, библиографические ссылки и сторонние уведомления.
 
 **Точность оснований. Честность доказательств. Воспроизводимость вычислений.**
+
+
+## Айдентика и дизайн-система
+
+![Kaskad brand lockup](assets/identity/brand-lockup.svg)
+
+[Бренд-айдентика](docs/BRAND_IDENTITY_V1.md) · [Дизайнерская карта](docs/DESIGN_MAP_V1.md) · [Машиночитаемые токены](docs/brand-system.v1.json) · [Карта поверхностей](assets/identity/design-map.svg)
