@@ -27,6 +27,14 @@ Kaskad 是一个版本化数学研究语料库。它连接定义、公式、公�
 
 ---
 
+## 核心数学来源
+
+**V'yunenko Theory K3** 是 Kaskad 的核心数学研究对象。请从[规范理论专著](docs/VYUNENKO_THEORY.md)开始，再查阅[学术架构与事实来源图](docs/THEORY_ARCHITECTURE.md)、[规范语法](docs/K3_CANONICAL_SYNTAX.md)和[主张登记库](docs/K3_CLAIM_REGISTRY.json)。
+
+K3 核心、兼容扩展、独立研究计划、应用模型和计算证据属于不同类别。测试或 CI 只能支持特定修订版本上实际执行的检查，不能代替数学证明。
+
+---
+
 ## Kaskad 包含什么
 
 - **V'yunenko Theory。** 定义、公式、适用域、经典对应关系和开放问题。
