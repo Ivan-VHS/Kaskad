@@ -10,7 +10,9 @@
   "include_all_current_head_commit_statuses": true,
   "allow_fork_prs": false,
   "required_workflows": [
-    "Repository structure"
+    "Repository structure",
+    "Independent Review Gate",
+    "Scientific review gate"
   ],
   "require_copilot_approval": false
 }

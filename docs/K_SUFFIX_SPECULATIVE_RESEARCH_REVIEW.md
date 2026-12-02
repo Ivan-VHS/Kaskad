@@ -134,7 +134,7 @@ W:\mathcal K\longrightarrow\mathcal P(\mathbb Z),
 
 \[
 [\widehat A_i,\widehat A_j]
-=\mathrm i\hbar_K\delta_{ij}I
+=\text{i}\hbar_K\delta_{ij}I
 \]
 
 при ненулевом \(\hbar_K\) противоречиво уже при \(i=j\), потому что для любого оператора
@@ -143,13 +143,13 @@ W:\mathcal K\longrightarrow\mathcal P(\mathbb Z),
 [\widehat A_i,\widehat A_i]=0,
 \]
 
-тогда как правая часть равна \(\mathrm i\hbar_K I\). Следует отличать индекс \(i\) от мнимой единицы \(\mathrm i\).
+тогда как правая часть равна \(\text{i}\hbar_K I\). Следует отличать индекс \(i\) от мнимой единицы \(\text{i}\).
 
 Стандартная форма канонических коммутационных соотношений использует две сопряжённые семьи операторов:
 
 \[
 [\widehat Q_i,\widehat P_j]
-=\mathrm i\hbar\delta_{ij}I.
+=\text{i}\hbar\delta_{ij}I.
 \]
 
 Одна семья координатных наблюдаемых обычно коммутирует сама с собой:
@@ -437,7 +437,7 @@ K^r(a)=(\underbrace{0,\ldots,0}_{r\text{ младших групп}},a_0,\ldots,
 Формула
 
 \[
-\sum_{p\ \mathrm{K\text{-}prime}}p^{-s}
+\sum_{p\ \text{K\text{-}prime}}p^{-s}
 \]
 
 при обычном множестве простых \(p\) задаёт простую дзета-функцию, а не функцию Римана. Классическая дзета-функция Римана в полуплоскости \(\Re(s)>1\) имеет представления
