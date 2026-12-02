@@ -6771,5 +6771,527 @@
       "sha": "60f21b5844d634f01a9bb2c8ee418ab2ec06f203",
       "count": 40
     }
-  }
+  },
+  "theory_family_mappings": [
+    {
+      "id": "ECO-THEORY-001",
+      "title": "Математическое знание и граф доказательных свидетельств",
+      "kind": "метаматематическая модель",
+      "scope": "Типизированные объекты исследования, утверждения, предпосылки, зависимости, доказательства, вычислительные свидетельства, контрпримеры и provenance.",
+      "source_repositories": [
+        "Ivan-VHS/Kaskad"
+      ],
+      "source_documents": [
+        "docs/K3_CLAIM_REGISTRY.json",
+        "docs/K3_CLAIM_DEPENDENCY_GRAPH.v1.json",
+        "docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md"
+      ],
+      "source_objects": [
+        "теория",
+        "определение",
+        "аксиома",
+        "лемма",
+        "теорема",
+        "гипотеза",
+        "контрпример",
+        "свидетельство",
+        "источник"
+      ],
+      "source_relations": [
+        "depends_on",
+        "proved_by",
+        "tested_by",
+        "derived_from",
+        "contradicts"
+      ],
+      "source_boundaries": [
+        "Граф зависимостей не доказывает истинность утверждений.",
+        "CI подтверждает только реально исполненные проверки конкретного commit.",
+        "Независимая проверка не предполагается без отдельного свидетельства."
+      ],
+      "k3_relation": "метаструктурная связь: доказательные сущности и рёбра зависимостей типизируются; K3 кодирует только числовые IDs/индексы, не истинность теорем",
+      "related_formula_ids": [],
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "preserved_structure": [
+        "claim identity",
+        "typed dependency edges",
+        "proof/evidence/provenance distinction"
+      ],
+      "prohibited_inferences": [
+        "acyclicity or well-formedness of the proof DAG is not a consequence of radix 1000",
+        "CI does not prove claim truth"
+      ],
+      "review_status": "theory_family_mapped; no new theorem or implementation guarantee inferred"
+    },
+    {
+      "id": "ECO-THEORY-002",
+      "title": "Точные конечные вычисления и целочисленное распределение",
+      "kind": "прикладная математическая модель",
+      "scope": "Евклидово деление, балансирование, взвешенное распределение, конечные векторы, нормы, метрики, ограниченные вычислительные ресурсы и транзакции.",
+      "source_repositories": [
+        "Ivan-VHS/Pytyliki",
+        "Ivan-VHS/Kaskad"
+      ],
+      "source_documents": [
+        "docs/PYTYLIKI_TO_K3_MATHEMATICAL_FOUNDATION.md",
+        "docs/PYTYLIKI_LOW_LEVEL_100_RULES.md",
+        "docs/PYTYLIKI_NATIVE_TOOLCHAIN_V1.md"
+      ],
+      "source_objects": [
+        "целое число",
+        "конечный вектор",
+        "вес",
+        "квота",
+        "бюджет",
+        "запас",
+        "typed view",
+        "поколение транзакции"
+      ],
+      "source_relations": [
+        "разбиение",
+        "сохранение суммы",
+        "ограничение",
+        "проекция",
+        "ортогональность",
+        "согласование поколения"
+      ],
+      "source_boundaries": [
+        "Основание K3 остаётся B=1000.",
+        "Ограничение бюджета не означает глобальную оптимальность.",
+        "Математическая модель не сертифицирует C11 реализацию."
+      ],
+      "k3_relation": "прямая арифметическая связь: целые параметры и дискретные координаты имеют точное K3-представление; рациональные величины хранятся парой целых профилей",
+      "related_formula_ids": [
+        "PYT-F-001",
+        "PYT-F-002",
+        "PYT-F-003",
+        "PYT-F-004",
+        "PYT-F-005",
+        "PYT-F-006",
+        "PYT-F-007",
+        "PYT-F-008",
+        "PYT-F-009",
+        "PYT-F-010",
+        "PYT-F-011",
+        "PYT-F-012"
+      ],
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002",
+        "K3-THM-005",
+        "K3-MA-THM-001"
+      ],
+      "preserved_structure": [
+        "integer value",
+        "rational numerator/denominator",
+        "vector shape and order",
+        "explicit dimensions and bounds"
+      ],
+      "prohibited_inferences": [
+        "a K3 encoding does not certify the C11 implementation",
+        "budget constraints do not imply global optimality",
+        "irrational roots require interval/approximation"
+      ],
+      "review_status": "theory_family_mapped; no new theorem or implementation guarantee inferred"
+    },
+    {
+      "id": "ECO-THEORY-003",
+      "title": "Типизированные программные представления и проверяемые компиляторные преобразования",
+      "kind": "прикладная формальная модель",
+      "scope": "Типы, source spans, basic-block IR, CFG, инструкции, терминаторы, преобразования представлений и proof obligations lowering/исполнения.",
+      "source_repositories": [
+        "Ivan-VHS/Reaper",
+        "Ivan-VHS/Kaskad"
+      ],
+      "source_documents": [
+        "docs/REAPER_MATHEMATICAL_FOUNDATIONS.md",
+        "docs/REAPER_IR_V1.md",
+        "docs/REAPER_SEMANTIC_CORE_V1.md",
+        "docs/COMPILER_PIPELINE_V1.md",
+        "docs/SYSTEM_RUNTIME_ABI_V1.md"
+      ],
+      "source_objects": [
+        "модуль",
+        "basic block",
+        "инструкция",
+        "opcode",
+        "тип результата",
+        "source span",
+        "CFG",
+        "IR"
+      ],
+      "source_relations": [
+        "control-flow successor",
+        "lowering",
+        "semantic preservation",
+        "source mapping"
+      ],
+      "source_boundaries": [
+        "reaper.ir.v1 отличен от legacy stack-bytecode IR и native C17 lowering.",
+        "Текущий verifier не доказывает type/effect safety, SSA dominance, data-flow correctness или корректность lowering.",
+        "Span v1 использует codepoint offsets."
+      ],
+      "k3_relation": "структурно-типовая связь: индексы, offsets и numeric IDs могут кодироваться K3; expressions, types, effects, IR and CFG remain typed program structures",
+      "related_formula_ids": [
+        "RPR-F-001",
+        "RPR-F-002",
+        "RPR-F-003",
+        "RPR-F-004",
+        "RPR-F-005",
+        "RPR-F-006",
+        "RPR-F-007",
+        "RPR-F-008",
+        "RPR-F-009",
+        "RPR-F-010",
+        "RPR-F-011",
+        "RPR-F-012"
+      ],
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "preserved_structure": [
+        "AST/IR graph shape",
+        "source-coordinate system",
+        "effect and type tags",
+        "execution trace order"
+      ],
+      "prohibited_inferences": [
+        "K3 does not derive type/effect rules",
+        "K3 does not prove lowering or compiler semantic preservation"
+      ],
+      "review_status": "theory_family_mapped; no new theorem or implementation guarantee inferred"
+    },
+    {
+      "id": "ECO-THEORY-004",
+      "title": "Ограниченные переходные системы и ресурсы Duck OS",
+      "kind": "прикладная формальная модель",
+      "scope": "Состояния ядра, конечные переходы, bounded queues, память, интервалы, capabilities, журналы, boot phases и монотонное время.",
+      "source_repositories": [
+        "Ivan-VHS/DAK",
+        "Ivan-VHS/Kaskad"
+      ],
+      "source_documents": [
+        "docs/DAK_SYSTEM_MATHEMATICS.md",
+        "docs/KERNEL_SCIENCE_INVARIANTS_V1.md",
+        "docs/RELEASE_EVIDENCE_CONTRACT_V1.md"
+      ],
+      "source_objects": [
+        "состояние",
+        "переход",
+        "очередь",
+        "resource ledger",
+        "полномочие",
+        "адресный интервал",
+        "запись журнала",
+        "фаза загрузки"
+      ],
+      "source_relations": [
+        "переход состояния",
+        "сохранение ресурса",
+        "FIFO",
+        "включение полномочий",
+        "последовательность"
+      ],
+      "source_boundaries": [
+        "Контракт не доказывает наличие сенсора, контроллера или драйвера.",
+        "Host tests и эмулятор подтверждают лишь определённый scope.",
+        "Календарное и монотонное время — разные типы."
+      ],
+      "k3_relation": "смешанная связь ресурсов и переходных систем: counters, capacities, addresses and ticks are K3 integers; states, queues, graphs and capability sets remain structured",
+      "related_formula_ids": [
+        "DAK-F-001",
+        "DAK-F-002",
+        "DAK-F-003",
+        "DAK-F-004",
+        "DAK-F-005",
+        "DAK-F-006",
+        "DAK-F-007",
+        "DAK-F-008",
+        "DAK-F-009",
+        "DAK-F-010",
+        "DAK-F-011",
+        "DAK-F-012",
+        "DAK-F-013",
+        "DAK-F-014",
+        "DAK-F-015",
+        "DAK-F-016",
+        "DAK-F-017",
+        "DAK-F-018"
+      ],
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-002",
+        "K3-THM-005",
+        "K3-X-THM-004"
+      ],
+      "preserved_structure": [
+        "resource cardinalities",
+        "address intervals",
+        "sequence ordering",
+        "state/transition graph"
+      ],
+      "prohibited_inferences": [
+        "K3 does not prove scheduler WCET",
+        "K3 encoding never grants hardware access",
+        "the X theorem applies only when its own premise and order relation match"
+      ],
+      "review_status": "theory_family_mapped; no new theorem or implementation guarantee inferred"
+    },
+    {
+      "id": "ECO-THEORY-005",
+      "title": "Идентификация устройств и происхождение аппаратных свидетельств",
+      "kind": "прикладная формальная модель",
+      "scope": "Устройства, драйверные пакеты, Hardware ID, candidate graph, архитектурная совместимость, digest и read-only телеметрия.",
+      "source_repositories": [
+        "Ivan-VHS/OPlague",
+        "Ivan-VHS/Kaskad"
+      ],
+      "source_documents": [
+        "docs/OPLAGUE_MATHEMATICAL_FOUNDATIONS.md",
+        "docs/DEVICE_COMPATIBILITY_GRAPH.md",
+        "docs/DRIVER_TARGET_ARCHITECTURE.md",
+        "docs/GPU_TELEMETRY_BRIDGE_V1.md"
+      ],
+      "source_objects": [
+        "device",
+        "driver package",
+        "hardware identifier",
+        "candidate edge",
+        "architecture token",
+        "telemetry sample",
+        "digest"
+      ],
+      "source_relations": [
+        "exact ID match",
+        "candidate relation",
+        "manifest correspondence",
+        "trust/provenance"
+      ],
+      "source_boundaries": [
+        "Ребро кандидатов не доказывает совместимость, доверие или безопасность драйвера.",
+        "SHA-256 не является подписью или аттестацией издателя.",
+        "Отсутствующие сенсоры остаются unknown/null."
+      ],
+      "k3_relation": "идентификационно-доказательная связь: exact numeric IDs, counts, timestamps and byte lengths may be encoded; candidate graphs, strings, digests and provenance stay typed",
+      "related_formula_ids": [
+        "OPL-F-001",
+        "OPL-F-002",
+        "OPL-F-003",
+        "OPL-F-004",
+        "OPL-F-005",
+        "OPL-F-006",
+        "OPL-F-007",
+        "OPL-F-008",
+        "OPL-F-009",
+        "OPL-F-010",
+        "OPL-F-011",
+        "OPL-F-012"
+      ],
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "preserved_structure": [
+        "exact candidate edges",
+        "manifest path domain",
+        "unknown sensor state",
+        "digest byte order and width"
+      ],
+      "prohibited_inferences": [
+        "ID match does not prove driver safety/compatibility",
+        "SHA-256 digest is not publisher authentication",
+        "K3 does not turn observation into control"
+      ],
+      "review_status": "theory_family_mapped; no new theorem or implementation guarantee inferred"
+    },
+    {
+      "id": "ECO-THEORY-006",
+      "title": "Дискретные аудиосигналы и композиция DSP-преобразований",
+      "kind": "прикладная математическая модель",
+      "scope": "Дискретные сигналы, PCM, линейные преобразования, корреляция, RMS, DSP-композиция, спектральный анализ, MIDI и музыкальные feature envelopes.",
+      "source_repositories": [
+        "Ivan-VHS/VentuSample",
+        "Ivan-VHS/Kaskad"
+      ],
+      "source_documents": [
+        "docs/VYUNENKO_AUDIO_MATHEMATICS.md",
+        "docs/QUANTUM_AUDIO_ENGINE.md",
+        "docs/GENRE_CONTRACTS.md",
+        "docs/MULTI_SYNTAX_DSP_CHAIN.md"
+      ],
+      "source_objects": [
+        "дискретный сигнал",
+        "PCM vector",
+        "DSP operator",
+        "chain step",
+        "seed",
+        "genre feature vector",
+        "MIDI event"
+      ],
+      "source_relations": [
+        "composition",
+        "dry/wet mix",
+        "RMS scaling",
+        "spectral transform",
+        "transactional commit",
+        "genre-envelope membership"
+      ],
+      "source_boundaries": [
+        "Quantum/particle/teleportation в творческом каталоге — метафоры без отдельной физической модели.",
+        "Offline seeded rendering не означает realtime и кроссплатформенную битовую идентичность.",
+        "Жанровые диапазоны — авторские профили, не универсальные законы жанра."
+      ],
+      "k3_relation": "сигнально-численная связь: sample indices and integer PCM are exact K3 values; rational, fixed-point, real and complex DSP values retain separate typed encodings",
+      "related_formula_ids": [
+        "VNT-F-001",
+        "VNT-F-002",
+        "VNT-F-003",
+        "VNT-F-004",
+        "VNT-F-005",
+        "VNT-F-006",
+        "VNT-F-007",
+        "VNT-F-008",
+        "VNT-F-009",
+        "VNT-F-010",
+        "VNT-F-011",
+        "VNT-F-012",
+        "VNT-F-013",
+        "VNT-F-014",
+        "VNT-F-015"
+      ],
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005",
+        "K3-MA-THM-001",
+        "K3-MA-THM-002"
+      ],
+      "preserved_structure": [
+        "sample/frame/channel order",
+        "declared fixed-point scale",
+        "DFT normalization",
+        "event ordering"
+      ],
+      "prohibited_inferences": [
+        "K3 does not prove filter stability or realtime guarantees",
+        "DFT complex roots are not exact integer K3 values",
+        "quantization bounds do not equal audio-quality guarantees"
+      ],
+      "review_status": "theory_family_mapped; no new theorem or implementation guarantee inferred"
+    },
+    {
+      "id": "ECO-THEORY-007",
+      "title": "Типизированные межрепозиторные контракты",
+      "kind": "формальная интеграционная модель",
+      "scope": "Версионированные схемы, producer/consumer, адаптеры, provenance, единицы, порядок, совместимость и семантическое сохранение данных.",
+      "source_repositories": [
+        "Ivan-VHS/Pytyliki",
+        "Ivan-VHS/Reaper",
+        "Ivan-VHS/OPlague",
+        "Ivan-VHS/VentuSample",
+        "Ivan-VHS/DAK",
+        "Ivan-VHS/Kaskad"
+      ],
+      "source_documents": [
+        "docs/ECOSYSTEM_CAPABILITY_EXPORTS.md",
+        "docs/DIAGNOSTICS_C_ABI_V1.md",
+        "docs/GPU_TELEMETRY_BRIDGE_V1.md",
+        "docs/MULTI_SYNTAX_DSP_CHAIN.md",
+        "docs/RELEASE_EVIDENCE_CONTRACT_V1.md"
+      ],
+      "source_objects": [
+        "contract",
+        "schema version",
+        "producer",
+        "consumer",
+        "adapter",
+        "payload",
+        "source revision"
+      ],
+      "source_relations": [
+        "implements",
+        "consumes",
+        "validates",
+        "maps",
+        "preserves"
+      ],
+      "source_boundaries": [
+        "Схема не доказывает наличие adapter/runtime.",
+        "Совпадение полей не доказывает семантическую эквивалентность при разных единицах/null/ownership.",
+        "Bridge не переносит полномочия автоматически."
+      ],
+      "k3_relation": "контрактная связь: schema versions, counts, lengths, offsets and identifiers can be K3 fields; producer/consumer semantics, units, null, ownership and adapter maps stay typed",
+      "related_formula_ids": [],
+      "k3_theorem_refs": [
+        "K3-THM-001",
+        "K3-THM-005"
+      ],
+      "preserved_structure": [
+        "schema version and field identity",
+        "units and nullability",
+        "provenance and ownership boundaries"
+      ],
+      "prohibited_inferences": [
+        "matching field names do not prove semantic equivalence",
+        "schema existence does not prove an adapter/runtime exists"
+      ],
+      "review_status": "theory_family_mapped; no new theorem or implementation guarantee inferred"
+    },
+    {
+      "id": "ECO-THEORY-008",
+      "title": "Зрелость доказательств и воспроизводимость инженерных утверждений",
+      "kind": "эпистемическая и экспериментальная модель",
+      "scope": "Раздельные оси математического доказательства, вычислительной проверки, реализации, независимой оценки и происхождения свидетельств.",
+      "source_repositories": [
+        "Ivan-VHS/Kaskad",
+        "Ivan-VHS/DAK",
+        "Ivan-VHS/Pytyliki",
+        "Ivan-VHS/Reaper",
+        "Ivan-VHS/OPlague",
+        "Ivan-VHS/VentuSample"
+      ],
+      "source_documents": [
+        "docs/SCIENTIFIC_REVIEW_GATE.md",
+        "docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md",
+        "docs/RELEASE_EVIDENCE_CONTRACT_V1.md",
+        "docs/QUALITY_REPEATABILITY_NATIVE.md"
+      ],
+      "source_objects": [
+        "claim",
+        "evidence class",
+        "commit",
+        "toolchain",
+        "target profile",
+        "test result",
+        "review record"
+      ],
+      "source_relations": [
+        "supports",
+        "reproduces",
+        "independently_reviews",
+        "is_scoped_to"
+      ],
+      "source_boundaries": [
+        "Математический статус, вычислительный статус, реализация и независимая оценка не сводятся в один рейтинг.",
+        "Зелёный CI не доказывает универсальную теорему или аппаратное поведение."
+      ],
+      "k3_relation": "эпистемическая связь: commits, counters, result codes and sample indices may use exact K3 integers; evidence class, theorem status and independent review remain separate epistemic fields",
+      "related_formula_ids": [],
+      "k3_theorem_refs": [
+        "K3-THM-005"
+      ],
+      "preserved_structure": [
+        "proof/evidence/status separation",
+        "source commit and target scope",
+        "reproducibility metadata"
+      ],
+      "prohibited_inferences": [
+        "K3 arithmetic does not upgrade hypothesis to theorem",
+        "green CI or finite tests do not prove a universal claim"
+      ],
+      "review_status": "theory_family_mapped; no new theorem or implementation guarantee inferred"
+    }
+  ]
 }
