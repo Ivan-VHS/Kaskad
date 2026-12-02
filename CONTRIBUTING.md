@@ -119,6 +119,16 @@ A structural or factual audit must:
 
 Use [the current repository engineering audit](docs/REPOSITORY_ENGINEERING_AUDIT.md) as a dated evidence snapshot. Do not copy its counts or CI state to a later commit without rechecking them. Preserve Kaskad's research-corpus scope and the Reaper/Pytyliki-only rule for new executable logic.
 
+## Engineering source of truth and traceability
+
+- Canonical mathematics remains in the theory documents, claim registry and the existing numbered documentation layers. Do not create a second root `math/` tree or duplicate canonical chapters.
+- `pyproject.toml` owns legacy reference-package metadata; CI workflow files own the checks actually executed. Update the owning source first, then synchronize README, repository architecture and indexes.
+- [Engineering governance v1](docs/08-computational-evidence/ENGINEERING_GOVERNANCE_V1.md) defines SSOT, file hygiene, CI and release controls.
+- [Implementation traceability](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md) links theory, claim IDs, reference modules, tests and vectors without equating tests with proofs.
+- [Engineering ADRs](docs/08-computational-evidence/adr/README.md) record decisions on mathematics as authority, proof/computation separation and Reaper/Pytyliki migration.
+
+New executable support logic remains Reaper/Pytyliki-only. Existing Python/MJS is legacy/bootstrap material until output, IDs, links, dependencies and provenance are preserved by a verified replacement.
+
 ## Naming review
 
 For a naming change, follow [the Infernal naming standard](docs/INFERNAL_NAMING_STANDARD.md). Include the current name, A/B/C alternatives, selected canonical name (or a reason to retain the existing name), semantic rationale, compatibility impact and exact verification evidence in the PR. Keep naming-only changes focused and do not silently break public, persisted or cross-repository contracts.
