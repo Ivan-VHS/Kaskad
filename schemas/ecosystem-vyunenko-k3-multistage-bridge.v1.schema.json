@@ -19,7 +19,8 @@
     "totals",
     "core_claim_relations",
     "ecosystem_claim_mappings",
-    "claim_sources"
+    "claim_sources",
+    "theory_family_mappings"
   ],
   "properties": {
     "schema_version": {
@@ -411,6 +412,105 @@
     },
     "claim_sources": {
       "type": "object"
+    },
+    "theory_family_mappings": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "kind",
+          "scope",
+          "source_repositories",
+          "source_documents",
+          "source_objects",
+          "source_relations",
+          "source_boundaries",
+          "k3_relation",
+          "related_formula_ids",
+          "k3_theorem_refs",
+          "preserved_structure",
+          "prohibited_inferences",
+          "review_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "source_repositories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_documents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_objects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_relations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_boundaries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "k3_relation": {
+            "type": "string"
+          },
+          "related_formula_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "k3_theorem_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "preserved_structure": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prohibited_inferences": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "review_status": {
+            "type": "string"
+          }
+        }
+      }
     }
   },
   "additionalProperties": false
