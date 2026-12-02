@@ -4,7 +4,7 @@
     "title": "Реестр происхождения математического переноса Reaper в Kaskad",
     "version": "1.0.0",
     "destination": "Ivan-VHS/Kaskad",
-    "branch": "research/reaper-mathematical-foundations-v1-sync",
+    "branch": "research/reaper-mathematical-foundations-v1",
     "linked_documents": [
       "docs/REAPER_MATHEMATICAL_FOUNDATIONS.md",
       "docs/REAPER_K3_INTEGRATION.md"
@@ -158,9 +158,9 @@
   "destination_foundation_reviewed": {
     "repository": "Ivan-VHS/Kaskad",
     "base_ref": "main",
-    "base_commit": "1a67862cdea67e84d69fe78a9e05d4d1acaad3a8",
+    "base_commit": "e23bd9abe74b037803695c64080c3b3fabf90bd4",
     "theory_document": "docs/VYUNENKO_THEORY.md",
-    "theory_version": "0.3.0",
+    "theory_version": "0.2.0",
     "radix": 1000,
     "group_coefficients": [
       0,
@@ -180,8 +180,7 @@
       "символ k остаётся позиционным разделителем",
       "значение каскада определяется полной последовательностью коэффициентов",
       "структурные расширения не смешиваются с арифметикой K3 без явного определения и доказательства"
-    ],
-    "integrated_reaper_section": 74
+    ]
   },
   "transfer_policy": {
     "copied": [
