@@ -7,7 +7,7 @@ Read `CONTRIBUTING.md`, the relevant definitions, proof records, crosswalks and 
 - Report only concrete, mathematically meaningful defects. Anchor each finding to the smallest changed line range and explain the affected definition, assumption, proof step or counterexample.
 - Use `[P1]`, `[P2]` or `[P3]` in finding titles. Reserve P1 for contradictions in canonical definitions, invalid proofs or corrupted research records; use P2 for substantive gaps and P3 only for low-impact clarity issues.
 - Do not manufacture theorems, citations, proof steps, counterexamples or independent verification. Clearly distinguish a conjecture, an argument, a written proof, a formal proof check and independent review.
-- Avoid stylistic nitpicks, speculative generalizations, duplicate findings and generic requests to add tests. Do not bypass the repository's approval policy or complete a merge yourself.
+- Avoid stylistic nitpicks, speculative generalizations, duplicate findings and generic requests to add tests. Do not approve or merge a pull request.
 
 ## Kaskad-specific review
 
