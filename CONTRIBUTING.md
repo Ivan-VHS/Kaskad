@@ -171,6 +171,14 @@ Use a focused branch and a Conventional Commit title, for example:
 - test: cover negative carry normalization
 - fix: reject a noncanonical terminal zero group
 
-A pull request should explain the mathematical rule, implementation change,
-tests added, and any remaining proof obligation. Avoid bundling unrelated
-changes.
+Describe the mathematical rule, implementation change (if any), evidence,
+tests, and remaining proof obligations. Do not present a software milestone as
+a mathematical theorem or as completion of the overall research programme.
+
+## Independent approval
+
+The [PNO independent approval protocol](docs/INDEPENDENT_APPROVAL_PROTOCOL.md) governs review attestations for repository changes. PNO is a workflow/procedure gate and does not update mathematical claim statuses. A GitHub pull-request review is not automatically academic peer review; proof review, formal proof checking, independent reproduction and external scientific recognition remain separate.
+
+## Naming review
+
+For a naming change, follow [the Infernal naming standard](docs/INFERNAL_NAMING_STANDARD.md). Include the current name, A/B/C alternatives, selected canonical name (or a reason to retain the existing name), semantic rationale, compatibility impact and exact verification evidence in the PR. Keep naming-only changes focused and do not silently break public, persisted or cross-repository contracts.
