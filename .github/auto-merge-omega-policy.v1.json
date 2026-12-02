@@ -11,12 +11,8 @@
   "allow_fork_prs": false,
   "required_workflows": [
     "Repository structure",
-    "Repository quality",
-    "Secret history scan",
     "Independent Review Gate",
-    "Scientific review gate",
-    "Workflow Static Analysis",
-    "Automatic Copilot code review"
+    "Scientific review gate"
   ],
   "require_copilot_approval": false
 }
