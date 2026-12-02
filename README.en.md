@@ -1,14 +1,24 @@
+![Ivan-VHS / Kaskad](assets/ivan-vhs-brand.svg)
+
 # Kaskad
 
-**Mathematics you can trace—from the first definition to the limits of a proof.**
+**Mathematics with every assumption in view.**
 
-Kaskad is a mathematical research environment where theories, definitions, conjectures, proofs, counterexamples and computational evidence form one connected, inspectable body of work. It is more than a showcase of formulas: it is an architecture for mathematical knowledge, where every object has context, every claim carries assumptions and a status, and every dependency has a traceable reason.
+Kaskad is a structured mathematical research corpus for mathematicians, formal-methods researchers and technical readers who need to trace how an idea becomes a precise claim. Definitions, axioms, hypotheses, proofs, counterexamples, computational observations and source references are connected without pretending they all carry the same level of certainty.
 
-The corpus is centered on the V'yunenko Theory and the K3 system, alongside independent mathematical programs, formal research tools, claim registries and an editorial library.
+**Best for:** research that must distinguish a proved theorem from a conjecture, a finite computation, a numerical estimate or an open proof obligation.
 
-[Русский](README.md) · [English](README.en.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md)
+**Signature workflow:** `Claim → Evidence → Boundary`
 
-[**Open the Kaskad mathematical atlas →**](site/index.html)
+- Link each claim to its assumptions, domain, dependencies, version and epistemic status.
+- Keep mathematical proof, finite verification, computational observation and approximation distinct.
+- Preserve independent research programmes and their axiom systems unless an explicit mathematical mapping justifies a connection.
+
+[Research map](docs/INDEX.md) · [Claim registry](docs/K3_CLAIM_REGISTRY.json) · [Classical crosswalk](docs/CLASSICAL_MATHEMATICS_CROSSWALK.md)
+
+[English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md)
+
+---
 
 ## From an idea to mathematical structure
 
@@ -67,3 +77,4 @@ Kaskad brings together registries, dependency graphs, data schemas, research mat
 Precision in foundations. Coherence in research. Honesty in proof. Reproducibility in computation.
 
 Before proposing changes, read [CONTRIBUTING.md](CONTRIBUTING.md). Authorship, citation and third-party materials are governed by the [attribution policy](docs/ATTRIBUTION_AND_RIGHTS.md). The corpus is distributed under the [Apache-2.0 License](LICENSE).
+
