@@ -6,7 +6,7 @@
 > **Revision date:** 2026-12-02.  
 > **Current inspected main revision:** `25aca69eabf8ee61e367d767d3da6798781e8005`.  
 > **Status:** finite reference implementation and tests are present; current-main CI was not verified at this snapshot.  
-> **References:** [scientific documentation standard](SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md), [reference implementation](REFERENCE_IMPLEMENTATION.md), [project contract](../project-contract.json), [60-point scientific review gate](SCIENTIFIC_REVIEW_GATE.md).
+> **References:** [scientific documentation standard](SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md), [structural and factual engineering standard](STRUCTURAL_AND_FACTUAL_ENGINEERING_STANDARD.md), [bounded repository engineering audit](REPOSITORY_ENGINEERING_AUDIT.md), [reference implementation](REFERENCE_IMPLEMENTATION.md), [project contract](../project-contract.json), [60-point scientific review gate](SCIENTIFIC_REVIEW_GATE.md).
 
 This document reports repository evidence, not mathematical proof. Its statements are tied to the inspected tree at `25aca69eabf8ee61e367d767d3da6798781e8005` and must be refreshed when source, tests or workflows change.
 
