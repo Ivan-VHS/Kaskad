@@ -18,10 +18,10 @@
       "pull_request": 385,
       "pull_request_url": "https://github.com/Ivan-VHS/Pytyliki/pull/385",
       "branch": "research/full-math-formalization-2026-12",
-      "branch_commit": "70dd634a2c828dbbcdf73a7e65ad28bf25c438b9",
+      "branch_commit": "1f94f3488dc3736e5a797697e6a76ef5a4cf0f1d",
       "tracked_files": 658,
       "formula_count": 12,
-      "merge_status": "open_pending_review"
+      "merge_status": "crosswalk_committed_to_formalization_branch_pending_review"
     },
     {
       "repository": "Ivan-VHS/Reaper",
@@ -36,10 +36,10 @@
       "pull_request": 501,
       "pull_request_url": "https://github.com/Ivan-VHS/Reaper/pull/501",
       "branch": "research/full-math-formalization-2026-12",
-      "branch_commit": "3fddb728c9697c9229c3afd712e9ebe49061042c",
+      "branch_commit": "257bf301c7e0dfc1d3f590fa8910627cfe2e2115",
       "tracked_files": 694,
       "formula_count": 12,
-      "merge_status": "open_pending_review"
+      "merge_status": "crosswalk_committed_to_formalization_branch_pending_review"
     },
     {
       "repository": "Ivan-VHS/OPlague",
@@ -54,10 +54,10 @@
       "pull_request": 274,
       "pull_request_url": "https://github.com/Ivan-VHS/OPlague/pull/274",
       "branch": "research/full-math-formalization-2026-12",
-      "branch_commit": "9bb57f4d7dfce259b64c6de9c01e1e5a19238de3",
+      "branch_commit": "d0092c83f9a06876a3b85b2d5a4853e7b2be79e8",
       "tracked_files": 372,
       "formula_count": 12,
-      "merge_status": "open_pending_review"
+      "merge_status": "crosswalk_committed_to_formalization_branch_pending_review"
     },
     {
       "repository": "Ivan-VHS/VentuSample",
@@ -72,10 +72,10 @@
       "pull_request": 237,
       "pull_request_url": "https://github.com/Ivan-VHS/VentuSample/pull/237",
       "branch": "research/full-math-formalization-2026-12",
-      "branch_commit": "82335c71c14ea18be4b3a0e8e24addeb4414b114",
+      "branch_commit": "802a2819421927e3e68ac0aa944159908cc458bb",
       "tracked_files": 376,
       "formula_count": 15,
-      "merge_status": "open_pending_review"
+      "merge_status": "crosswalk_committed_to_formalization_branch_pending_review"
     },
     {
       "repository": "Ivan-VHS/DAK",
@@ -90,10 +90,10 @@
       "pull_request": 284,
       "pull_request_url": "https://github.com/Ivan-VHS/DAK/pull/284",
       "branch": "research/full-math-formalization-2026-12",
-      "branch_commit": "a531c1035280ecb044f408855c1fbacb2078e007",
+      "branch_commit": "c330506cb3a88f1fff9d406914acd0b75e7144b5",
       "tracked_files": 425,
       "formula_count": 18,
-      "merge_status": "open_pending_review"
+      "merge_status": "crosswalk_committed_to_formalization_branch_pending_review"
     }
   ],
   "total_tracked_files": 2525,

@@ -78,6 +78,10 @@
 
 ## Полная математическая формализация экосистемы
 
+- [Многоступенчатый мост с Теорией Вьюненко K3](ECOSYSTEM_VYUNENKO_MULTISTAGE_BRIDGE.md) — все 69 формульных связей, KFDS-13 и границы переноса.
+- [Машиночитаемый реестр 69 связей](ECOSYSTEM_VYUNENKO_MULTISTAGE_BRIDGE.v1.json) · [JSON Schema](../schemas/ecosystem-vyunenko-k3-multistage-bridge.v1.schema.json)
+
+
 - [Полный атлас формализации](ECOSYSTEM_FULL_FORMALIZATION_ATLAS.md) — единая модель всех пяти прикладных проектов и карта связей с K3.
 - [Каталог 69 формул и моделей](ECOSYSTEM_FORMULA_CATALOGUE.v1.json) — сводка математических моделей Pytyliki, Reaper, OPlague, VentuSample и DAK.
 - [Инвентаризация всех репозиториев](ECOSYSTEM_REPOSITORY_SOURCE_INVENTORY.v1.json) и [схема v2](../schemas/ecosystem-repository-inventory.v2.schema.json) — все деревья и blob-идентификаторы; [схема формульного каталога](../schemas/ecosystem-formula-catalogue.v1.schema.json) и [схема локальных coverage maps](../schemas/mathematical-formalization-coverage.v1.schema.json).
@@ -87,7 +91,7 @@
 ## Экосистемный корпус Ivan-VHS
 
 - [Атлас теорий и теорем шести репозиториев](ECOSYSTEM_THEORY_ATLAS.md) — восемь прикладных и метатеоретических направлений, область действия и границы переноса.
-- [Экосистемный реестр утверждений](ECOSYSTEM_THEORY_CLAIMS.v1.json) и [JSON Schema](../schemas/ecosystem-theory-claims.v1.schema.json) — 33 утверждения с формулировками, предпосылками, доказательными эскизами, источниками и эпистемическими статусами.
+- [Экосистемный реестр утверждений](ECOSYSTEM_THEORY_CLAIMS.v1.json) и [JSON Schema](../schemas/ecosystem-theory-claims.v1.schema.json) — 40 утверждений с формулировками, предпосылками, доказательными эскизами, источниками и эпистемическими статусами.
 - [Полная инвентаризация источников](ECOSYSTEM_REPOSITORY_SOURCE_INVENTORY.v1.json) — 2 783 отслеживаемых файла Pytyliki, Reaper, OPlague, VentuSample, DAK и Kaskad со снимками commit/tree.
 
 Экосистемные модели не заменяют ядро K3. Архитектурные контракты, тесты и телеметрия остаются отдельными классами свидетельств и не объявляются теоремами без математического вывода.
