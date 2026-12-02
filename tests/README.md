@@ -32,15 +32,8 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 PYTHONPATH=src python -m compileall -q src tests
 ```
 
-The retained CI matrix runs these checks on Python 3.11, 3.12, 3.13, and 3.14.
-Other repository validators run in their own workflows and are documented in
-`scripts/README.md`. A PASS belongs to the exact commit and workflow run that
-produced it.
+The CI workflow compiles the package and runs tests for its declared Python matrix. A PASS belongs to the exact commit and workflow run that produced it.
 
-## Evidence boundary
+## K3-TI terminal integral tests
 
-A unit test establishes that a specific implementation passed a specific
-finite case. An exhaustive test establishes a result only over the fully
-enumerated finite domain and the exact predicate checked. Neither kind of
-test replaces a proof for an infinite domain, validates continuous integration
-or infinite dynamical systems, nor upgrades a claim's evidence status.
+The test_terminal.py module checks exact finite atomic integration, weighted masses, rational results, strict K3 conversion rules, and postfix LaTeX rendering. These tests cover the finite reference implementation only; they do not validate continuous integration, the sine-Gordon equation, or infinite dynamical systems.

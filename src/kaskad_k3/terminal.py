@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 from fractions import Fraction
 
-from .syntax import format_k3
+from .core import format_k3
 
 ExactScalar = int | Fraction
 
