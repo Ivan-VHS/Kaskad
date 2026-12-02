@@ -515,7 +515,7 @@ R_2(a)=\frac1{C_2(a)}
 **Доказательство.** Поскольку \(p_i\ge0\) и \(\sum p_i=1\), имеем \(\sum p_i^2\le(\sum p_i)^2=1\), откуда \(R_2\ge1\). По неравенству Коши:
 
 \[
-1=(\sum_{i\in\operatorname{supp}}p_i)^2
+1=(\sum_{i\in\mathrm{supp}}p_i)^2
 \le s(a)\sum_i p_i^2,
 \]
 

@@ -273,7 +273,7 @@ L_a(v)=a\blacktriangledown v.
 Тогда
 
 \[
-L_a(v)=v,\qquad L_a=\operatorname{id}_{\mathcal W}.
+L_a(v)=v,\qquad L_a=\mathrm{id}_{\mathcal W}.
 \]
 
 Для фиксированного \(b\in\mathcal W\) введём правую трансляцию
@@ -438,7 +438,7 @@ x\diamond_f(y\diamond_f z)=f(f(z)).
 \boxed{f\circ f=f.}
 \]
 
-Если \(f=\operatorname{id}_{\mathcal W}\), получаем исходный оператор ▼.
+Если \(f=\mathrm{id}_{\mathcal W}\), получаем исходный оператор ▼.
 
 ### 9.2. Двухслойная версия
 
@@ -473,13 +473,13 @@ d(w)=w\blacktriangledown w.
 Тогда
 
 \[
-\boxed{d=\operatorname{id}_{\mathcal W}.}
+\boxed{d=\mathrm{id}_{\mathcal W}.}
 \]
 
 Все слова являются фиксированными точками d:
 
 \[
-\operatorname{Fix}(d)=\mathcal W.
+\mathrm{Fix}(d)=\mathcal W.
 \]
 
 ### 10.2. Оператор на собственном результате
@@ -508,7 +508,7 @@ R_b\circ R_b=R_b.
 
 ### 10.4. Оператор как объект более высокого типа
 
-Оператор ▼ имеет тип \(\mathcal W\times\mathcal W\to\mathcal W\), поэтому его нельзя без типового кодирования подставлять вместо слова. Для самоприменения на уровне операторов вводится отдельный носитель, например \(\operatorname{End}(\mathcal W)\), и отдельная операция
+Оператор ▼ имеет тип \(\mathcal W\times\mathcal W\to\mathcal W\), поэтому его нельзя без типового кодирования подставлять вместо слова. Для самоприменения на уровне операторов вводится отдельный носитель, например \(\mathrm{End}(\mathcal W)\), и отдельная операция
 
 \[
 F\blacktriangledown_{\mathrm{Op}}G=G.
