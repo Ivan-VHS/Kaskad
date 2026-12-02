@@ -34,6 +34,10 @@ Kaskad — версионируемый математический иссле�
 
 ---
 
+
+
+**Keyboard-first source rule:** Kaskad source expressions and custom DSLs use ASCII keywords, identifiers and operators that can be entered on a phone keyboard. Unicode mathematical notation remains available for scientific display and citations, but is not required in source input. See [K3 expression language](docs/K3_EXPRESSION_LANGUAGE.md).
+
 ## Что находится в Kaskad
 
 - **Теория Вьюненко.** Определения, формулы, области применимости, классические соответствия и открытые вопросы.

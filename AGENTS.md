@@ -51,3 +51,16 @@ The authoritative ecosystem language contract is [VHS Language Fabric](https://g
 - Imported or newly registered foreign-language code is inspect-only until a versioned adapter, compatible runtime, source-map/diagnostic bridge, conformance suite, sandbox and explicit capability policy are verified.
 - A language catalogue entry, syntax parser, installed compiler or successful metadata validation does not by itself establish executable support.
 - Preserve public interfaces, ABI, file formats, numeric semantics, resource bounds, provenance and existing evidence. Any migration must be incremental and independently verifiable.
+
+
+See [K3 Keyboard-First Source Profile v1](docs/K3_SOURCE_KEYBOARD_PROFILE_V1.md) for the canonical source/display distinction.
+
+## ASCII-first mathematical source input
+
+- Any executable source, expression language, command or custom DSL that a person must type uses ordinary ASCII keyboard characters only.
+- Use lower-case English keywords and identifiers matching [A-Za-z_][A-Za-z0-9_]*. Prefer compact letter/digit names such as x0 where an underscore adds no value.
+- Use +, -, *, /, ==, !=, <=, >=, -> and named calls such as sum(...), product(...), pow(...), compose(...), tensor_product(...) and direct_sum(...).
+- Do not require Greek letters, Cyrillic identifiers, Unicode mathematical operators, combining marks, typographic arrows, subscripts, superscripts or decorative sigils in source.
+- UTF-8 remains allowed in strings, comments, citations, documentation, localized UI and rendered mathematical notation.
+- Preserve the authoritative mathematical definitions, formulas, axioms and proofs. A rendered LaTeX formula is a display representation, not a required spelling for source code.
+- The canonical K3 positional word remains ASCII, for example 50k0k. The letter k remains the positional-group separator; this policy does not alter its mathematical meaning.
