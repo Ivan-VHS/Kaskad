@@ -6,6 +6,11 @@ assert(not shell["page_valid"]("npu_monitor"), "Kaskad is not a hardware dashboa
 assert(shell["action_decision"]("proofs", "check-proof-obligations", true, "research_workspace", false) == "dispatch-research-service", "proof review route")
 assert(shell["action_decision"]("computational_evidence", "run-bounded-computation", true, "research_workspace", false) == "deny-confirmation", "computation requires confirmation")
 assert(shell["action_decision"]("proofs", "inspect-proof", true, "kernel", true) == "deny-scope", "research UI scope is isolated")
+assert(shell["action_decision_for_principal"]("proofs", "inspect-proof", "kaskad.proof.inspect", "research_workspace", true) == "dispatch-research-service", "exact proof capability admitted")
+assert(shell["action_decision_for_principal"]("proofs", "inspect-proof", "kaskad.computation.inspect", "research_workspace", true) == "deny-capability", "cross-domain capability denied")
+assert(shell["action_decision_for_principal"]("computational_evidence", "run-bounded-computation", "kaskad.computation.inspect", "research_workspace", false) == "deny-confirmation", "bounded computation still requires confirmation")
+assert(shell["action_decision_for_principal"]("claim_graph", "validate-graph", "kaskad.claims.inspect", "research_workspace", true) == "dispatch-research-service", "claim graph capability admitted")
+assert(shell["action_decision_for_principal"]("claim_graph", "validate-graph", "kaskad.proof.inspect", "research_workspace", true) == "deny-capability", "proof access cannot authorize claim graph mutation")
 make claim := ["KASKAD-C001", "claim title", "claim source", 4, 12, true]
 assert(shell["claim_record_valid"](claim), "claim record has provenance and bounded dependency counts")
 make proof := ["proof-1", "KASKAD-C001", "formal-proof", true, true]
