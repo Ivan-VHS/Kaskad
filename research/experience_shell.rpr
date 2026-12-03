@@ -45,6 +45,19 @@ export craft action_decision(page, action, capability_granted, scope, confirmed)
     yield "dispatch-research-service"
 }
 
+# Principal-aware dispatch compares the exact capability, not a caller-supplied
+# boolean. The older boolean contract remains for compatibility with existing
+# fixtures; new desktop clients must use this principal-aware gate.
+export craft action_decision_for_principal(page, action, granted_capability, scope, confirmed) {
+    when not page_valid(page) { yield "deny-unknown-page" }
+    when not action_valid(page, action) { yield "deny-unknown-action" }
+    when kind(granted_capability) != "text" or kind(scope) != "text" or kind(confirmed) != "boolean" { yield "deny-invalid-authority" }
+    when scope != "research_workspace" { yield "deny-scope" }
+    when granted_capability != page_capability(page) { yield "deny-capability" }
+    when (action == "register-candidate" or action == "run-bounded-computation" or action == "record-verdict" or action == "export-local") and confirmed != true { yield "deny-confirmation" }
+    yield "dispatch-research-service"
+}
+
 export craft claim_record_valid(claim) {
     when kind(claim) != "list" or size(claim) != 6 { yield false }
     when kind(claim[0]) != "text" or kind(claim[1]) != "text" or kind(claim[2]) != "text" or kind(claim[3]) != "number" or kind(claim[4]) != "number" or kind(claim[5]) != "boolean" { yield false }
