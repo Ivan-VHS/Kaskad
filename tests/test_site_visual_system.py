@@ -52,3 +52,20 @@ def test_kaskad_mora_revival_accent_preserves_jade_identity():
     assert ".mobile-menu > summary { width: 44px; height: 44px; }" in CSS
     assert ".atlas-number { width: 28px; height: 28px; border-color: rgba(216,173,88,.56); }" in CSS
     assert "@media (prefers-reduced-motion: reduce)" in CSS
+
+
+def test_retro_future_atlas_layer_preserves_jade_and_imperial_gold_identity():
+    for token in (
+        "--atlas-frame: #151B22",
+        "--atlas-metal-edge:",
+        "--atlas-focus: #E6C77E",
+        ".site-header",
+        ".mobile-menu > summary",
+        "min-width:44px",
+        "min-height:44px",
+        "prefers-reduced-motion:reduce",
+    ):
+        assert token in CSS, f"missing retro-future visual contract: {token}"
+    assert "--jade: #b9d7a5" in CSS
+    assert "--violet: #b1a9cf" in CSS
+    assert "--gold: #d8ad58" in CSS
