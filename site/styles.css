@@ -664,3 +664,33 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 @media (prefers-reduced-motion: reduce) {
   .editorial-motion, .button, .header-link span, .atlas-arrow { transition: none !important; translate: none !important; transform: none !important; }
 }
+
+
+@layer tokens {
+  :root {
+    --status-defined: #8BC8A6;
+    --status-pending: #B1A9CF;
+    --status-open: #D8AD58;
+    --status-counterexample: #B83A45;
+    --status-computation: #769194;
+    --atlas-frame: rgba(216, 173, 88, .28);
+    --atlas-grid: rgba(222, 188, 161, .055);
+    --atlas-focus: #E8C879;
+  }
+}
+@layer components {
+  .dot-defined { background: var(--status-defined); }
+  .dot-pending { background: var(--status-pending); }
+  .dot-open { background: var(--status-open); }
+  .dot-counter { background: var(--status-counterexample); }
+  .atlas-stage:focus-visible, .library-link:focus-visible, .evidence-block:focus-within {
+    outline: 2px solid var(--atlas-focus);
+    outline-offset: 4px;
+  }
+  .evidence-block { border-left: 2px solid var(--atlas-frame); }
+}
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    :root { --motion-feedback: 1ms; --motion-panel: 1ms; --motion-context: 1ms; }
+  }
+}
