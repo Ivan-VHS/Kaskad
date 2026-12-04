@@ -203,7 +203,7 @@ The **Cable New Generation** concept is implemented as a managed interconnect, n
 - separate power and data paths, shielding/grounding and serviceable strain relief;
 - authenticated link endpoints, telemetry and fault localization.
 
-The claim that information travels as "magnetic flows at the speed of thought" is a metaphor. Copper uses guided electromagnetic signals; fiber carries modulated light. Existing optical fiber remains a core modern data-center technology rather than an obsolete medium.
+The claim that information travels as "magnetic flows at the speed of thought" is a metaphor. Copper uses guided electromagnetic signals; fiber carries modulated light. Existing optical fiber remains a core modern data-center technology rather than an obsolete medium: ITU-T's October 2025 optical-network report explicitly describes optical interconnects for data-centre networking and AI workloads, and IEEE 802.3dk-2026 specifies current 100 Gb/s optical interfaces ([ITU-T GSTR-ION-2030](https://www.itu.int/epublications/publication/itu-t-gstr-ion-2030-2025-10-technical-report-on-international-optical-networks-towards-2030-and-beyond), [IEEE 802.3dk-2026](https://standards.ieee.org/ieee/802.3dk/11116/)).
 
 ### VI.3. Polymeric protection
 
@@ -253,11 +253,11 @@ A recycled polyurethane floor is a candidate building finish. Its specification 
 
 "Self-healing" requires a demonstrated repair mechanism and quantified scratch-recovery tests. Antimicrobial claims require validated efficacy and must not replace cleaning or infection-control procedures.
 
-Step-energy harvesting may power low-power sensors or counters in a defined demonstration. It cannot be assumed to power server racks or materially offset facility energy without a measured energy budget.
+Step-energy harvesting may power low-power sensors or counters in a defined demonstration. A 2025 IEEE floor-mat study reported approximately 60 µW per footstep for its triboelectric harvester, illustrating why output must be measured against the load; it cannot be assumed to power server racks or materially offset facility energy without a complete energy budget ([IEEE Sensors Letters, 14 July 2025](https://doi.org/10.1109/LSENS.2025.3589020)).
 
 ### IX.2. Fortified ceilings and structural load paths
 
-Primary building loads are designed by qualified structural engineers using applicable codes and materials with established load-bearing properties. Reinforced concrete and structural steel may form the main load path. PP fibers can be considered as supplementary concrete additives for specific crack-control or toughness objectives, but ordinary PP fiber is not a replacement for structural rebar.
+Primary building loads are designed by qualified structural engineers using applicable codes and materials with established load-bearing properties. Reinforced concrete and structural steel may form the main load path. PP fibers can be considered as supplementary concrete additives for specific crack-control or toughness objectives, but ordinary PP fiber is not a replacement for structural rebar; a 2026 concrete study explicitly treats them as secondary micro-reinforcement rather than primary tensile reinforcement ([Journal of Composites Science, 2026](https://doi.org/10.3390/jcs10080396)).
 
 Ceilings and floor slabs require validated rack live-load allowances, seismic restraint, vibration limits, fire compartmentation, drainage and safe service access. Cable/ventilation paths should remain inspectable and replaceable. Electromagnetic shielding requires a tested conductive enclosure and bonding/grounding design; plain concrete and polypropylene do not automatically provide shielding.
 
@@ -344,3 +344,7 @@ Human consciousness upload, identity transfer, an Internet-native afterlife and 
 - NIST, [IR 8387: Digital Evidence Preservation](https://doi.org/10.6028/NIST.IR.8387), 2022.
 - U.S. Department of Energy, [Best Practices Guide for Energy-Efficient Data Center Design](https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf), 2024.
 - ITU-T, [L.1308: Guidelines for low-carbon data centres](https://www.itu.int/rec/dologin_pub.asp?id=T-REC-L.1308-202512-I%21%21PDF-E&lang=e&type=items), December 2025.
+- ITU-T, [GSTR-ION-2030: Technical report on international optical networks towards 2030 and beyond](https://www.itu.int/epublications/publication/itu-t-gstr-ion-2030-2025-10-technical-report-on-international-optical-networks-towards-2030-and-beyond), October 2025.
+- IEEE, [802.3dk-2026: Bidirectional 100 Gb/s Optical Access PHYs](https://standards.ieee.org/ieee/802.3dk/11116/), published 24 April 2026.
+- IEEE Sensors Letters, [Sustainable Occupancy Sensing Platform via Triboelectric and Piezoresistive Pressure Sensors](https://doi.org/10.1109/LSENS.2025.3589020), published 14 July 2025.
+- [Effect of Polypropylene Fibre Dosage on Portland Cement Concrete](https://doi.org/10.3390/jcs10080396), *Journal of Composites Science*, 2026.
