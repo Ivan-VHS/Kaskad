@@ -286,6 +286,10 @@ Every chart distinguishes measured, derived, predicted, experimental, hypothesis
 - [Effect of thermo-oxidative aging during use phase on mechanical and thermal properties of polypropylene](https://doi.org/10.1007/s10965-025-04732-2), *Journal of Polymer Research*, 2025.
 - Panitchayanukul et al., [Nature does not rely on long-lived electronic quantum coherence for photosynthetic energy transfer](https://doi.org/10.1073/pnas.1702261114), *PNAS*, 2017. This paper is a caution against treating broad "plant quantum resonance" language as established evidence.
 
+## Digital Necropolis integration
+
+The post-mortem digital-heritage and infrastructure layer is specified separately in [Digital Necropolis — Post-Mortem Integration v2.0](DIGITAL_NECROPOLIS_POST_MORTEM_INTEGRATION_V2.md). It extends the Crystalline Pact research environment with governed digital remains, archive manifests, derivative persona approximations, storage integrity, facility observability and MORA integration. A digital persona is not evidence of consciousness transfer, and a digital archive is not a biological continuation. No automatic equivalence is made between True Ice, a neural record and a conscious subject.
+
 ## Final engineering statement
 
 CRYSTALLINE PACT is **ready for controlled research specification and non-human bench validation**, not for human capsule prototyping or deployment. Its strongest initial contribution is a rigorous synchronized water-assay protocol, a measurable PP/PUR materials test program, thermal and multimodal sensing, and an evidence-governed information board.
