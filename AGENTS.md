@@ -66,3 +66,7 @@ See [K3 Keyboard-First Source Profile v1](docs/K3_SOURCE_KEYBOARD_PROFILE_V1.md)
 - The canonical K3 positional word remains ASCII, for example 50k0k. The letter k remains the positional-group separator; this policy does not alter its mathematical meaning.
 
 - Follow the shared [Mobile-Keyboard Source Standard v1](https://github.com/Ivan-VHS/Reaper/blob/feat/mobile-first-source-syntax-2026-12-02/docs/MOBILE_KEYBOARD_SOURCE_STANDARD_V1.md) for all first-party manual-entry source.
+
+## NEXT-10 Development Forecast (mandatory)
+
+For every non-trivial coding, architecture, debugging, migration, research-tooling or release task, follow [NEXT-10 Development Forecast](NEXT10_DEVELOPMENT_FORECAST.md). Before writing, forecast ten evidence-backed, project-specific next stages; execute only ready work; refresh the rolling horizon after discoveries and milestones. Track dependencies, acceptance gates, confidence, risks and Known/Inferred/Unknown. Never present predictions as completed work or fabricate verification. Preserve this repository's existing domain, language, architecture and safety rules.
