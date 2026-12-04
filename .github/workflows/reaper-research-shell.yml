@@ -42,7 +42,7 @@ jobs:
 
       - name: Validate tenant-scoped research workspace policy
         env:
-          PYTHONPATH: ${GITHUB_WORKSPACE}/_deps/Reaper
+          PYTHONPATH: ${{ github.workspace }}/_deps/Reaper
         run: |
           set -euo pipefail
           python -m reaper --check research/tenant_workspace.rpr
