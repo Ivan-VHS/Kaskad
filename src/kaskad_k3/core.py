@@ -56,6 +56,16 @@ def to_groups(value: int) -> tuple[int, ...]:
     return tuple(groups)
 
 
+def k3_depth(value: int) -> int:
+    """Return the number of radix-1000 positions in a finite K3 integer.
+
+    Zero has one canonical position. For nonzero values this equals
+    floor(log_1000(abs(value))) + 1. It is a representation depth, not
+    valuation_1000 (the count of trailing zero groups).
+    """
+    return len(to_groups(value))
+
+
 def _format_magnitude_groups(groups: Iterable[int]) -> str:
     digits = list(groups)
     if not digits:
@@ -304,6 +314,7 @@ __all__ = [
     "distance_1000",
     "evaluate_coefficients",
     "format_k3",
+    "k3_depth",
     "multiply",
     "normalize",
     "parse_k3",
