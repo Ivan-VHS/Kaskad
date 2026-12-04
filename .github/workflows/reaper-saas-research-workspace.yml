@@ -3,7 +3,7 @@ name: Kaskad SaaS research workspace conformance
 on:
   push:
     branches: [main, "feat/**"]
-    paths: ["research/tenant_workspace.rpr", "tests/tenant_workspace_tests.rpr", ".github/workflows/reaper-saas-research-workspace.yml", ".ecosystem/component.json"]
+    paths: ["research/tenant_workspace.rpr", "tests/tenant_workspace_tests.rpr", ".github/workflows/reaper-saas-research-workspace.yml", ".ecosystem/component.json", "mora/theme.json", "assets/identity/tokens.css", "site/styles.css", "docs/MORA_DESIGN_SYSTEM.md"]
   pull_request:
     paths: ["research/tenant_workspace.rpr", "tests/tenant_workspace_tests.rpr", ".github/workflows/reaper-saas-research-workspace.yml"]
   workflow_dispatch:
