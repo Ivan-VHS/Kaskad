@@ -6,7 +6,7 @@ Kaskad — версионируемый математический иссле�
 
 Центральный математический маршрут — [Теория Вьюненко](docs/VYUNENKO_THEORY.md) и её позиционное ядро K3. Другие исследовательские программы сохраняют собственные объекты, предпосылки и границы; они не объединяются в одну аксиоматику только из-за общей документации.
 
-[Теория Вьюненко](docs/VYUNENKO_THEORY.md) · [Канонический синтаксис K3](docs/K3_CANONICAL_SYNTAX.md) · [Реестр утверждений](docs/K3_CLAIM_REGISTRY.json) · [Карта исследований](docs/INDEX.md) · [Научный стандарт](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [Документация](docs/README.md)
+[Теория Вьюненко](docs/VYUNENKO_THEORY.md) · [Канонический синтаксис K3](docs/K3_CANONICAL_SYNTAX.md) · [Реестр утверждений](docs/K3_CLAIM_REGISTRY.json) · [Карта исследований](docs/INDEX.md) · [Научный стандарт](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [Документация](docs/README.md) · [Визуальный профиль 1993–2026](docs/VISUAL_PROFILE_1993_2026.md)
 
 ![Математический атлас Kaskad — навигационная схема, а не снимок интерфейса приложения](assets/kaskad-jade-atlas.svg)
 
