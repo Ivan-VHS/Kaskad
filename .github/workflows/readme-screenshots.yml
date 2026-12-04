@@ -1,0 +1,41 @@
+name: README live Kaskad site screenshot
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "assets/identity/tokens.css"
+      - "assets/kaskad-jade-atlas.svg"
+      - "README.md"
+      - ".github/workflows/readme-screenshots.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture-live-site:
+    name: Render the Kaskad research site
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Chromium
+        run: npx --yes playwright@1.51.1 install --with-deps chromium
+      - name: Capture the rendered research site
+        run: |
+          mkdir -p artifacts
+          npx --yes playwright@1.51.1 screenshot \
+            --browser chromium \
+            --viewport-size="1440,1000" \
+            --full-page \
+            "file://$PWD/site/index.html" \
+            "artifacts/kaskad-atlas.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: readme-screenshot-kaskad
+          path: artifacts/kaskad-atlas.png
+          if-no-files-found: error
+          retention-days: 30
