@@ -33,6 +33,8 @@ export craft kaskad_computation_admission(workspace, record, tenant_id, workspac
     when not kaskad_research_workspace_valid(workspace) { yield "deny-invalid-workspace" }
     when not kaskad_computation_record_valid(record) { yield "deny-unreproducible-computation" }
     when record[0] != tenant_id or record[1] != workspace_id or workspace[0] != tenant_id or workspace[1] != workspace_id { yield "deny-tenant-workspace-scope" }
+    when kind(max_steps) != "number" or kind(max_memory_bytes) != "number" { yield "deny-computation-budget" }
+    when max_steps % 1 != 0 or max_memory_bytes % 1 != 0 or max_steps < 1 or max_memory_bytes < 1 { yield "deny-computation-budget" }
     when record[6] > max_steps or record[7] > max_memory_bytes { yield "deny-computation-budget" }
     when workspace[4] != "owner" and workspace[4] != "researcher" { yield "deny-role-action" }
     yield "admit-computation-only-not-proof"
