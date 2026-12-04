@@ -15,6 +15,9 @@ on:
     branches: [main, "feat/**", "integration/**"]
     paths:
       - "research/wild_infrastructure_observation.rpr"
+      - "research/file_asset_integrity.rpr"
+      - "tests/file_asset_integrity.rpr"
+      - "schemas/research-asset-integrity.v1.schema.json"
       - "tests/wild_infrastructure_observation.rpr"
       - "schemas/wild-infrastructure-observation.v1.schema.json"
       - "docs/engineering/next10/wild-infrastructure.md"
