@@ -39,3 +39,13 @@ jobs:
           python -m reaper --check tests/research_experience_shell.rpr
           python -m reaper tests/research_experience_shell.rpr | tee research-shell.txt
           grep -qx "KASKAD_RESEARCH_EXPERIENCE_SHELL:PASS" research-shell.txt
+
+      - name: Validate tenant-scoped research workspace policy
+        env:
+          PYTHONPATH: ${GITHUB_WORKSPACE}/_deps/Reaper
+        run: |
+          set -euo pipefail
+          python -m reaper --check research/tenant_workspace.rpr
+          python -m reaper --check tests/tenant_workspace_tests.rpr
+          python -m reaper tests/tenant_workspace_tests.rpr | tee tenant-workspace.txt
+          grep -qx "KASKAD_SAAS_RESEARCH_WORKSPACE_V1:PASS" tenant-workspace.txt
