@@ -1,5 +1,10 @@
 # Kaskad — mathematical documentation
 
+## Executable implementation
+
+- [Executable research ledger v1](EXECUTABLE_RESEARCH_LEDGER_V1.md) — provenance-linked hypotheses/evidence, contradiction tracking, manual review state and audit hash chain.
+
+
 Kaskad is a mathematical research corpus, not a software shell or application UI. Its visuals are mathematical maps and research-atlas artwork, not screenshots of an app. The [mathematical atlas](../assets/kaskad-jade-atlas.svg) is an orientation graphic; formal meaning remains in the primary theory documents.
 
 Start with the [root README](../README.md) for the project purpose, K3 foundation, evidence distinctions and implementation policy. Use the [full research index](INDEX.md) for the complete catalogue of theories, research programmes and mathematical disciplines.
