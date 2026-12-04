@@ -1,3 +1,21 @@
-/* Kaskad semantic identity tokens v1.0.0; preserves Jade / Ruin / Obsidian. */
-@layer tokens{:root,[data-theme="dark"]{color-scheme:dark;--color-canvas:#10131A;--color-surface:#1B222A;--color-elevated:#252B34;--color-text:#F2EFE6;--color-secondary:#D7D5CF;--color-muted:#A9ADB4;--color-border:#45505A;--color-brand:#247A60;--color-on-brand:#FFFFFF;--color-brand-subtle:#193D33;--color-accent:#D8AD58;--color-success:#8BC8A6;--color-warning:#E1B45F;--color-danger:#B83A45;--color-info:#769194;--color-focus:#E8C879;--space-unit:4px;--radius-control:6px;--radius-card:10px;--radius-panel:14px;--focus-width:2px;--target-min:44px;--font-ui:Inter,Arial,sans-serif;--font-display:Georgia,"Times New Roman",serif;--font-code:ui-monospace,"Cascadia Code",Consolas,monospace}[data-theme="light"]{color-scheme:light;--color-canvas:#F4F0E6;--color-surface:#FFFCF6;--color-elevated:#FFFFFF;--color-text:#242A2B;--color-secondary:#4D5652;--color-muted:#68736D;--color-border:#D8D1BF;--color-brand:#17654E;--color-on-brand:#FFFFFF;--color-brand-subtle:#E2EFE7;--color-accent:#805B18;--color-success:#2B6C4C;--color-warning:#85540C;--color-danger:#A42F40;--color-info:#426C70;--color-focus:#805B18;}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* MORA v3 — Future Dirty Swag & Uptown Bounce 2026. Kaskad keeps its jade research identity. */
+@layer tokens {
+  :root, [data-theme="dark"] {
+    color-scheme:dark;
+    --color-canvas:#101216; --color-surface:#181B20; --color-elevated:#252A32;
+    --color-text:#F5F1E8; --color-secondary:#D7D0C5; --color-muted:#B4AA9B; --color-border:#45454A;
+    --color-brand:#A9C88F; --color-on-brand:#152016; --color-brand-subtle:#283A2B; --color-accent:#D7A34A;
+    --color-success:#7EC49A; --color-warning:#E7B65F; --color-danger:#E17470; --color-info:#86B8D9; --color-focus:#C0D8A9;
+    --space-unit:4px; --radius-control:8px; --radius-card:10px; --radius-panel:14px;
+    --focus-width:2px; --target-min:44px; --font-ui:Inter,Arial,sans-serif; --font-display:Georgia,"Times New Roman",serif;
+    --font-code:ui-monospace,"JetBrains Mono","Cascadia Code",Consolas,monospace;
+  }
+  [data-theme="light"] {
+    color-scheme:light;
+    --color-canvas:#F4EFE6; --color-surface:#F8F4EC; --color-elevated:#FFFDF8;
+    --color-text:#272018; --color-secondary:#51463B; --color-muted:#706255; --color-border:#D5C7B4;
+    --color-brand:#52713E; --color-on-brand:#FFFFFF; --color-brand-subtle:#E4EBD9; --color-accent:#835719;
+    --color-success:#286D4B; --color-warning:#805414; --color-danger:#AA4541; --color-info:#285C82; --color-focus:#52713E;
+  }
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
