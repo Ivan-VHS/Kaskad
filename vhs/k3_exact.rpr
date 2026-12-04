@@ -1,7 +1,7 @@
 # Kaskad K3 exact arithmetic core v1, authored in Reaper.
 # Numbers are least-significant-first base-1000 coefficient vectors.
 # No whole-value conversion to machine integers is used; each coefficient is
-# range-bounded, so arithmetic remains exact for arbitrarily long bounded words.
+# range-bounded, so arithmetic remains exact for bounded words (128 groups max).
 
 export craft k3_normalize_magnitude(digits) {
     when size(digits) == 0 {
@@ -21,7 +21,7 @@ export craft k3_normalize_magnitude(digits) {
 }
 
 export craft k3_validate_magnitude(digits) {
-    when kind(digits) != "list" or size(digits) == 0 or size(digits) > 4096 {
+    when kind(digits) != "list" or size(digits) == 0 or size(digits) > 128 {
         yield ["ERR", "K3-VHS-0001", "magnitude must be a non-empty bounded coefficient list"]
     }
     each digit in digits {
@@ -179,7 +179,7 @@ export craft k3_format(sign, digits) {
 }
 
 export craft k3_parse(word) {
-    when kind(word) != "text" or size(word) == 0 or size(word) > 32768 {
+    when kind(word) != "text" or size(word) == 0 or size(word) > 512 {
         yield ["ERR", "K3-VHS-0007", "K3 word must be non-empty text within the 32768-character limit"]
     }
     vary sign := 1
@@ -228,8 +228,8 @@ export craft k3_parse(word) {
     when size(high_to_low) == 0 {
         yield ["ERR", "K3-VHS-0013", "K3 word contains no coefficient groups"]
     }
-    when size(high_to_low) > 4096 or (trailing_separator and size(high_to_low) >= 4096) {
-        yield ["ERR", "K3-VHS-0015", "K3 word exceeds the 4096-coefficient execution limit"]
+    when size(high_to_low) > 128 or (trailing_separator and size(high_to_low) >= 128) {
+        yield ["ERR", "K3-VHS-0015", "K3 word exceeds the 128-coefficient execution limit"]
     }
     make reversed := reverse(high_to_low)
     vary digits := []
