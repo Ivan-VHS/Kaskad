@@ -1,0 +1,145 @@
+{
+  "schema": "kaskad.continuity-research-claims.v1",
+  "version": "1.0.0",
+  "programme_id": "KSK-CONTINUITY",
+  "epistemic_policy": {
+    "computation_never_promotes_theorem": true,
+    "hypothesis_requires_falsifier": true,
+    "independent_review_required_for_reviewed_status": true,
+    "preserve_null_and_negative_results": true
+  },
+  "claims": [
+    {
+      "id": "KSK-CON-HYP-001",
+      "kind": "physical_chemical",
+      "statement": "A reproducibly distinguishable water-containing phase or material may be formed under specified biological or environmental conditions.",
+      "status": "open_hypothesis",
+      "scope": "A chemically characterized specimen and a precisely specified formation protocol.",
+      "assumptions": [],
+      "required_evidence": [
+        "composition",
+        "phase_identification",
+        "diffraction_or_spectroscopy",
+        "thermal_characterization",
+        "independent_replication"
+      ],
+      "falsifiers": [
+        "No reproducible phase distinction from known water/solute phases under blinded replication."
+      ],
+      "limitations": [
+        "No evidence currently registered for a substance outside ordinary chemistry.",
+        "The phrase true ice is a provisional label only."
+      ]
+    },
+    {
+      "id": "KSK-CON-HYP-002",
+      "kind": "materials_engineering",
+      "statement": "A specified polypropylene/polyurethane composite may meet a finite-life enclosure requirement under a declared thermal, chemical and mechanical exposure profile.",
+      "status": "open_hypothesis",
+      "scope": "Named polymer grades, additives, manufacturing process, geometry and bounded environment.",
+      "assumptions": [],
+      "required_evidence": [
+        "grade_and_lot_traceability",
+        "thermal_cycle_tests",
+        "creep_and_fatigue_tests",
+        "permeability_tests",
+        "chemical_compatibility",
+        "ageing_and_failure_analysis"
+      ],
+      "falsifiers": [
+        "Failure to meet predeclared acceptance limits under the qualification exposure."
+      ],
+      "limitations": [
+        "No material is treated as non-ageing.",
+        "Cryogenic suitability cannot be inferred from ordinary-temperature use."
+      ]
+    },
+    {
+      "id": "KSK-CON-HYP-003",
+      "kind": "neuroscience",
+      "statement": "A defined preservation protocol may preserve selected structural and/or functional endpoints in a declared neural-tissue preparation.",
+      "status": "open_hypothesis",
+      "scope": "Explicit species, tissue region, preparation, protocol and measured endpoint.",
+      "assumptions": [],
+      "required_evidence": [
+        "pre_registered_protocol",
+        "controls",
+        "structural_endpoints",
+        "functional_endpoints",
+        "uncertainty_budget",
+        "independent_replication"
+      ],
+      "falsifiers": [
+        "Predeclared structural or functional endpoint falls outside acceptance criteria."
+      ],
+      "limitations": [
+        "Tissue-level activity is not whole-brain recovery.",
+        "No personal-memory or subjective-continuity claim is implied."
+      ]
+    },
+    {
+      "id": "KSK-CON-HYP-004",
+      "kind": "cognitive_science",
+      "statement": "A subject-specific digital model may reproduce a declared subset of an individual's responses on held-out evaluation tasks.",
+      "status": "open_hypothesis",
+      "scope": "A consented dataset, declared task family, time window and comparison baseline.",
+      "assumptions": [],
+      "required_evidence": [
+        "consent_and_data_lineage",
+        "held_out_evaluation",
+        "generic_baseline",
+        "shuffle_control",
+        "error_and_divergence_report"
+      ],
+      "falsifiers": [
+        "No performance above declared baselines or failure to reproduce across independent sessions."
+      ],
+      "limitations": [
+        "Behavioral correspondence does not establish consciousness or numerical identity."
+      ]
+    },
+    {
+      "id": "KSK-CON-HYP-005",
+      "kind": "archive_engineering",
+      "statement": "A distributed archival design may meet specified fixity, recovery-time and recovery-point objectives under a declared failure model.",
+      "status": "open_hypothesis",
+      "scope": "Specified media, independent failure domains, retention horizon and restore procedure.",
+      "assumptions": [],
+      "required_evidence": [
+        "failure_model",
+        "periodic_fixity",
+        "restore_drills",
+        "media_migration_logs",
+        "independent_copy_verification"
+      ],
+      "falsifiers": [
+        "Any measured recovery objective or integrity threshold is missed."
+      ],
+      "limitations": [
+        "A finite test cannot guarantee indefinite availability."
+      ]
+    },
+    {
+      "id": "KSK-CON-HYP-006",
+      "kind": "ecological_engineering",
+      "statement": "Selected vegetation or passive optical/acoustic environmental features may provide measurable benefits to a specified facility design.",
+      "status": "open_hypothesis",
+      "scope": "Named species/materials/site, season, environmental profile and comparator.",
+      "assumptions": [],
+      "required_evidence": [
+        "baseline_and_control_site",
+        "species_or_material_identity",
+        "environmental_measurements",
+        "maintenance_and_hazard_log",
+        "replication"
+      ],
+      "falsifiers": [
+        "No benefit over control or adverse effects exceed predeclared limits."
+      ],
+      "limitations": [
+        "Wildlife is not treated as equipment or forced labor.",
+        "Ecological and structural risks remain part of the result."
+      ]
+    }
+  ]
+}
