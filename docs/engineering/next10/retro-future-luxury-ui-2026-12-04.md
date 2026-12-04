@@ -19,3 +19,12 @@
 | 8 | Update editorial style guide | JADE_ATLAS_STYLE and visual-system JSON aligned | Never modify scientific material | High | Predicted |
 | 9 | Run visual and documentation checks | Kaskad site tests and docs validation | CI may still be pending | Medium | Predicted |
 | 10 | Open review PR and refresh NEXT-10 | Report evidence and unresolved QA | No merge before checks | High | Predicted |
+
+
+## Implementation evidence
+- `site/styles.css` adds a Jade/Obsidian-preserving material layer for the header, hero plate, commands, mobile menu and focus treatment.
+- The mobile menu summary now retains 44 px dimensions at the narrowest media query; reading surfaces and formulas remain unchanged.
+- `tests/test_site_visual_system.py` asserts the new token and geometry contract while preserving Jade/Violet/Gold constants and the mathematical site identity.
+- `docs/JADE_ATLAS_STYLE.md` defines the new shell treatment and explicitly bars visual edits from changing mathematical content or proof status.
+
+**Verification boundary:** static CSS/HTML tests are added; actual browser screenshots at target widths and screen-reader review remain release QA.
