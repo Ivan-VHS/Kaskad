@@ -69,3 +69,30 @@ def test_retro_future_atlas_layer_preserves_jade_and_imperial_gold_identity():
     assert "--jade: #b9d7a5" in CSS
     assert "--violet: #b1a9cf" in CSS
     assert "--gold: #d8ad58" in CSS
+
+
+
+def test_body_type_scale_and_reading_hierarchy_are_bounded():
+    assert "font: 16px/1.65 Inter" in CSS
+    assert ".hero-summary" in CSS and "font-size:18px" in CSS
+    assert ".section-copy { font-size:16px" in CSS
+    assert ".desktop-nav a, .footer-links a" in CSS
+    assert ".principle p" in CSS and "font-size:16px" in CSS
+    assert ".evidence-block p" in CSS and "font-size:16px" in CSS
+
+
+def test_mobile_navigation_and_content_targets_remain_reachable():
+    assert '<summary aria-label="Toggle navigation"' in HTML
+    assert ".mobile-menu > summary { width:44px; height:44px;" in CSS
+    assert ".mobile-menu nav a { min-height:44px;" in CSS
+    assert "@media (max-width:420px)" in CSS
+    assert "min-width:320px" in CSS
+    assert "overflow-x: clip" in CSS
+
+
+def test_mora_common_accessibility_baseline_does_not_recolor_kaskad_identity():
+    assert "prefers-reduced-motion:reduce" in CSS
+    assert ":focus-visible" in CSS
+    assert "--jade: #b9d7a5" in CSS
+    assert "--violet: #b1a9cf" in CSS
+    assert "--gold: #d8ad58" in CSS
