@@ -402,22 +402,38 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 
 @layer tokens {
   :root {
-    --space-1: 4px;
-    --space-2: 8px;
-    --space-3: 12px;
-    --space-4: 16px;
-    --space-5: 24px;
-    --space-6: 32px;
-    --space-7: 48px;
-    --radius-control: 10px;
-    --radius-card: 16px;
-    --radius-panel: 22px;
-    --motion-feedback: 120ms;
-    --motion-panel: 200ms;
-    --motion-context: 320ms;
-    --glass-fallback: rgba(16, 26, 22, .92);
-    --jade-soft: rgba(185, 215, 165, .12);
-    --jade-focus: #D9EDC4;
+    --bg:#0B0C0E;
+    --bg-deep:#090A0C;
+    --surface:#181B20;
+    --surface-raised:#252A32;
+    --line:rgba(213,199,180,.2);
+    --line-strong:rgba(169,200,143,.34);
+    --text:#F5F1E8;
+    --muted:#B4AA9B;
+    --dim:#807669;
+    --jade:#A9C88F;
+    --jade-bright:#D7EDC4;
+    --jade-deep:#718C5F;
+    --violet:#B59AE8;
+    --gold:#D7A34A;
+    --earth:#392B1B;
+    --gutter:clamp(22px,6vw,104px);
+    --ease:cubic-bezier(.2,.72,.2,1);
+    --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+    --space-5:24px; --space-6:32px; --space-7:48px;
+    --radius-control:8px; --radius-card:10px; --radius-panel:14px;
+    --motion-feedback:90ms; --motion-panel:150ms; --motion-context:210ms;
+    --glass-fallback:rgba(24,27,32,.94);
+    --jade-soft:rgba(169,200,143,.13); --jade-focus:#D7EDC4;
+  }
+  [data-theme="light"] {
+    color-scheme:light;
+    --bg:#EDE7DC; --bg-deep:#EDE7DC; --surface:#F8F4EC; --surface-raised:#FFFDF8;
+    --line:rgba(94,71,45,.18); --line-strong:rgba(82,113,62,.32);
+    --text:#272018; --muted:#706255; --dim:#897B6B;
+    --jade:#52713E; --jade-bright:#DDE9CF; --jade-deep:#405B31;
+    --violet:#7462A6; --gold:#835719; --earth:#E4D8C7;
+    --glass-fallback:rgba(248,244,236,.96); --jade-soft:rgba(82,113,62,.12); --jade-focus:#52713E;
   }
 }
 
@@ -663,4 +679,18 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 }
 @media (prefers-reduced-motion: reduce) {
   .editorial-motion, .button, .header-link span, .atlas-arrow { transition: none !important; translate: none !important; transform: none !important; }
+}
+
+/* MORA tactile controls: spring feedback is decorative and never drives research state. */
+@layer components {
+  .site-header { border-color:var(--line); background:linear-gradient(180deg,rgba(21,24,29,.94),rgba(21,24,29,.48)); }
+  .button { border-radius:var(--radius-control); min-block-size:44px; box-shadow:inset 0 1px rgba(255,255,255,.1),0 4px 12px rgba(0,0,0,.18); }
+  .button:active { translate:0 1px; scale:.99; box-shadow:inset 0 2px 4px rgba(0,0,0,.28); }
+  .hero-figure,.surface,.research-principle,.paper-panel { border-color:var(--line-strong); box-shadow:inset 0 1px rgba(255,255,255,.07),0 16px 42px rgba(0,0,0,.22); }
+  .editorial-motion { transition:translate var(--motion-panel) var(--ease),opacity var(--motion-panel) ease; }
+  .editorial-motion:hover { translate:0 -2px; }
+  [data-theme="light"] .site-header { background:rgba(37,30,24,.92); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .button,.site-header a,.mobile-menu summary { transition:translate 150ms cubic-bezier(.22,1.2,.36,1),background-color 150ms ease,border-color 150ms ease; }
 }
