@@ -14,7 +14,11 @@ Kaskad — версионируемый математический иссле�
 
 The research site adopts the shared [Ivan-VHS Technical Atlas visual standard](https://github.com/Ivan-VHS/DAK/blob/main/docs/TECHNICAL_ATLAS_VISUAL_SYSTEM_V1.md): aligned research sections, numbered plates, technical annotations, explicit provenance and opaque reading surfaces. Kaskad keeps its own mathematical identity (Jade / Ruin / Obsidian) as a product accent; the visual standard does not merge separate mathematical theories or upgrade the evidential status of any claim.
 
-The illustration above is the mathematical navigation atlas, **not a screenshot of the running website**. A dedicated live-site screenshot workflow now captures the rendered research site as a reviewable CI artifact; it does not automatically commit unreviewed captures to the README.
+The illustration above is the mathematical navigation atlas, **not a screenshot of the running website**. The screenshot below is captured from the rendered site in Chromium at a 1440 × 1000 viewport; the workflow refreshes the image in this PR branch after each relevant UI change.
+
+<p align="center">
+  <img src="assets/screenshots/kaskad-live-site.png" alt="Kaskad mathematical research website rendered live in Chromium at 1440 by 1000 pixels." width="100%">
+</p>
 
 ## K3 в одной минуте
 
