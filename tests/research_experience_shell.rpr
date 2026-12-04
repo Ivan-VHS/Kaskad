@@ -31,4 +31,24 @@ assert(not shell["review_verdict_valid"]("accept", 0, true), "review without rev
 assert(shell["export_admission"](true, true, true, false) == "admit-local-mathematical-publication", "math-first local publication admitted")
 assert(shell["export_admission"](true, true, false, false) == "deny-evidence-conflation", "publication labels must distinguish proof from computation")
 assert(shell["export_admission"](true, true, true, true) == "deny-external-transfer", "external transfer denied by default")
+
+# Agentic research controls never replace evidence review or alter formal proofs.
+assert(shell["research_ephemeral_panel_valid"](["claim-tools", "claim_graph", 3, 60, true]), "research context panel is bounded")
+assert(not shell["research_ephemeral_panel_valid"](["claim-tools", "claim_graph", 10, 60, true]), "research action count is capped")
+make research_plan := ["run-bounded-computation", 2, true, true, true, 9]
+assert(shell["research_intent_decision"](research_plan, 9, true, false) == "deny-user-approval", "bounded computation needs explicit approval")
+assert(shell["research_intent_decision"](research_plan, 10, true, true) == "deny-stale-or-unbounded-plan", "stale research preview is rejected")
+assert(shell["research_intent_decision"](research_plan, 9, true, true) == "dispatch-approved-research-service", "approved current research plan dispatches")
+make research_snapshot := ["kaskad.research-view.v1", "owner-1", "project-1", 9, 1000, false, false]
+assert(shell["research_semantic_snapshot_valid"](research_snapshot), "research snapshot retains metadata only")
+assert(shell["research_snapshot_restore_decision"](research_snapshot, "owner-1", "project-1", true) == "restore-research-workspace-view", "same-project view is restorable")
+assert(shell["research_snapshot_restore_decision"](research_snapshot, "owner-2", "project-1", true) == "deny-owner-mismatch", "cross-owner research restore denied")
+assert(shell["research_rollback_decision"]("draft-annotation", true, true, true) == "restore-reversible-research-view-state", "draft annotations are reversible")
+assert(shell["research_rollback_decision"]("formal-proof", true, true, true) == "deny-immutable-research-evidence", "formal proof is immutable")
+assert(shell["research_rollback_decision"]("evidence-record", true, true, true) == "deny-immutable-research-evidence", "evidence is immutable")
+assert(shell["research_privacy_flow"]("claim-metadata", "remote-network", true, true, true) == "deny-external-transfer", "research metadata is local-first")
+assert(shell["research_privacy_flow"]("claim-graph", "local-index", true, true, true) == "allow-declared-local-research-flow", "local graph index is allowed")
+assert(shell["research_adaptive_profile_valid"]([true, false, 24, true]), "reduced-motion research view is bounded")
+assert(not shell["research_adaptive_profile_valid"]([true, false, 60, true]), "eco visual update rate is capped")
+
 emit "KASKAD_RESEARCH_EXPERIENCE_SHELL:PASS"
