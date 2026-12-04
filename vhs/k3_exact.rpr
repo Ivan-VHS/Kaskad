@@ -228,6 +228,9 @@ export craft k3_parse(word) {
     when size(high_to_low) == 0 {
         yield ["ERR", "K3-VHS-0013", "K3 word contains no coefficient groups"]
     }
+    when size(high_to_low) > 4096 or (trailing_separator and size(high_to_low) >= 4096) {
+        yield ["ERR", "K3-VHS-0015", "K3 word exceeds the 4096-coefficient execution limit"]
+    }
     make reversed := reverse(high_to_low)
     vary digits := []
     when trailing_separator {
