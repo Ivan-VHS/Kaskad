@@ -21,5 +21,7 @@
     "deterministic-compute-envelope",
     "proof-computation-separation",
     "external-transfer-deny"
-  ]
+  ],
+  "theme_file": "mora/theme.json",
+  "design_system_version": 3
 }
