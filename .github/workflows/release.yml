@@ -102,7 +102,7 @@ jobs:
 
       - name: Generate checksums and release manifest
         env:
-          SOURCE_VERSION: ${{ github.ref_name }}
+          SOURCE_REF: ${{ github.ref_name }}
           SOURCE_COMMIT: ${{ github.sha }}
         run: |
           python - <<'PY'
@@ -111,7 +111,10 @@ jobs:
           import os
           from pathlib import Path
           from datetime import datetime, timezone
+          import tomllib
 
+          version = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+          source_ref = os.environ["SOURCE_REF"]
           dist = Path("dist")
           files = sorted(p for p in dist.iterdir() if p.is_file())
           checksums = [
@@ -123,8 +126,8 @@ jobs:
           manifest = {
               "schema": "kaskad.release-manifest",
               "schema_version": 1,
-              "version": os.environ["SOURCE_VERSION"].removeprefix("v") if os.environ["SOURCE_VERSION"].startswith("v") else os.environ["SOURCE_VERSION"],
-              "source_ref": os.environ["SOURCE_VERSION"],
+              "version": version,
+              "source_ref": source_ref,
               "source_commit": os.environ["SOURCE_COMMIT"],
               "created_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
               "artifacts": [
