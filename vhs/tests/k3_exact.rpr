@@ -1,0 +1,36 @@
+# Kaskad K3 exact arithmetic conformance tests in Reaper.
+import "../k3_exact.rpr" as k3
+
+make parsed_thousand := k3["k3_parse"]("1k")
+assert(parsed_thousand[0] == "OK" and parsed_thousand[1] == 1, "positive sign and parse result must be correct")
+assert(parsed_thousand[2] == [0, 1], "K3 groups must be least-significant first")
+make parsed_million := k3["k3_parse"]("1k0k")
+assert(parsed_million[0] == "OK" and parsed_million[2] == [0, 0, 1], "terminal separator must add exactly one implicit zero group")
+make formatted_million := k3["k3_format"](1, [0, 0, 1])
+assert(formatted_million[0] == "OK" and formatted_million[1] == "1k0k", "format must be canonical")
+
+make invalid_zero := k3["k3_parse"]("-0")
+assert(invalid_zero[0] == "ERR" and invalid_zero[1] == "K3-VHS-0014", "negative zero is not canonical")
+make invalid_group := k3["k3_parse"]("01")
+assert(invalid_group[0] == "ERR", "leading zeros are not canonical")
+make invalid_separator := k3["k3_parse"]("1kk2")
+assert(invalid_separator[0] == "ERR", "repeated separators must fail")
+
+make carry := k3["k3_add"]("999", "1")
+assert(carry[0] == "OK" and carry[1] == "1k", "addition must propagate a base-1000 carry")
+make mixed := k3["k3_add"]("1k", "1")
+assert(mixed[0] == "OK" and mixed[1] == "1k1", "addition must preserve higher groups")
+make signed := k3["k3_add"]("1k", "-1")
+assert(signed[0] == "OK" and signed[1] == "999", "addition with unlike signs must subtract magnitudes")
+make subtraction := k3["k3_subtract"]("1k", "1")
+assert(subtraction[0] == "OK" and subtraction[1] == "999", "subtraction must borrow across groups")
+make negative := k3["k3_subtract"]("1", "1k")
+assert(negative[0] == "OK" and negative[1] == "-999", "negative arithmetic must preserve sign")
+make product := k3["k3_multiply"]("999", "999")
+assert(product[0] == "OK" and product[1] == "998k1", "multiplication must produce exact base-1000 coefficients")
+make big_product := k3["k3_multiply"]("1k0k", "2")
+assert(big_product[0] == "OK" and big_product[1] == "2k0k", "large magnitude must remain exact without native integer conversion")
+make zero_product := k3["k3_multiply"]("-999k", "0")
+assert(zero_product[0] == "OK" and zero_product[1] == "0", "zero multiplication must normalize sign")
+
+emit "KASKAD_K3_EXACT_ARITHMETIC_OK"
