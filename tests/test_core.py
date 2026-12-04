@@ -15,6 +15,7 @@ from kaskad_k3 import (
     distance_1000,
     evaluate_coefficients,
     format_k3,
+    k3_depth,
     multiply,
     normalize,
     parse_k3,
@@ -91,6 +92,39 @@ class K3SyntaxTests(unittest.TestCase):
             parse_k3(12)  # type: ignore[arg-type]
         with self.assertRaises(TypeError):
             format_k3(True)
+
+
+
+class K3PositionDepthTests(unittest.TestCase):
+    def test_depth_is_exact_radix_1000_position_count(self):
+        cases = {
+            0: 1,
+            1: 1,
+            999: 1,
+            1000: 2,
+            999_999: 2,
+            1_000_000: 3,
+            -1_000_000: 3,
+            1000**7 - 1: 7,
+            1000**7: 8,
+            -(1000**12): 13,
+        }
+        for value, expected in cases.items():
+            with self.subTest(value=value):
+                self.assertEqual(k3_depth(value), expected)
+                self.assertEqual(k3_depth(value), len(to_groups(value)))
+
+    def test_depth_is_not_trailing_zero_valuation(self):
+        self.assertEqual(k3_depth(1_000_000), 3)
+        self.assertEqual(valuation_1000(1_000_000), 2)
+        self.assertEqual(k3_depth(50_000_001), 3)
+        self.assertEqual(valuation_1000(50_000_001), 0)
+
+    def test_depth_rejects_non_integer_inputs(self):
+        for value in (True, 1.0, "1000"):
+            with self.subTest(value=value):
+                with self.assertRaises(TypeError):
+                    k3_depth(value)  # type: ignore[arg-type]
 
 
 class K3NormalizationTests(unittest.TestCase):
