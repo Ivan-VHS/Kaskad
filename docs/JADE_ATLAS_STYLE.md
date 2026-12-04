@@ -165,3 +165,17 @@ GitHub управляет типографикой Markdown. Поэтому:
 ---
 
 <p align="center"><sub>РЕДАКЦИОННЫЙ КОДЕКС KASKAD · ОФОРМЛЕНИЕ СЛУЖИТ МАТЕМАТИКЕ</sub></p>
+
+
+## 8. Retro-Future Luxury UI v1 — web atlas
+
+The repository-wide interaction/material reference is [RETRO_FUTURE_LUXURY_UI_STANDARD_V1.md](RETRO_FUTURE_LUXURY_UI_STANDARD_V1.md). On the live web atlas, this is a restrained navigation/chrome layer, not a replacement editorial identity.
+
+- Jade remains the structural color for K3 and mathematical relationships.
+- Imperial gold remains the navigation/action/focus accent.
+- Plum continues to mark research unknowns; lacquer red retains its existing transition/operation meaning.
+- Brushed graphite and a thin metal edge frame the site header, hero plate and command links. Formula, proof, citation and long-form reading surfaces remain quiet and opaque.
+- Symbian/Pocket PC-like menu hierarchy is expressed through predictable compact navigation and direct section jumps. XP-like depth is limited to title/navigation controls and selected states.
+- The mobile navigation summary and all primary controls retain 44 px minimum targets. Focus is visibly outlined and reduced-motion removes nonessential transitions.
+
+The implementation lives in `site/styles.css`; `site/index.html` remains static and usable without JavaScript. This visual revision does not edit mathematical content, claim statuses, formulas, definitions or proofs.
