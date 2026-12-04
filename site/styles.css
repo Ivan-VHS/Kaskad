@@ -106,7 +106,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 .formula-label { color: #7b8d7a; font-size: 14px; }
 .main-formula { margin-top: 6px; color: #dfe9d7; font: clamp(52px, 6vw, 84px) Georgia, serif; letter-spacing: -.045em; }
 .main-formula > span { color: var(--jade); }
-.main-formula sub, .main-formula sup { font-size: 1.04em; }
+.main-formula sub, .main-formula sup { font-size: 0.52em; }
 .formula-condition { margin-top: 6px; color: #91a18f; font: 18px ui-monospace, Consolas, monospace; letter-spacing: .04em; }
 .math-constellation { display: block; width: 100%; height: auto; max-height: 225px; margin-top: 15px; }
 .constellation-text { font-family: ui-monospace, Consolas, monospace; }
@@ -170,7 +170,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 .k3-example { margin-top: 70px; padding: 23px 28px 20px; border: 1px solid rgba(216,173,88,.17); border-radius: 12px; background: rgba(8,14,11,.54); }
 .example-heading { display: flex; justify-content: space-between; color: #81917f; font-size: 14px; }
 .k3-word { display: flex; align-items: center; gap: 10px; margin-top: 21px; color: var(--jade-bright); font: clamp(56px, 8vw, 94px) Georgia, serif; letter-spacing: .02em; }
-.k3-word i { color: #82927f; font-size: 1.36em; font-style: normal; }
+.k3-word i { color: #82927f; font-size: 0.68em; font-style: normal; }
 .example-expansion { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; margin-top: 20px; padding-top: 17px; border-top: 1px solid var(--line); }
 .example-expansion div { display: grid; gap: 6px; }
 .example-expansion small { color: #7e8e7b; font-size: 16px; }
