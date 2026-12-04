@@ -314,6 +314,7 @@ __all__ = [
     "distance_1000",
     "evaluate_coefficients",
     "format_k3",
+    "k3_depth",
     "multiply",
     "normalize",
     "parse_k3",
