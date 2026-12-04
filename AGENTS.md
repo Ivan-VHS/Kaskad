@@ -52,7 +52,6 @@ The authoritative ecosystem language contract is [VHS Language Fabric](https://g
 - A language catalogue entry, syntax parser, installed compiler or successful metadata validation does not by itself establish executable support.
 - Preserve public interfaces, ABI, file formats, numeric semantics, resource bounds, provenance and existing evidence. Any migration must be incremental and independently verifiable.
 
-
 See [K3 Keyboard-First Source Profile v1](docs/K3_SOURCE_KEYBOARD_PROFILE_V1.md) for the canonical source/display distinction.
 
 ## ASCII-first mathematical source input
@@ -74,3 +73,7 @@ For every non-trivial coding, architecture, debugging, migration, research-tooli
 ## NEXT-10 is an execution loop, not a prediction-only plan
 
 For every requested substantial task, immediately execute the first ready forecast stage, verify it, inspect the resulting repository state, regenerate the next ten stages, and execute the newly ready work. Repeat this cycle in the same task until the requested outcome is delivered or a genuine blocker / safety boundary / execution limit is reached. Do not stop after writing a forecast or after one stage merely because the horizon was refreshed. Implement predicted work, run checks, repair failures and reforecast from evidence. Report implementation and verification truthfully. Ordinary reversible repo edits are within the user's requested work; destructive, release, deployment, publishing, credential-sensitive or risky hardware actions still require appropriate approval.
+
+## Quality, clarity and research integrity
+
+Apply [Quality and Clarity Assurance](docs/QUALITY_AND_CLARITY_ASSURANCE.md) to repository structure, research navigation, schemas, claims metadata, citations, computational tools and rendered figures. Do not alter mathematical source material or epistemic statuses as a side effect of engineering cleanup. Engineering validation, finite computation and visual clarity checks do not constitute mathematical proof.
