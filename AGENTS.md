@@ -77,3 +77,12 @@ For every requested substantial task, immediately execute the first ready foreca
 ## Quality, clarity and research integrity
 
 Apply [Quality and Clarity Assurance](docs/QUALITY_AND_CLARITY_ASSURANCE.md) to repository structure, research navigation, schemas, claims metadata, citations, computational tools and rendered figures. Do not alter mathematical source material or epistemic statuses as a side effect of engineering cleanup. Engineering validation, finite computation and visual clarity checks do not constitute mathematical proof.
+
+## AutoForge computational-evidence hardening
+
+Use the [VHS AutoForge Ecosystem Hardening Standard](https://github.com/Ivan-VHS/Reaper/blob/main/docs/AUTOFORGE_ECOSYSTEM_HARDENING_V1.md) as the cross-repository adoption map. Apply the Kaskad section only.
+
+- Preserve mathematical source material, notation, claims and epistemic statuses during engineering changes.
+- Keep proof, independent review, finite verification, computational observation and approximation as separate evidence classes.
+- Pin versions, seeds, checksums and source revisions for computational experiments; preserve exact arithmetic for discrete results.
+- Never promote a conjecture to theorem or describe engineering/test output as proof.
