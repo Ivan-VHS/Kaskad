@@ -92,3 +92,9 @@ Kaskad — математический корпус, а не операцион
 Kaskad распространяется по [Apache-2.0 License](LICENSE). Сохраняйте авторство, библиографические ссылки и сторонние уведомления.
 
 **Точность оснований. Честность доказательств. Воспроизводимость вычислений.**
+
+## Mora workbench
+
+Kaskad publishes a specified, panel-only integration contract for the Mora desktop. The panel is a read-only research atlas; Kaskad remains authoritative for mathematical definitions, proofs, claim identifiers and evidence status. A native launcher or proof-editing workflow is not claimed.
+
+See [Mora integration](integrations/mora/README.md) and the [machine-readable workbench contract](integrations/mora/workbench.v1.json).
