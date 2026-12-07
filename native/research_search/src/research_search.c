@@ -54,7 +54,11 @@ static FILE *open_utf8_read(const char *path)
                             wide_path, (int)(sizeof(wide_path) / sizeof(wide_path[0]))) <= 0) {
         return NULL;
     }
-    return _wfopen(wide_path, L"rb");
+    {
+        FILE *file = NULL;
+        if (_wfopen_s(&file, wide_path, L"rb") != 0) return NULL;
+        return file;
+    }
 #else
     return fopen(path, "rb");
 #endif
