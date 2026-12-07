@@ -98,3 +98,7 @@ Kaskad распространяется по [Apache-2.0 License](LICENSE). Со
 Kaskad publishes a specified, panel-only integration contract for the Mora desktop. The panel is a read-only research atlas; Kaskad remains authoritative for mathematical definitions, proofs, claim identifiers and evidence status. A native launcher or proof-editing workflow is not claimed.
 
 See [Mora integration](integrations/mora/README.md) and the [machine-readable workbench contract](integrations/mora/workbench.v1.json).
+
+## Ecosystem mesh
+
+This repository participates in the reciprocal [Ivan-VHS eight-repository mesh](docs/IVAN_VHS_EIGHT_REPOSITORY_MESH_V1.md). The local peer profile defines its exports, imports and boundaries; runtime integration is claimed only after pair-level verification.
