@@ -69,3 +69,17 @@ def test_retro_future_atlas_layer_preserves_jade_and_imperial_gold_identity():
     assert "--jade: #b9d7a5" in CSS
     assert "--violet: #b1a9cf" in CSS
     assert "--gold: #d8ad58" in CSS
+
+
+def test_mobile_reader_has_viewport_and_small_screen_reflow_contract():
+    assert '<meta name="viewport" content="width=device-width, initial-scale=1">' in HTML
+    assert "@media (max-width: 820px)" in CSS
+    assert "@media (max-width: 560px)" in CSS
+    assert ".mobile-menu > summary" in CSS
+    assert "min-width:44px" in CSS
+    assert "min-height:44px" in CSS
+
+
+def test_mobile_reader_preserves_reduced_motion_and_high_contrast_modes():
+    assert "prefers-reduced-motion:reduce" in CSS or "prefers-reduced-motion: reduce" in CSS
+    assert "@media (forced-colors: active)" in CSS
