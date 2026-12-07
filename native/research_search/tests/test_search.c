@@ -1,3 +1,7 @@
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
+
 #include "kaskad/research_search.h"
 
 #include <assert.h>
