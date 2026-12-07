@@ -54,7 +54,6 @@ Kaskad — версионируемый математический иссле�
 
 ![Карта исследовательской навигации Kaskad — определения, утверждения, доказательства и вычислительные свидетельства](assets/identity/design-map.svg)
 
-
 - **Теория Вьюненко и K3.** Каноническое позиционное основание, синтаксис, арифметика, структурные свойства и формальные расширения.
 - **Реестр утверждений и граф зависимостей.** Идентификаторы, типы связей, статусы и прослеживаемость исходных материалов.
 - **Доказательства и контрпримеры.** Формулировки, условия применимости, границы и обязательства проверки.
@@ -84,6 +83,12 @@ Kaskad — математический корпус, а не операцион
 | [Карта реализации](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md) | Связь формул, вычислений, исходников и тестов |
 | [Книжная библиотека](book/README.md) | Редакционные издания на основе первичных источников |
 | [Авторство и атрибуция](docs/ATTRIBUTION_AND_RIGHTS.md) | Источники, права и корректное цитирование |
+
+## Mora workbench
+
+Kaskad now publishes a specified, panel-only integration contract for the Mora desktop. The panel is a read-only research atlas; Kaskad remains authoritative for mathematical definitions, proofs, claim identifiers and evidence status. A native launcher or proof-editing workflow is not claimed.
+
+See [Mora integration](integrations/mora/README.md) and the [machine-readable workbench contract](integrations/mora/workbench.v1.json).
 
 ## Изменения, проверка и атрибуция
 
