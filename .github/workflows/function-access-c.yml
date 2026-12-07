@@ -4,10 +4,14 @@ on:
   push:
     paths:
       - "native/function_access/**"
+      - "native/research_search/**"
+      - "CMakeLists.txt"
       - ".github/workflows/function-access-c.yml"
   pull_request:
     paths:
       - "native/function_access/**"
+      - "native/research_search/**"
+      - "CMakeLists.txt"
       - ".github/workflows/function-access-c.yml"
   workflow_dispatch:
 
@@ -29,6 +33,12 @@ jobs:
         run: ctest --test-dir build/function-access --output-on-failure
       - name: Smoke-test the registry
         run: build/function-access/function_access check
+      - name: Configure native research search
+        run: cmake -S native/research_search -B build/research-search -DCMAKE_BUILD_TYPE=Release
+      - name: Build native research search
+        run: cmake --build build/research-search --parallel 2
+      - name: Test native research search
+        run: ctest --test-dir build/research-search --output-on-failure
 
   windows-gui:
     name: Win32 native function browser
@@ -42,3 +52,9 @@ jobs:
         run: cmake --build build/function-access --config Release --parallel 2
       - name: Run C registry tests
         run: ctest --test-dir build/function-access -C Release --output-on-failure
+      - name: Configure native research search
+        run: cmake -S native/research_search -B build/research-search -A x64
+      - name: Build native research search
+        run: cmake --build build/research-search --config Release --parallel 2
+      - name: Test native research search
+        run: ctest --test-dir build/research-search -C Release --output-on-failure
