@@ -1,0 +1,5 @@
+#include "kaskad/research_search.h"
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+int main(void){static kaskad_search_hit hits[4];kaskad_search_summary s;char error[256];const char*fixture="kaskad-search-test-fixture.txt";FILE*f=fopen(fixture,"wb");kaskad_search_result r;assert(f!=NULL);fputs("Theorem K3-001 is an open theorem statement.\nK3 arithmetic uses a separately specified canonical layer.\nTheorem K3-002 requires independent proof review.\n",f);assert(fclose(f)==0);r=kaskad_search_file(fixture,"theorem",hits,4u,&s,error,sizeof(error));assert(r==KASKAD_SEARCH_OK);assert(s.total_hits==2u&&s.stored_hits==2u);assert(hits[0].line_number==1u&&strstr(hits[0].snippet,"Theorem")!=NULL);assert(hits[1].line_number==3u);r=kaskad_search_file(fixture,"k3",hits,1u,&s,error,sizeof(error));assert(r==KASKAD_SEARCH_BUFFER_TOO_SMALL&&s.total_hits==3u&&s.stored_hits==1u);r=kaskad_search_file("","x",hits,4u,&s,error,sizeof(error));assert(r==KASKAD_SEARCH_INVALID_ARGUMENT);assert(remove(fixture)==0);return 0;}
