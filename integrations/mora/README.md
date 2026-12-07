@@ -29,3 +29,6 @@ A finite computation, numerical estimate or passing test is not a mathematical p
 - [Visual profile](../../docs/VISUAL_PROFILE_1993_2026.md)
 
 A future Mora renderer may add search and filtered navigation, but any write workflow requires a separate Kaskad-owned API contract and explicit review.
+## Visual reference
+
+The future panel follows the warm boutique/editorial target: linen and ivory reading surfaces; espresso, cocoa and taupe structure; sand and champagne materials; restrained burgundy and clay accents; soft diffuse lighting, matte finishes and low visual noise. Keep formulas, identifiers and evidence tables crisp and selectable. This is a design target, not a claim that a rendered panel has passed contrast or accessibility validation.
