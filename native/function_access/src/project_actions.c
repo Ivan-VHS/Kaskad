@@ -32,7 +32,7 @@ fa_action_result fa_project_action(const char *id, const char *request,
     separator = strchr(request, '\n');
     if (separator == NULL) {
         (void)snprintf(output, output_capacity,
-            "Usage: run document-search "path/to/document.md" "query". "
+            "Usage: run document-search \"path/to/document.md\" \"query\". "
             "In the native C interface, separate path and query with a newline.");
         return FA_ACTION_INVALID_ARGUMENT;
     }
