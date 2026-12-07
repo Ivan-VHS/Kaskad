@@ -42,13 +42,13 @@ int main(void)
 
     file = open_fixture(fixture);
     assert(file != NULL);
-    assert(fputs("Claim K3-101 requires a proof.\\n"
-                 "This second line contains no matching theorem.\\n"
-                 "Theorem K3-102 has an independent review.\\n", file) >= 0);
+    assert(fputs("Claim K3-101 requires a proof.\n"
+                 "This second line contains no matching theorem.\n"
+                 "Theorem K3-102 has an independent review.\n", file) >= 0);
     assert(fclose(file) == 0);
     {
         char request[1024];
-        (void)snprintf(request, sizeof(request), "%s\\ntheorem", fixture);
+        (void)snprintf(request, sizeof(request), "%s\ntheorem", fixture);
         assert(fa_registry_execute("document-search", request,
             output, sizeof(output)) == FA_ACTION_OK);
     }
