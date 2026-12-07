@@ -47,7 +47,7 @@ int main(void)
     file = open_fixture(fixture);
     assert(file != NULL);
     assert(fputs("Claim K3-101 requires a proof.\n"
-                 "This second line contains no matching theorem.\n"
+                 "This second line contains no matching claim.\n"
                  "Theorem K3-102 has an independent review.\n", file) >= 0);
     assert(fclose(file) == 0);
     {
