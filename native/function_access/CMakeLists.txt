@@ -16,7 +16,12 @@ if(MSVC)
 else()
     target_compile_options(ivh_function_access PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
 endif()
-target_link_libraries(ivh_function_access PUBLIC kaskad_research_search)
+if(TARGET kaskad_research_search)
+    target_link_libraries(ivh_function_access PUBLIC kaskad_research_search)
+else()
+    # Focused CI configures this directory alone; reuse the same C search core.
+    target_sources(ivh_function_access PRIVATE ../research_search/src/research_search.c)
+endif()
 
 add_executable(function_access src/main.c)
 target_link_libraries(function_access PRIVATE ivh_function_access)
