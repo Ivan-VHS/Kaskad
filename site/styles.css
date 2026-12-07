@@ -795,3 +795,66 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
     transform:none!important;
   }
 }
+
+
+/* Editorial surface refinement — retain Kaskad's proof-first information architecture. */
+:root {
+  --bg: #211913;
+  --bg-deep: #17110D;
+  --surface: #2D211B;
+  --surface-raised: #3B2B22;
+  --line: rgba(216, 192, 160, .16);
+  --line-strong: rgba(216, 192, 160, .30);
+  --text: #FFF3E2;
+  --muted: #C4A98A;
+  --dim: #A68E78;
+  --jade: #C9A982;
+  --jade-bright: #E7D2B8;
+  --jade-deep: #8A6242;
+  --violet: #B89BA7;
+  --gold: #D8AD58;
+  --earth: #5C4539;
+  --gutter: clamp(22px, 6vw, 104px);
+}
+html { background: var(--bg); }
+body {
+  background:
+    radial-gradient(ellipse at 78% 5%, rgba(138, 98, 66, .17), transparent 38rem),
+    radial-gradient(ellipse at 7% 48%, rgba(122, 62, 71, .09), transparent 32rem),
+    var(--bg);
+}
+body::before { opacity: .06; }
+.site-header {
+  position: sticky;
+  top: 0;
+  margin-bottom: -82px;
+  background: rgba(33, 25, 19, .94);
+  border-bottom-color: var(--line);
+}
+.hero-figure, .k3-specimen {
+  background: linear-gradient(145deg, rgba(59, 43, 34, .96), rgba(33, 25, 19, .97));
+  border-color: rgba(216, 192, 160, .24);
+}
+.button-primary {
+  color: #211913;
+  background: linear-gradient(110deg, #E7D2B8, #D8AD58);
+}
+.button-primary:hover { background: #F0DFC9; }
+.button-quiet, .button-outline {
+  color: #E7D2B8;
+  border-color: var(--line-strong);
+  background: rgba(45, 33, 27, .56);
+}
+a:focus-visible, summary:focus-visible {
+  outline-color: #E7D2B8;
+}
+@media (max-width: 760px) {
+  .site-header { margin-bottom: -72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
