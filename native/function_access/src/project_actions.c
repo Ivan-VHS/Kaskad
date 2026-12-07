@@ -29,6 +29,7 @@ fa_action_result fa_project_action(const char *id, const char *request,
     if (strcmp(id, "document-search") != 0) {
         return FA_ACTION_NOT_AVAILABLE;
     }
+    output[0] = '\0';
     separator = strchr(request, '\n');
     if (separator == NULL) {
         (void)snprintf(output, output_capacity,
