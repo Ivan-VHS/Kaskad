@@ -324,3 +324,24 @@ __all__ = [
     "to_groups",
     "valuation_1000",
 ]
+
+
+# Public import facade for explicit non-canonical K3 input modes.
+def parse_k3_pad(word: str) -> int:
+    """Parse an explicitly selected K3-PAD import word."""
+    from .syntax import parse_k3_pad as parse_padded, K3SyntaxError as SyntaxError
+
+    try:
+        return parse_padded(word)
+    except SyntaxError as exc:
+        raise K3SyntaxError(str(exc)) from exc
+
+
+def parse_k3_raw(word: str) -> tuple[int, ...]:
+    """Parse an explicitly selected K3-RAW high-to-low group sequence."""
+    from .syntax import parse_k3_raw as parse_raw, K3SyntaxError as SyntaxError
+
+    try:
+        return parse_raw(word)
+    except SyntaxError as exc:
+        raise K3SyntaxError(str(exc)) from exc
