@@ -21,7 +21,7 @@
     <path d="M-100-112L-58-82L-19-99L18-76L61-92L104-61" stroke="#B83A45" stroke-width="1.5" opacity=".72"/>
   </g>
   <g transform="translate(316 58)">
-    <text x="0" y="24" fill="#8BC8A6" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" letter-spacing="5">IVAN-VHS / KASKAD</text>
+    <text x="0" y="24" fill="#8BC8A6" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" letter-spacing="5">Ivan-VHS / KASKAD</text>
     <text x="0" y="92" fill="#F0E8D7" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" letter-spacing="1">ТЕОРИЯ ВЬЮНЕНКО</text>
     <text x="3" y="137" fill="#D8AD58" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="25" letter-spacing="4">K3 · КАСКАДНО-1000</text>
     <path d="M0 161H630" stroke="url(#gold)" stroke-width="2"/>

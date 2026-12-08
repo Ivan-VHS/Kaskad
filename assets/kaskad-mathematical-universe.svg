@@ -51,7 +51,7 @@
 
   <!-- Header -->
   <g transform="translate(48 48)">
-    <text class="mono jadeText smallcap" x="0" y="0">IVAN-VHS / RESEARCH ATLAS / 2026</text>
+    <text class="mono jadeText smallcap" x="0" y="0">Ivan-VHS / RESEARCH ATLAS / 2026</text>
     <text class="serif cream" x="0" y="61" font-size="48" font-weight="700">KASKAD</text>
     <text class="mono goldText" x="2" y="91" font-size="17" letter-spacing="4">ПАСПОРТ МАТЕМАТИЧЕСКОЙ ВСЕЛЕННОЙ</text>
     <text class="mono muted" x="2" y="119" font-size="12" letter-spacing="1.4">ЕДИНАЯ ИССЛЕДОВАТЕЛЬСКАЯ СРЕДА · НЕ ЕДИНАЯ АКСИОМАТИКА</text>
