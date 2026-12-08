@@ -26,7 +26,7 @@
 | 7 | Integrate links into `docs/INDEX.md`, `docs/README.md`, `README.md`, and `README.ru.md` | The independent-theory index and all reader entry points link to the single canonical source | Keep the theory document as the sole source of formula definitions | High | Verified |
 | 8 | Validate formula count, section count, links, and dimensional conventions | Exact sequential count and ten-by-ten grouping verified; relative paths resolve; dimensional and notation checks completed | Structural verification is not a mathematical proof | High | Verified |
 | 9 | Review the resulting diff for scope, status, notation consistency and provenance | `main...head` is ahead-only with six intended files; K3 axiom, K3 claim registry, executable code and unrelated main changes are untouched/preserved | If an equation is under-specified, downgrade it to a hypothesis or remove it | High | Verified |
-| 10 | Open a focused pull request and report verified versus unverified evidence | PR contains the research note, navigation, and refreshed forecast; do not merge without explicit approval | GitHub review is not independent academic proof review | High | In progress |
+| 10 | Open a focused pull request and report verified versus unverified evidence | PR #276 is open against current `main`; GitHub reports mergeable with CI workflows queued/in progress; no merge or proof approval is claimed | GitHub review is not independent academic proof review | High | Verified |
 
 ## Acceptance criteria
 
