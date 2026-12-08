@@ -10,6 +10,12 @@ Kaskad — версионируемый математический иссле�
 
 ![Математический атлас Kaskad — навигационная схема, а не снимок интерфейса приложения](assets/kaskad-jade-atlas.svg)
 
+## Визуальный макет Proof Studio
+
+<p align="center"><img src="assets/readme/screenshots/workbench-preview.jpg" alt="Kaskad Mathematics design preview with proof statement, dependency graph and claim registry" width="100%"></p>
+
+<sub>Это концепт исследовательского интерфейса. Формулировки, идентификаторы утверждений, статусы и элементы графа в макете приведены для визуализации и не являются новыми проверенными доказательствами.</sub>
+
 ## K3 в одной минуте
 
 **Основание:** `B = 1000 = 10³`.
