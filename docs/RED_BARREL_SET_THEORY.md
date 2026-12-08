@@ -249,7 +249,7 @@ e_{\theta,n}:=
 
 **RB-026 · D — параметризация одного прямолинейного сегмента**
 \[
-\gamma_n(t):=\mathbf x_n+t\ell_n\mathbf u(\theta_{\mathrm{tar},n}),
+\mathbf x_n(t):=\mathbf x_n+t\ell_n\mathbf u(\theta_{\mathrm{tar},n}),
 \qquad 0\leq t\leq1.
 \]
 Параметр \(t\) пробегает один шаг от начального положения до конечного.
@@ -441,7 +441,7 @@ v_n:=\frac{\ell_n}{\Delta t}.
 
 **RB-051 · D — параметризация дуги шлейфа**
 \[
-\alpha_{j,n}(t):=
+\mathbf r_{j,n}(t):=
 \mathbf x_n+r_j(t)\mathbf u(\theta_n^{\mathrm{eff}}+\beta_j+\vartheta_jt),
 \qquad 0\leq t\leq1.
 \]
@@ -454,15 +454,15 @@ r_j(t):=a_jt+c_jt^2,\qquad a_j>0,\quad c_j\geq0.
 
 **RB-053 · D — касательный вектор дуги**
 \[
-\mathbf t_{j,n}(t):=\frac{d}{dt}\alpha_{j,n}(t).
+\mathbf t_{j,n}(t):=\frac{d}{dt}\mathbf r_{j,n}(t).
 \]
 
 **RB-054 · D — знаковая кривизна параметрической дуги**
 \[
 \kappa_{j,n}(t):=
-\frac{\det(\alpha'_{j,n}(t),\alpha''_{j,n}(t))}
-{\|\alpha'_{j,n}(t)\|_2^3},
-\qquad \|\alpha'_{j,n}(t)\|_2>0.
+\frac{\det(\mathbf r'_{j,n}(t),\mathbf r''_{j,n}(t))}
+{\|\mathbf r'_{j,n}(t)\|_2^3},
+\qquad \|\mathbf r'_{j,n}(t)\|_2>0.
 \]
 В точках с нулевой производной кривизна по этой формуле не определена.
 
@@ -470,7 +470,7 @@ r_j(t):=a_jt+c_jt^2,\qquad a_j>0,\quad c_j\geq0.
 \[
 \mathcal A_N:=
 \bigcup_{n=0}^{N-1}\bigcup_{j=1}^{M_{\mathrm{arc}}}
-\{\alpha_{j,n}(t):0\leq t\leq1\}.
+\{\mathbf r_{j,n}(t):0\leq t\leq1\}.
 \]
 
 **RB-056 · D — гауссово ядро сглаживания**
@@ -486,8 +486,8 @@ G_{\sigma_w}(p):=
 \Psi_n(p):=
 \sum_{j=1}^{m}q_j
 \int_0^1
-G_{\sigma_w}(p-\alpha_{j,n}(t))
-\|\alpha'_{j,n}(t)\|_2\,dt.
+G_{\sigma_w}(p-\mathbf r_{j,n}(t))
+\|\mathbf r'_{j,n}(t)\|_2\,dt.
 \]
 Интегрирование взвешено длиной дуги.
 
@@ -842,7 +842,7 @@ w_p\frac{J_{\mathrm{path}}(N)}{J_{\mathrm{path}}^*}
 |---|---|---|
 | RB-001—RB-010 | Фазовое пространство и локальная геометрия | \(\mathcal U,C_s,\Gamma(b)\) |
 | RB-011—RB-020 | Метрика и асимметрия | \(A_s,P_s,Q_s,\chi_H\) |
-| RB-021—RB-030 | Траектория | \(\ell_n,\theta_{2,n},\gamma_n,\kappa_n\) |
+| RB-021—RB-030 | Траектория | \(\ell_n,\theta_{2,n},\mathbf x_n(t),\kappa_n\) |
 | RB-031—RB-040 | Калибровка | \(0_z,0_2,\delta_n,\mathbb I_{\mathrm{eq}}\) |
 | RB-041—RB-050 | Переключаемая динамика | \(\theta_n^{\mathrm{eff}},\Delta\varphi_n^{\mathrm{eff}}\) |
 | RB-051—RB-060 | Шлейф | \(\mathcal A_N,\Psi_n,W_N,E_w\) |
