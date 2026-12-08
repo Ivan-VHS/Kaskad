@@ -984,3 +984,113 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 @media(prefers-reduced-motion:no-preference) {
   .button,.site-header a,.mobile-menu summary { transition:translate 150ms cubic-bezier(.22,1.2,.36,1),background-color 150ms ease,border-color 150ms ease; }
 }
+
+/* Kaskad UI/UX repair: preserve the research identity while restoring a readable type scale. */
+:root {
+  --type-body: 16px;
+  --type-supporting: 15px;
+  --type-label: 13px;
+  --type-section: 20px;
+}
+html { font-size:100%; scroll-padding-top:96px; }
+body {
+  min-width:320px;
+  font: 16px/1.65 Inter, "SF Pro Display", "Segoe UI", sans-serif;
+}
+.desktop-nav a, .footer-links a { min-height:44px; display:inline-flex; align-items:center; font-size:16px; }
+.header-link { min-height:44px; font-size:16px; }
+.header-link span { font-size:22px; }
+.brand-name { font-size:24px; }
+.brand-type { font-size:12px; }
+.hero-summary { max-width:520px; font-size:18px; line-height:1.7; }
+.hero-deck { font-size:clamp(30px,3.5vw,42px); line-height:1.3; }
+.button { min-height:44px; gap:14px; padding-inline:16px; font-size:16px; line-height:1.35; }
+.button span { font-size:22px; }
+.intro-copy > p:last-child, .section-copy { font-size:16px; line-height:1.7; }
+.lead-copy { font-size:clamp(28px,3.3vw,40px); line-height:1.35; }
+.principle h3 { font-size:22px; line-height:1.3; }
+.principle p { max-width:320px; font-size:16px; line-height:1.65; }
+.inline-link { min-height:44px; font-size:16px; }
+.specimen-foot, .example-caveat, .evidence-source { font-size:13px; line-height:1.6; }
+.example-expansion small { font-size:13px; line-height:1.45; }
+.example-expansion strong { font-size:18px; line-height:1.4; overflow-wrap:anywhere; }
+.atlas-stage { min-height:88px; }
+.atlas-copy strong { font-size:20px; line-height:1.35; }
+.atlas-copy small { font-size:13px; line-height:1.4; }
+.theory-text strong { font-size:20px; line-height:1.35; }
+.theory-text small { font-size:15px; line-height:1.55; }
+.theory-status { font-size:13px; }
+.evidence-block h3 { font-size:24px; line-height:1.25; }
+.evidence-block p { min-height:0; font-size:16px; line-height:1.65; }
+.evidence-block li, .evidence-block li b { font-size:14px; line-height:1.45; }
+.evidence-block li { align-items:start; }
+.library-link { min-height:150px; }
+.library-link strong { font-size:20px; line-height:1.35; }
+.library-link small { font-size:15px; line-height:1.5; }
+.footer-motto, .footer-legal { font-size:13px; line-height:1.5; }
+.footer-links { flex-wrap:wrap; gap:8px 16px; }
+.footer-links a { font-size:14px; }
+.mobile-menu > summary { width:44px; height:44px; min-width:44px; min-height:44px; }
+.mobile-menu nav { min-width:min(250px,calc(100vw - 32px)); }
+.mobile-menu nav a { min-height:44px; display:flex; align-items:center; font-size:16px; }
+:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible {
+  outline:2px solid var(--atlas-focus, var(--gold));
+  outline-offset:4px;
+}
+@media (max-width:1100px) {
+  .hero { grid-template-columns:minmax(0,1fr); gap:36px; min-height:0; }
+  .hero-copy { max-width:760px; }
+  .hero-figure { width:min(100%,760px); justify-self:center; }
+}
+@media (max-width:760px) {
+  .site-header { grid-template-columns:minmax(0,1fr) auto auto; gap:8px; padding-inline:18px; }
+  .brand-name { font-size:20px; letter-spacing:.14em; }
+  .header-link { margin-left:0; font-size:14px; }
+  .hero { padding:124px 20px 80px; }
+  .hero h1 { font-size:clamp(64px,14vw,112px); letter-spacing:-.07em; }
+  .hero-deck { font-size:clamp(26px,5vw,34px); }
+  .hero-summary { font-size:16px; }
+  .section-pad { padding:76px 20px; }
+  .display-heading { font-size:clamp(44px,10vw,84px); }
+  .lead-copy { font-size:26px; }
+  .research-principles { gap:24px 18px; }
+  .principle h3 { font-size:20px; }
+  .principle p { font-size:15px; }
+  .specimen-radix span { font-size:clamp(72px,18vw,112px); }
+  .example-expansion { grid-template-columns:1fr; gap:12px; }
+  .theory-row { grid-template-columns:56px 34px minmax(0,1fr) 16px; gap:8px; }
+  .theory-symbol { font-size:34px; }
+  .theory-text strong { font-size:17px; }
+  .theory-text small { font-size:14px; }
+  .evidence-block h3 { font-size:22px; }
+  .evidence-block p { font-size:15px; }
+  .closing-content h2 { font-size:clamp(52px,13vw,96px); }
+  .closing-content > p { font-size:17px; line-height:1.6; }
+  .footer-links { justify-content:flex-start; }
+}
+@media (max-width:420px) {
+  .brand { gap:6px; }
+  .brand-symbol { width:28px; height:28px; }
+  .brand-name { font-size:18px; }
+  .header-link { gap:4px; padding:0 8px; }
+  .hero h1 { font-size:clamp(54px,14vw,76px); }
+  .hero-figure { padding:18px 14px; }
+  .figure-topline, .figure-bottom { font-size:11px; }
+  .base-lockup strong { font-size:clamp(54px,16vw,82px); }
+  .base-symbol { font-size:44px; }
+  .formula-condition { font-size:13px; }
+  .research-principles, .library-grid { grid-template-columns:1fr; }
+  .theory-row { grid-template-columns:48px minmax(0,1fr) 16px; }
+  .theory-symbol { display:none; }
+  .metrics-strip { grid-template-columns:1fr 1fr; }
+  .metrics-strip strong { font-size:clamp(48px,12vw,72px); }
+  .closing-content h2 { font-size:clamp(46px,14vw,68px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
