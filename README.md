@@ -120,3 +120,14 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), the [scientific mathematical documentat
 ## Ivan-VHS brand standard
 
 This repository uses the canonical Ivan-VHS portfolio identity. Preserve the exact `Ivan-VHS` wordmark, black/white/yellow palette, authorship and attribution rules defined in `AGENTS.md`.
+
+## Language editions
+
+- [English](README.en.md)
+- [Українська](README.uk.md)
+- [中文](README.zh-CN.md)
+
+## Governance and scientific documentation
+
+- [Cascade Scientific-Mathematical Documentation Standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)
+- [Kaskad Institute Charter](docs/KASKAD_INSTITUTE_CHARTER.md)
