@@ -1,5 +1,7 @@
 # Kaskad
 
+<p align="center"><img src="assets/ivan-vhs-brand.svg" alt="Ivan=VHS — Kaskad" width="100%"></p>
+
 **假设明确、主张可追溯、证明边界诚实的数学研究体系。**
 
 Kaskad 是一个版本化数学研究语料库。它通过稳定标识符与显式依赖关系，将定义、公理、猜想、定理、证明、反例和计算证据连接起来。

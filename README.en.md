@@ -1,5 +1,7 @@
 # Kaskad
 
+<p align="center"><img src="assets/ivan-vhs-brand.svg" alt="Ivan=VHS — Kaskad" width="100%"></p>
+
 **Mathematics with explicit assumptions, traceable claims, and honest proof boundaries.**
 
 Kaskad is a versioned mathematical research corpus. It connects definitions, axioms, conjectures, theorems, proofs, counterexamples and computational evidence through stable identifiers and explicit dependencies.
