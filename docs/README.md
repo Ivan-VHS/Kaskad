@@ -12,6 +12,7 @@ Start with the [root README](../README.md) for the project purpose, K3 foundatio
 ## Canonical mathematical sources
 
 - [V'yunenko Theory](VYUNENKO_THEORY.md) — primary mathematical treatise for K3.
+- [K3-RF refraction mode](VYUNENKO_REFRACTION_MODE.md) — typed geometric-optics extension with the vector refraction operator, real-solution criterion, critical regime, and anisotropic dispersion boundary.
 - [K3 canonical syntax](K3_CANONICAL_SYNTAX.md) — grammar, positional semantics, canonical words and import modes.
 - [K3 claim registry](K3_CLAIM_REGISTRY.json) — machine-readable claim identities, dependencies and epistemic states.
 - [K3 counterexamples and boundaries](K3_COUNTEREXAMPLES_AND_BOUNDARIES.md) — limitations, counterexamples and open conditions.
@@ -20,6 +21,7 @@ Start with the [root README](../README.md) for the project purpose, K3 foundatio
 
 ## Research architecture
 
+- [K3-BTA-01 · Bipolar trajectory alignment](07-applied-models/K3_BIPOLAR_TRAJECTORY_ALIGNMENT_AND_SIGNALIZING_ANALYSIS.md) — two-anchor equalization, localized Gaussian projection, symmetry diagnostics, discrete stability and variational formulation.
 - [Research index](INDEX.md) — complete navigation to theory, algebra, topology, open problems, applications and computational evidence.
 - [Kaskad system architecture](KASKAD_MATHEMATICAL_SYSTEM_ARCHITECTURE_V1.md) — claim, proof, formula and research-artifact lifecycle.
 - [Mathematical computational core](KASKAD_MATHEMATICAL_COMPUTATIONAL_CORE.md) — exact arithmetic, CRT, positional invariants and computational evidence limits.
