@@ -4,11 +4,21 @@
 
 Kaskad — версионируемый математический исследовательский корпус. Он организует определения, аксиомы, гипотезы, теоремы, доказательства, контрпримеры и вычислительные свидетельства в единую систему с устойчивыми идентификаторами и прослеживаемыми зависимостями.
 
-Центральный математический маршрут — [Теория Вьюненко](docs/VYUNENKO_THEORY.md) и её позиционное ядро K3. Другие исследовательские программы сохраняют собственные объекты, предпосылки и границы; они не объединяются в одну аксиоматику только из-за общей документации.
+Центральный математический маршрут — [Technical Atlas UI rules](docs/TECHNICAL_ATLAS_UI.md) · [Теория Вьюненко](docs/VYUNENKO_THEORY.md) и её позиционное ядро K3. Другие исследовательские программы сохраняют собственные объекты, предпосылки и границы; они не объединяются в одну аксиоматику только из-за общей документации.
 
 [Теория Вьюненко](docs/VYUNENKO_THEORY.md) · [Канонический синтаксис K3](docs/K3_CANONICAL_SYNTAX.md) · [Реестр утверждений](docs/K3_CLAIM_REGISTRY.json) · [Карта исследований](docs/INDEX.md) · [Научный стандарт](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [Документация](docs/README.md) · [Визуальный профиль 1993–2026](docs/VISUAL_PROFILE_1993_2026.md)
 
 ![Математический атлас Kaskad — навигационная схема, а не снимок интерфейса приложения](assets/kaskad-jade-atlas.svg)
+
+## Technical Atlas visual language
+
+The research site adopts the shared [Ivan-VHS Technical Atlas visual standard](https://github.com/Ivan-VHS/DAK/blob/main/docs/TECHNICAL_ATLAS_VISUAL_SYSTEM_V1.md): aligned research sections, numbered plates, technical annotations, explicit provenance and opaque reading surfaces. Kaskad keeps its own mathematical identity (Jade / Ruin / Obsidian) as a product accent; the visual standard does not merge separate mathematical theories or upgrade the evidential status of any claim.
+
+The illustration above is the mathematical navigation atlas, **not a screenshot of the running website**. The screenshot below is captured from the rendered site in Chromium at a 1440 × 1000 viewport; the workflow refreshes the image in this PR branch after each relevant UI change.
+
+<p align="center">
+  <img src="assets/screenshots/kaskad-live-site.png" alt="Kaskad mathematical research website rendered live in Chromium at 1440 by 1000 pixels." width="100%">
+</p>
 
 ## K3 в одной минуте
 
