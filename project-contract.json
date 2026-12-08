@@ -20,7 +20,7 @@
   "theory": {
     "id": "K3",
     "name": "Теория Вьюненко",
-    "specification_version": "0.8.0",
+    "specification_version": "0.9.0",
     "radix": 1000,
     "radix_factorization": {
       "2": 3,
@@ -64,7 +64,8 @@
       "typed_right_zero_word_semigroup_operator",
       "structured_catalogue_of_64_research_candidates_in_eight_categories",
       "five_rule_meta_axiomatic_mathematical_cosmology_K3_MC5",
-      "K3_ETM_25_typed_research_catalogue_and_114_stage_evidence_pipeline"
+      "K3_ETM_25_typed_research_catalogue_and_114_stage_evidence_pipeline",
+      "typed_K3_refraction_operator_K3_RF"
     ]
   },
   "scope": [
@@ -183,6 +184,7 @@
   },
   "required_documents": [
     "docs/VYUNENKO_THEORY.md",
+    "docs/VYUNENKO_REFRACTION_MODE.md",
     "docs/CHUMNY_VERDICT_THEORY.md",
     "docs/K3_CANONICAL_SYNTAX.md",
     "docs/CHAPTER_II_CASCADE_BALANCE.md",
