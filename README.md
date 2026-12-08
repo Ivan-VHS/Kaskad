@@ -86,6 +86,10 @@ Kaskad — математический корпус, а не операцион
 
 ## Навигация
 
+### Research Atlas — interface preview
+
+<p align="center"><img src="assets/readme/screenshots/kaskad-research-atlas.jpg" alt="Kaskad Claim and Proof Studio research atlas interface preview" width="100%"></p>
+
 | Раздел | Назначение |
 |---|---|
 | [Научный индекс](docs/INDEX.md) | Карта теорий, дисциплин и исследовательских программ |
