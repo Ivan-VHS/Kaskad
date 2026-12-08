@@ -2,6 +2,8 @@
 
 <p align="center"><img src="assets/ivan-vhs-brand.svg" alt="Ivan-VHS — Kaskad" width="100%"></p>
 
+[Ivan-VHS brand standard](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_BRAND_STANDARD_V1.md)
+
 **Математика с явными предпосылками, прослеживаемыми утверждениями и честными границами доказательств.**
 
 Kaskad организует математические материалы в версионируемый корпус: определения, аксиомы, гипотезы, теоремы, доказательства, контрпримеры и вычислительные свидетельства связаны устойчивыми идентификаторами и зависимостями. Проект предназначен для исследователей, авторов формальных моделей, вычислительных специалистов и читателей, которым важно понимать не только формулировку, но и основания утверждения.
@@ -12,7 +14,6 @@ Kaskad организует математические материалы в �
 
 ![Атлас Kaskad — карта исследовательских материалов, а не снимок интерфейса приложения](assets/kaskad-jade-atlas.svg)
 
-<<<<<<< HEAD
 ## Technical Atlas visual language
 
 The research site adopts the shared [Ivan-VHS Technical Atlas visual standard](https://github.com/Ivan-VHS/DAK/blob/main/docs/TECHNICAL_ATLAS_VISUAL_SYSTEM_V1.md): aligned research sections, numbered plates, technical annotations, explicit provenance and opaque reading surfaces. Kaskad keeps its own mathematical identity (Jade / Ruin / Obsidian) as a product accent; the visual standard does not merge separate mathematical theories or upgrade the evidential status of any claim.
@@ -110,7 +111,8 @@ Kaskad — математический исследовательский ко�
 
 ## Визуальная система и научная идентичность
 
-<<<<<<< HEAD
+Общие интерфейсные поверхности экосистемы Ivan-VHS используют **MORA** с темами **MORA Light** и **MORA Dark**. Исследовательские схемы Kaskad сохраняют собственную предметную графику и нотацию; цвет, знак или стиль атласа никогда не заменяет текстовый статус доказательства. См. [бренд-айдентику Kaskad](docs/BRAND_IDENTITY_V1.md).
+
 ### Research Atlas — interface preview
 
 <p align="center"><img src="assets/readme/screenshots/kaskad-research-atlas.jpg" alt="Kaskad Claim and Proof Studio research atlas interface preview" width="100%"></p>
@@ -127,9 +129,6 @@ Kaskad — математический исследовательский ко�
 | [Доставка и релизы](distribution/README.md) | Полный корпус, статический атлас, пакет K3, версии и проверяемые артефакты |
 | [Книжная библиотека](book/README.md) | Редакционные издания на основе первичных источников |
 | [Авторство и атрибуция](docs/ATTRIBUTION_AND_RIGHTS.md) | Источники, права и корректное цитирование |
-=======
-Общие интерфейсные поверхности экосистемы Ivan-VHS используют **MORA** с темами **MORA Light** и **MORA Dark**. Исследовательские схемы Kaskad сохраняют собственную предметную графику и нотацию; цвет, знак или стиль атласа никогда не заменяет текстовый статус доказательства. См. [бренд-айдентику Kaskad](docs/BRAND_IDENTITY_V1.md).
->>>>>>> origin/pr/249
 
 ## Изменения, проверка и права
 
