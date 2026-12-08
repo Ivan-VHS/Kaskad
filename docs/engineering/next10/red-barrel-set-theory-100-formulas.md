@@ -2,7 +2,7 @@
 
 **Status:** task-local research/documentation forecast  
 **Branch:** `feat/red-barrel-set-theory-100-formulas`  
-**Base revision:** `4f5be4b73d2aab44af40f7469e80476a2373ec21`  
+**Base revision:** `15dae9436c2b8702caeab9737b3f229f69adb138` (latest `main`, merged into the task branch)  
 **Scope:** add an independent mathematical research note with 100 dimensionally explicit formulas and register it in Kaskad navigation.  
 **Non-goal:** changing K3 axioms, positional semantics, the K3 claim registry, or executable tooling.
 
@@ -25,8 +25,8 @@
 | 6 | Add one canonical research document at `docs/RED_BARREL_SET_THEORY.md` | File includes scope, notation, assumptions, 100 equations, classical crosswalk, boundaries and open obligations | Keep the independent theory outside the K3 applied-models catalogue | High | Verified |
 | 7 | Integrate links into `docs/INDEX.md`, `docs/README.md`, `README.md`, and `README.ru.md` | The independent-theory index and all reader entry points link to the single canonical source | Keep the theory document as the sole source of formula definitions | High | Verified |
 | 8 | Validate formula count, section count, links, and dimensional conventions | Exact sequential count and ten-by-ten grouping verified; relative paths resolve; dimensional and notation checks completed | Structural verification is not a mathematical proof | High | Verified |
-| 9 | Review the resulting diff for scope, status, notation consistency and provenance | Compare `main...head`; confirm only the forecast, theory note, and navigation entry points changed; K3 axiom/claim files untouched | If an equation is under-specified, downgrade it to a hypothesis or remove it | High | In progress |
-| 10 | Open a focused pull request and report verified versus unverified evidence | PR contains the research note, navigation, and refreshed forecast; do not merge without explicit approval | GitHub review is not independent academic proof review | High | Ready |
+| 9 | Review the resulting diff for scope, status, notation consistency and provenance | `main...head` is ahead-only with six intended files; K3 axiom, K3 claim registry, executable code and unrelated main changes are untouched/preserved | If an equation is under-specified, downgrade it to a hypothesis or remove it | High | Verified |
+| 10 | Open a focused pull request and report verified versus unverified evidence | PR contains the research note, navigation, and refreshed forecast; do not merge without explicit approval | GitHub review is not independent academic proof review | High | In progress |
 
 ## Acceptance criteria
 
