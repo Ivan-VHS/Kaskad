@@ -1,155 +1,95 @@
-# Kaskad
+# Kaskad — mathematical research atlas, K3 positional system and proof evidence
 
-<p align="center"><img src="assets/ivan-vhs-brand.svg" alt="Ivan-VHS — Kaskad" width="100%"></p>
+> A versioned mathematical research corpus that connects definitions, claims, proofs, counterexamples and reproducible computational evidence without confusing a test result with a theorem.
 
-[Ivan-VHS brand standard](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_BRAND_STANDARD_V1.md)
+[![K3 contract validation](https://github.com/Ivan-VHS/Kaskad/actions/workflows/k3-contract-validation.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/k3-contract-validation.yml)
+[![Scientific review gate](https://github.com/Ivan-VHS/Kaskad/actions/workflows/scientific-review-gate.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/scientific-review-gate.yml)
 
-**Математика с явными предпосылками, прослеживаемыми утверждениями и честными границами доказательств.**
+Kaskad is a mathematical research atlas centered on V'yunenko Theory and the K3 positional system. It organizes formal definitions, assumptions, claims, dependencies, proofs, counterexamples and computational results under stable identifiers so that readers can inspect not only a statement, but also the evidence and boundaries behind it.
 
-Kaskad организует математические материалы в версионируемый корпус: определения, аксиомы, гипотезы, теоремы, доказательства, контрпримеры и вычислительные свидетельства связаны устойчивыми идентификаторами и зависимостями. Проект предназначен для исследователей, авторов формальных моделей, вычислительных специалистов и читателей, которым важно понимать не только формулировку, но и основания утверждения.
+<p align="center"><img src="assets/screenshots/kaskad-live-site.png" alt="Kaskad mathematical research website captured from the live Chromium-rendered site at 1440 by 1000 pixels" width="100%"></p>
 
-Центральный математический маршрут — [Technical Atlas UI rules](docs/TECHNICAL_ATLAS_UI.md) · [Теория Вьюненко](docs/VYUNENKO_THEORY.md) и её позиционное ядро K3. Другие исследовательские программы сохраняют собственные объекты, предпосылки и границы; они не объединяются в одну аксиоматику только из-за общей документации.
+<sub>Live website capture saved in the repository on 2026-12-08. The capture workflow is available at <a href="https://github.com/Ivan-VHS/Kaskad/actions/workflows/readme-screenshots.yml">README screenshot automation</a>.</sub>
 
-[Начать с K3](docs/VYUNENKO_THEORY.md) · [Канонический синтаксис](docs/K3_CANONICAL_SYNTAX.md) · [Реестр утверждений](docs/K3_CLAIM_REGISTRY.json) · [Карта исследований](docs/INDEX.md) · [Методология доказательств](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) · [Документация](docs/README.md)
+<p align="center"><img src="assets/readme/screenshots/research-atlas-overview.svg" alt="Kaskad research atlas vector overview showing mathematical foundations, claim graph and research route" width="100%"></p>
 
-![Атлас Kaskad — карта исследовательских материалов, а не снимок интерфейса приложения](assets/kaskad-jade-atlas.svg)
+<sub>Research navigation illustration, not a screenshot of the running site and not an additional proof or mathematical claim.</sub>
 
-## Technical Atlas visual language
+## Quick Start
 
-The research site adopts the shared [Ivan-VHS Technical Atlas visual standard](https://github.com/Ivan-VHS/DAK/blob/main/docs/TECHNICAL_ATLAS_VISUAL_SYSTEM_V1.md): aligned research sections, numbered plates, technical annotations, explicit provenance and opaque reading surfaces. Kaskad keeps its own mathematical identity (Jade / Ruin / Obsidian) as a product accent; the visual standard does not merge separate mathematical theories or upgrade the evidential status of any claim.
+**Requirements:** a modern browser for the published site; Python 3 for a local static preview.
 
-The illustration above is the mathematical navigation atlas, **not a screenshot of the running website**. The screenshot below is captured from the rendered site in Chromium at a 1440 × 1000 viewport; the workflow refreshes the image in this PR branch after each relevant UI change.
+~~~sh
+python -m http.server 8080 --directory site
+~~~
 
-<p align="center">
-  <img src="assets/screenshots/kaskad-live-site.png" alt="Kaskad mathematical research website rendered live in Chromium at 1440 by 1000 pixels." width="100%">
-</p>
+Open http://127.0.0.1:8080. The site is static; mathematical source records and evidence remain in the repository.
 
-## Визуальный макет Proof Studio
+Begin research with the [index of research materials](docs/INDEX.md), then read [V'yunenko Theory](docs/VYUNENKO_THEORY.md) and the [canonical K3 syntax](docs/K3_CANONICAL_SYNTAX.md).
 
-<p align="center"><img src="assets/readme/screenshots/workbench-preview.svg" alt="Kaskad vector Proof Studio preview with enlarged claim, dependency and proof-review typography" width="100%"></p>
+## What the corpus contains
 
-<sub>Это концепт исследовательского интерфейса. Формулировки, идентификаторы утверждений, статусы и элементы графа в макете приведены для визуализации и не являются новыми проверенными доказательствами.</sub>
+- **Definitions and assumptions:** explicit objects, notation, domains and prerequisites.
+- **Claim registry:** stable identifiers, claim types, status and dependency links.
+- **Proof material:** structured arguments with declared assumptions and open obligations.
+- **Counterexamples and boundaries:** cases that limit or refute an unrestricted statement.
+- **Computational evidence:** reproducible inputs, reference vectors and finite test results.
+- **Independent research tracks:** separate theories remain distinct until a formal mapping is defined.
 
-## K3 в одной минуте
+## K3 in brief
 
-- **Основание:** B = 1000 = 10³.
-- **Коэффициенты канонической записи:** от 0 до 999 включительно.
-- **Значение конечного каскада:** сумма коэффициентов, умноженных на соответствующие степени 1000.
-- **Символ k:** разделитель соседних позиционных групп, а не знак умножения.
+The K3 positional system uses base B = 1000 = 10³. Canonical coefficients range from 0 through 999, and a finite cascade is evaluated as a sum of coefficients multiplied by the corresponding powers of 1000. The separator k separates neighboring positional groups; it is not a multiplication sign.
 
-Позиция нулевой группы значима: удаление или перестановка нулевой позиции может изменить структуру и значение записи. Точные правила синтаксиса, импорта и канонизации находятся в [спецификации K3](docs/K3_CANONICAL_SYNTAX.md).
+The zero position is significant. Removing or reordering a zero group may change the represented structure or value. See the [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md) for the normative rules.
 
-Вычислительная реализация не расширяет математическое утверждение автоматически. Например, отдельный нативный калькулятор Pytyliki ограничен знаковым int64; это ограничение реализации, а не определение всей математической модели K3.
+## How to read evidence
 
-## Что даёт корпус исследователю
+A definition or postulate establishes an object or an assumption. A theorem with a proof establishes a consequence under its stated assumptions. A hypothesis records an open statement. A finite computational test establishes behavior only for the cases that it executes. An independent review records an assessment of a particular proof, not every claim in the corpus.
 
-- **Канонические определения.** Уточняют объект, нотацию, область определения и предпосылки.
-- **Реестр утверждений.** Даёт устойчивые идентификаторы, типы, статусы и связи между материалами.
-- **Доказательства и контрпримеры.** Позволяют проследить аргумент, условия применимости и открытые обязательства.
-- **Вычислительные свидетельства.** Содержат воспроизводимые входы, эталонные векторы и результаты конечных проверок.
-- **Независимые исследовательские направления.** Сохраняют собственные определения до тех пор, пока формальная связь с другими теориями не задана отдельно.
-- **Производные читательские издания.** Ссылаются на первичные математические документы, не создавая конкурирующую версию теории.
+**Passing software tests is not a mathematical proof.** The presence of a proof draft is not evidence that it has received independent review. The status of each claim belongs to the claim registry and its source document, not to a promotional summary.
 
-## Как читать статусы свидетельств
+## Architecture and reproducibility
 
-| Материал | Что он подтверждает | Чего он сам по себе не подтверждает |
-|---|---|---|
-| Определение или постулат | Вводит объект или основание системы | Истинность внешнего утверждения |
-| Теорема с доказательством | Вывод при заявленных предпосылках | Независимую проверку доказательства |
-| Гипотеза или открытая задача | Фиксирует нерешённое утверждение | Доказанный результат |
-| Независимая проверка | Отдельную оценку конкретного доказательства | Корректность всех связанных результатов |
-| Конечный вычислительный тест | Поведение на проверенных входах | Общую теорему за пределами конечной проверки |
-| Экспериментальное наблюдение | Результат в заданных условиях | Универсальный математический закон |
+~~~text
+Definitions / assumptions
+          │
+          ▼
+Versioned claim registry
+          │
+          ├─ dependency graph
+          ├─ proofs and open obligations
+          ├─ counterexamples and boundaries
+          └─ computational evidence
+                 │
+                 ▼
+         implementation traceability
+~~~
 
-Прохождение тестов не является математическим доказательством. Наличие доказательства в рукописи не означает, что оно прошло независимое рецензирование. Статус каждого утверждения определяется реестром и профильным документом, а не общей формулировкой на главной странице.
+Kaskad is a mathematical corpus and research website, not an operating system, general-purpose programming language or standalone IDE. Its tools can support exact computations and finite checks; they do not change the epistemic status of a mathematical statement.
 
-## С чего начать
+The repository's live screenshot refresh passed on the current documentation branch. Mainline validation is mixed: the scientific review gate passed, while K3 contract validation and integer-multiplicity evidence validation failed in the latest checked mainline run on 2026-12-08. Inspect the badges and their run logs before relying on those claims.
 
-1. Откройте [карту материалов](docs/INDEX.md), чтобы увидеть структуру корпуса.
-2. Прочитайте [Теорию Вьюненко](docs/VYUNENKO_THEORY.md), затем [канонический синтаксис K3](docs/K3_CANONICAL_SYNTAX.md).
-3. Проверьте конкретные формулировки и их состояния в [реестре утверждений](docs/K3_CLAIM_REGISTRY.json).
-4. Для границ применимости изучите [контрпримеры и ограничения](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md).
-5. Для реализации и тестов используйте [карту вычислительной прослеживаемости](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md).
+## Research roadmap
 
-Каждая карточка материала фиксирует:
+- [x] Versioned research atlas and K3 claim registry.
+- [x] Static research website and live Chromium screenshot workflow.
+- [x] Computational evidence and implementation traceability index.
+- [ ] Resolve current K3 contract validation failures.
+- [ ] Resolve integer-multiplicity evidence validation failures.
+- [ ] Expand independent review and reproducible evidence coverage.
 
-- объект, тип, область определения и единицы измерения;
-- предпосылки и зависимости от других утверждений;
-- статус и точный вид свидетельства;
-- доказательство либо явное указание на его отсутствие;
-- контрпримеры, ограничения и открытые обязательства;
-- источники, версия и история исправлений.
+## Explore Kaskad
 
-В корпусе не смешиваются разные виды знания:
+- [Research index](docs/INDEX.md) · [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
+- [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md) · [K3 claim registry](docs/K3_CLAIM_REGISTRY.json)
+- [Proof and epistemic framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
+- [Implementation traceability](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md)
+- [Books and distribution](book/README.md) · [Research website source](site/index.html)
 
-| Вид материала | Что он подтверждает |
-|---|---|
-| Определение или постулат | Вводит объект либо фиксирует основание системы |
-| Теорема с доказательством | Устанавливает вывод при заявленных предпосылках |
-| Гипотеза или открытая задача | Фиксирует то, что ещё требует решения |
-| Независимая проверка | Оценивает корректность доказательства отдельно от авторского текста |
-| Конечный вычислительный тест | Проверяет только перечисленные входы и случаи |
-| Экспериментальное наблюдение | Подтверждает наблюдавшийся результат в заданных условиях |
+## Contributing
 
-Прохождение теста не является математическим доказательством. Наличие доказательства в рукописи не означает завершённого независимого рецензирования. Статус утверждения определяется реестром и профильным документом, а не рекламным описанием проекта.
+Read [CONTRIBUTING.md](CONTRIBUTING.md), the [scientific documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) and [attribution policy](docs/ATTRIBUTION_AND_RIGHTS.md) before editing mathematical source material. Keep definitions, assumptions, proof status and computational evidence separately traceable.
 
-## Исследовательская структура
+## License
 
-![Карта исследовательской навигации Kaskad — определения, утверждения, доказательства и вычислительные свидетельства](assets/identity/design-map.svg)
-
-
-- **Теория Вьюненко и K3.** Каноническое позиционное основание, синтаксис, арифметика, структурные свойства и формальные расширения.
-- **Реестр утверждений и граф зависимостей.** Идентификаторы, типы связей, статусы и прослеживаемость исходных материалов.
-- **Доказательства и контрпримеры.** Формулировки, условия применимости, границы и обязательства проверки.
-- **Самостоятельные исследовательские программы.** Например, «Море Гаусса» и другие направления остаются отдельными теориями, пока не задано строгое математическое отображение.
-- **Теория Множества Красных Бочек \(\mathcal B_{\mathrm{red}}\).** Самостоятельная геометрическая и динамическая модель; [профильный документ](docs/RED_BARREL_SET_THEORY.md) содержит 100 формул RB-001…RB-100 и не изменяет аксиоматику K3.
-- **Прикладные модели.** Переносят математические конструкции в конкретные области, не подменяя собой доказательства и инженерную верификацию.
-- **Вычислительные свидетельства.** Эталонные векторы, воспроизводимые входы и проверяемые реализации подтверждают только явно покрытые случаи.
-- **Математическая библиотека.** Производные читательские издания ссылаются на первичные источники и не создают конкурирующую формулировку теории.
-
-Начальный маршрут: [карта материалов](docs/INDEX.md) → [Теория Вьюненко](docs/VYUNENKO_THEORY.md) → [канонический синтаксис](docs/K3_CANONICAL_SYNTAX.md) → [реестр утверждений](docs/K3_CLAIM_REGISTRY.json) → [границы и контрпримеры](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md).
-
-## Вычислительная политика и воспроизводимость
-
-Kaskad — математический исследовательский корпус, а не операционная система, универсальный язык программирования или самостоятельная IDE. Инструменты поддерживают точные вычисления и конечные проверки, но не меняют эпистемический статус утверждения.
-
-Для новой собственной исполняемой логики действует политика **Reaper + Pytyliki**: Reaper отвечает за каноническую языковую семантику, Pytyliki — за нативную вычислительную и системную инфраструктуру. Миграция существующего наследуемого runtime и CI ещё не завершена; удаление совместимого кода допустимо только после семантического паритета, переноса проверок и воспроизводимого результата на чистом checkout. Подробности — в [политике нативных языков](docs/NATIVE_LANGUAGE_POLICY.md).
-
-## Визуальная система и научная идентичность
-
-Общие интерфейсные поверхности экосистемы Ivan-VHS используют **MORA** с темами **MORA Light** и **MORA Dark**. Исследовательские схемы Kaskad сохраняют собственную предметную графику и нотацию; цвет, знак или стиль атласа никогда не заменяет текстовый статус доказательства. См. [бренд-айдентику Kaskad](docs/BRAND_IDENTITY_V1.md).
-
-### Research Atlas — interface preview
-
-<p align="center"><img src="assets/readme/screenshots/research-atlas-overview.svg" alt="Kaskad vector research atlas overview with enlarged mathematical notation and research-route labels" width="100%"></p>
-
-| Раздел | Назначение |
-|---|---|
-| [Научный индекс](docs/INDEX.md) | Карта теорий, дисциплин и исследовательских программ |
-| [Теория Вьюненко](docs/VYUNENKO_THEORY.md) | Канонический математический корпус K3 |
-| [Синтаксис K3](docs/K3_CANONICAL_SYNTAX.md) | Грамматика, семантика и правила канонической записи |
-| [Реестр K3](docs/K3_CLAIM_REGISTRY.json) | Машиночитаемые утверждения и их статусы |
-| [Научный стандарт](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) | Требования к математическому описанию и свидетельствам |
-| [Методология доказательств](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) | Различия между доказательствами, гипотезами и вычислениями |
-| [Карта реализации](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md) | Связь формул, вычислений, исходников и тестов |
-| [Доставка и релизы](distribution/README.md) | Полный корпус, статический атлас, пакет K3, версии и проверяемые артефакты |
-| [Книжная библиотека](book/README.md) | Редакционные издания на основе первичных источников |
-| [Авторство и атрибуция](docs/ATTRIBUTION_AND_RIGHTS.md) | Источники, права и корректное цитирование |
-
-## Изменения, проверка и права
-
-Перед изменениями прочитайте [CONTRIBUTING.md](CONTRIBUTING.md), [научный стандарт](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) и [политику атрибуции](docs/ATTRIBUTION_AND_RIGHTS.md). Определения и принятые решения исправляются прослеживаемо; принятые ADR не переписываются задним числом.
-
-Kaskad распространяется по [Apache-2.0 License](LICENSE). Сохраняйте авторство, библиографические ссылки и сторонние уведомления.
-
-**Точность оснований. Честность доказательств. Воспроизводимость вычислений.**
-
-## Mora workbench
-
-Kaskad publishes a specified, panel-only integration contract for the Mora desktop. The panel is a read-only research atlas; Kaskad remains authoritative for mathematical definitions, proofs, claim identifiers and evidence status. A native launcher or proof-editing workflow is not claimed.
-
-See [Mora integration](integrations/mora/README.md) and the [machine-readable workbench contract](integrations/mora/workbench.v1.json).
-
-## Ecosystem mesh
-
-This repository participates in the reciprocal [Ivan-VHS eight-repository mesh](docs/IVAN_VHS_EIGHT_REPOSITORY_MESH_V1.md). The local peer profile defines its exports, imports and boundaries; runtime integration is claimed only after pair-level verification.
+Kaskad is distributed under [Apache-2.0](LICENSE). Preserve author attribution, bibliography entries and third-party notices.
