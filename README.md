@@ -121,7 +121,7 @@ Kaskad — математический исследовательский ко�
 
 ### Research Atlas — interface preview
 
-<p align="center"><img src="assets/readme/screenshots/kaskad-research-atlas.jpg" alt="Kaskad Claim and Proof Studio research atlas interface preview" width="100%"></p>
+<p align="center"><img src="assets/readme/screenshots/research-atlas-overview.svg" alt="Kaskad vector research atlas overview with enlarged mathematical notation and research-route labels" width="100%"></p>
 
 | Раздел | Назначение |
 |---|---|
