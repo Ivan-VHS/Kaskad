@@ -1,6 +1,6 @@
 # Kaskad
 
-<p align="center"><img src="assets/ivan-vhs-brand.svg" alt="Ivan=VHS — Kaskad" width="100%"></p>
+<p align="center"><img src="assets/ivan-vhs-brand.svg" alt="Ivan-VHS — Kaskad" width="100%"></p>
 
 **假设明确、主张可追溯、证明边界诚实的数学研究体系。**
 
