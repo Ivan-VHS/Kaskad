@@ -26,7 +26,7 @@ The illustration above is the mathematical navigation atlas, **not a screenshot 
 
 ## Визуальный макет Proof Studio
 
-<p align="center"><img src="assets/readme/screenshots/workbench-preview.jpg" alt="Kaskad Mathematics design preview with proof statement, dependency graph and claim registry" width="100%"></p>
+<p align="center"><img src="assets/readme/screenshots/workbench-preview.svg" alt="Kaskad vector Proof Studio preview with enlarged claim, dependency and proof-review typography" width="100%"></p>
 
 <sub>Это концепт исследовательского интерфейса. Формулировки, идентификаторы утверждений, статусы и элементы графа в макете приведены для визуализации и не являются новыми проверенными доказательствами.</sub>
 
