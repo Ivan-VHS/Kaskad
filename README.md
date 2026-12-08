@@ -1,95 +1,112 @@
-# Kaskad — mathematical research atlas, K3 positional system and proof evidence
+# Kaskad — mathematical research corpus and K3 positional system
 
-> A versioned mathematical research corpus that connects definitions, claims, proofs, counterexamples and reproducible computational evidence without confusing a test result with a theorem.
+Kaskad is a versioned mathematical research corpus centered on V'yunenko Theory and the finite K3 positional system. It connects formal definitions, assumptions, claims, proof material, counterexamples and reproducible computational evidence so that each mathematical statement can be read with its scope and epistemic status.
 
 [![K3 contract validation](https://github.com/Ivan-VHS/Kaskad/actions/workflows/k3-contract-validation.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/k3-contract-validation.yml)
 [![Scientific review gate](https://github.com/Ivan-VHS/Kaskad/actions/workflows/scientific-review-gate.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/scientific-review-gate.yml)
 
-Kaskad is a mathematical research atlas centered on V'yunenko Theory and the K3 positional system. It organizes formal definitions, assumptions, claims, dependencies, proofs, counterexamples and computational results under stable identifiers so that readers can inspect not only a statement, but also the evidence and boundaries behind it.
+## Research corpus
 
-<p align="center"><img src="assets/screenshots/kaskad-live-site.png" alt="Kaskad mathematical research website captured from the live Chromium-rendered site at 1440 by 1000 pixels" width="100%"></p>
+Kaskad organizes mathematical work into connected, inspectable records:
 
-<sub>Live website capture saved in the repository on 2026-12-08. The capture workflow is available at <a href="https://github.com/Ivan-VHS/Kaskad/actions/workflows/readme-screenshots.yml">README screenshot automation</a>.</sub>
+- **Definitions and assumptions:** objects, notation, domains and prerequisites.
+- **Claim registry:** stable identifiers, dependencies and epistemic states.
+- **Proof material:** arguments and obligations tied to their assumptions.
+- **Counterexamples and boundaries:** conditions that restrict or refute a statement.
+- **Computational evidence:** reproducible inputs, finite checks and implementation traces.
+- **Research publications:** reader-facing material derived from primary sources.
 
-<p align="center"><img src="assets/readme/screenshots/research-atlas-overview.svg" alt="Kaskad research atlas vector overview showing mathematical foundations, claim graph and research route" width="100%"></p>
+<p align="center">
+  <img src="assets/readme/screenshots/research-atlas-overview.svg" alt="Kaskad research atlas diagram linking theory, claims, proof obligations and computational evidence" width="100%">
+</p>
 
-<sub>Research navigation illustration, not a screenshot of the running site and not an additional proof or mathematical claim.</sub>
+The diagram is a research-navigation illustration, not a mathematical proof or screenshot of the website.
 
-## Quick Start
+## K3 positional system
 
-**Requirements:** a modern browser for the published site; Python 3 for a local static preview.
+The K3 positional system uses the fixed radix:
 
-~~~sh
+`B = 1000 = 10^3`
+
+A finite K3 integer is represented by positional groups whose canonical coefficients are integers from 0 through 999. The value of a finite coefficient sequence is the sum of each coefficient multiplied by the corresponding power of 1000. The separator `k` separates groups; it is not a multiplication operator. Positional zeroes are significant to canonical representation.
+
+The Python reference package implements parsing, formatting, normalization, exact integer arithmetic, comparison, serialization and related finite K3 operations.
+
+## Install the Python reference package
+
+**Requirements:** Python 3.11 or newer.
+
+```sh
+python -m pip install -e .
+```
+
+Use the public package API:
+
+```python
+from kaskad_k3 import add, parse_k3, format_k3
+
+total = add("1k", "1")
+value = parse_k3("1k1")
+
+print(total)          # 1k1
+print(value)          # 1001
+print(format_k3(1001))  # 1k1
+```
+
+The implementation uses Python integers and exact rational arithmetic in the K3-TI finite-measure API. Continuous integrals and floating-point approximations are outside that exact reference API.
+
+## Open the research website
+
+**Requirements:** Python 3 for the local static server and a modern browser.
+
+```sh
 python -m http.server 8080 --directory site
-~~~
+```
 
-Open http://127.0.0.1:8080. The site is static; mathematical source records and evidence remain in the repository.
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The website is a static presentation layer; canonical definitions, claims, research documents and computational evidence remain in the repository.
 
-Begin research with the [index of research materials](docs/INDEX.md), then read [V'yunenko Theory](docs/VYUNENKO_THEORY.md) and the [canonical K3 syntax](docs/K3_CANONICAL_SYNTAX.md).
+<p align="center">
+  <img src="assets/screenshots/kaskad-live-site.png" alt="Current Kaskad mathematical research website rendered in Chromium from the repository site directory" width="100%">
+</p>
 
-## What the corpus contains
+This image is generated by the repository's Playwright screenshot workflow from the current site source.
 
-- **Definitions and assumptions:** explicit objects, notation, domains and prerequisites.
-- **Claim registry:** stable identifiers, claim types, status and dependency links.
-- **Proof material:** structured arguments with declared assumptions and open obligations.
-- **Counterexamples and boundaries:** cases that limit or refute an unrestricted statement.
-- **Computational evidence:** reproducible inputs, reference vectors and finite test results.
-- **Independent research tracks:** separate theories remain distinct until a formal mapping is defined.
+## Native C11 utilities
 
-## K3 in brief
+The root CMake project exposes the native research-search and function-access targets. Configure and build them with:
 
-The K3 positional system uses base B = 1000 = 10³. Canonical coefficients range from 0 through 999, and a finite cascade is evaluated as a sum of coefficients multiplied by the corresponding powers of 1000. The separator k separates neighboring positional groups; it is not a multiplication sign.
+```sh
+cmake -S . -B build
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
 
-The zero position is significant. Removing or reordering a zero group may change the represented structure or value. See the [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md) for the normative rules.
+The Python K3 reference package and the native utilities are separate implementation surfaces. Native utility builds do not establish mathematical proof status.
 
-## How to read evidence
+## How to interpret evidence
 
-A definition or postulate establishes an object or an assumption. A theorem with a proof establishes a consequence under its stated assumptions. A hypothesis records an open statement. A finite computational test establishes behavior only for the cases that it executes. An independent review records an assessment of a particular proof, not every claim in the corpus.
+| Record type | What it establishes |
+|---|---|
+| Definition | Meaning of a mathematical object or term |
+| Postulate / assumption | A declared premise used by an argument |
+| Theorem with proof | A consequence derived under stated assumptions |
+| Hypothesis / conjecture | An open statement requiring proof or counterexample |
+| Independent review | An assessment of a particular argument or claim |
+| Finite computational test | Behavior for the cases actually executed |
 
-**Passing software tests is not a mathematical proof.** The presence of a proof draft is not evidence that it has received independent review. The status of each claim belongs to the claim registry and its source document, not to a promotional summary.
+A passing software test is not a mathematical proof. A proof draft is not automatically independently reviewed. A finite computation can support or challenge a statement, but its scope is limited to its inputs and procedure. Read each claim's canonical record rather than inferring its status from a summary or diagram.
 
-## Architecture and reproducibility
+## Research documentation
 
-~~~text
-Definitions / assumptions
-          │
-          ▼
-Versioned claim registry
-          │
-          ├─ dependency graph
-          ├─ proofs and open obligations
-          ├─ counterexamples and boundaries
-          └─ computational evidence
-                 │
-                 ▼
-         implementation traceability
-~~~
-
-Kaskad is a mathematical corpus and research website, not an operating system, general-purpose programming language or standalone IDE. Its tools can support exact computations and finite checks; they do not change the epistemic status of a mathematical statement.
-
-The repository's live screenshot refresh passed on the current documentation branch. Mainline validation is mixed: the scientific review gate passed, while K3 contract validation and integer-multiplicity evidence validation failed in the latest checked mainline run on 2026-12-08. Inspect the badges and their run logs before relying on those claims.
-
-## Research roadmap
-
-- [x] Versioned research atlas and K3 claim registry.
-- [x] Static research website and live Chromium screenshot workflow.
-- [x] Computational evidence and implementation traceability index.
-- [ ] Resolve current K3 contract validation failures.
-- [ ] Resolve integer-multiplicity evidence validation failures.
-- [ ] Expand independent review and reproducible evidence coverage.
-
-## Explore Kaskad
-
-- [Research index](docs/INDEX.md) · [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
-- [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md) · [K3 claim registry](docs/K3_CLAIM_REGISTRY.json)
-- [Proof and epistemic framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
+- [Full research index](docs/INDEX.md)
+- [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
+- [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md)
+- [K3 claim registry](docs/K3_CLAIM_REGISTRY.json)
+- [Formal epistemic and proof framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
+- [Counterexamples and boundaries](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)
 - [Implementation traceability](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md)
-- [Books and distribution](book/README.md) · [Research website source](site/index.html)
+- [Books and distribution](book/README.md)
 
-## Contributing
+## Contributing and license
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), the [scientific documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) and [attribution policy](docs/ATTRIBUTION_AND_RIGHTS.md) before editing mathematical source material. Keep definitions, assumptions, proof status and computational evidence separately traceable.
-
-## License
-
-Kaskad is distributed under [Apache-2.0](LICENSE). Preserve author attribution, bibliography entries and third-party notices.
+Read [CONTRIBUTING.md](CONTRIBUTING.md), the [scientific mathematical documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) and [attribution policy](docs/ATTRIBUTION_AND_RIGHTS.md) before changing primary mathematical material. Kaskad is distributed under [Apache-2.0](LICENSE). Preserve author attribution, citations and third-party notices.
