@@ -782,7 +782,7 @@ E:=
 \dot E=
 -c_v\|\mathbf v\|_2^2-c_\omega\omega^2+P_{\mathrm{in}}.
 \]
-Формула предполагает, что консервативные силы уже включены в \(V\), а \(P_{\mathrm{in}}\) — мощность внешнего ввода энергии.
+Формула предполагает, что консервативные силы уже включены в \(V\); \(P_{\mathrm{in}}\) — мощность внешнего ввода энергии.
 
 **RB-096 · D — кандидат функции Ляпунова**
 \[
@@ -791,11 +791,11 @@ V_L:=
 +\frac12k_\varphi e_\varphi^2
 +\frac12k_\delta\delta(t)^2,
 \]
-где \(e_x=\mathbf x-\mathbf x_{\mathrm{tar}}\), \(e_\varphi=\operatorname{wrap}_{\pi}(\varphi-\varphi_{\mathrm{tar}})\), \(\delta(t)\) — непрерывное во времени представление дефекта калибровки, \(K_x\) — положительно определённая матрица, \(k_\delta>0\).
+где \(e_x=\mathbf x-\mathbf x_{\mathrm{tar}}\), \(e_\varphi=\operatorname{wrap}_{\pi}(\varphi-\varphi_{\mathrm{tar}})\), \(\delta(t)=L^{(z)}(t)-L^{(2)}(t)\) — непрерывный дефект после отображения обоих каналов в общую калибровочную шкалу, \(K_x\) — положительно определённая матрица, \(k_\delta>0\).
 
 **RB-097 · H — условие экспоненциального убывания**
 \[
-\dot V_L(t)\leq-\lambda_LV_L,\qquad \lambda_L>0.
+\dot V_L(t)\leq-\lambda_LV_L(t),\qquad \lambda_L>0.
 \]
 Если это неравенство доказано на инвариантной области для заданной непрерывной динамики, оно даёт оценку экспоненциальной устойчивости; само по себе оно здесь сформулировано как обязательство проверки.
 
@@ -819,15 +819,15 @@ J_{\mathrm{path}}(N):=
 \boxed{
 \min_{\{\mathbf x_n,\varphi_n\}_{n=0}^{N}}
 \left[
-w_pJ_{\mathrm{path}}(N)
-+w_\varphi\sum_{n=0}^{N-1}(\Delta\varphi_n^{\mathrm{eff}})^2
-+w_cJ_{\mathrm{cal}}(N)
-+w_\rho\mathcal R_N
-+w_wE_w(N)
+w_p\frac{J_{\mathrm{path}}(N)}{J_{\mathrm{path}}^*}
++w_\varphi\frac{\sum_{n=0}^{N-1}(\Delta\varphi_n^{\mathrm{eff}})^2}{J_\varphi^*}
++w_c\frac{J_{\mathrm{cal}}(N)}{J_{\mathrm{cal}}^*}
++w_\rho\frac{\mathcal R_N}{L_*}
++w_w\frac{E_w(N)}{E_w^*}
 \right]
 }
 \]
-при условиях RB-038, RB-042—RB-048, \(b_n\in\mathcal B_{\mathrm{red}}(\rho_0)\) и \(w_p,w_\varphi,w_c,w_\rho,w_w\geq0\). Это задача оптимизации модели, а не утверждение о существовании или единственности её решения.
+при условиях RB-038, RB-042—RB-048, \(b_n\in\mathcal B_{\mathrm{red}}(\rho_0)\) и \(w_p,w_\varphi,w_c,w_\rho,w_w\geq0\). Нормировочные константы \(J_{\mathrm{path}}^*,J_\varphi^*,J_{\mathrm{cal}}^*,E_w^*\) положительны и имеют единицы соответствующих функционалов; все веса безразмерны. Это задача оптимизации модели, а не утверждение о существовании или единственности её решения.
 
 ---
 
