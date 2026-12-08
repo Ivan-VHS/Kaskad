@@ -17,6 +17,8 @@ on:
       - "book/**"
       - "distribution/**"
   push:
+    branches:
+      - "release/**"
     tags:
       - "kaskad-v*"
   workflow_dispatch:
