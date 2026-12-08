@@ -48,3 +48,7 @@ The present source tree still contains legacy Python and JavaScript implementati
 ## Mathematical reading rule
 
 For each formula, state the formula and then read it in words. Define every symbol, domain, unit and assumption. Distinguish a definition from a postulate, theorem, conjecture, independent review and finite computational test. A passing test is not a proof; a written proof is not automatically independently reviewed; a notation choice is not evidence of mathematical novelty.
+
+## Прикладная модель HC-CRG
+
+- [HC-CRG: доступность инфраструктурного сервиса v1](07-applied-models/HC_CRG_RESILIENCE_MODEL_V1.md) — формальное определение резервирования инфраструктуры, конечный арифметический пример и эпистемические ограничения.
