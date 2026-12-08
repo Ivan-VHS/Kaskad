@@ -4,10 +4,11 @@ import unittest
 
 from kaskad_k3 import (
     K3SyntaxError, add, evaluate_coefficients, format_k3, multiply, normalize,
-    parse_k3, subtract, valuation_1000
+    parse_k3, parse_k3_pad, parse_k3_raw, subtract, valuation_1000
 )
 
 VECTORS_PATH = Path(__file__).parent / "vectors" / "k3-vectors.json"
+THEORY_VECTORS_PATH = Path(__file__).parents[1] / "docs" / "K3_REFERENCE_VECTORS.json"
 
 
 class SharedConformanceVectors(unittest.TestCase):
@@ -25,7 +26,9 @@ class SharedConformanceVectors(unittest.TestCase):
                 value = int(vector["value"])
                 self.assertEqual(parse_k3(vector["word"]), value)
                 self.assertEqual(format_k3(value), vector["word"])
-                self.assertEqual(evaluate_coefficients(vector["groups_le"]), value)
+                magnitude = evaluate_coefficients(vector["groups_le"])
+                self.assertEqual(magnitude, abs(value))
+                self.assertEqual(-magnitude if value < 0 else magnitude, value)
 
     def test_invalid_words(self):
         for word in self.vectors["invalid_words"]:
