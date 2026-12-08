@@ -24,6 +24,12 @@ The illustration above is the mathematical navigation atlas, **not a screenshot 
   <img src="assets/screenshots/kaskad-live-site.png" alt="Kaskad mathematical research website rendered live in Chromium at 1440 by 1000 pixels." width="100%">
 </p>
 
+## Визуальный макет Proof Studio
+
+<p align="center"><img src="assets/readme/screenshots/workbench-preview.jpg" alt="Kaskad Mathematics design preview with proof statement, dependency graph and claim registry" width="100%"></p>
+
+<sub>Это концепт исследовательского интерфейса. Формулировки, идентификаторы утверждений, статусы и элементы графа в макете приведены для визуализации и не являются новыми проверенными доказательствами.</sub>
+
 ## K3 в одной минуте
 
 - **Основание:** B = 1000 = 10³.
