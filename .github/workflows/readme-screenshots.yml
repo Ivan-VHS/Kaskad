@@ -55,4 +55,6 @@ jobs:
             exit 0
           fi
           git commit -m "docs(readme): refresh live Kaskad screenshot"
+          git fetch origin "${TARGET_BRANCH}"
+          git rebase "origin/${TARGET_BRANCH}"
           git push origin "HEAD:${TARGET_BRANCH}"
