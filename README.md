@@ -1,5 +1,10 @@
 # Kaskad — mathematical research corpus and K3 positional system
 
+<p align="center">
+  <img src="assets/ivan-vhs-brand.svg" alt="Ivan-VHS brand identity" width="100%">
+</p>
+
+
 Kaskad is a versioned mathematical research corpus centered on V'yunenko Theory and the finite K3 positional system. It connects formal definitions, assumptions, claims, proof material, counterexamples and reproducible computational evidence so that each mathematical statement can be read with its scope and epistemic status.
 
 [![K3 contract validation](https://github.com/Ivan-VHS/Kaskad/actions/workflows/k3-contract-validation.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/k3-contract-validation.yml)
@@ -110,3 +115,8 @@ A passing software test is not a mathematical proof. A proof draft is not automa
 ## Contributing and license
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), the [scientific mathematical documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) and [attribution policy](docs/ATTRIBUTION_AND_RIGHTS.md) before changing primary mathematical material. Kaskad is distributed under [Apache-2.0](LICENSE). Preserve author attribution, citations and third-party notices.
+
+
+## Ivan-VHS brand standard
+
+This repository uses the canonical Ivan-VHS portfolio identity. Preserve the exact `Ivan-VHS` wordmark, black/white/yellow palette, authorship and attribution rules defined in `AGENTS.md`.
