@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - "research/wild_infrastructure_observation.rpr"
+      - "research/file_asset_integrity.rpr"
+      - "tests/file_asset_integrity.rpr"
+      - "schemas/research-asset-integrity.v1.schema.json"
       - "tests/wild_infrastructure_observation.rpr"
       - "schemas/wild-infrastructure-observation.v1.schema.json"
       - "docs/engineering/next10/wild-infrastructure.md"
@@ -12,6 +15,9 @@ on:
     branches: [main, "feat/**", "integration/**"]
     paths:
       - "research/wild_infrastructure_observation.rpr"
+      - "research/file_asset_integrity.rpr"
+      - "tests/file_asset_integrity.rpr"
+      - "schemas/research-asset-integrity.v1.schema.json"
       - "tests/wild_infrastructure_observation.rpr"
       - "schemas/wild-infrastructure-observation.v1.schema.json"
       - "docs/engineering/next10/wild-infrastructure.md"
@@ -43,6 +49,11 @@ jobs:
           python -m reaper --check tests/wild_infrastructure_observation.rpr
           python -m reaper tests/wild_infrastructure_observation.rpr | tee wild-kaskad.txt
           grep -qx "KASKAD_WILD_INFRASTRUCTURE_EVIDENCE:PASS" wild-kaskad.txt
+          python -m reaper --check research/file_asset_integrity.rpr
+          python -m reaper --check tests/file_asset_integrity.rpr
+          python -m reaper tests/file_asset_integrity.rpr | tee asset-integrity-kaskad.txt
+          grep -qx "KASKAD_RESEARCH_ASSET_INTEGRITY:PASS" asset-integrity-kaskad.txt
       - name: Validate observation schema
         run: |
           python -m json.tool schemas/wild-infrastructure-observation.v1.schema.json > /dev/null
+          python -m json.tool schemas/research-asset-integrity.v1.schema.json > /dev/null
