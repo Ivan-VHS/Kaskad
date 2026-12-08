@@ -110,3 +110,8 @@ A passing software test is not a mathematical proof. A proof draft is not automa
 ## Contributing and license
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), the [scientific mathematical documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) and [attribution policy](docs/ATTRIBUTION_AND_RIGHTS.md) before changing primary mathematical material. Kaskad is distributed under [Apache-2.0](LICENSE). Preserve author attribution, citations and third-party notices.
+
+
+## Native K3 parser (C11 + Swift 6)
+
+[`native-k3/`](native-k3/README.md) provides a bounded native parser for base-1000 K3 words, with separate strict-canonical and K3-PAD import modes, preserved source widths and checked UInt64 evaluation. It validates syntax and finite numeric cases; it does not claim to prove corpus theorems. Run `swift test --package-path native-k3`.
