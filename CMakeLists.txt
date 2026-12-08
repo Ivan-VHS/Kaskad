@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(KaskadNativeAccess LANGUAGES C)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+add_subdirectory(native/research_search)
+add_subdirectory(native/function_access)
