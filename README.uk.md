@@ -1,6 +1,6 @@
 # Kaskad
 
-<p align="center"><img src="assets/ivan-vhs-brand.svg" alt="Ivan=VHS — Kaskad" width="100%"></p>
+<p align="center"><img src="assets/ivan-vhs-brand.svg" alt="Ivan-VHS — Kaskad" width="100%"></p>
 
 **Математика з явними передумовами, простежуваними твердженнями та чесними межами доведення.**
 
