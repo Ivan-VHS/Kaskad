@@ -542,6 +542,8 @@ int ks_peer_execute(const ks_peer_settings *settings,
     STARTUPINFOW startup;
     PROCESS_INFORMATION process;
     SECURITY_ATTRIBUTES security;
+    JOBOBJECT_EXTENDED_LIMIT_INFORMATION job_limits;
+    HANDLE job_handle = NULL;
     HANDLE output_file = INVALID_HANDLE_VALUE;
     HANDLE input_file = INVALID_HANDLE_VALUE;
     DWORD wait_result;
@@ -604,6 +606,21 @@ int ks_peer_execute(const ks_peer_settings *settings,
 
     ZeroMemory(&startup, sizeof(startup));
     ZeroMemory(&process, sizeof(process));
+    ZeroMemory(&job_limits, sizeof(job_limits));
+    job_limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+    job_handle = CreateJobObjectW(NULL, NULL);
+    if (job_handle == NULL ||
+        !SetInformationJobObject(job_handle, JobObjectExtendedLimitInformation,
+            &job_limits, sizeof(job_limits))) {
+        set_win32_error(error_text, error_capacity, L"Create peer process job",
+                        GetLastError());
+        if (job_handle != NULL) CloseHandle(job_handle);
+        CloseHandle(input_file);
+        CloseHandle(output_file);
+        (void)DeleteFileW(temp_path);
+        return 0;
+    }
+
     startup.cb = sizeof(startup);
     startup.dwFlags = STARTF_USESTDHANDLES;
     startup.hStdInput = input_file;
@@ -611,20 +628,39 @@ int ks_peer_execute(const ks_peer_settings *settings,
     startup.hStdError = output_file;
 
     if (!CreateProcessW(executable, command_line, NULL, NULL, TRUE,
-                        CREATE_NO_WINDOW, NULL, NULL, &startup, &process)) {
+                        CREATE_NO_WINDOW | CREATE_SUSPENDED,
+                        NULL, settings->repository_root[0] != L'\\0'
+                            ? settings->repository_root : NULL,
+                        &startup, &process)) {
         set_win32_error(error_text, error_capacity, L"Start peer executable",
                         GetLastError());
         CloseHandle(input_file);
         CloseHandle(output_file);
+        CloseHandle(job_handle);
         (void)DeleteFileW(temp_path);
         return 0;
     }
     CloseHandle(input_file);
     input_file = INVALID_HANDLE_VALUE;
 
+    if (!AssignProcessToJobObject(job_handle, process.hProcess) ||
+        ResumeThread(process.hThread) == (DWORD)-1) {
+        set_win32_error(error_text, error_capacity, L"Attach peer process to bounded job",
+                        GetLastError());
+        (void)TerminateJobObject(job_handle, 125u);
+        (void)WaitForSingleObject(process.hProcess, 5000u);
+        CloseHandle(output_file);
+        output_file = INVALID_HANDLE_VALUE;
+        CloseHandle(process.hThread);
+        CloseHandle(process.hProcess);
+        CloseHandle(job_handle);
+        (void)DeleteFileW(temp_path);
+        return 0;
+    }
+
     wait_result = WaitForSingleObject(process.hProcess, timeout_ms);
     if (wait_result == WAIT_TIMEOUT) {
-        (void)TerminateProcess(process.hProcess, 124u);
+        (void)TerminateJobObject(job_handle, 124u);
         (void)WaitForSingleObject(process.hProcess, 5000u);
         set_error(error_text, error_capacity,
                   L"Peer action exceeded its time limit and was terminated.");
@@ -678,6 +714,7 @@ cleanup:
     if (output_file != INVALID_HANDLE_VALUE) CloseHandle(output_file);
     CloseHandle(process.hThread);
     CloseHandle(process.hProcess);
+    if (job_handle != NULL) CloseHandle(job_handle);
     (void)DeleteFileW(temp_path);
     return success;
 }
