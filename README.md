@@ -89,7 +89,7 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ~~~
 
-The Python reference package and native utilities are independent implementations. A successful native build does not establish the truth of a mathematical claim.
+The Python reference package and native utilities are independent implementations. A successful native build does not establish the truth of a mathematical claim. Kaskad Studio exposes two explicitly separate K3 arithmetic engines: the arbitrary-precision `kaskad_k3` reference package and Pytyliki's independent signed-int64 bounded C11 cross-check.
 
 ### Native research workbench
 
