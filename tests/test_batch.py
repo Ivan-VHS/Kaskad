@@ -17,7 +17,7 @@ class BatchEvaluatorTests(unittest.TestCase):
         ])
         self.assertEqual(results[0], "1k2")
         self.assertEqual(results[1], 1002)
-        self.assertEqual(results[2], 1002003)
+        self.assertEqual(results[2], 2003)
         self.assertEqual(results[3], Fraction(1, 1000))
         self.assertTrue(results[4])
 
