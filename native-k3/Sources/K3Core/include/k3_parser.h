@@ -9,6 +9,9 @@ extern "C" {
 #define K3_MAX_TEXT 256u
 typedef struct { size_t count; uint16_t groups[K3_MAX_GROUPS]; uint8_t widths[K3_MAX_GROUPS]; uint8_t implicit_trailing_zero; uint8_t padded_import; uint8_t is_zero; } K3Value;
 /* mode: 0 = strict canonical source, 1 = explicit K3-PAD import mode. */
+/* Length-aware API: rejects embedded NUL and non-ASCII bytes within length. */
+int k3_parse_n(const char *text, size_t length, int mode, K3Value *out_value);
+/* Backward-compatible NUL-terminated entry point. */
 int k3_parse(const char *text, int mode, K3Value *out_value);
 size_t k3_group_count(const K3Value *value);
 uint16_t k3_group_at(const K3Value *value, size_t index);
