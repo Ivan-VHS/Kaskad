@@ -1,7 +1,7 @@
 # Native Shell UX 2027 — NEXT-10
 
 ## Outcome
-Improve the existing native Win32 Research Workbench and Function Access utility with keyboard-first operation, clear section labels and larger targets while preserving the documentation-first mathematics boundary and read-only research behavior.
+Improve the existing Tk K3 arithmetic workbench and the separate native Win32 Research Workbench / Function Access utilities with larger targets, visible focus, keyboard-first navigation and clear section hierarchy. Preserve exact arithmetic bounds, selected-file read-only research and connected-handler capability gates.
 
 ## Known / Inferred / Unknown
 - **Known:** Kaskad has an active Windows-only C11 Research Workbench, a separate Function Access GUI, and portable catalog/registry/search tests. Research files and proof records remain authoritative.
