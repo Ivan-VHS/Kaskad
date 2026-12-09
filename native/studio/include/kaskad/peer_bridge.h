@@ -40,7 +40,9 @@ typedef enum ks_peer_operation {
     KS_PEER_GIT_PUSH,
     KS_PEER_CMAKE_CONFIGURE_NATIVE,
     KS_PEER_CMAKE_BUILD_STUDIO,
-    KS_PEER_CTEST_STUDIO
+    KS_PEER_CMAKE_BUILD_ALL_NATIVE,
+    KS_PEER_CTEST_STUDIO,
+    KS_PEER_CTEST_ALL_NATIVE
 } ks_peer_operation;
 
 typedef struct ks_peer_settings {
