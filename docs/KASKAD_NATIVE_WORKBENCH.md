@@ -28,6 +28,14 @@ The application is built as `kaskad_research_workbench` on Windows. Its UI is na
 - Search the single selected file through the existing `document-search` C action.
 - Inspect the actual C11 function registry, routes, maturity labels and native-action availability.
 
+## Keyboard and accessibility behavior
+
+- Search and primary command controls use 44 logical-pixel targets; source-library rows use a taller row height for reliable selection.
+- `F5` searches only the currently selected file; `Ctrl+F` focuses and selects the search field; `Ctrl+O` opens the local source picker; `Escape` clears the search output while retaining the selected source.
+- The library receives initial keyboard focus. The existing DPI-aware three-zone layout and narrow-window Inspector collapse are preserved.
+- The separate Function Access window exposes labelled Search, Matches and Route / Maturity / Boundary zones. `Ctrl+F` focuses search, `Escape` clears it, and `F5` / `Ctrl+Enter` invoke only a selected action accepted by the existing C registry.
+- These interaction improvements do not grant new actions, write access, recursive indexing, network access or proof authority.
+
 ## Explicit limits
 
 - The viewer rejects binary files, invalid UTF-8 and files above 4 MiB.
