@@ -40,17 +40,19 @@ The application is built as `kaskad_research_workbench` on Windows. Its UI is na
 ## Build and test
 
 ```sh
-cmake -S . -B build
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure
+cmake -S . -B build/native
+cmake --build build/native --parallel
+ctest --test-dir build/native/native/research_search --output-on-failure
+ctest --test-dir build/native/native/function_access --output-on-failure
+ctest --test-dir build/native/native/research_workbench --output-on-failure
 ```
 
 On Windows, build the desktop target explicitly:
 
 ```powershell
-cmake -S . -B build -A x64
-cmake --build build --config Release --target kaskad_research_workbench
-ctest --test-dir build -C Release --output-on-failure
+cmake -S . -B build/native -A x64
+cmake --build build/native --config Release --target kaskad_research_workbench
+ctest --test-dir build/native/native/research_workbench -C Release --output-on-failure
 ```
 
 On non-Windows hosts, the portable catalog and native C-library tests remain buildable; no non-native GUI substitute is created.
