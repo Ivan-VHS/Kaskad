@@ -32,6 +32,7 @@ if(WIN32)
         ivh_function_access
         kaskad_research_search
         user32 gdi32 comdlg32 comctl32 shell32 advapi32 ole32)
+    install(TARGETS kaskad_studio RUNTIME DESTINATION .)
     if(MSVC)
         target_compile_options(kaskad_studio PRIVATE /W4 /sdl /utf-8)
     else()
