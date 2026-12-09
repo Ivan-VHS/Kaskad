@@ -11,6 +11,8 @@
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <iterator>
+#include <stdexcept>
 #include <chrono>
 #include <cstdint>
 #include <filesystem>
@@ -167,7 +169,7 @@ fs::path g_current_file;
 bool g_editor_modified = false;
 bool g_loading_editor = false;
 bool g_task_running = false;
-bool g_shutting_down = false;
+std::atomic_bool g_shutting_down{false};
 bool g_file_save_allowed = false;
 int g_separator_left = 0;
 int g_separator_right = 0;
@@ -823,7 +825,6 @@ void open_selected_source()
 
 void open_file_dialog()
 {
-    if (!confirm_discard_changes()) return;
     std::array<wchar_t, 32768> path{};
     static const wchar_t filter[] =
         L"Research and source files\0*.rpr;*.ka;*.md;*.json;*.jsonl;*.c;*.h;*.cpp;*.hpp;*.yaml;*.yml;*.toml\0"
@@ -873,6 +874,7 @@ void save_current_source()
 
 void choose_workspace()
 {
+    if (g_editor_modified && !confirm_discard_changes()) return;
     const std::wstring folder = browse_for_folder(g_window, L"Choose a workspace parent containing local repository folders");
     if (folder.empty()) return;
     const fs::path selected(folder);
@@ -893,6 +895,12 @@ void choose_workspace()
     } else {
         g_workspace_root = selected;
     }
+    g_current_file.clear();
+    g_editor_modified = false;
+    g_file_save_allowed = false;
+    SetWindowTextW(g_editor, L"");
+    SetWindowTextW(g_file_path, L"No source selected");
+    EnableWindow(g_save_file, FALSE);
     refresh_repository_mapping();
     refresh_repository_list();
     refresh_file_list();
@@ -927,7 +935,6 @@ void link_selected_repository()
 
 void refresh_studio()
 {
-    if (g_editor_modified && !confirm_discard_changes()) return;
     refresh_repository_mapping();
     refresh_repository_list();
     refresh_file_list();
@@ -1082,7 +1089,7 @@ void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &
                     break;
                 }
             }
-            if (g_shutting_down || !PostMessageW(target, WM_STUDIO_TASK_DONE,
+            if (g_shutting_down.load() || !PostMessageW(target, WM_STUDIO_TASK_DONE,
                 0, reinterpret_cast<LPARAM>(result))) {
                 delete result;
             }
@@ -1479,6 +1486,12 @@ void choose_repository(std::size_t index)
 {
     if (index >= g_repo_roots.size()) return;
     if (g_editor_modified && !confirm_discard_changes()) return;
+    g_current_file.clear();
+    g_editor_modified = false;
+    g_file_save_allowed = false;
+    SetWindowTextW(g_editor, L"");
+    SetWindowTextW(g_file_path, L"No source selected");
+    EnableWindow(g_save_file, FALSE);
     g_selected_repo = index;
     refresh_file_list();
     const Repository *repository = kaskad::studio::repository_catalog(nullptr) + index;
@@ -1724,7 +1737,7 @@ LRESULT CALLBACK window_proc(HWND window, UINT message,
         if (g_separator_left > 0) {
             separator = {g_separator_left, 122, g_separator_left + 1,
                          client.bottom - 214};
-            FillRect(dc, &separator, g_border_brush);
+            FillRect(dc, &separator, g_panel_brush);
         }
         if (g_separator_right > 0) {
             separator = {g_separator_right, 122, g_separator_right + 1,
@@ -1737,7 +1750,7 @@ LRESULT CALLBACK window_proc(HWND window, UINT message,
     }
 
     case WM_DESTROY:
-        g_shutting_down = true;
+        g_shutting_down.store(true);
         if (g_accelerators != nullptr) {
             DestroyAcceleratorTable(g_accelerators);
             g_accelerators = nullptr;
