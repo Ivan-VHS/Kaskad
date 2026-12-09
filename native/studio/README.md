@@ -29,7 +29,7 @@ REAPER TOOLS runs the built `reaper-c.exe` version, C17 capabilities, framework 
 - Source discovery supports `.rpr`/`.ka`, Markdown, JSON, C/C++, Rust, Swift, Assembly, XML/HTML/CSS, Python/JavaScript/TypeScript legacy sources, YAML/TOML, CMake, shell and PowerShell text sources.
 - The explorer skips VCS, build, dependency, cache and generated output folders.
 - Files above 4 MiB are not enumerated; the editor accepts UTF-8 files up to 1 MiB.
-- SAVE is explicit and atomic, and is enabled only for files inside the currently selected linked checkout.
+- Files outside the selected linked checkout are opened read-only; SAVE is explicit and atomic, and is enabled only for files inside that checkout.
 - Workspace search reuses Kaskad's native C11 single-file search contract; it scans at most 5,000 source files and stores at most 250 hits.
 - Search is offline and does not index binary files, build outputs or external network content.
 
