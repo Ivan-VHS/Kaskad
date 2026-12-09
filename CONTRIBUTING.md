@@ -182,3 +182,7 @@ The [PNO independent approval protocol](docs/INDEPENDENT_APPROVAL_PROTOCOL.md) g
 ## Naming review
 
 For a naming change, follow [the Infernal naming standard](docs/INFERNAL_NAMING_STANDARD.md). Include the current name, A/B/C alternatives, selected canonical name (or a reason to retain the existing name), semantic rationale, compatibility impact and exact verification evidence in the PR. Keep naming-only changes focused and do not silently break public, persisted or cross-repository contracts.
+
+## Approval, budget and language policy
+
+Follow [APPROVAL_BUDGET_LANGUAGE_POLICY_V1](docs/APPROVAL_BUDGET_LANGUAGE_POLICY_V1.md). C/C++/C# are permitted where the owning module, target and evidence justify them; preserve this repository's kernel or mathematical source-of-truth boundaries. Non-zero spending remains disallowed until financial thresholds are configured. Automated checks are not independent approval.
