@@ -31,7 +31,7 @@ if(WIN32)
         kaskad_workbench_catalog
         ivh_function_access
         kaskad_research_search
-        user32 gdi32 comdlg32 comctl32 shell32 advapi32)
+        user32 gdi32 comdlg32 comctl32 shell32 advapi32 ole32)
     if(MSVC)
         target_compile_options(kaskad_studio PRIVATE /W4 /sdl /utf-8)
     else()
