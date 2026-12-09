@@ -1044,6 +1044,20 @@ std::vector<CommandSpec> build_commands(std::size_t index)
                             L"--parallel", L"2"},
                  root, 900000u, L"Pytyliki native tools build"}};
     }
+    if (catalog[index].id == std::string("Kaskad")) {
+        const std::wstring compile_code =
+            L"import compileall; "
+            L"ok=compileall.compile_dir('src', quiet=1, force=True) and "
+            L"compileall.compile_dir('tests', quiet=1, force=True); "
+            L"raise SystemExit(0 if ok else 1)";
+        return {
+            {L"cmake", {L"--build", build.wstring(), L"--config", L"Release",
+                        L"--parallel", L"2"},
+             root, 900000u, L"Kaskad native C/C++17 build"},
+            {L"python", {L"-c", compile_code},
+             root, 120000u, L"Kaskad Python reference compile check"}
+        };
+    }
     return {{L"cmake", {L"--build", build.wstring(), L"--config", L"Release",
                         L"--parallel", L"2"},
              root, 900000u, L"Native repository build"}};
@@ -1070,6 +1084,20 @@ std::vector<CommandSpec> test_commands(std::size_t index)
             {L"ctest", {L"--test-dir", test_build.wstring(), L"-C", L"Release",
                         L"-R", L"kaskad-k3", L"--output-on-failure"},
              root, 180000u, L"Pytyliki bounded K3 conformance tests"}
+        };
+    }
+    if (catalog[index].id == std::string("Kaskad")) {
+        const std::wstring test_code =
+            L"import sys,unittest; sys.path.insert(0, 'src'); "
+            L"suite=unittest.defaultTestLoader.discover('tests'); "
+            L"result=unittest.TextTestRunner(verbosity=2).run(suite); "
+            L"raise SystemExit(0 if result.wasSuccessful() else 1)";
+        return {
+            {L"ctest", {L"--test-dir", repository_build_directory(index, root).wstring(),
+                        L"-C", L"Release", L"--output-on-failure"},
+             root, 900000u, L"Kaskad native C/C++ tests"},
+            {L"python", {L"-c", test_code},
+             root, 900000u, L"Kaskad exact reference and research tests"}
         };
     }
     return {{L"ctest", {L"--test-dir", repository_build_directory(index, root).wstring(),
