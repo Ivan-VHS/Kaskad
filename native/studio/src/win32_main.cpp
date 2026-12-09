@@ -1657,7 +1657,7 @@ void create_controls(HWND window)
     g_output_label = child(0, L"STATIC", L"COMMAND OUTPUT / BUILD / TEST / SEARCH",
         WS_CHILD | WS_VISIBLE | SS_LEFT | SS_NOPREFIX, ID_OUTPUT_LABEL);
 
-    const std::array<HWND, 24> required{{
+    const std::array<HWND, 25> required{{
         g_repositories, g_files, g_file_filter, g_file_category, g_editor,
         g_inspector, g_output, g_status, g_file_path, g_workspace_path,
         g_global_search, g_command_mode, g_k3_left, g_k3_right, g_k3_operation,
@@ -1704,7 +1704,7 @@ void create_controls(HWND window)
     for (HWND control : std::array<HWND, 5>{{
         g_choose_workspace, g_link_repository, g_refresh, g_open_file, g_save_file
     }}) apply_font(control, g_ui_font);
-    for (HWND control : std::array<HWND, 13>{{
+    for (HWND control : std::array<HWND, 14>{{
         g_configure, g_build, g_test, g_git_status, g_reaper_tools,
         g_pytiliki_profile, g_reaper_check, g_reaper_run,
         g_search_button, g_k3_run, g_output_clear, g_status, g_workspace_path, g_command_mode
