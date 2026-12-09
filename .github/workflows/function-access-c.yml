@@ -5,12 +5,14 @@ on:
     paths:
       - "native/function_access/**"
       - "native/research_search/**"
+      - "native/research_workbench/**"
       - "CMakeLists.txt"
       - ".github/workflows/function-access-c.yml"
   pull_request:
     paths:
       - "native/function_access/**"
       - "native/research_search/**"
+      - "native/research_workbench/**"
       - "CMakeLists.txt"
       - ".github/workflows/function-access-c.yml"
   workflow_dispatch:
@@ -20,41 +22,47 @@ permissions:
 
 jobs:
   c11:
-    name: C11 registry, CLI and tests
+    name: C11 core, catalog and tests
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-      - name: Configure
-        run: cmake -S native/function_access -B build/function-access -DCMAKE_BUILD_TYPE=Release
-      - name: Build
-        run: cmake --build build/function-access --parallel 2
-      - name: Test
-        run: ctest --test-dir build/function-access --output-on-failure
+      - name: Configure full native project
+        run: cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release
+      - name: Build native C11 targets
+        run: cmake --build build/native --parallel 2
+      - name: Test native search
+        run: ctest --test-dir build/native/native/research_search --output-on-failure
+      - name: Test native function access
+        run: ctest --test-dir build/native/native/function_access --output-on-failure
+      - name: Test native workbench catalog
+        run: ctest --test-dir build/native/native/research_workbench --output-on-failure
       - name: Smoke-test the registry
-        run: build/function-access/function_access check
-      - name: Configure native research search
-        run: cmake -S native/research_search -B build/research-search -DCMAKE_BUILD_TYPE=Release
-      - name: Build native research search
-        run: cmake --build build/research-search --parallel 2
-      - name: Test native research search
-        run: ctest --test-dir build/research-search --output-on-failure
+        run: build/native/native/function_access/function_access check
 
   windows-gui:
-    name: Win32 native function browser
+    name: Win32 native research workbench
     runs-on: windows-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-      - name: Configure MSVC build
-        run: cmake -S native/function_access -B build/function-access -A x64
-      - name: Build C CLI and Win32 GUI
-        run: cmake --build build/function-access --config Release --parallel 2
-      - name: Run C registry tests
-        run: ctest --test-dir build/function-access -C Release --output-on-failure
-      - name: Configure native research search
-        run: cmake -S native/research_search -B build/research-search -A x64
-      - name: Build native research search
-        run: cmake --build build/research-search --config Release --parallel 2
-      - name: Test native research search
-        run: ctest --test-dir build/research-search -C Release --output-on-failure
+      - name: Configure full native project
+        run: cmake -S . -B build/native -A x64
+      - name: Build C11 core, existing GUI and research workbench
+        run: cmake --build build/native --config Release --parallel 2
+      - name: Run native search tests
+        run: ctest --test-dir build/native/native/research_search -C Release --output-on-failure
+      - name: Run function-access tests
+        run: ctest --test-dir build/native/native/function_access -C Release --output-on-failure
+      - name: Run workbench catalog tests
+        run: ctest --test-dir build/native/native/research_workbench -C Release --output-on-failure
+      - name: Verify workbench executable exists
+        shell: pwsh
+        run: |
+          $candidates = @(
+            "build/native/native/research_workbench/Release/kaskad_research_workbench.exe",
+            "build/native/native/research_workbench/kaskad_research_workbench.exe"
+          )
+          $found = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $found) { throw "kaskad_research_workbench.exe was not produced" }
+          Write-Host "Native workbench: $found"

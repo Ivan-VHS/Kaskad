@@ -81,6 +81,18 @@ ctest --test-dir build --output-on-failure
 
 The Python reference package and native utilities are independent implementations. A successful native build does not establish the truth of a mathematical claim.
 
+### Native Windows research workbench
+
+The C11/Win32 desktop target provides a read-only three-zone research workspace over canonical local documents and the existing native function registry. It reuses the explicit-file C search action; it does not add a proof engine, recursively index the corpus, or replace the static research site.
+
+~~~powershell
+cmake -S . -B build/native -A x64
+cmake --build build/native --config Release --target kaskad_research_workbench
+ctest --test-dir build/native/native/research_workbench -C Release --output-on-failure
+~~~
+
+See [Native Research Workbench](docs/KASKAD_NATIVE_WORKBENCH.md) for its supported operations and boundaries. The executable is emitted under `build/native/native/research_workbench/Release/` with Visual Studio generators.
+
 ## How to read research evidence
 
 | Record | Meaning |
