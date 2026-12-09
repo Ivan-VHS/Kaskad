@@ -81,6 +81,18 @@ ctest --test-dir build --output-on-failure
 
 The Python reference package and native utilities are independent implementations. A successful native build does not establish the truth of a mathematical claim.
 
+### Native Windows research workbench
+
+The C11/Win32 desktop target provides a read-only three-zone research workspace over canonical local documents and the existing native function registry. It reuses the explicit-file C search action; it does not add a proof engine, recursively index the corpus, or replace the static research site.
+
+~~~powershell
+cmake -S . -B build/native -A x64
+cmake --build build/native --config Release --target kaskad_research_workbench
+ctest --test-dir build/native/native/research_workbench -C Release --output-on-failure
+~~~
+
+See [Native Research Workbench](docs/KASKAD_NATIVE_WORKBENCH.md) for its supported operations and boundaries. The executable is emitted under `build/native/native/research_workbench/Release/` with Visual Studio generators.
+
 ## How to read research evidence
 
 | Record | Meaning |
@@ -107,3 +119,7 @@ A passing software test is not a mathematical proof. A draft proof is not indepe
 - [Book index](book/README.md)
 
 Preserve author attribution, source citations and third-party notices. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [ATTRIBUTION_AND_RIGHTS.md](docs/ATTRIBUTION_AND_RIGHTS.md) before changing primary research material. Kaskad is distributed under [Apache-2.0](LICENSE).
+
+## Shared visual system
+
+This repository follows the [IVHS Triad 22 color system](design-system/IVHS_COLOR_SYSTEM_V1.md). Validate the canonical 22-color token contract with `python design-system/validate_palette.py`.
