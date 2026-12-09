@@ -53,3 +53,8 @@ For each formula, state the formula and then read it in words. Define every symb
 ## Прикладная модель HC-CRG
 
 - [HC-CRG: доступность инфраструктурного сервиса v1](07-applied-models/HC_CRG_RESILIENCE_MODEL_V1.md) — формальное определение резервирования инфраструктуры, конечный арифметический пример и эпистемические ограничения.
+
+## Documentation quality
+
+- [Documentation compression and integrity standard](DOCUMENTATION_COMPRESSION_STANDARD.md) — Preserves commands, contracts, limits, warnings, diagnostics, rollback steps and evidence while removing repetition; required for documentation edits.
+- [Documentation control](DOCUMENTATION_CONTROL.md) — repository-specific publication and evidence gates.
