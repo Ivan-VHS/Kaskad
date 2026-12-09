@@ -4,7 +4,7 @@ Kaskad Studio is a native Windows application built with C++17, Win32 controls a
 
 ## Build
 
-From the Kaskad repository root on Windows with Visual Studio 2022 and CMake 3.16+. Use CMake 3.21+ when building the DAK or VentuSample companion checkouts; OPlague requires Rust 1.85+.
+From the Kaskad repository root on Windows with Visual Studio 2022 and CMake 3.16+. Kaskad Exact arithmetic and Kaskad reference tests require Python 3.11+; Reaper reference CLI actions require that checkout's supported Python interpreter/package. Use CMake 3.21+ when building the DAK or VentuSample companion checkouts; OPlague requires Rust 1.85+.
 
 ```powershell
 cmake -S . -B build/studio -A x64
