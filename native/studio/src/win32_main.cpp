@@ -971,6 +971,7 @@ void link_selected_repository()
 
 void refresh_studio()
 {
+    if (g_editor_modified && !confirm_discard_changes()) return;
     for (auto &files : g_repo_files) files.clear();
     refresh_repository_mapping();
     refresh_repository_list();
@@ -1103,7 +1104,7 @@ std::vector<CommandSpec> reaper_native_commands()
 std::vector<CommandSpec> reaper_portfolio_commands()
 {
     const fs::path root = g_repo_roots[1];
-    if (root.empty()) return {};
+    if (root.empty() || !fs::is_regular_file(root / L"reaper" / L"cli.py")) return {};
     return {
         {L"python", {L"-m", L"reaper", L"--catalog"}, root, 30000u,
          L"Reaper token catalog"},
@@ -1124,8 +1125,9 @@ std::vector<CommandSpec> reaper_portfolio_commands()
 
 std::vector<CommandSpec> reaper_reference_check_commands()
 {
-    if (g_repo_roots[1].empty() || g_current_file.empty() ||
-        g_current_file.extension() != L".rpr" ||
+    if (g_repo_roots[1].empty() ||
+        !fs::is_regular_file(g_repo_roots[1] / L"reaper" / L"cli.py") ||
+        g_current_file.empty() || g_current_file.extension() != L".rpr" ||
         !is_within_directory(g_current_file, g_repo_roots[1])) return {};
     return {{
         L"python",
@@ -1355,13 +1357,17 @@ void run_git_status()
 
 void run_reaper_tools()
 {
-    auto commands = reaper_native_commands();
-    if (commands.empty()) {
-        set_status(L"Reaper reaper-c.exe not found. Configure and build the Reaper checkout first.");
+    if (g_repo_roots[1].empty()) {
+        set_status(L"Link the Reaper checkout first.");
         return;
     }
+    auto commands = reaper_native_commands();
     const auto portfolio = reaper_portfolio_commands();
     commands.insert(commands.end(), portfolio.begin(), portfolio.end());
+    if (commands.empty()) {
+        set_status(L"Reaper tools are unavailable. Build reaper-c.exe or install the Reaper reference package in this checkout.");
+        return;
+    }
     if (!g_current_file.empty() && g_current_file.extension() == L".rpr") {
         if (g_editor_modified) {
             set_status(L"Save the active .rpr source before running the Reaper native lexer.");
@@ -1664,7 +1670,7 @@ void draw_button(const DRAWITEMSTRUCT *item)
 {
     if (item == nullptr || item->CtlType != ODT_BUTTON) return;
     const bool disabled = (item->itemState & ODS_DISABLED) != 0u;
-    const bool primary = item->CtlID == ID_BUILD || item->CtlID == ID_K3_RUN;
+    const bool primary = item->CtlID == ID_BUILD || item->CtlID == ID_K3_RUN || item->CtlID == ID_REAPER_RUN;
     HBRUSH brush = CreateSolidBrush(disabled ? kPanel : (primary ? kSelected : kRaised));
     FillRect(item->hDC, &item->rcItem, brush);
     DeleteObject(brush);
