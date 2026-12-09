@@ -6,7 +6,7 @@ from collections.abc import Iterable
 from fractions import Fraction
 from math import gcd, inf
 
-from .syntax import (
+from .core import (
     RADIX,
     _coerce_coefficients,
     _require_int,
