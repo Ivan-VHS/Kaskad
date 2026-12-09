@@ -1,0 +1,141 @@
+# Kaskad Studio — Native Desktop v1
+
+**Application:** Kaskad Studio  
+**Native host:** Windows x64, Win32 API + GDI, C++17  
+**Supporting core:** portable C++17 repository/workspace layer and existing Kaskad C11 search API  
+**Status:** first native desktop implementation; Windows packaging and runtime acceptance are gated by the Windows CI job
+
+## Product role
+
+Kaskad Studio is the local research and repository workspace for Kaskad and its cooperating Ivan-VHS repositories. It is an orchestration and authoring surface, not a second implementation of the mathematics, Reaper language, Pytyliki validators or any other repository's business logic.
+
+The canonical ownership boundaries remain:
+
+- **Kaskad:** mathematical definitions, theories, claim registries, dependency graphs, source vectors, proof records, counterexamples and research evidence.
+- **Reaper:** the `.rpr` language, canonical frontend/runtime, language tooling and the supported native C17 compiler subset.
+- **Pytyliki:** independent C11 validation kernels, bounded K3 conformance, registry/schema validation and computational evidence.
+- **Other repositories:** their own build systems, source contracts and desktop/CLI applications. Studio calls their declared tools; it does not copy their internal source or pretend to replace their native applications.
+
+A successful build, a passing test, a finite computation or a green repository status never becomes a mathematical proof by presentation.
+
+## Native application layout
+
+The Win32 desktop contains three working zones and a command surface:
+
+1. **Repository / Library:** the eight-repository workspace list, local checkout status, source explorer, path filter and topic filters for claims, proofs, evidence, source, and documentation.
+2. **Workbench:** UTF-8 source/document viewer and editor for supported text formats. Open, edit and explicit SAVE are local file operations.
+3. **Inspector:** repository identity, remote URL, linked local path, responsibility description and scientific/implementation boundary reminders.
+4. **Command Deck / Output:** configure, build, test, Git status, Reaper native tools, Pytyliki profile, cross-repository search and bounded K3 arithmetic; command output remains visible in the lower panel.
+
+Keyboard shortcuts: Ctrl+O open source, Ctrl+S save, Ctrl+Shift+F workspace search, F7 build, Ctrl+F7 test.
+
+## Implemented in this milestone
+
+| Capability | Implementation | Qualification |
+|---|---|---|
+| Repository catalog | Kaskad, Reaper, Pytyliki, DAK, VentuSample, OPlague, Ynifed and MEMENTO | Static product catalog; local checkout must be linked |
+| Workspace linking | Detect sibling folders and manually link a selected checkout | Does not clone, fetch, pull, authenticate or push |
+| Source explorer | Bounded recursive file inventory and topic filters | Skips VCS/build/dependency directories; text sources up to 4 MiB are indexed |
+| Source editor | Native multiline editor, strict UTF-8 loading, explicit atomic save | 1 MiB editor buffer; saves only inside the selected linked checkout |
+| Cross-repository search | Reuses `kaskad_search_file` from the existing C11 search library | Offline, explicit files; maximum 5,000 scanned files and 250 stored matches; native line/query/path limits apply |
+| Git inspection | `git status --short --branch` and latest commit summary | Read-only; no commit, branch mutation, push or PR operation |
+| Configure/build/test | CMake profiles for CMake repos and Cargo profile for OPlague | Runs upstream build/test commands; does not certify scientific claims |
+| Reaper native tools | Runs the local `reaper-c.exe` version, capability and framework catalogs | C17 subset only; not full `.rpr` semantic parity or a proof kernel |
+| Pytyliki profile | Runs `pytyliki-workbench-cli --profile --json` | Read-only host profile; not a mathematical result |
+| K3 arithmetic | Runs `pytyliki-k3` add/sub/mul | Independent signed-int64 bounded conformance engine; strict canonical K3 only |
+| Source-backed claim browsing | Opens canonical claim registries, dependency graphs, proof and evidence records through the explorer | No generated verdict; the source record remains authoritative |
+
+## Upstream integration matrix
+
+The Studio uses the public CLI/build surfaces already declared by each repository.
+
+| Repository | Native/build integration | Boundary |
+|---|---|---|
+| Kaskad | Root CMake, C11 search, existing native function registry | The C registry currently exposes the document-search action; Studio does not invent missing actions |
+| Reaper | CMake build, `reaper-c --version`, `--capabilities`, `--frameworks` | Reaper's C17 backend is partial; expression AST/evaluation commands only cover the declared native subset |
+| Pytyliki | CMake targets `pytyliki-workbench-cli`, `pytyliki-k3`; a focused K3 test profile | K3 is signed-int64 bounded and does not replace Kaskad's arbitrary-precision reference semantics |
+| DAK | Root CMake configure/build/test | MORA host desktop and tested C contracts are not a complete kernel/user session |
+| VentuSample | Root CMake with `VENTU_BUILD_DESKTOP=OFF` and tests enabled | Core/toolchain build; no audio modules or DSP are reimplemented in Studio |
+| OPlague | `cargo metadata`, `cargo build --workspace --all-targets`, `cargo test --workspace` | The upstream repository remains the authority for its Rust/Slint application and read-only device contracts |
+| Ynifed | Root CMake configure/build/CTest | C11 decision and validation library remains owned by Ynifed |
+| MEMENTO | Root CMake configure/build/CTest for native RIFT libraries | The separate Qt 6 desktop application remains a separate product |
+
+## Build profiles and paths
+
+The Studio uses `<repository>/build/studio` for the normal configure/build profile. Pytyliki's focused K3 tests use the separate `<repository>/build/studio-tests` directory so the benchmark/verification test profile does not silently change its normal workstation build.
+
+Examples of commands issued by the Studio:
+
+```powershell
+# Kaskad / Reaper / DAK / Ynifed / MEMENTO
+cmake -S <repo> -B <repo>/build/studio -DCMAKE_BUILD_TYPE=Release
+cmake --build <repo>/build/studio --config Release --parallel 2
+ctest --test-dir <repo>/build/studio -C Release --output-on-failure
+
+# VentuSample core-only profile
+cmake -S <repo> -B <repo>/build/studio -DCMAKE_BUILD_TYPE=Release -DVENTU_BUILD_DESKTOP=OFF -DVENTU_BUILD_TESTS=ON
+
+# Pytyliki tool profile
+cmake -S <repo> -B <repo>/build/studio -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+cmake --build <repo>/build/studio --config Release --target pytyliki-workbench-cli pytyliki-k3 --parallel 2
+
+# Pytyliki K3 tests use a distinct directory
+cmake -S <repo> -B <repo>/build/studio-tests -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+cmake --build <repo>/build/studio-tests --config Release --target pytyliki-k3-tests pytyliki-k3 --parallel 2
+ctest --test-dir <repo>/build/studio-tests -C Release -R kaskad-k3 --output-on-failure
+
+# OPlague
+cargo metadata --format-version 1 --no-deps
+cargo build --workspace --all-targets
+cargo test --workspace
+```
+
+## Local workspace setup
+
+Choose the parent directory that contains the repository checkouts, for example:
+
+```text
+D:\\Work\\Ivan-VHS\\
+  Kaskad\\
+  Reaper\\
+  Pytyliki\\
+  DAK\\
+  VentuSample\\
+  OPlague\\
+  Ynifed\\
+  MEMENTO\\
+```
+
+Each checkout must already exist locally and contain Git metadata. Missing repositories can be linked individually. Studio does not download or clone source.
+
+## Build Kaskad Studio
+
+Requirements: Windows 10/11 x64, Visual Studio 2022 C++ Desktop workload, CMake 3.16 or newer, Windows SDK, Git; CMake/Cargo and the upstream toolchains are required for their respective repository actions.
+
+```powershell
+cmake -S . -B build/studio -A x64
+cmake --build build/studio --config Release --target kaskad_studio
+ctest --test-dir build/studio/native/studio -C Release --output-on-failure
+```
+
+The executable is generated under `build/studio/native/studio/Release/kaskad_studio.exe` with Visual Studio generators.
+
+The portable C++17 core and source-catalog test can also be built on Linux/macOS; the Win32 executable is intentionally available only on Windows.
+
+## Explicit non-goals / unavailable capabilities
+
+This first native Studio milestone does **not** implement:
+
+- KMIR, a Kaskad mathematical typechecker, a proof kernel or formal proof assistant;
+- a claim-graph visualizer or an automatic reclassification engine;
+- Reaper's complete reference runtime in native C17, full LSP/DAP parity, profiler UI or debugger UI;
+- arbitrary-precision K3 in Pytyliki's bounded signed-int64 engine;
+- automatic external peer review, mathematical novelty/priority checks or scientific recognition claims;
+- remote GitHub operations, cloning, pushes, merges, PR creation, cloud workspace synchronization or account access;
+- a generic terminal/shell or arbitrary command-line execution box.
+
+These capabilities remain in their owning repositories or remain planned work. The Studio does not relabel absent APIs as available.
+
+## Verification boundary
+
+The portable C++17 core has catalog and source traversal tests. The CI workflow separately builds/tests the portable core on Linux and compiles the actual Win32 executable on Windows. The application is considered build-verified only after the Windows Actions job succeeds for the exact PR commit. The desktop UI must be run on Windows for visual, DPI, keyboard and accessibility acceptance; CI compilation does not substitute for that manual runtime review.
