@@ -1339,6 +1339,13 @@ void launch_search_task()
 
     g_task_running = true;
     EnableWindow(g_search_button, FALSE);
+    EnableWindow(g_editor, FALSE);
+    EnableWindow(g_open_file, FALSE);
+    EnableWindow(g_save_file, FALSE);
+    EnableWindow(g_files, FALSE);
+    EnableWindow(g_repositories, FALSE);
+    EnableWindow(g_global_search, FALSE);
+    EnableWindow(g_command_mode, FALSE);
     set_status(L"Searching linked checkouts (bounded to 5,000 files and 250 matches)...");
     const HWND target = g_window;
     try {
@@ -1373,6 +1380,13 @@ void launch_search_task()
     } catch (...) {
         g_task_running = false;
         EnableWindow(g_search_button, TRUE);
+        EnableWindow(g_editor, TRUE);
+        EnableWindow(g_open_file, TRUE);
+        EnableWindow(g_save_file, g_file_save_allowed ? TRUE : FALSE);
+        EnableWindow(g_files, TRUE);
+        EnableWindow(g_repositories, TRUE);
+        EnableWindow(g_global_search, TRUE);
+        EnableWindow(g_command_mode, TRUE);
         set_status(L"Could not start search worker.");
     }
 }
@@ -1943,6 +1957,10 @@ void finish_task(TaskResult *result)
     EnableWindow(g_editor, TRUE);
     EnableWindow(g_open_file, TRUE);
     EnableWindow(g_save_file, g_file_save_allowed ? TRUE : FALSE);
+    EnableWindow(g_files, TRUE);
+    EnableWindow(g_repositories, TRUE);
+    EnableWindow(g_global_search, TRUE);
+    EnableWindow(g_command_mode, TRUE);
     EnableWindow(g_choose_workspace, TRUE);
     EnableWindow(g_link_repository, TRUE);
     EnableWindow(g_refresh, TRUE);
