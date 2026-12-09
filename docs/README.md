@@ -1,5 +1,9 @@
 # Kaskad — mathematical documentation
 
+## Shared ecosystem architecture
+
+- [Ivan-VHS ecosystem architecture v1](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_ECOSYSTEM_ARCHITECTURE_V1.md) — shared ownership, module boundaries, versioned contracts, compatibility and CI rules across the eight repositories.
+
 ## Executable implementation
 
 - [Executable research ledger v1](EXECUTABLE_RESEARCH_LEDGER_V1.md) — provenance-linked hypotheses/evidence, contradiction tracking, manual review state and audit hash chain.
