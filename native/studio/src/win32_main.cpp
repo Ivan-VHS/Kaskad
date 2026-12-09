@@ -1431,7 +1431,7 @@ void run_command_deck()
         };
         break;
     }
-    case 3: {
+    case 4: {
         const int answer = MessageBoxW(g_window,
             (L"Fetch and prune remote-tracking references for " +
              repository_name + L"?").c_str(),
@@ -1443,7 +1443,7 @@ void run_command_deck()
         }};
         break;
     }
-    case 6: {
+    case 5: {
         const int answer = MessageBoxW(g_window,
             (L"Pull the current upstream branch into " + repository_name +
              L" using --ff-only? This may update the working tree.").c_str(),
@@ -1455,7 +1455,7 @@ void run_command_deck()
         }};
         break;
     }
-    case 5: {
+    case 6: {
         const int answer = MessageBoxW(g_window,
             (L"Push the current branch of " + repository_name +
              L" to its configured origin/upstream? No force push will be used.").c_str(),
