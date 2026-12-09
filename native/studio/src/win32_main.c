@@ -546,7 +546,8 @@ static int write_utf8_file_atomic(const wchar_t *path, const wchar_t *text,
     }
     bytes_required = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS,
         text, (int)text_length, NULL, 0, NULL, NULL);
-    if (bytes_required < 0 || (bytes_required == 0 && text_length != 0u)) {
+    if (bytes_required < 0 || (bytes_required == 0 && text_length != 0u) ||
+        (size_t)bytes_required > KS_MAX_OPEN_BYTES) {
         set_error(error, error_capacity, L"Editor text cannot be encoded as UTF-8.");
         return 0;
     }
@@ -580,17 +581,25 @@ static int write_utf8_file_atomic(const wchar_t *path, const wchar_t *text,
         set_error(error, error_capacity, L"Save target crosses a reparse point; write was refused.");
         return 0;
     }
-    written = swprintf(temp_path, sizeof(temp_path) / sizeof(temp_path[0]),
-        L"%ls\\.kaskad-studio-%lu.tmp", directory, GetCurrentProcessId());
-    if (written <= 0 ||
-        (size_t)written >= sizeof(temp_path) / sizeof(temp_path[0])) {
+    {
+        const DWORD target_attributes = GetFileAttributesW(path);
+        if (target_attributes != INVALID_FILE_ATTRIBUTES &&
+            (target_attributes & FILE_ATTRIBUTE_REPARSE_POINT) != 0u) {
+            free(bytes);
+            set_error(error, error_capacity,
+                      L"Save target is a reparse point; replacement was refused.");
+            return 0;
+        }
+    }
+    if (GetTempFileNameW(directory, L"KST", 0u, temp_path) == 0u) {
         free(bytes);
-        set_error(error, error_capacity, L"Temporary save path exceeds its capacity.");
+        set_win32_error(error, error_capacity, L"Create atomic save file",
+                        GetLastError());
         return 0;
     }
 
     file = CreateFileW(temp_path, GENERIC_WRITE, 0u, NULL,
-        CREATE_ALWAYS, FILE_ATTRIBUTE_TEMPORARY, NULL);
+        TRUNCATE_EXISTING, FILE_ATTRIBUTE_TEMPORARY, NULL);
     if (file == INVALID_HANDLE_VALUE) {
         free(bytes);
         set_error(error, error_capacity, L"Could not create the atomic save file.");
@@ -1701,9 +1710,23 @@ static void apply_reaper_eval(void)
 
 static void update_line_column_status(void)
 {
-    const LRESULT selection = SendMessageW(g_editor, EM_GETSEL, 0, 0);
-    const LONG position = (LONG)LOWORD(selection);
-    const LRESULT line = SendMessageW(g_editor, EM_LINEFROMCHAR, (WPARAM)position, 0);
+    DWORD selection_start = 0u;
+    DWORD selection_end = 0u;
+    LONG position;
+    LRESULT line;
+    LRESULT line_start;
+    wchar_t status[256];
+    int column;
+
+    SendMessageW(g_editor, EM_GETSEL,
+                 (WPARAM)&selection_start, (LPARAM)&selection_end);
+    position = (LONG)selection_start;
+    line = SendMessageW(g_editor, EM_LINEFROMCHAR, (WPARAM)position, 0);
+    line_start = SendMessageW(g_editor, EM_LINEINDEX, (WPARAM)line, 0);
+    column = position >= line_start
+        ? (int)(position - (LONG)line_start + 1L) : 1;
+    (void)selection_end;
+    (void)line;
     const LRESULT line_start = SendMessageW(g_editor, EM_LINEINDEX, (WPARAM)line, 0);
     wchar_t status[256];
     const int column = position >= line_start
