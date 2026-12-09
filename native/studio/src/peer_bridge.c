@@ -249,7 +249,7 @@ static int git_branch_name_valid(const wchar_t *name)
                 const size_t segment_length = (size_t)(cursor - segment);
                 if (segment_length == 0u || segment[0] == L'.' ||
                     (segment_length >= 5u &&
-                     _wcsicmp(cursor - 5, L".lock") == 0)) return 0;
+                     _wcsnicmp(cursor - 5, L".lock", 5) == 0)) return 0;
                 if (*cursor == L'\0') break;
                 segment = cursor + 1;
             }
