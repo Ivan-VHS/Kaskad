@@ -1100,6 +1100,28 @@ std::vector<CommandSpec> reaper_native_commands()
     };
 }
 
+std::vector<CommandSpec> reaper_portfolio_commands()
+{
+    const fs::path root = g_repo_roots[1];
+    if (root.empty()) return {};
+    return {
+        {L"python", {L"-m", L"reaper", L"--catalog"}, root, 30000u,
+         L"Reaper token catalog"},
+        {L"python", {L"-m", L"reaper", L"--products"}, root, 30000u,
+         L"Reaper integrated products"},
+        {L"python", {L"-m", L"reaper", L"--plugins"}, root, 30000u,
+         L"Reaper plugin catalog"},
+        {L"python", {L"-m", L"reaper", L"--embedded-targets"}, root, 30000u,
+         L"Reaper embedded target catalog"},
+        {L"python", {L"-m", L"reaper", L"--systems-languages", L"--systems-json"}, root, 30000u,
+         L"Reaper systems language profiles"},
+        {L"python", {L"-m", L"reaper", L"--systems-architectures", L"--architectures-json"}, root, 30000u,
+         L"Reaper systems architecture profiles"},
+        {L"python", {L"-m", L"reaper", L"--systems-ecosystems", L"--ecosystems-json"}, root, 30000u,
+         L"Reaper systems ecosystem profiles"}
+    };
+}
+
 std::vector<CommandSpec> reaper_reference_check_commands()
 {
     if (g_repo_roots[1].empty() || g_current_file.empty() ||
@@ -1338,6 +1360,8 @@ void run_reaper_tools()
         set_status(L"Reaper reaper-c.exe not found. Configure and build the Reaper checkout first.");
         return;
     }
+    const auto portfolio = reaper_portfolio_commands();
+    commands.insert(commands.end(), portfolio.begin(), portfolio.end());
     if (!g_current_file.empty() && g_current_file.extension() == L".rpr") {
         if (g_editor_modified) {
             set_status(L"Save the active .rpr source before running the Reaper native lexer.");
