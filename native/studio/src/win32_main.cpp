@@ -22,6 +22,7 @@
 #include <vector>
 
 #include "kaskad_studio/studio_core.hpp"
+#include "kaskad/research_search.h"
 
 namespace fs = std::filesystem;
 using kaskad::studio::BuildSystem;
