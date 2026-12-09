@@ -647,6 +647,7 @@ int ks_peer_execute(const ks_peer_settings *settings,
         ResumeThread(process.hThread) == (DWORD)-1) {
         set_win32_error(error_text, error_capacity, L"Attach peer process to bounded job",
                         GetLastError());
+        (void)TerminateProcess(process.hProcess, 125u);
         (void)TerminateJobObject(job_handle, 125u);
         (void)WaitForSingleObject(process.hProcess, 5000u);
         CloseHandle(output_file);
