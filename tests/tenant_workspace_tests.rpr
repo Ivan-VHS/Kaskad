@@ -12,4 +12,15 @@ assert(research["kaskad_computation_admission"](workspace, ["tenant-other", "wor
 assert(research["kaskad_evidence_kind_decision"]("computation") == "computational-evidence-only", "computation stays separate from proof")
 assert(research["kaskad_evidence_kind_decision"]("formal-proof") == "proof-review-required", "formal proof requires review")
 assert(research["kaskad_external_transfer_decision"]("external", true) == "deny-external-transfer-by-default", "external transfer denied by default")
-emit "KASKAD_SAAS_RESEARCH_WORKSPACE_V1:PASS"
+
+make quota_at_limit := research["kaskad_computation_quota_decision"](80, 20, 100)
+assert(quota_at_limit == ["OK", true, false, 0, 0, 100], "cumulative quota accepts the exact limit")
+make quota_over_limit := research["kaskad_computation_quota_decision"](81, 20, 100)
+assert(quota_over_limit == ["OK", false, false, 0, 1, 101], "cumulative quota reports exact overage")
+make quota_unlimited := research["kaskad_computation_quota_decision"](80, 20, -1)
+assert(quota_unlimited == ["OK", true, true, -1, 0, 100], "negative quota limit explicitly means unlimited")
+make quota_invalid_used := research["kaskad_computation_quota_decision"](-1, 2, 100)
+assert(quota_invalid_used[0] == "ERR" and quota_invalid_used[1] == "KASKAD-WORKSPACE-0001", "negative usage is rejected")
+make quota_invalid_fraction := research["kaskad_computation_quota_decision"](10, 1.5, 100)
+assert(quota_invalid_fraction[0] == "ERR" and quota_invalid_fraction[1] == "KASKAD-WORKSPACE-0001", "fractional quota counters are rejected")
+\nemit "KASKAD_SAAS_RESEARCH_WORKSPACE_V1:PASS"
