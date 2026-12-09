@@ -1741,7 +1741,6 @@ void layout_controls(HWND window)
     const int center_right = inspector_left - gap;
     const int center_width = center_right - center_left;
     const int output_height = 170;
-    const int workspace_row = 24;
     const int toolbar_height = 34;
     const int content_top = top + 114;
     const int content_bottom = bottom - output_height - 16;
