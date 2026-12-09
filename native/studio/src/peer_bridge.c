@@ -304,7 +304,9 @@ static int select_command(const ks_peer_settings *settings,
 
     if (operation == KS_PEER_CMAKE_CONFIGURE_NATIVE ||
         operation == KS_PEER_CMAKE_BUILD_STUDIO ||
-        operation == KS_PEER_CTEST_STUDIO) {
+        operation == KS_PEER_CMAKE_BUILD_ALL_NATIVE ||
+        operation == KS_PEER_CTEST_STUDIO ||
+        operation == KS_PEER_CTEST_ALL_NATIVE) {
         wchar_t build_directory[KS_PEER_EXECUTABLE_CAP * 2u];
         wchar_t studio_test_directory[KS_PEER_EXECUTABLE_CAP * 3u];
         int build_written;
@@ -325,17 +327,20 @@ static int select_command(const ks_peer_settings *settings,
             arguments[count++] = L"-A";
             arguments[count++] = L"x64";
             *timeout_ms = 60000u;
-        } else if (operation == KS_PEER_CMAKE_BUILD_STUDIO) {
+        } else if (operation == KS_PEER_CMAKE_BUILD_STUDIO ||
+                   operation == KS_PEER_CMAKE_BUILD_ALL_NATIVE) {
             *executable = settings->cmake_cli;
             arguments[count++] = L"--build";
             arguments[count++] = build_directory;
             arguments[count++] = L"--config";
             arguments[count++] = L"Release";
-            arguments[count++] = L"--target";
-            arguments[count++] = L"kaskad_studio";
+            if (operation == KS_PEER_CMAKE_BUILD_STUDIO) {
+                arguments[count++] = L"--target";
+                arguments[count++] = L"kaskad_studio";
+            }
             arguments[count++] = L"--parallel";
             arguments[count++] = L"2";
-            *timeout_ms = 180000u;
+            *timeout_ms = 240000u;
         } else {
             const int test_written = swprintf(studio_test_directory,
                 sizeof(studio_test_directory) / sizeof(studio_test_directory[0]),
@@ -346,11 +351,12 @@ static int select_command(const ks_peer_settings *settings,
             }
             *executable = settings->ctest_cli;
             arguments[count++] = L"--test-dir";
-            arguments[count++] = studio_test_directory;
+            arguments[count++] = operation == KS_PEER_CTEST_ALL_NATIVE
+                ? build_directory : studio_test_directory;
             arguments[count++] = L"-C";
             arguments[count++] = L"Release";
             arguments[count++] = L"--output-on-failure";
-            *timeout_ms = 90000u;
+            *timeout_ms = 120000u;
         }
         *argument_count = count;
         (void)argument_one;
