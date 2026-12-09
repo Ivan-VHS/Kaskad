@@ -68,7 +68,8 @@ enum {
     ID_INSPECTOR_LABEL = 1133,
     ID_OUTPUT_LABEL = 1134,
     ID_PEER_LABEL = 1135,
-    ID_SEARCH_LABEL = 1136
+    ID_SEARCH_LABEL = 1136,
+    ID_GIT_MENU_BUTTON = 1137
 };
 
 static const COLORREF COLOR_BG = RGB(12, 16, 14);
@@ -1206,6 +1207,43 @@ static void attach_peer_executable(ks_peer_operation operation)
     refresh_file_inspector();
 }
 
+static void attach_git_executable(void)
+{
+    OPENFILENAMEW dialog;
+    wchar_t path[KS_PEER_EXECUTABLE_CAP];
+    static const wchar_t filter[] =
+        L"Git for Windows executable\\0git.exe\\0All files\\0*.*\\0\\0";
+
+    ZeroMemory(&dialog, sizeof(dialog));
+    ZeroMemory(path, sizeof(path));
+    if (g_peers.git_cli[0] != L'\\0') {
+        (void)wcsncpy(path, g_peers.git_cli,
+                      sizeof(path) / sizeof(path[0]) - 1u);
+    }
+    dialog.lStructSize = sizeof(dialog);
+    dialog.hwndOwner = g_window;
+    dialog.lpstrFilter = filter;
+    dialog.lpstrFile = path;
+    dialog.nMaxFile = (DWORD)(sizeof(path) / sizeof(path[0]));
+    dialog.lpstrTitle = L"Attach Git for Windows (git.exe)";
+    dialog.Flags = OFN_EXPLORER | OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST |
+                   OFN_NOCHANGEDIR;
+    if (!GetOpenFileNameW(&dialog)) return;
+    if (!ks_peer_path_is_executable(path)) {
+        MessageBoxW(g_window, L"Selected Git path is not a regular executable.",
+                    L"Kaskad Studio", MB_ICONERROR | MB_OK);
+        return;
+    }
+    (void)wcsncpy(g_peers.git_cli, path, KS_PEER_EXECUTABLE_CAP - 1u);
+    g_peers.git_cli[KS_PEER_EXECUTABLE_CAP - 1u] = L'\\0';
+    if (!ks_peer_settings_save(&g_peers)) {
+        set_status(L"Git selected but peer settings could not be saved.");
+    } else {
+        set_status(L"Git executable attached. No Git command has been run.");
+    }
+    update_peer_inspector();
+}
+
 static int run_local_native_checks(void)
 {
     char report[8192];
@@ -1334,6 +1372,12 @@ static void start_peer_job(ks_peer_operation operation,
     }
     job->window = g_window;
     job->settings = g_peers;
+    (void)wcsncpy(job->settings.repository_root, g_root,
+        sizeof(job->settings.repository_root) /
+        sizeof(job->settings.repository_root[0]) - 1u);
+    job->settings.repository_root[
+        sizeof(job->settings.repository_root) /
+        sizeof(job->settings.repository_root[0]) - 1u] = L'\\0';
     job->operation = operation;
     if (argument_one != NULL) {
         (void)wcsncpy(job->argument_one, argument_one,
@@ -1521,6 +1565,176 @@ static void handle_search_done(ks_search_job *job)
     set_busy(0);
 }
 
+enum {
+    KS_GIT_MENU_ATTACH = 1601,
+    KS_GIT_MENU_STATUS,
+    KS_GIT_MENU_DIFF,
+    KS_GIT_MENU_STAGED_DIFF,
+    KS_GIT_MENU_LOG,
+    KS_GIT_MENU_BRANCHES,
+    KS_GIT_MENU_STAGE,
+    KS_GIT_MENU_UNSTAGE,
+    KS_GIT_MENU_COMMIT,
+    KS_GIT_MENU_BRANCH_CREATE,
+    KS_GIT_MENU_BRANCH_SWITCH,
+    KS_GIT_MENU_FETCH,
+    KS_GIT_MENU_PULL,
+    KS_GIT_MENU_PUSH
+};
+
+static int get_git_text_argument(wchar_t *value, size_t capacity,
+                                 const wchar_t *purpose)
+{
+    if (value == NULL || capacity == 0u) return 0;
+    value[0] = L'\\0';
+    GetWindowTextW(g_search_query, value, (int)capacity);
+    if (value[0] == L'\\0') {
+        wchar_t message[256];
+        (void)swprintf(message, sizeof(message) / sizeof(message[0]),
+                       L"Enter %ls in the Search / Git input field first.", purpose);
+        set_status(message);
+        return 0;
+    }
+    return 1;
+}
+
+static void run_git_menu_action(UINT command)
+{
+    wchar_t argument[KS_GIT_ARGUMENT_CAP];
+    const wchar_t *label = L"Git";
+    ks_peer_operation operation;
+    int needs_argument = 0;
+    int needs_current_file = 0;
+
+    if (command == KS_GIT_MENU_ATTACH) {
+        attach_git_executable();
+        return;
+    }
+    if (!ks_peer_path_is_executable(g_peers.git_cli)) {
+        set_status(L"Attach git.exe from Git for Windows before using Git operations.");
+        update_peer_inspector();
+        return;
+    }
+    if (g_root[0] == L'\\0') {
+        set_status(L"Select the local Kaskad repository before using Git operations.");
+        return;
+    }
+
+    switch (command) {
+    case KS_GIT_MENU_STATUS:
+        operation = KS_PEER_GIT_STATUS; label = L"Git status"; break;
+    case KS_GIT_MENU_DIFF:
+        operation = KS_PEER_GIT_DIFF; label = L"Git working-tree diff"; break;
+    case KS_GIT_MENU_STAGED_DIFF:
+        operation = KS_PEER_GIT_STAGED_DIFF; label = L"Git staged diff"; break;
+    case KS_GIT_MENU_LOG:
+        operation = KS_PEER_GIT_LOG; label = L"Git recent history"; break;
+    case KS_GIT_MENU_BRANCHES:
+        operation = KS_PEER_GIT_BRANCHES; label = L"Git branches"; break;
+    case KS_GIT_MENU_STAGE:
+        operation = KS_PEER_GIT_STAGE; label = L"Git stage current file";
+        needs_current_file = 1; break;
+    case KS_GIT_MENU_UNSTAGE:
+        operation = KS_PEER_GIT_UNSTAGE; label = L"Git unstage current file";
+        needs_current_file = 1; break;
+    case KS_GIT_MENU_COMMIT:
+        operation = KS_PEER_GIT_COMMIT; label = L"Git commit staged changes";
+        needs_argument = 1; break;
+    case KS_GIT_MENU_BRANCH_CREATE:
+        operation = KS_PEER_GIT_BRANCH_CREATE; label = L"Git create branch";
+        needs_argument = 1; break;
+    case KS_GIT_MENU_BRANCH_SWITCH:
+        operation = KS_PEER_GIT_BRANCH_SWITCH; label = L"Git switch branch";
+        needs_argument = 1; break;
+    case KS_GIT_MENU_FETCH:
+        operation = KS_PEER_GIT_FETCH; label = L"Git fetch"; break;
+    case KS_GIT_MENU_PULL:
+        operation = KS_PEER_GIT_PULL; label = L"Git fast-forward pull"; break;
+    case KS_GIT_MENU_PUSH:
+        operation = KS_PEER_GIT_PUSH; label = L"Git push"; break;
+    default:
+        return;
+    }
+
+    argument[0] = L'\\0';
+    if (needs_current_file) {
+        if (g_current_relative[0] == L'\\0') {
+            set_status(L"Open a repository-owned file before staging or unstaging it.");
+            return;
+        }
+        (void)wcsncpy(argument, g_current_relative, sizeof(argument) / sizeof(argument[0]) - 1u);
+    } else if (needs_argument) {
+        if (!get_git_text_argument(argument, sizeof(argument) / sizeof(argument[0]),
+                command == KS_GIT_MENU_COMMIT ? L"a commit message" : L"a branch name")) {
+            return;
+        }
+    }
+
+    if (command == KS_GIT_MENU_COMMIT &&
+        MessageBoxW(g_window,
+            L"Commit the currently staged changes using the message in the Git input field?\\r\\n\\r\\n"
+            L"Git hooks configured in this repository may run as part of the commit.",
+            L"Kaskad Studio / Git", MB_ICONWARNING | MB_YESNO) != IDYES) return;
+
+    if (command == KS_GIT_MENU_FETCH ||
+        command == KS_GIT_MENU_PULL ||
+        command == KS_GIT_MENU_PUSH) {
+        const wchar_t *question =
+            command == KS_GIT_MENU_FETCH
+                ? L"Fetch and prune remote tracking references? This uses your configured Git remote."
+                : command == KS_GIT_MENU_PULL
+                    ? L"Pull with --ff-only? This may update the working tree and will refuse non-fast-forward merges."
+                    : L"Push the current branch to its configured remote?";
+        if (MessageBoxW(g_window, question, L"Kaskad Studio / Git",
+                        MB_ICONWARNING | MB_YESNO) != IDYES) return;
+    }
+
+    start_peer_job(operation,
+        argument[0] != L'\\0' ? argument : NULL, NULL, label);
+}
+
+static void show_git_menu(HWND anchor)
+{
+    HMENU menu = CreatePopupMenu();
+    POINT point;
+    UINT selected;
+    if (menu == NULL) {
+        set_status(L"Could not create the native Git menu.");
+        return;
+    }
+#define KS_GIT_ITEM(id, label) (void)AppendMenuW(menu, MF_STRING, id, label)
+    KS_GIT_ITEM(KS_GIT_MENU_ATTACH, L"Attach git.exe…");
+    (void)AppendMenuW(menu, MF_SEPARATOR, 0u, NULL);
+    KS_GIT_ITEM(KS_GIT_MENU_STATUS, L"Status");
+    KS_GIT_ITEM(KS_GIT_MENU_DIFF, L"Working-tree diff");
+    KS_GIT_ITEM(KS_GIT_MENU_STAGED_DIFF, L"Staged diff");
+    KS_GIT_ITEM(KS_GIT_MENU_LOG, L"Recent history");
+    KS_GIT_ITEM(KS_GIT_MENU_BRANCHES, L"Branches");
+    (void)AppendMenuW(menu, MF_SEPARATOR, 0u, NULL);
+    KS_GIT_ITEM(KS_GIT_MENU_STAGE, L"Stage current file");
+    KS_GIT_ITEM(KS_GIT_MENU_UNSTAGE, L"Unstage current file");
+    KS_GIT_ITEM(KS_GIT_MENU_COMMIT, L"Commit staged changes");
+    (void)AppendMenuW(menu, MF_SEPARATOR, 0u, NULL);
+    KS_GIT_ITEM(KS_GIT_MENU_BRANCH_CREATE, L"Create branch (input field)");
+    KS_GIT_ITEM(KS_GIT_MENU_BRANCH_SWITCH, L"Switch branch (input field)");
+    (void)AppendMenuW(menu, MF_SEPARATOR, 0u, NULL);
+    KS_GIT_ITEM(KS_GIT_MENU_FETCH, L"Fetch / prune");
+    KS_GIT_ITEM(KS_GIT_MENU_PULL, L"Pull (fast-forward only)");
+    KS_GIT_ITEM(KS_GIT_MENU_PUSH, L"Push");
+#undef KS_GIT_ITEM
+    if (!GetCursorPos(&point)) {
+        RECT bounds;
+        GetWindowRect(anchor, &bounds);
+        point.x = bounds.left;
+        point.y = bounds.bottom;
+    }
+    selected = TrackPopupMenu(menu,
+        TPM_RETURNCMD | TPM_RIGHTBUTTON | TPM_LEFTALIGN | TPM_TOPALIGN,
+        point.x, point.y, 0, g_window, NULL);
+    DestroyMenu(menu);
+    if (selected != 0u) run_git_menu_action(selected);
+}
+
 static void update_peer_inspector(void)
 {
     wchar_t report[4096];
@@ -1544,7 +1758,9 @@ static void update_peer_inspector(void)
         ks_peer_path_is_executable(g_peers.pytyliki_workbench_cli)
             ? g_peers.pytyliki_workbench_cli : L"NOT LINKED",
         ks_peer_path_is_executable(g_peers.pytyliki_k3_cli)
-            ? g_peers.pytyliki_k3_cli : L"NOT LINKED");
+            ? g_peers.pytyliki_k3_cli : L"NOT LINKED",
+        ks_peer_path_is_executable(g_peers.git_cli)
+            ? g_peers.git_cli : L"NOT LINKED");
     SetWindowTextW(g_inspector, report);
 }
 
@@ -1814,6 +2030,9 @@ static void layout_controls(HWND window)
     top_x += scale_for_dpi(window, 124) + button_gap;
     MoveWindow(g_buttons[6], top_x, top_button_y,
                scale_for_dpi(window, 112), top_button_height, TRUE);
+    top_x += scale_for_dpi(window, 112) + button_gap;
+    MoveWindow(g_buttons[17], top_x, top_button_y,
+               scale_for_dpi(window, 90), top_button_height, TRUE);
 
     bottom = height - footer_height - margin;
     MoveWindow(g_nav_label, nav_x, work_y, left_width, scale_for_dpi(window, 22), TRUE);
@@ -2001,6 +2220,8 @@ static void create_controls(void)
     (void)create_toolbar_button(L"PY PROFILE", ID_PY_PROFILE_BUTTON);
     (void)create_toolbar_button(L"PY SUITE x3", ID_PY_SUITE_BUTTON);
     (void)create_toolbar_button(L"K3 RUN", ID_K3_RUN_BUTTON);
+    (void)create_toolbar_button(L"GIT", ID_GIT_MENU_BUTTON);
+    (void)create_toolbar_button(L"GIT", ID_GIT_MENU_BUTTON);
 
     g_k3_left = create_control(L"EDIT", L"",
         WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL,
@@ -2299,6 +2520,9 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
             return 0;
         case ID_K3_RUN_BUTTON:
             if (HIWORD(wparam) == BN_CLICKED) open_k3_operation();
+            return 0;
+        case ID_GIT_MENU_BUTTON:
+            if (HIWORD(wparam) == BN_CLICKED) show_git_menu(g_buttons[17]);
             return 0;
         case ID_SEARCH_QUERY:
             if (HIWORD(wparam) == EN_CHANGE) return 0;
