@@ -949,6 +949,7 @@ static void show_home(void)
     g_current_path[0] = L'\0';
     g_current_relative[0] = L'\0';
     SendMessageW(g_editor, EM_SETMODIFY, FALSE, 0);
+    g_dirty = 0;
     SetWindowTextW(g_path_label, L"KASKAD STUDIO / RESEARCH HOME");
     SetWindowTextW(g_output, L"Native Studio services are idle. No external command has been executed.");
     refresh_file_inspector();
@@ -1951,6 +1952,7 @@ static void show_native_function_catalog(void)
     g_current_path[0] = L'\0';
     g_current_relative[0] = L'\0';
     SendMessageW(g_editor, EM_SETMODIFY, FALSE, 0);
+    g_dirty = 0;
     SetWindowTextW(g_path_label, L"KASKAD STUDIO / NATIVE FUNCTION REGISTRY");
     SetWindowTextW(g_output,
         L"Registry loaded from native/function_access. Search and source navigation remain available.");
@@ -1994,6 +1996,7 @@ static void select_section(ks_section_id section)
         g_current_path[0] = L'\0';
         g_current_relative[0] = L'\0';
         SendMessageW(g_editor, EM_SETMODIFY, FALSE, 0);
+        g_dirty = 0;
         SetWindowTextW(g_path_label, L"KASKAD STUDIO / PEER SERVICES");
         return;
     }
@@ -2017,6 +2020,7 @@ static void select_section(ks_section_id section)
         g_current_path[0] = L'\0';
         g_current_relative[0] = L'\0';
         SendMessageW(g_editor, EM_SETMODIFY, FALSE, 0);
+        g_dirty = 0;
         SetWindowTextW(g_path_label, g_section_labels[section]);
     }
 }
