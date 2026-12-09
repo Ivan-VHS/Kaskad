@@ -726,6 +726,18 @@ void update_inspector()
     SetWindowTextW(g_inspector, report.c_str());
 }
 
+void clear_active_document(const wchar_t *message)
+{
+    g_loading_editor = true;
+    SetWindowTextW(g_editor, message != nullptr ? message : L"");
+    g_loading_editor = false;
+    g_current_file.clear();
+    g_editor_modified = false;
+    g_file_save_allowed = false;
+    SetWindowTextW(g_file_path, L"No source selected");
+    EnableWindow(g_save_file, FALSE);
+}
+
 void refresh_file_list(bool force_reload = false)
 {
     const std::size_t index = selected_repository_index();
@@ -736,14 +748,9 @@ void refresh_file_list(bool force_reload = false)
 
     if (g_repo_roots[index].empty()) {
         SetWindowTextW(g_file_path, L"REPOSITORY NOT LINKED");
-        SetWindowTextW(g_editor,
+        clear_active_document(
             L"Link this repository or choose a workspace folder containing sibling checkouts.\r\n\r\n"
             L"The Studio does not clone repositories or access the network automatically.");
-        g_current_file.clear();
-        g_editor_modified = false;
-        g_file_save_allowed = false;
-        SetWindowTextW(g_editor, L"");
-        EnableWindow(g_save_file, FALSE);
         update_inspector();
         return;
     }
@@ -909,12 +916,8 @@ void choose_workspace()
     } else {
         g_workspace_root = selected;
     }
-    g_current_file.clear();
-    g_editor_modified = false;
-    g_file_save_allowed = false;
-    SetWindowTextW(g_editor, L"");
-    SetWindowTextW(g_file_path, L"No source selected");
-    EnableWindow(g_save_file, FALSE);
+    for (auto &files : g_repo_files) files.clear();
+    clear_active_document(L"");
     refresh_repository_mapping();
     refresh_repository_list();
     refresh_file_list();
@@ -944,13 +947,7 @@ void link_selected_repository()
     }
     g_repo_roots[g_selected_repo] = final_path;
     g_repo_files[g_selected_repo].clear();
-    g_current_file.clear();
-    g_editor_modified = false;
-    g_file_save_allowed = false;
-    SetWindowTextW(g_editor, L"");
-    SetWindowTextW(g_file_path, L"No source selected");
-    EnableWindow(g_save_file, FALSE);
-    if (g_workspace_root.empty()) g_workspace_root = final_path.parent_path();
+    clear_active_document(L"");    if (g_workspace_root.empty()) g_workspace_root = final_path.parent_path();
     refresh_repository_list();
     refresh_file_list();
 }
