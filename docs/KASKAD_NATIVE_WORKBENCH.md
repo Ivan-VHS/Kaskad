@@ -1,0 +1,56 @@
+# Kaskad Native Research Workbench
+
+**Status:** native Win32/C11 read-only research workbench; it is not Kaskad Studio or a proof assistant.
+
+## Purpose
+
+The desktop workbench provides a native Windows surface over selected canonical Kaskad research records. The static website remains the publication and navigation layer. Research documents, claim registries and proof records remain authoritative.
+
+The UI is a three-zone composition: a source Library, a central read-only Workbench, and a provenance / boundary Inspector. A compact command deck opens a local text source and searches the currently selected file. The layout adapts by hiding the Inspector when the usable central pane becomes too narrow.
+
+## Implementation
+
+| Component | Contract |
+|---|---|
+| `native/research_workbench/src/win32_main.c` | Win32 controls, file-open dialog, layout, rendering and command dispatch |
+| `native/research_workbench/src/catalog.c` | Curated source navigation and path validation |
+| `native/function_access` | Existing C11 function registry and action availability |
+| `native/research_search` | Existing bounded, explicit-file offline search |
+| `native/research_workbench/tests/test_catalog.c` | Portable catalog validation test |
+
+The application is built as `kaskad_research_workbench` on Windows. Its UI is native Win32/GDI with the system RichEdit control when available and a standard Edit control fallback. No WebView, JavaScript, browser runtime, remote service or telemetry is introduced.
+
+## Supported operations
+
+- Open a curated source from the Library when the repository root is discoverable.
+- Open a local source through the native file dialog.
+- Read UTF-8 text without modifying it.
+- Search the single selected file through the existing `document-search` C action.
+- Inspect the actual C11 function registry, routes, maturity labels and native-action availability.
+
+## Explicit limits
+
+- The viewer rejects binary files, invalid UTF-8 and files above 4 MiB.
+- Native search operates on one explicit file; the UI does not recursively index the corpus.
+- Search path and query bounds are the existing C API bounds.
+- Only actions accepted by `fa_registry_action_available` are executable. The current registry exposes `document-search`; other entries remain informational.
+- This target does not implement a proof kernel, theorem verifier, claim-graph service, Reaper IDE, K3 Studio or write workflow.
+- Computational output is never promoted to proof status. The UI displays the source boundary and existing maturity record rather than synthesizing a mathematical verdict.
+
+## Build and test
+
+```sh
+cmake -S . -B build
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+On Windows, build the desktop target explicitly:
+
+```powershell
+cmake -S . -B build -A x64
+cmake --build build --config Release --target kaskad_research_workbench
+ctest --test-dir build -C Release --output-on-failure
+```
+
+On non-Windows hosts, the portable catalog and native C-library tests remain buildable; no non-native GUI substitute is created.
