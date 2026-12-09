@@ -7,9 +7,12 @@ static const ks_section g_sections[] = {
     { KS_SECTION_PROJECT, "PROJECT", "", "Repository files, source editing, navigation and search" },
     { KS_SECTION_FOUNDATIONS, "FOUNDATIONS", "docs/01-foundations", "Definitions, terminology and mathematical assumptions" },
     { KS_SECTION_THEORY, "K3 THEORY", "docs/02-core-theory", "Canonical K3 theory and mathematical architecture" },
+    { KS_SECTION_ALGEBRA, "ALGEBRA & TOPOLOGY", "docs/04-algebra-and-topology", "Algebraic, topological and structural developments" },
+    { KS_SECTION_CROSSWALKS, "CLASSICAL CROSSWALKS", "docs/05-classical-crosswalk", "Classical definitions, notation and comparison records" },
     { KS_SECTION_PROOFS, "PROOFS", "docs/03-proofs-and-theorems", "Proof texts, dependencies and review records" },
     { KS_SECTION_OPEN_PROBLEMS, "OPEN PROBLEMS", "docs/06-open-problems", "Hypotheses, unresolved claims and proof obligations" },
     { KS_SECTION_COUNTEREXAMPLES, "COUNTEREXAMPLES", "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md", "Known witnesses, limitations and rejected overgeneralizations" },
+    { KS_SECTION_APPLIED_MODELS, "APPLIED MODELS", "docs/07-applied-models", "Applied models kept separate from mathematical theorems" },
     { KS_SECTION_EVIDENCE, "EVIDENCE", "docs/08-computational-evidence", "Finite checks, reproducibility and implementation traces" },
     { KS_SECTION_RESEARCH, "RESEARCH TRACKS", "research", "Independent research programmes and their own claim registers" },
     { KS_SECTION_SCHEMAS, "SCHEMAS", "schemas", "Versioned JSON and JSON Schema contracts" },
@@ -77,10 +80,13 @@ int ks_studio_is_source_extension(const char *path)
     const char *base;
     const char *dot;
     static const char *const extensions[] = {
-        ".md", ".markdown", ".rpr", ".json", ".schema", ".txt",
-        ".c", ".h", ".hpp", ".yml", ".yaml", ".toml", ".ini",
-        ".cmake", ".py", ".mjs", ".js", ".sh", ".ps1", ".csv",
-        ".xml", ".svg", ".html", ".css", ".bat"
+        ".md", ".markdown", ".mdx", ".rst", ".rpr", ".json", ".jsonc",
+        ".schema", ".txt", ".csv", ".c", ".h", ".hpp", ".cpp", ".cc",
+        ".cxx", ".s", ".asm", ".inc", ".def", ".map", ".yml", ".yaml",
+        ".toml", ".ini", ".cfg", ".cmake", ".py", ".mjs", ".js", ".jsx",
+        ".ts", ".tsx", ".sh", ".ps1", ".bat", ".sql", ".xml", ".svg",
+        ".html", ".css", ".swift", ".rs", ".go", ".java", ".kt", ".proto",
+        ".gradle", ".properties", ".r", ".m"
     };
     size_t index;
 
@@ -96,8 +102,21 @@ int ks_studio_is_source_extension(const char *path)
     if (dot == NULL) {
         return strcmp(base, "CMakeLists.txt") == 0 ||
                strcmp(base, "Makefile") == 0 ||
-               strcmp(base, "LICENSE") == 0;
+               strcmp(base, "GNUmakefile") == 0 ||
+               strcmp(base, "Justfile") == 0 ||
+               strcmp(base, "Taskfile") == 0 ||
+               strcmp(base, "Dockerfile") == 0 ||
+               strcmp(base, "LICENSE") == 0 ||
+               strcmp(base, "NOTICE") == 0 ||
+               strcmp(base, "README") == 0;
     }
+    if (strcmp(base, ".gitignore") == 0 ||
+        strcmp(base, ".gitattributes") == 0 ||
+        strcmp(base, ".editorconfig") == 0 ||
+        strcmp(base, ".clang-format") == 0 ||
+        strcmp(base, ".clang-tidy") == 0 ||
+        strcmp(base, ".npmrc") == 0 ||
+        strcmp(base, ".nvmrc") == 0) return 1;
     for (index = 0u; index < sizeof(extensions) / sizeof(extensions[0]); ++index) {
         {
             const char *left = dot;
