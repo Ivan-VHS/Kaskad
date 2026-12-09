@@ -575,7 +575,11 @@ static int write_utf8_file_atomic(const wchar_t *path, const wchar_t *text,
         set_error(error, error_capacity, L"Save target must be an absolute file path.");
         return 0;
     }
-    *separator = L'\0';
+    if (separator == directory + 2 && directory[1] == L':') {
+        separator[1] = L'\0';
+    } else {
+        *separator = L'\0';
+    }
     if (path_has_reparse_component(directory)) {
         free(bytes);
         set_error(error, error_capacity, L"Save target crosses a reparse point; write was refused.");
