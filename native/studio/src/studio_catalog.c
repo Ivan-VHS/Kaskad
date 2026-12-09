@@ -99,9 +99,6 @@ int ks_studio_is_source_extension(const char *path)
                strcmp(base, "LICENSE") == 0;
     }
     for (index = 0u; index < sizeof(extensions) / sizeof(extensions[0]); ++index) {
-        if (_stricmp != NULL) {
-            /* The portable comparison below is sufficient for ASCII suffixes. */
-        }
         {
             const char *left = dot;
             const char *right = extensions[index];
