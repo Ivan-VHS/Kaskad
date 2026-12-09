@@ -22,7 +22,7 @@ Use WORKSPACE to select the parent folder containing the local Ivan-VHS checkout
 
 The repository selector exposes Kaskad, Reaper, Pytyliki, DAK, VentuSample, OPlague, Ynifed and MEMENTO. CONFIGURE, BUILD and TEST call each upstream repository's CMake or Cargo profile. Git status is read-only.
 
-REAPER TOOLS runs the built `reaper-c.exe` version, C17 capabilities, framework catalog and source tokens. REAPER CHECK performs the Reaper reference static check for a selected saved `.rpr` without execution. REAPER RUN requires explicit confirmation and executes the source through the repository-owned reference runtime under step/item/text/heap/resource limits. PYTYLIKI PROFILE runs the read-only host profile and a three-repeat bounded CPU/memory suite. The K3 command panel invokes `pytyliki-k3.exe` for add/subtract/multiply. Its signed-int64 domain is a bounded independent cross-check, not arbitrary-precision Kaskad semantics or a theorem prover.
+REAPER TOOLS runs the built `reaper-c.exe` version, C17 capabilities, framework catalog and source tokens, plus Reaper's read-only token/plugin/product/embedded-target/language/architecture/ecosystem catalogs. REAPER CHECK performs the Reaper reference static check for a selected saved `.rpr` without execution. REAPER RUN requires explicit confirmation and executes the source through the repository-owned reference runtime under step/item/text/heap/resource limits. PYTYLIKI PROFILE runs the read-only host profile and a three-repeat bounded CPU/memory suite. The K3 command panel invokes `pytyliki-k3.exe` for add/subtract/multiply. Its signed-int64 domain is a bounded independent cross-check, not arbitrary-precision Kaskad semantics or a theorem prover.
 
 ## Search, source and evidence
 
