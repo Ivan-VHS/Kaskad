@@ -1,25 +1,25 @@
-/* Kaskad Research Atlas — Jade / Obsidian identity with optional Imperial Noir material chrome. */
+/* IVHS Triad 22 — canonical Kaskad identity tokens. */
 @layer tokens {
   :root, [data-theme="dark"] {
-    color-scheme:dark;
-    --color-canvas:#101216; --color-surface:#181B20; --color-elevated:#252A32;
-    --color-text:#F5F1E8; --color-secondary:#D7D0C5; --color-muted:#B4AA9B; --color-border:#45454A;
-    --color-brand:#A9C88F; --color-on-brand:#152016; --color-brand-subtle:#283A2B; --color-accent:#D7A34A;
-    --color-success:#7EC49A; --color-warning:#E7B65F; --color-danger:#E17470; --color-info:#86B8D9; --color-focus:#C0D8A9;
-    --color-glass:rgba(24,27,32,.92); --color-glass-elevated:rgba(37,42,50,.94); --color-glass-edge:rgba(216,209,191,.24);
-    --color-gold-glint:#D8AD58; --color-gold-subtle:#342B1B; --glass-blur:14px; --glass-depth-limit:2;
-    --space-unit:4px; --radius-control:8px; --radius-card:10px; --radius-panel:14px;
-    --focus-width:2px; --target-min:44px; --font-ui:Inter,Arial,sans-serif; --font-display:Georgia,"Times New Roman",serif;
+    color-scheme: dark;
+    --color-canvas:#050505; --color-surface:#141414; --color-elevated:#1F1F1F;
+    --color-text:#FFFFFF; --color-secondary:#F5EED6; --color-muted:#D4D4D4; --color-border:#4A4A4A;
+    --color-brand:#FFE600; --color-on-brand:#0A0A0A; --color-brand-subtle:#2E2E2E; --color-accent:#FFC400;
+    --color-success:#CCA000; --color-warning:#FFC400; --color-danger:#A66A00; --color-info:#F5EED6; --color-focus:#F7FF00;
+    --color-glass:rgba(20,20,20,.92); --color-glass-elevated:rgba(31,31,31,.96); --color-glass-edge:rgba(74,74,74,.65);
+    --color-gold-glint:#FFE600; --color-gold-subtle:#2E2E2E; --glass-blur:14px; --glass-depth-limit:2;
+    --space-unit:4px; --radius-control:6px; --radius-card:8px; --radius-panel:10px;
+    --focus-width:2px; --target-min:44px; --font-ui:Inter,Arial,sans-serif; --font-display:Inter,Arial,sans-serif;
     --font-code:ui-monospace,"JetBrains Mono","Cascadia Code",Consolas,monospace;
   }
   [data-theme="light"] {
-    color-scheme:light;
-    --color-canvas:#F4EFE6; --color-surface:#F8F4EC; --color-elevated:#FFFDF8;
-    --color-text:#272018; --color-secondary:#51463B; --color-muted:#706255; --color-border:#D5C7B4;
-    --color-brand:#52713E; --color-on-brand:#FFFFFF; --color-brand-subtle:#E4EBD9; --color-accent:#835719;
-    --color-success:#286D4B; --color-warning:#805414; --color-danger:#AA4541; --color-info:#285C82; --color-focus:#52713E;
-    --color-glass:rgba(248,244,236,.94); --color-glass-elevated:rgba(255,253,248,.96); --color-glass-edge:rgba(84,74,61,.22);
-    --color-gold-glint:#805B18; --color-gold-subtle:#F2E6D1; --glass-blur:14px; --glass-depth-limit:2;
+    color-scheme: light;
+    --color-canvas:#FCFBF7; --color-surface:#FFFFFF; --color-elevated:#F2F2F0;
+    --color-text:#0A0A0A; --color-secondary:#2E2E2E; --color-muted:#4A4A4A; --color-border:#D4D4D4;
+    --color-brand:#FFE600; --color-on-brand:#0A0A0A; --color-brand-subtle:#FFF9B0; --color-accent:#4A4A4A;
+    --color-success:#4A4A4A; --color-warning:#0A0A0A; --color-danger:#0A0A0A; --color-info:#2E2E2E; --color-focus:#0A0A0A;
+    --color-glass:rgba(255,255,255,.94); --color-glass-elevated:rgba(242,242,240,.97); --color-glass-edge:rgba(74,74,74,.35);
+    --color-gold-glint:#A66A00; --color-gold-subtle:#FFF9B0; --glass-blur:14px; --glass-depth-limit:2;
   }
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
