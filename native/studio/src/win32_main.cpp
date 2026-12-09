@@ -1166,6 +1166,16 @@ void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &
     EnableWindow(g_save_file, FALSE);
     EnableWindow(g_choose_workspace, FALSE);
     EnableWindow(g_link_repository, FALSE);
+    EnableWindow(g_refresh, FALSE);
+    EnableWindow(g_repositories, FALSE);
+    EnableWindow(g_files, FALSE);
+    EnableWindow(g_file_filter, FALSE);
+    EnableWindow(g_file_category, FALSE);
+    EnableWindow(g_global_search, FALSE);
+    EnableWindow(g_k3_left, FALSE);
+    EnableWindow(g_k3_right, FALSE);
+    EnableWindow(g_k3_operation, FALSE);
+    EnableWindow(g_k3_run, FALSE);
     set_status(L"RUNNING: " + label);
     append_output(L"\r\n===== " + label + L" =====\r\n");
 
@@ -1223,6 +1233,16 @@ void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &
         EnableWindow(g_save_file, g_file_save_allowed ? TRUE : FALSE);
         EnableWindow(g_choose_workspace, TRUE);
         EnableWindow(g_link_repository, TRUE);
+        EnableWindow(g_refresh, TRUE);
+        EnableWindow(g_repositories, TRUE);
+        EnableWindow(g_files, TRUE);
+        EnableWindow(g_file_filter, TRUE);
+        EnableWindow(g_file_category, TRUE);
+        EnableWindow(g_global_search, TRUE);
+        EnableWindow(g_k3_left, TRUE);
+        EnableWindow(g_k3_right, TRUE);
+        EnableWindow(g_k3_operation, TRUE);
+        EnableWindow(g_k3_run, TRUE);
         set_status(L"Could not start the repository command worker.");
     }
 }
@@ -1668,6 +1688,16 @@ void finish_task(TaskResult *result)
     EnableWindow(g_save_file, g_file_save_allowed ? TRUE : FALSE);
     EnableWindow(g_choose_workspace, TRUE);
     EnableWindow(g_link_repository, TRUE);
+    EnableWindow(g_refresh, TRUE);
+    EnableWindow(g_repositories, TRUE);
+    EnableWindow(g_files, TRUE);
+    EnableWindow(g_file_filter, TRUE);
+    EnableWindow(g_file_category, TRUE);
+    EnableWindow(g_global_search, TRUE);
+    EnableWindow(g_k3_left, TRUE);
+    EnableWindow(g_k3_right, TRUE);
+    EnableWindow(g_k3_operation, TRUE);
+    EnableWindow(g_k3_run, TRUE);
 
     append_output(widen_utf8(result->output));
     if (result->kind == TaskKind::search) {
