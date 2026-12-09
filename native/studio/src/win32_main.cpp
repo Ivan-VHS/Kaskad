@@ -172,6 +172,7 @@ bool g_editor_modified = false;
 bool g_loading_editor = false;
 bool g_task_running = false;
 std::atomic_bool g_shutting_down{false};
+bool g_com_initialized = false;
 bool g_file_save_allowed = false;
 int g_separator_left = 0;
 int g_separator_right = 0;
@@ -1100,6 +1101,11 @@ std::vector<CommandSpec> pytyliki_profile_commands()
 void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &label)
 {
     if (g_task_running || commands.empty()) return;
+    if (g_editor_modified) {
+        set_status(L"Save the active source before running an external repository command.");
+        return;
+    }
+
     g_task_running = true;
     EnableWindow(g_configure, FALSE);
     EnableWindow(g_build, FALSE);
@@ -1108,6 +1114,11 @@ void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &
     EnableWindow(g_reaper_tools, FALSE);
     EnableWindow(g_pytiliki_profile, FALSE);
     EnableWindow(g_search_button, FALSE);
+    EnableWindow(g_editor, FALSE);
+    EnableWindow(g_open_file, FALSE);
+    EnableWindow(g_save_file, FALSE);
+    EnableWindow(g_choose_workspace, FALSE);
+    EnableWindow(g_link_repository, FALSE);
     set_status(L"RUNNING: " + label);
     append_output(L"\r\n===== " + label + L" =====\r\n");
 
@@ -1118,22 +1129,31 @@ void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &
             result->kind = TaskKind::process;
             result->label = label;
             result->succeeded = true;
-
-            for (const CommandSpec &command : commands) {
-                result->output += "\r\n> " + narrow_utf8(command.executable);
-                for (const auto &argument : command.arguments) {
-                    result->output += " " + narrow_utf8(argument);
+            try {
+                for (const CommandSpec &command : commands) {
+                    result->output += "\r\n> " + narrow_utf8(command.executable);
+                    for (const auto &argument : command.arguments) {
+                        result->output += " " + narrow_utf8(argument);
+                    }
+                    result->output += "\r\n";
+                    ProcessResult process = run_process(command);
+                    result->output += process.output;
+                    result->timed_out = result->timed_out || process.timed_out;
+                    if (process.exit_code != 0u || process.timed_out) {
+                        result->succeeded = false;
+                        result->output += "\r\n[exit code " +
+                            std::to_string(process.exit_code) + "]\r\n";
+                        break;
+                    }
                 }
+            } catch (const std::exception &exception) {
+                result->succeeded = false;
+                result->output += "\r\nStudio worker exception: ";
+                result->output += exception.what();
                 result->output += "\r\n";
-                ProcessResult process = run_process(command);
-                result->output += process.output;
-                result->timed_out = result->timed_out || process.timed_out;
-                if (process.exit_code != 0u || process.timed_out) {
-                    result->succeeded = false;
-                    result->output += "\r\n[exit code " +
-                        std::to_string(process.exit_code) + "]\r\n";
-                    break;
-                }
+            } catch (...) {
+                result->succeeded = false;
+                result->output += "\r\nStudio worker failed with an unknown exception.\r\n";
             }
             if (g_shutting_down.load() || !PostMessageW(target, WM_STUDIO_TASK_DONE,
                 0, reinterpret_cast<LPARAM>(result))) {
@@ -1142,13 +1162,29 @@ void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &
         }).detach();
     } catch (...) {
         g_task_running = false;
-        set_status(L"Could not start the worker thread.");
+        EnableWindow(g_configure, TRUE);
+        EnableWindow(g_build, TRUE);
+        EnableWindow(g_test, TRUE);
+        EnableWindow(g_git_status, TRUE);
+        EnableWindow(g_reaper_tools, TRUE);
+        EnableWindow(g_pytiliki_profile, TRUE);
+        EnableWindow(g_search_button, TRUE);
+        EnableWindow(g_editor, TRUE);
+        EnableWindow(g_open_file, TRUE);
+        EnableWindow(g_save_file, g_file_save_allowed ? TRUE : FALSE);
+        EnableWindow(g_choose_workspace, TRUE);
+        EnableWindow(g_link_repository, TRUE);
+        set_status(L"Could not start the repository command worker.");
     }
 }
 
 void launch_search_task()
 {
     if (g_task_running) return;
+    if (g_editor_modified) {
+        set_status(L"Save the active source before running a workspace-wide search.");
+        return;
+    }
     const std::string query = narrow_utf8(get_window_text(g_global_search));
     if (query.empty()) {
         set_status(L"Enter a query before searching.");
@@ -1176,17 +1212,27 @@ void launch_search_task()
     const HWND target = g_window;
     try {
         std::thread([target, roots = std::move(roots), query]() mutable {
-            const auto results = kaskad::studio::search_repository_roots(
-                roots, query, 5000u, 250u);
             auto *task = new TaskResult();
             task->kind = TaskKind::search;
             task->label = L"Cross-repository source search";
             task->succeeded = true;
-            task->output = "Search results: " + std::to_string(results.size()) +
-                " stored matches. Scope: linked repositories; bounded source files only.\r\n";
-            for (const SearchHit &hit : results) {
-                task->output += "\r\n[" + hit.repository + "] " + hit.path +
-                    ":" + std::to_string(hit.line_number) + "\r\n" + hit.snippet + "\r\n";
+            try {
+                const auto results = kaskad::studio::search_repository_roots(
+                    roots, query, 5000u, 250u);
+                task->output = "Search results: " + std::to_string(results.size()) +
+                    " stored matches. Scope: linked repositories; bounded source files only.\r\n";
+                for (const SearchHit &hit : results) {
+                    task->output += "\r\n[" + hit.repository + "] " + hit.path +
+                        ":" + std::to_string(hit.line_number) + "\r\n" + hit.snippet + "\r\n";
+                }
+            } catch (const std::exception &exception) {
+                task->succeeded = false;
+                task->output += "Studio search exception: ";
+                task->output += exception.what();
+                task->output += "\r\n";
+            } catch (...) {
+                task->succeeded = false;
+                task->output += "Studio search failed with an unknown exception.\r\n";
             }
             if (g_shutting_down.load() || !PostMessageW(target, WM_STUDIO_TASK_DONE,
                 0, reinterpret_cast<LPARAM>(task))) {
@@ -1559,6 +1605,11 @@ void finish_task(TaskResult *result)
     EnableWindow(g_reaper_tools, TRUE);
     EnableWindow(g_pytiliki_profile, TRUE);
     EnableWindow(g_search_button, TRUE);
+    EnableWindow(g_editor, TRUE);
+    EnableWindow(g_open_file, TRUE);
+    EnableWindow(g_save_file, g_file_save_allowed ? TRUE : FALSE);
+    EnableWindow(g_choose_workspace, TRUE);
+    EnableWindow(g_link_repository, TRUE);
 
     append_output(widen_utf8(result->output));
     if (result->kind == TaskKind::search) {
@@ -1798,8 +1849,22 @@ LRESULT CALLBACK window_proc(HWND window, UINT message,
         return 0;
     }
 
+    case WM_CLOSE:
+        if (g_task_running) {
+            MessageBoxW(window,
+                L"A repository command or workspace search is still running. Wait for its result before closing Studio.",
+                L"Kaskad Studio", MB_OK | MB_ICONINFORMATION);
+            return 0;
+        }
+        DestroyWindow(window);
+        return 0;
+
     case WM_DESTROY:
         g_shutting_down.store(true);
+        if (g_com_initialized) {
+            CoUninitialize();
+            g_com_initialized = false;
+        }
         if (g_accelerators != nullptr) {
             DestroyAcceleratorTable(g_accelerators);
             g_accelerators = nullptr;
@@ -1843,6 +1908,8 @@ void set_process_dpi_awareness()
 
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show_command)
 {
+    const HRESULT com_status = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+    g_com_initialized = SUCCEEDED(com_status);
     set_process_dpi_awareness();
     if (!kaskad::studio::repository_catalog_valid()) {
         MessageBoxW(nullptr, L"The Kaskad Studio repository catalog is invalid.",
