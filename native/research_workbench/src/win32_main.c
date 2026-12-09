@@ -750,6 +750,126 @@ static void refresh_fonts_for_dpi(HWND window)
     }
 }
 
+static void layout_controls(HWND window)
+{
+    RECT client;
+    const int margin = scale_for_dpi(window, 16);
+    const int gap = scale_for_dpi(window, 12);
+    const int top = scale_for_dpi(window, 68);
+    const int footer = scale_for_dpi(window, 38);
+    const int library_width = scale_for_dpi(window, 248);
+    const int inspector_width = scale_for_dpi(window, 308);
+    const int label_height = scale_for_dpi(window, 22);
+    const int control_height = scale_for_dpi(window, 34);
+    int width;
+    int height;
+    int library_right;
+    int center_left;
+    int center_right;
+    int center_width;
+    int inspector_left;
+    int show_inspector;
+    int toolbar_y;
+    int document_y;
+    int results_y;
+    int bottom;
+    int open_width;
+    int find_width;
+    int clear_width;
+    int search_width;
+
+    if (window == NULL) {
+        return;
+    }
+    GetClientRect(window, &client);
+    width = client.right - client.left;
+    height = client.bottom - client.top;
+    if (width <= margin * 2 || height <= top + footer + control_height * 3) {
+        return;
+    }
+
+    library_right = margin + library_width;
+    center_left = library_right + gap;
+    inspector_left = width - margin - inspector_width;
+    show_inspector = width >= scale_for_dpi(window, 1160) &&
+        inspector_left - gap - center_left >= scale_for_dpi(window, 440);
+    center_right = show_inspector ? inspector_left - gap : width - margin;
+    center_width = center_right - center_left;
+    if (center_width < scale_for_dpi(window, 420)) {
+        show_inspector = 0;
+        center_right = width - margin;
+        center_width = center_right - center_left;
+    }
+    if (center_width < scale_for_dpi(window, 320)) {
+        return;
+    }
+
+    toolbar_y = top + label_height + scale_for_dpi(window, 8);
+    document_y = toolbar_y + control_height + scale_for_dpi(window, 10);
+    results_y = height - footer - scale_for_dpi(window, 168);
+    bottom = height - footer - margin;
+    if (results_y < document_y + scale_for_dpi(window, 150)) {
+        results_y = document_y + scale_for_dpi(window, 150);
+    }
+    if (results_y > bottom - scale_for_dpi(window, 100)) {
+        results_y = bottom - scale_for_dpi(window, 100);
+    }
+
+    MoveWindow(g_library_label, margin, top, library_width, label_height, TRUE);
+    MoveWindow(g_source_list, margin, top + label_height + scale_for_dpi(window, 6),
+               library_width, bottom - (top + label_height + scale_for_dpi(window, 6)), TRUE);
+
+    MoveWindow(g_workbench_label, center_left, top, center_width, label_height, TRUE);
+    MoveWindow(g_path_label, center_left, top + label_height + scale_for_dpi(window, 2),
+               center_width, scale_for_dpi(window, 20), TRUE);
+
+    open_width = scale_for_dpi(window, 116);
+    find_width = scale_for_dpi(window, 112);
+    clear_width = scale_for_dpi(window, 76);
+    search_width = center_width - open_width - find_width - clear_width - gap * 3;
+    if (search_width < scale_for_dpi(window, 110)) {
+        open_width = scale_for_dpi(window, 98);
+        find_width = scale_for_dpi(window, 98);
+        clear_width = scale_for_dpi(window, 64);
+        search_width = center_width - open_width - find_width - clear_width - gap * 3;
+    }
+    if (search_width < scale_for_dpi(window, 80)) {
+        search_width = scale_for_dpi(window, 80);
+    }
+    MoveWindow(g_search, center_left, toolbar_y, search_width, control_height, TRUE);
+    MoveWindow(g_open_button, center_left + search_width + gap, toolbar_y,
+               open_width, control_height, TRUE);
+    MoveWindow(g_find_button, center_left + search_width + gap + open_width + gap,
+               toolbar_y, find_width, control_height, TRUE);
+    MoveWindow(g_clear_button,
+               center_left + search_width + gap + open_width + gap + find_width + gap,
+               toolbar_y, clear_width, control_height, TRUE);
+
+    MoveWindow(g_document, center_left, document_y, center_width,
+               results_y - document_y - scale_for_dpi(window, 30), TRUE);
+    MoveWindow(g_results_label, center_left, results_y,
+               center_width, label_height, TRUE);
+    MoveWindow(g_results, center_left, results_y + label_height + scale_for_dpi(window, 4),
+               center_width, bottom - (results_y + label_height + scale_for_dpi(window, 4)), TRUE);
+
+    if (show_inspector) {
+        MoveWindow(g_inspector_label, inspector_left, top,
+                   inspector_width, label_height, TRUE);
+        MoveWindow(g_inspector, inspector_left,
+                   top + label_height + scale_for_dpi(window, 6),
+                   inspector_width, bottom - (top + label_height + scale_for_dpi(window, 6)), TRUE);
+        ShowWindow(g_inspector_label, SW_SHOWNA);
+        ShowWindow(g_inspector, SW_SHOWNA);
+    } else {
+        ShowWindow(g_inspector_label, SW_HIDE);
+        ShowWindow(g_inspector, SW_HIDE);
+    }
+
+    MoveWindow(g_status, margin, height - footer + scale_for_dpi(window, 4),
+               width - margin * 2, scale_for_dpi(window, 26), TRUE);
+    InvalidateRect(window, NULL, FALSE);
+}
+
 static void draw_button(const DRAWITEMSTRUCT *item)
 {
     HBRUSH brush;
