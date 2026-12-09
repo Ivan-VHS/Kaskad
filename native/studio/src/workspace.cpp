@@ -10,10 +10,13 @@ namespace {
 
 bool is_allowed_extension(const std::string &extension) noexcept
 {
-    static constexpr std::array<const char *, 19> allowed{{
+    static constexpr std::array<const char *, 40> allowed{{
         ".rpr", ".ka", ".md", ".markdown", ".json", ".jsonl",
         ".schema", ".c", ".h", ".cpp", ".hpp", ".cc", ".txt",
-        ".yml", ".yaml", ".toml", ".cmake", ".sh", ".ps1"
+        ".yml", ".yaml", ".toml", ".cmake", ".sh", ".ps1",
+        ".rs", ".asm", ".s", ".xml", ".csv", ".ini", ".bat",
+        ".rc", ".plist", ".swift", ".m", ".mm", ".sql", ".html",
+        ".css", ".py", ".js", ".ts", ".tsx", ".jsx", ".cxx", ".hxx"
     }};
     for (const char *candidate : allowed) if (extension == candidate) return true;
     return false;
