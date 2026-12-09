@@ -889,33 +889,34 @@ static void show_home(void)
     wchar_t summary[8192];
     const size_t sections = (size_t)KS_SECTION_COUNT;
     const int written = swprintf(summary, sizeof(summary) / sizeof(summary[0]),
-        L"KASKAD STUDIO\\r\\n"
-        L"Native research environment / C11 + Win32\\r\\n"
-        L"=========================================\\r\\n\\r\\n"
-        L"WORKSPACE\\r\\n"
-        L"Root: %ls\\r\\n"
-        L"Indexed source files: %zu\\r\\n"
-        L"Directories skipped: %zu\\r\\n"
-        L"Oversized files skipped: %zu\\r\\n"
-        L"Inventory truncated: %ls\\r\\n\\r\\n"
-        L"RESEARCH WORKSPACES (%zu)\\r\\n"
-        L"Foundations · K3 theory · Proofs · Open problems · Counterexamples\\r\\n"
-        L"Computational evidence · Research tracks · Schemas · Tests and vectors\\r\\n"
-        L"Native tools · Integrations · CI workflows\\r\\n\\r\\n"
-        L"CONNECTED PEER SERVICES\\r\\n"
-        L"Reaper C17: %ls\\r\\n"
-        L"Pytyliki Workbench C11: %ls\\r\\n"
-        L"Pytyliki K3 bounded engine: %ls\\r\\n\\r\\n"
-        L"FIRST ACTIONS\\r\\n"
-        L"1. Choose a section on the left.\\r\\n"
-        L"2. Open a canonical source from the file inventory.\\r\\n"
-        L"3. Edit and save explicitly; opening a file never executes it.\\r\\n"
-        L"4. Use Corpus Search for repository-wide text navigation.\\r\\n"
-        L"5. Attach trusted Reaper/Pytyliki executables in Peer Services.\\r\\n\\r\\n"
-        L"TRUTH BOUNDARY\\r\\n"
-        L"Kaskad documents and registries remain authoritative. Reaper owns .rpr\\r\\n"
-        L"language semantics. Pytyliki supplies bounded independent native tools.\\r\\n"
-        L"A passing computation is not a mathematical proof.\\r\\n",
+        L"KASKAD STUDIO\r\n"
+        L"Native research environment / C11 + Win32\r\n"
+        L"=========================================\r\n\r\n"
+        L"WORKSPACE\r\n"
+        L"Root: %ls\r\n"
+        L"Indexed source files: %zu\r\n"
+        L"Directories skipped: %zu\r\n"
+        L"Oversized files skipped: %zu\r\n"
+        L"Inventory truncated: %ls\r\n\r\n"
+        L"RESEARCH WORKSPACES (%zu)\r\n"
+        L"Foundations · K3 theory · Proofs · Open problems · Counterexamples\r\n"
+        L"Computational evidence · Research tracks · Schemas · Tests and vectors\r\n"
+        L"Native tools · Integrations · CI workflows\r\n\r\n"
+        L"CONNECTED PEER SERVICES\r\n"
+        L"Reaper C17: %ls\r\n"
+        L"Pytyliki Workbench C11: %ls\r\n"
+        L"Pytyliki K3 bounded engine: %ls\r\n"
+        L"Git workflow: %ls\r\n\r\n"
+        L"FIRST ACTIONS\r\n"
+        L"1. Choose a section on the left.\r\n"
+        L"2. Open a canonical source from the file inventory.\r\n"
+        L"3. Edit and save explicitly; opening a file never executes it.\r\n"
+        L"4. Use Corpus Search for repository-wide text navigation.\r\n"
+        L"5. Attach trusted Reaper/Pytyliki executables and Git in the tool area.\r\n\r\n"
+        L"TRUTH BOUNDARY\r\n"
+        L"Kaskad documents and registries remain authoritative. Reaper owns .rpr\r\n"
+        L"language semantics. Pytyliki supplies bounded independent native tools.\r\n"
+        L"Git operates on the selected local workspace. A passing computation is not a mathematical proof.\r\n",
         g_root[0] != L'\0' ? g_root : L"(not selected)",
         g_repo_file_count,
         g_scan_result.directories_skipped,
@@ -924,7 +925,8 @@ static void show_home(void)
         sections,
         ks_peer_path_is_executable(g_peers.reaper_cli) ? L"linked" : L"not linked",
         ks_peer_path_is_executable(g_peers.pytyliki_workbench_cli) ? L"linked" : L"not linked",
-        ks_peer_path_is_executable(g_peers.pytyliki_k3_cli) ? L"linked" : L"not linked");
+        ks_peer_path_is_executable(g_peers.pytyliki_k3_cli) ? L"linked" : L"not linked",
+        ks_peer_path_is_executable(g_peers.git_cli) ? L"linked" : L"not linked");
     if (written > 0 && (size_t)written < sizeof(summary) / sizeof(summary[0])) {
         SetWindowTextW(g_editor, summary);
     } else {
@@ -1664,7 +1666,14 @@ static void run_git_menu_action(UINT command)
             set_status(L"Open a repository-owned file before staging or unstaging it.");
             return;
         }
-        (void)wcsncpy(argument, g_current_relative, sizeof(argument) / sizeof(argument[0]) - 1u);
+        (void)wcsncpy(argument, g_current_relative,
+                      sizeof(argument) / sizeof(argument[0]) - 1u);
+        {
+            wchar_t *separator;
+            for (separator = argument; *separator != L'\0'; ++separator) {
+                if (*separator == L'\\') *separator = L'/';
+            }
+        }
     } else if (needs_argument) {
         if (!get_git_text_argument(argument, sizeof(argument) / sizeof(argument[0]),
                 command == KS_GIT_MENU_COMMIT ? L"a commit message" : L"a branch name")) {
@@ -1739,7 +1748,7 @@ static void show_git_menu(HWND anchor)
 
 static void update_peer_inspector(void)
 {
-    wchar_t report[4096];
+    wchar_t report[6144];
     (void)swprintf(report, sizeof(report) / sizeof(report[0]),
         L"PEER SERVICES / EXECUTABLE ADAPTERS\r\n\r\n"
         L"REAPER / C17 NATIVE TOOL\r\n%ls\r\n"
@@ -1748,13 +1757,16 @@ static void update_peer_inspector(void)
         L"Operations: read-only processor profile, bounded measurement suite x3\r\n\r\n"
         L"PYTYLIKI / BOUNDED K3 CLI\r\n%ls\r\n"
         L"Operations: strict parse, format, add, subtract, multiply\r\n\r\n"
+        L"GIT / LOCAL REPOSITORY WORKFLOW\r\n%ls\r\n"
+        L"Operations: status, working/staged diff, log, branches, stage, unstage, commit, fetch, pull, push\r\n\r\n"
         L"SECURITY\r\n"
         L"Executables are selected explicitly. Commands are fixed allowlisted argument vectors.\r\n"
         L"No shell, PATH search, automatic download, source execution or hidden network call.\r\n\r\n"
         L"BOUNDARIES\r\n"
         L"Reaper C17 tool is not full .rpr program execution.\r\n"
         L"Pytyliki K3 CLI is signed-int64 only; it is not arbitrary precision.\r\n"
-        L"Pytyliki measurements are host evidence, not mathematical proofs.",
+        L"Pytyliki measurements are host evidence, not mathematical proofs.\r\n"
+        L"Git fetch/pull/push use the configured remote and require confirmation.",
         ks_peer_path_is_executable(g_peers.reaper_cli)
             ? g_peers.reaper_cli : L"NOT LINKED",
         ks_peer_path_is_executable(g_peers.pytyliki_workbench_cli)
@@ -2202,7 +2214,7 @@ static void create_controls(void)
         WS_CHILD | WS_VISIBLE | SS_LEFT, 0, ID_OUTPUT_LABEL);
     g_peer_label = create_control(L"STATIC", L"CONNECTED NATIVE PEERS",
         WS_CHILD | WS_VISIBLE | SS_LEFT, 0, ID_PEER_LABEL);
-    g_search_label = create_control(L"STATIC", L"FIND IN REPO",
+    g_search_label = create_control(L"STATIC", L"SEARCH / GIT INPUT",
         WS_CHILD | WS_VISIBLE | SS_LEFT, 0, ID_SEARCH_LABEL);
 
     (void)create_toolbar_button(L"OPEN", ID_OPEN_BUTTON);
