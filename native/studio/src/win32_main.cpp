@@ -1206,6 +1206,7 @@ void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &
     EnableWindow(g_k3_left, FALSE);
     EnableWindow(g_k3_right, FALSE);
     EnableWindow(g_k3_operation, FALSE);
+    EnableWindow(g_k3_engine, FALSE);
     EnableWindow(g_k3_run, FALSE);
     set_status(L"RUNNING: " + label);
     append_output(L"\r\n===== " + label + L" =====\r\n");
@@ -1274,6 +1275,7 @@ void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &
         EnableWindow(g_k3_left, TRUE);
         EnableWindow(g_k3_right, TRUE);
         EnableWindow(g_k3_operation, TRUE);
+        EnableWindow(g_k3_engine, TRUE);
         EnableWindow(g_k3_run, TRUE);
         set_status(L"Could not start the repository command worker.");
     }
@@ -1708,7 +1710,7 @@ void create_controls(HWND window)
     g_output_label = child(0, L"STATIC", L"COMMAND OUTPUT / BUILD / GIT / TEST / SEARCH",
         WS_CHILD | WS_VISIBLE | SS_LEFT | SS_NOPREFIX, ID_OUTPUT_LABEL);
 
-    const std::array<HWND, 25> required{{
+    const std::array<HWND, 26> required{{
         g_repositories, g_files, g_file_filter, g_file_category, g_editor,
         g_inspector, g_output, g_status, g_file_path, g_workspace_path,
         g_global_search, g_command_mode, g_k3_left, g_k3_right, g_k3_operation, g_k3_engine,
@@ -1925,6 +1927,7 @@ void finish_task(TaskResult *result)
     EnableWindow(g_k3_left, TRUE);
     EnableWindow(g_k3_right, TRUE);
     EnableWindow(g_k3_operation, TRUE);
+        EnableWindow(g_k3_engine, TRUE);
     EnableWindow(g_k3_run, TRUE);
 
     append_output(widen_utf8(result->output));
