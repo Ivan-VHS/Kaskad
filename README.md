@@ -1,122 +1,100 @@
-# Kaskad — mathematical research corpus and K3 positional system
+# Kaskad
 
-<p align="center">
-  <img src="assets/ivan-vhs-brand.svg" alt="Ivan-VHS brand identity" width="100%">
-</p>
+**A mathematical research repository for the K3 positional system and its formal, computational and explanatory records.**
 
+Kaskad keeps mathematical definitions, claims, proof obligations, computational experiments and reader-facing publications in one traceable repository. Its Python package provides an exact reference implementation for finite K3 operations; native C tools and the static research website are separate implementation surfaces.
 
-Kaskad is a versioned mathematical research corpus centered on V'yunenko Theory and the finite K3 positional system. It connects formal definitions, assumptions, claims, proof material, counterexamples and reproducible computational evidence so that each mathematical statement can be read with its scope and epistemic status.
+[![CI](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml)
 
-[![K3 contract validation](https://github.com/Ivan-VHS/Kaskad/actions/workflows/k3-contract-validation.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/k3-contract-validation.yml)
-[![Scientific review gate](https://github.com/Ivan-VHS/Kaskad/actions/workflows/scientific-review-gate.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/scientific-review-gate.yml)
+## Research structure
 
-## Research corpus
+| Layer | Contents |
+|---|---|
+| Foundations and definitions | Canonical terminology, assumptions and mathematical objects |
+| K3 system | Base-1000 positional notation, syntax and finite operations |
+| Claims and proofs | Claim registry, proof obligations, derivations and review status |
+| Counterexamples | Known boundaries, failed cases and open questions |
+| Computational evidence | Reproducible finite experiments and implementation traces |
+| Publications | Reader-facing research texts derived from primary records |
+| Research website | Static navigation and presentation layer |
 
-Kaskad organizes mathematical work into connected, inspectable records:
-
-- **Definitions and assumptions:** objects, notation, domains and prerequisites.
-- **Claim registry:** stable identifiers, dependencies and epistemic states.
-- **Proof material:** arguments and obligations tied to their assumptions.
-- **Counterexamples and boundaries:** conditions that restrict or refute a statement.
-- **Computational evidence:** reproducible inputs, finite checks and implementation traces.
-- **Research publications:** reader-facing material derived from primary sources.
-
-<p align="center">
-  <img src="assets/readme/screenshots/research-atlas-overview.svg" alt="Kaskad research atlas diagram linking theory, claims, proof obligations and computational evidence" width="100%">
-</p>
-
-The diagram is a research-navigation illustration, not a mathematical proof or screenshot of the website.
+The website is not the source of mathematical truth. Definitions, claims, assumptions, proof records and computational procedures in the repository remain canonical.
 
 ## K3 positional system
 
-The K3 positional system uses the fixed radix:
+The K3 radix is B = 1000 = 10^3.
 
-`B = 1000 = 10^3`
+A finite K3 integer is represented by positional groups with canonical coefficients from 0 through 999. The value is the sum of each coefficient multiplied by its corresponding power of 1000. The separator k separates positional groups; it is not a multiplication operator. Zeroes required by canonical positional representation must be preserved.
 
-A finite K3 integer is represented by positional groups whose canonical coefficients are integers from 0 through 999. The value of a finite coefficient sequence is the sum of each coefficient multiplied by the corresponding power of 1000. The separator `k` separates groups; it is not a multiplication operator. Positional zeroes are significant to canonical representation.
-
-The Python reference package implements parsing, formatting, normalization, exact integer arithmetic, comparison, serialization and related finite K3 operations.
+The Python reference package implements parsing, formatting, normalization, exact integer arithmetic, comparison and serialization for finite K3 values. The K3-TI finite-measure API uses exact rational arithmetic. Continuous integrals and floating-point approximations are outside that exact API.
 
 ## Install the Python reference package
 
 **Requirements:** Python 3.11 or newer.
 
-```sh
+~~~sh
 python -m pip install -e .
-```
+~~~
 
-Use the public package API:
+Example:
 
-```python
+~~~python
 from kaskad_k3 import add, parse_k3, format_k3
 
 total = add("1k", "1")
 value = parse_k3("1k1")
 
-print(total)          # 1k1
-print(value)          # 1001
-print(format_k3(1001))  # 1k1
-```
-
-The implementation uses Python integers and exact rational arithmetic in the K3-TI finite-measure API. Continuous integrals and floating-point approximations are outside that exact reference API.
+assert total == "1k1"
+assert value == 1001
+assert format_k3(value) == "1k1"
+~~~
 
 ## Open the research website
 
-**Requirements:** Python 3 for the local static server and a modern browser.
+**Requirements:** Python 3 and a modern browser.
 
-```sh
+~~~sh
 python -m http.server 8080 --directory site
-```
+~~~
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The website is a static presentation layer; canonical definitions, claims, research documents and computational evidence remain in the repository.
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The static site is a presentation layer. Its diagrams and summaries are not mathematical proofs.
 
-<p align="center">
-  <img src="assets/screenshots/kaskad-live-site.png" alt="Current Kaskad mathematical research website rendered in Chromium from the repository site directory" width="100%">
-</p>
+## Build native utilities
 
-This image is generated by the repository's Playwright screenshot workflow from the current site source.
+The root CMake project contains native research-search and function-access targets:
 
-## Native C11 utilities
-
-The root CMake project exposes the native research-search and function-access targets. Configure and build them with:
-
-```sh
+~~~sh
 cmake -S . -B build
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
-```
+~~~
 
-The Python K3 reference package and the native utilities are separate implementation surfaces. Native utility builds do not establish mathematical proof status.
+The Python reference package and native utilities are independent implementations. A successful native build does not establish the truth of a mathematical claim.
 
-## How to interpret evidence
+## How to read research evidence
 
-| Record type | What it establishes |
+| Record | Meaning |
 |---|---|
-| Definition | Meaning of a mathematical object or term |
-| Postulate / assumption | A declared premise used by an argument |
-| Theorem with proof | A consequence derived under stated assumptions |
+| Definition | Declares the meaning of an object or term |
+| Assumption / postulate | States a premise used by an argument |
+| Theorem with proof | Gives a derivation under stated assumptions |
 | Hypothesis / conjecture | An open statement requiring proof or counterexample |
-| Independent review | An assessment of a particular argument or claim |
-| Finite computational test | Behavior for the cases actually executed |
+| Independent review | An assessment of a specific argument or claim |
+| Finite computation | Evidence limited to the inputs and procedure actually run |
 
-A passing software test is not a mathematical proof. A proof draft is not automatically independently reviewed. A finite computation can support or challenge a statement, but its scope is limited to its inputs and procedure. Read each claim's canonical record rather than inferring its status from a summary or diagram.
+A passing software test is not a mathematical proof. A draft proof is not independently reviewed merely because it is written down. Read the canonical record and its stated assumptions before relying on a claim.
 
-## Research documentation
+## Research navigation
 
-- [Full research index](docs/INDEX.md)
+- [Research index](docs/INDEX.md)
 - [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
 - [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md)
 - [K3 claim registry](docs/K3_CLAIM_REGISTRY.json)
 - [Formal epistemic and proof framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
 - [Counterexamples and boundaries](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)
 - [Implementation traceability](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md)
-- [Books and distribution](book/README.md)
+- [Scientific documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)
+- [Book index](book/README.md)
 
-## Contributing and license
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md), the [scientific mathematical documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) and [attribution policy](docs/ATTRIBUTION_AND_RIGHTS.md) before changing primary mathematical material. Kaskad is distributed under [Apache-2.0](LICENSE). Preserve author attribution, citations and third-party notices.
-
-
-## Ivan-VHS brand standard
-
-This repository uses the canonical Ivan-VHS portfolio identity. Preserve the exact `Ivan-VHS` wordmark, black/white/yellow palette, authorship and attribution rules defined in `AGENTS.md`.
+Preserve author attribution, source citations and third-party notices. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [ATTRIBUTION_AND_RIGHTS.md](docs/ATTRIBUTION_AND_RIGHTS.md) before changing primary research material. Kaskad is distributed under [Apache-2.0](LICENSE).

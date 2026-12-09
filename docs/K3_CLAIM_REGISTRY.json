@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "Kaskad",
   "theory": "Vyunenko K3",
-  "theory_version": "0.8.0",
+  "theory_version": "0.9.0",
   "base": {
     "radix": 1000,
     "factorization": {
@@ -25,7 +25,8 @@
     "catalogue_integrity_pending_ci",
     "catalogue_integrity_verified_by_ci",
     "open_hypothesis",
-    "application_model_not_theorem"
+    "application_model_not_theorem",
+    "counterexample"
   ],
   "review_policy": {
     "independent_review": "not_recorded_unless_reviewer_and_date_are_supplied",
@@ -2344,6 +2345,149 @@
         ],
         "boundary": "Finite/property-based tests do not prove universal mathematical claims and Kaskad does not gain a new third runtime."
       }
+    },
+    {
+      "id": "K3-GCS-DEF-001",
+      "kind": "definition",
+      "statement": "The K3-GCS local-passport presheaf assigns a category of local metadata passports to each open set of an explicitly selected graph topology and uses contravariant restriction functors.",
+      "source": "docs/K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md",
+      "proof_reference": "§4.5.1, category-valued presheaf and restriction laws",
+      "dependencies": [
+        "K3-DEF-001"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-GCS-DEF-002",
+      "kind": "definition",
+      "statement": "The quotient passport presheaf assigns to each open set the isomorphism or congruence classes of objects of its local passport category, with restrictions induced by the passport restriction functors.",
+      "source": "docs/K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md",
+      "proof_reference": "§4.5.2, quotient presheaf of congruence classes",
+      "dependencies": [
+        "K3-GCS-DEF-001"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded",
+      "verification_note": "The quotient is only asserted to be a sheaf when the stated gluing and uniqueness conditions are satisfied."
+    },
+    {
+      "id": "K3-GCS-DEF-004",
+      "kind": "definition",
+      "statement": "The cascade effect constructor K(X)=S→(Either(Stop,X)×S×J) is the ordered ExceptT Stop (StateT S (Writer J)) X transformer stack.",
+      "source": "docs/K3_GRAPH_CATEGORY_SEMIOTIC_SYNTHESIS.md",
+      "proof_reference": "§4.6.1, cascade monad and transformer order",
+      "dependencies": [
+        "K3-GCS-DEF-001"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded",
+      "verification_note": "The effect order retains updated state and proof journal on short-circuit; changing transformer order requires rechecking the laws."
+    },
+    {
+      "id": "K3-CTR-001",
+      "statement": "Divisibility depth zero does not imply that a residue is a unit modulo a power of 1000.",
+      "proof_reference": "§K3-CTR-001, explicit case n=8 and r=1",
+      "witness": "For n=8 and r=1, 1000 does not divide 8, so ν_1000(8)=0, but gcd(8,1000)=8, so [8] is not a unit modulo 1000.",
+      "scope": {
+        "domain": "Residue classes modulo 1000^r for positive integers r",
+        "assumptions": [
+          "The radix is 1000",
+          "A residue class is a unit exactly when its representative is coprime to the modulus"
+        ],
+        "boundary": "The counterexample refutes the inference from zero 1000-divisibility depth to invertibility; the correct criterion is gcd(n,1000)=1."
+      },
+      "kind": "counterexample",
+      "source": "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md",
+      "dependencies": [
+        "K3-DEF-001"
+      ],
+      "evidence_status": "counterexample",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-CTR-002",
+      "statement": "The 1000-divisibility depth is not additive under multiplication for all nonzero integer pairs.",
+      "proof_reference": "§K3-CTR-002, explicit product 2·500=1000",
+      "witness": "ν_1000(2)=0 and ν_1000(500)=0, while 2·500=1000 and ν_1000(1000)=1; hence 1≠0+0.",
+      "scope": {
+        "domain": "Nonzero integer pairs (x,y)",
+        "assumptions": [
+          "ν_1000(n) is the largest nonnegative exponent r such that 1000^r divides n",
+          "The product is ordinary integer multiplication"
+        ],
+        "boundary": "The witness refutes unrestricted additivity of the composite-base divisibility depth."
+      },
+      "kind": "counterexample",
+      "source": "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md",
+      "dependencies": [
+        "K3-DEF-001"
+      ],
+      "evidence_status": "counterexample",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-CTR-003",
+      "statement": "The number of lexical K3 separators does not determine the represented integer value.",
+      "proof_reference": "§K3-CTR-003, comparison of 50k0k and 5k0k",
+      "witness": "Both words contain two separators, but Val(50k0k)=50,000,000 and Val(5k0k)=5,000,000 because their leading coefficients differ.",
+      "scope": {
+        "domain": "Canonical K3 positional words with radix 1000",
+        "assumptions": [
+          "The separator k separates positional groups",
+          "The represented value depends on the full coefficient sequence"
+        ],
+        "boundary": "Separator count alone is not a value encoding or a complete positional profile."
+      },
+      "kind": "counterexample",
+      "source": "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md",
+      "dependencies": [
+        "K3-DEF-001"
+      ],
+      "evidence_status": "counterexample",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-CTR-004",
+      "statement": "The quotient ring Z/1000Z is not a field.",
+      "proof_reference": "§K3-CTR-004, nonzero zero-divisor classes",
+      "witness": "The classes [8] and [125] are nonzero modulo 1000, but [8][125]=[1000]=[0].",
+      "scope": {
+        "domain": "The quotient ring Z/1000Z",
+        "assumptions": [
+          "The ring uses ordinary integer multiplication modulo 1000",
+          "A field has no nonzero zero divisors"
+        ],
+        "boundary": "The counterexample concerns the ring modulo 1000 and does not rule out field structures over other moduli."
+      },
+      "kind": "counterexample",
+      "source": "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md",
+      "dependencies": [
+        "K3-DEF-001"
+      ],
+      "evidence_status": "counterexample",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-CTR-005",
+      "statement": "Equal numerical evaluation does not make ordered abstract syntax trees identical.",
+      "proof_reference": "§K3-CTR-005, ordered Add(A,B) and Add(B,A) trees",
+      "witness": "For A=50k and B=K3-RAW(5k0), both Add(A,B) and Add(B,A) evaluate to 55,000, but their ordered child nodes differ.",
+      "scope": {
+        "domain": "Ordered abstract syntax trees for K3 expressions",
+        "assumptions": [
+          "AST child order is part of structural identity",
+          "The numerical evaluator maps the two additions to the same integer"
+        ],
+        "boundary": "The witness distinguishes AST identity from numerical equality; it does not invalidate commutativity of integer addition."
+      },
+      "kind": "counterexample",
+      "source": "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md",
+      "dependencies": [
+        "K3-DEF-001"
+      ],
+      "evidence_status": "counterexample",
+      "independent_review": "not_recorded"
     }
   ],
   "schema": "schemas/k3-claim-registry.v1.schema.json"

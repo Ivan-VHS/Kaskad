@@ -1,4 +1,4 @@
-/* MORA v3 — Future Dirty Swag & Uptown Bounce 2026. Kaskad keeps its jade research identity. */
+/* Kaskad Research Atlas — Jade / Obsidian identity with optional Imperial Noir material chrome. */
 @layer tokens {
   :root, [data-theme="dark"] {
     color-scheme:dark;
@@ -6,6 +6,8 @@
     --color-text:#F5F1E8; --color-secondary:#D7D0C5; --color-muted:#B4AA9B; --color-border:#45454A;
     --color-brand:#A9C88F; --color-on-brand:#152016; --color-brand-subtle:#283A2B; --color-accent:#D7A34A;
     --color-success:#7EC49A; --color-warning:#E7B65F; --color-danger:#E17470; --color-info:#86B8D9; --color-focus:#C0D8A9;
+    --color-glass:rgba(24,27,32,.92); --color-glass-elevated:rgba(37,42,50,.94); --color-glass-edge:rgba(216,209,191,.24);
+    --color-gold-glint:#D8AD58; --color-gold-subtle:#342B1B; --glass-blur:14px; --glass-depth-limit:2;
     --space-unit:4px; --radius-control:8px; --radius-card:10px; --radius-panel:14px;
     --focus-width:2px; --target-min:44px; --font-ui:Inter,Arial,sans-serif; --font-display:Georgia,"Times New Roman",serif;
     --font-code:ui-monospace,"JetBrains Mono","Cascadia Code",Consolas,monospace;
@@ -16,6 +18,8 @@
     --color-text:#272018; --color-secondary:#51463B; --color-muted:#706255; --color-border:#D5C7B4;
     --color-brand:#52713E; --color-on-brand:#FFFFFF; --color-brand-subtle:#E4EBD9; --color-accent:#835719;
     --color-success:#286D4B; --color-warning:#805414; --color-danger:#AA4541; --color-info:#285C82; --color-focus:#52713E;
+    --color-glass:rgba(248,244,236,.94); --color-glass-elevated:rgba(255,253,248,.96); --color-glass-edge:rgba(84,74,61,.22);
+    --color-gold-glint:#805B18; --color-gold-subtle:#F2E6D1; --glass-blur:14px; --glass-depth-limit:2;
   }
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

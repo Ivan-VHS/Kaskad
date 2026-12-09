@@ -28,7 +28,7 @@ CI workflow, and contributor guidance were not present.
 | Metric | Exact Fraction-valued 1000-divisibility distance | Strong triangle inequality checked on a finite grid |
 | Engineering | Package metadata, contributor/security guidance, CI matrix | Workflow is configured; a passing run must be confirmed from GitHub Actions |
 
-## 3. Mathematical status
+## 4. Mathematical status
 
 The reference package does not promote computational observations to theorems.
 The following distinction remains in force:
@@ -41,21 +41,6 @@ The following distinction remains in force:
   completion theorem, probability results, or other infinite statements.
 - The completion Z_2 x Z_5 is a mathematical inverse-limit construction; the
   current package does not implement that completion.
-
-## 4. Remaining work
-
-1. Add a machine-readable conformance corpus shared by documentation and tests.
-2. Introduce property-based testing only if its dependency and reproducibility
-   costs are justified; the current test suite has no runtime dependencies.
-3. Audit every theorem statement and cross-reference across the tractate and
-   Chapter II, then maintain a theorem dependency register.
-4. Formalize the inverse-limit construction and the product decomposition
-   with explicit projection maps and topology.
-5. Add benchmarks only after the semantics and API stabilize.
-6. Decide whether a proof-assistant development is useful; do not equate a
-   Python implementation with formal verification.
-
-## 5. Completion rule
 
 ### 4.1. Status of the whole corpus
 
@@ -114,11 +99,11 @@ The reference package is a supporting exact-integer instrument, not the definiti
 - A source implementation can be called conformant only against a defined specification and a bounded verification scope.
 - The inverse-limit completion, CRT topological ring, probability results and infinite structures retain their own mathematical proof obligations independently of package features.
 
-### 4.6. Historical baseline verification snapshot
+### 4.6. Current main verification snapshot
 
-At the beginning of this governance work, the inspected baseline commit was 5ded82cd197e866aecfe93b7bec58f4c90032186. The combined commit-status lookup returned no status entries, and the pull-request workflow lookup for that historical commit returned no runs. This is a historical baseline observation only; it is **not** a statement about the current main branch or this pull request. An empty result is not evidence of either a successful or a failed run.
+This section is reserved for the exact current `main` revision and its completed workflow results. A workflow that is queued, in progress, cancelled or not yet reported is not a green check. No blanket current-main success claim is made until every applicable required check has completed successfully.
 
-Any later CI statement must name the exact commit SHA, workflow, job or matrix, execution time and actual conclusion. Historical results must remain attached to the commit on which they ran.
+The latest verified run record must identify the exact commit SHA, workflow, job or matrix, execution time and actual conclusion. Previous results remain attached to the revision on which they ran.
 
 ### 4.7. Conditions for claims of scientific recognition
 
@@ -129,7 +114,22 @@ A claim of external review must identify the independent reviewer or venue, date
 The appropriate current description is: **an active mathematical research corpus with a formally specified K3 core, independent research tracks, proof texts and open obligations at mixed levels of maturity**. No blanket claim that the entire corpus is externally recognized or fully verified is made.
 
 
-## 5. Open engineering work
+
+## 5. Remaining work
+
+1. Add a machine-readable conformance corpus shared by documentation and tests.
+2. Introduce property-based testing only if its dependency and reproducibility
+   costs are justified; the current test suite has no runtime dependencies.
+3. Audit every theorem statement and cross-reference across the tractate and
+   Chapter II, then maintain a theorem dependency register.
+4. Formalize the inverse-limit construction and the product decomposition
+   with explicit projection maps and topology.
+5. Add benchmarks only after the semantics and API stabilize.
+6. Decide whether a proof-assistant development is useful; do not equate a
+   Python implementation with formal verification.
+
+
+## 6. Open engineering work
 
 1. Maintain traceability from functions and vectors to canonical definitions and theorem identifiers.
 2. Check parser, PAD/RAW behavior, normalization and serialization against the current specifications.
@@ -138,6 +138,7 @@ The appropriate current description is: **an active mathematical research corpus
 5. Independently review the implementation or compare it with a second implementation before treating it as a release-grade conformance oracle.
 6. Keep proofs, computational evidence and application contracts separately versioned.
 
-## 6. Completion rule
+
+## 7. Completion rule
 
 The reference-core milestone remains **in progress** until current-revision CI evidence, independent review, complete contract traceability and remaining interface obligations are recorded. The mathematical research programme remains open.

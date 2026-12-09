@@ -241,7 +241,7 @@ check(claimSchema?.$schema === "https://json-schema.org/draft/2020-12/schema", "
 let claimCount = 0;
 if (registry) {
   check(registry.theory === "Vyunenko K3", "Claim registry must identify Vyunenko K3");
-  check(registry.theory_version === "0.5.0", "Claim registry theory version must be 0.5.0");
+  check(registry.theory_version === projectContract?.theory?.specification_version, "Claim registry theory version must match project-contract.json");
   check(registry.base?.radix === 1000, "Claim registry radix must equal 1000");
   check(registry.base?.coefficient_range?.[0] === 0 &&
         registry.base?.coefficient_range?.[1] === 999,
@@ -254,7 +254,7 @@ if (registry) {
   const knownStatuses = new Set(registry.status_vocabulary ?? []);
   const knownKinds = new Set([
     "definition", "theorem", "catalogue", "hypothesis",
-    "application_model", "extension_postulate"
+    "application_model", "extension_postulate", "counterexample"
   ]);
   const claims = registry.claims ?? [];
   const byId = new Map();
@@ -285,6 +285,18 @@ if (registry) {
     if (claim.kind === "definition") {
       check(claim.evidence_status === "definition",
         claim.id + ": definition must retain definition status");
+    }
+    if (claim.kind === "counterexample") {
+      check(claim.evidence_status === "counterexample",
+        claim.id + ": counterexample must retain counterexample status");
+      check(typeof claim.witness === "string" && claim.witness.length > 0,
+        claim.id + ": counterexample needs an explicit witness");
+      check(typeof claim.scope?.domain === "string" && claim.scope.domain.length > 0,
+        claim.id + ": counterexample needs an explicit domain");
+      check(Array.isArray(claim.scope?.assumptions) && claim.scope.assumptions.length > 0,
+        claim.id + ": counterexample needs explicit assumptions");
+      check(typeof claim.scope?.boundary === "string" && claim.scope.boundary.length > 0,
+        claim.id + ": counterexample needs a boundary statement");
     }
     if (claim.kind === "hypothesis") {
       check(claim.evidence_status === "open_hypothesis",
