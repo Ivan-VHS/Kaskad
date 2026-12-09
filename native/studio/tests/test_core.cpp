@@ -54,14 +54,14 @@ int main()
     assert(files.size() == 1u);
     assert(files.front().relative_path == "docs/claim.md");
 
-    const auto hits = search_repository_roots({{"Kaskad", root}}, "claim", 100u, 20u);
+    const auto hits = search_repository_roots({{"Kaskad", root}}, "status", 100u, 20u);
     assert(hits.size() == 1u);
     assert(hits.front().repository == "Kaskad");
     assert(hits.front().path == "docs/claim.md");
     assert(hits.front().line_number == 2u);
-    assert(hits.front().snippet.find("claim") != std::string::npos);
+    assert(hits.front().snippet.find("status") != std::string::npos);
 
-    const auto bounded_hits = search_repository_roots({{"Kaskad", root}}, "claim", 100u, 0u);
+    const auto bounded_hits = search_repository_roots({{"Kaskad", root}}, "status", 100u, 0u);
     assert(bounded_hits.empty());
     fs::remove_all(root, error);
     assert(!error);
