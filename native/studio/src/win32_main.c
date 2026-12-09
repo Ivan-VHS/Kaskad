@@ -1727,10 +1727,6 @@ static void update_line_column_status(void)
         ? (int)(position - (LONG)line_start + 1L) : 1;
     (void)selection_end;
     (void)line;
-    const LRESULT line_start = SendMessageW(g_editor, EM_LINEINDEX, (WPARAM)line, 0);
-    wchar_t status[256];
-    const int column = position >= line_start
-        ? (int)(position - (LONG)line_start + 1L) : 1;
     (void)swprintf(status, sizeof(status) / sizeof(status[0]),
         L"Line %ld  Column %d  |  %zu indexed files  |  %ls",
         (long)(line + 1), column, g_repo_file_count,
