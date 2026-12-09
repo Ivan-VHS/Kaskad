@@ -10,9 +10,13 @@ public struct K3Word: Sendable, Equatable {
     public let integerValue: UInt64?
 
     public static func parse(_ source: String, mode: K3ImportMode = .strict) throws -> K3Word {
+        let byteCount = source.utf8.count
         var native = K3Value()
-        let parsed = source.withCString { k3_parse($0, mode == .strict ? 0 : 1, &native) }
+        let parsed = source.withCString {
+            k3_parse_n($0, byteCount, mode == .strict ? 0 : 1, &native)
+        }
         guard parsed == 0 else { throw K3ParseError.invalidSyntax }
+
         let count = Int(k3_group_count(&native))
         let coefficients = (0..<count).map { UInt16(k3_group_at(&native, $0)) }
         let widths = (0..<count).map { UInt8(k3_group_width_at(&native, $0)) }
@@ -21,6 +25,7 @@ public struct K3Word: Sendable, Equatable {
             k3_canonicalize(&native, buffer.baseAddress, buffer.count)
         }
         guard canonicalStatus == 0 else { throw K3ParseError.canonicalizationFailed }
+
         let canonical = output.withUnsafeBufferPointer { String(cString: $0.baseAddress!) }
         var numeric: UInt64 = 0
         let numericStatus = k3_to_uint64(&native, &numeric)
