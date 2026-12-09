@@ -1167,10 +1167,11 @@ std::vector<CommandSpec> pytyliki_profile_commands()
     };
 }
 
-void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &label)
+void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &label,
+                         bool allow_modified_source = false)
 {
     if (g_task_running || commands.empty()) return;
-    if (g_editor_modified) {
+    if (g_editor_modified && !allow_modified_source) {
         set_status(L"Save the active source before running an external repository command.");
         return;
     }
@@ -1352,7 +1353,7 @@ void run_git_status()
         {L"git", {L"-C", root.wstring(), L"log", L"-1", L"--format=%h %s"},
          root, 30000u, L"Git HEAD summary"}
     }, L"Git status · " + widen_utf8(
-        kaskad::studio::repository_catalog(nullptr)[g_selected_repo].name));
+        kaskad::studio::repository_catalog(nullptr)[g_selected_repo].name), true);
 }
 
 void run_reaper_tools()
@@ -1380,7 +1381,7 @@ void run_reaper_tools()
         }
     }
     launch_process_task(std::move(commands),
-        L"Reaper native C17 tools (limited subset)");
+        L"Reaper native C17 tools (limited subset)", true);
 }
 
 void run_pytyliki_profile()
@@ -1396,7 +1397,7 @@ void run_pytyliki_profile()
             g_repo_roots[2], 15000u, L"Pytyliki bounded K3 engine version"});
     }
     launch_process_task(std::move(commands),
-        L"Pytyliki native tools · read-only profile");
+        L"Pytyliki native tools · read-only profile", true);
 }
 
 void run_k3_operation()
@@ -1423,7 +1424,7 @@ void run_k3_operation()
         {binary.wstring(), {operations[static_cast<std::size_t>(operation)],
                             left, right},
          root, 15000u, L"Pytyliki K3 signed-int64 arithmetic"}
-    }, L"K3 exact bounded arithmetic cross-check");
+    }, L"K3 exact bounded arithmetic cross-check", true);
 }
 
 void update_save_state()
