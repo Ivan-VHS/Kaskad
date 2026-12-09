@@ -910,7 +910,9 @@ static void show_home(void)
         L"Reaper C17: %ls\r\n"
         L"Pytyliki Workbench C11: %ls\r\n"
         L"Pytyliki K3 bounded engine: %ls\r\n"
-        L"Git workflow: %ls\r\n\r\n"
+        L"Git workflow: %ls\r\n"
+        L"CMake build: %ls\r\n"
+        L"CTest suite: %ls\r\n\r\n"
         L"FIRST ACTIONS\r\n"
         L"1. Choose a section on the left.\r\n"
         L"2. Open a canonical source from the file inventory.\r\n"
@@ -930,7 +932,9 @@ static void show_home(void)
         ks_peer_path_is_executable(g_peers.reaper_cli) ? L"linked" : L"not linked",
         ks_peer_path_is_executable(g_peers.pytyliki_workbench_cli) ? L"linked" : L"not linked",
         ks_peer_path_is_executable(g_peers.pytyliki_k3_cli) ? L"linked" : L"not linked",
-        ks_peer_path_is_executable(g_peers.git_cli) ? L"linked" : L"not linked");
+        ks_peer_path_is_executable(g_peers.git_cli) ? L"linked" : L"not linked",
+        ks_peer_path_is_executable(g_peers.cmake_cli) ? L"linked" : L"not linked",
+        ks_peer_path_is_executable(g_peers.ctest_cli) ? L"linked" : L"not linked");
     if (written > 0 && (size_t)written < sizeof(summary) / sizeof(summary[0])) {
         SetWindowTextW(g_editor, summary);
     } else {
@@ -1851,6 +1855,8 @@ static void update_peer_inspector(void)
         L"Operations: strict parse, format, add, subtract, multiply\r\n\r\n"
         L"GIT / LOCAL REPOSITORY WORKFLOW\r\n%ls\r\n"
         L"Operations: status, working/staged diff, log, branches, stage, unstage, commit, fetch, pull, push\r\n\r\n"
+        L"CMAKE / BUILD TOOL\r\n%ls\r\n"
+        L"CTest / TEST RUNNER\r\n%ls\r\n\r\n"
         L"SECURITY\r\n"
         L"Executables are selected explicitly. Commands are fixed allowlisted argument vectors.\r\n"
         L"No shell, PATH search, automatic download, source execution or hidden network call.\r\n\r\n"
@@ -1858,8 +1864,8 @@ static void update_peer_inspector(void)
         L"Reaper C17 tool is not full .rpr program execution.\r\n"
         L"Pytyliki K3 CLI is signed-int64 only; it is not arbitrary precision.\r\n"
         L"Pytyliki measurements are host evidence, not mathematical proofs.\r\n"
-        L"Git fetch/pull/push use the configured remote and require confirmation.\\r\\n"
-        L"CMake builds the native Studio target; CTest runs its C11 contract tests.",
+        L"Git fetch/pull/push use the configured remote and require confirmation.\r\n"
+        L"CMake configures/builds the Windows x64 native target; CTest runs the Studio C11 contract tests.",
         ks_peer_path_is_executable(g_peers.reaper_cli)
             ? g_peers.reaper_cli : L"NOT LINKED",
         ks_peer_path_is_executable(g_peers.pytyliki_workbench_cli)
