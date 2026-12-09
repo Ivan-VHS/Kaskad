@@ -69,7 +69,8 @@ enum {
     ID_OUTPUT_LABEL = 1134,
     ID_PEER_LABEL = 1135,
     ID_SEARCH_LABEL = 1136,
-    ID_GIT_MENU_BUTTON = 1137
+    ID_GIT_MENU_BUTTON = 1137,
+    ID_BUILD_MENU_BUTTON = 1138
 };
 
 static const COLORREF COLOR_BG = RGB(12, 16, 14);
@@ -1187,6 +1188,14 @@ static void attach_peer_executable(ks_peer_operation operation)
         destination = g_peers.pytyliki_k3_cli;
         title = L"Attach Pytyliki bounded K3 CLI";
         break;
+    case KS_PEER_CMAKE_CONFIGURE_NATIVE:
+        destination = g_peers.cmake_cli;
+        title = L"Attach CMake (cmake.exe)";
+        break;
+    case KS_PEER_CTEST_STUDIO:
+        destination = g_peers.ctest_cli;
+        title = L"Attach CTest (ctest.exe)";
+        break;
     default:
         return;
     }
@@ -1212,13 +1221,12 @@ static void attach_peer_executable(ks_peer_operation operation)
     (void)wcsncpy(destination, path, KS_PEER_EXECUTABLE_CAP - 1u);
     destination[KS_PEER_EXECUTABLE_CAP - 1u] = L'\0';
     if (!ks_peer_settings_save(&g_peers)) {
-        set_status(L"Peer executable selected but settings could not be saved.");
+        set_status(L"Executable selected but peer settings could not be saved.");
     } else {
-        set_status(L"Peer executable attached. No program was started.");
+        set_status(L"Executable attached. No program has been started.");
     }
-    refresh_file_inspector();
+    update_peer_inspector();
 }
-
 static void attach_git_executable(void)
 {
     OPENFILENAMEW dialog;
@@ -1754,6 +1762,82 @@ static void show_git_menu(HWND anchor)
     if (selected != 0u) run_git_menu_action(selected);
 }
 
+enum {
+    KS_BUILD_MENU_ATTACH_CMAKE = 1701,
+    KS_BUILD_MENU_ATTACH_CTEST,
+    KS_BUILD_MENU_CONFIGURE,
+    KS_BUILD_MENU_BUILD,
+    KS_BUILD_MENU_TEST
+};
+
+static void run_build_menu_action(UINT command)
+{
+    if (command == KS_BUILD_MENU_ATTACH_CMAKE) {
+        attach_peer_executable(KS_PEER_CMAKE_CONFIGURE_NATIVE);
+        return;
+    }
+    if (command == KS_BUILD_MENU_ATTACH_CTEST) {
+        attach_peer_executable(KS_PEER_CTEST_STUDIO);
+        return;
+    }
+    if (g_root[0] == L'\0') {
+        set_status(L"Select the local Kaskad repository before building or testing.");
+        return;
+    }
+    if (command == KS_BUILD_MENU_CONFIGURE) {
+        if (!ks_peer_path_is_executable(g_peers.cmake_cli)) {
+            set_status(L"Attach cmake.exe first.");
+            return;
+        }
+        start_peer_job(KS_PEER_CMAKE_CONFIGURE_NATIVE, NULL, NULL,
+                       L"CMake configure (Windows x64)");
+    } else if (command == KS_BUILD_MENU_BUILD) {
+        if (!ks_peer_path_is_executable(g_peers.cmake_cli)) {
+            set_status(L"Attach cmake.exe first.");
+            return;
+        }
+        start_peer_job(KS_PEER_CMAKE_BUILD_STUDIO, NULL, NULL,
+                       L"Build Kaskad Studio");
+    } else if (command == KS_BUILD_MENU_TEST) {
+        if (!ks_peer_path_is_executable(g_peers.ctest_cli)) {
+            set_status(L"Attach ctest.exe first.");
+            return;
+        }
+        start_peer_job(KS_PEER_CTEST_STUDIO, NULL, NULL,
+                       L"CTest Studio suite");
+    }
+}
+
+static void show_build_menu(HWND anchor)
+{
+    HMENU menu = CreatePopupMenu();
+    POINT point;
+    UINT selected;
+    if (menu == NULL) {
+        set_status(L"Could not create the native Build / Test menu.");
+        return;
+    }
+#define KS_BUILD_ITEM(id, label) (void)AppendMenuW(menu, MF_STRING, id, label)
+    KS_BUILD_ITEM(KS_BUILD_MENU_ATTACH_CMAKE, L"Attach cmake.exe…");
+    KS_BUILD_ITEM(KS_BUILD_MENU_ATTACH_CTEST, L"Attach ctest.exe…");
+    (void)AppendMenuW(menu, MF_SEPARATOR, 0u, NULL);
+    KS_BUILD_ITEM(KS_BUILD_MENU_CONFIGURE, L"Configure native x64 build");
+    KS_BUILD_ITEM(KS_BUILD_MENU_BUILD, L"Build Kaskad Studio");
+    KS_BUILD_ITEM(KS_BUILD_MENU_TEST, L"Run Studio CTest suite");
+#undef KS_BUILD_ITEM
+    if (!GetCursorPos(&point)) {
+        RECT bounds;
+        GetWindowRect(anchor, &bounds);
+        point.x = bounds.left;
+        point.y = bounds.bottom;
+    }
+    selected = TrackPopupMenu(menu,
+        TPM_RETURNCMD | TPM_RIGHTBUTTON | TPM_LEFTALIGN | TPM_TOPALIGN,
+        point.x, point.y, 0, g_window, NULL);
+    DestroyMenu(menu);
+    if (selected != 0u) run_build_menu_action(selected);
+}
+
 static void update_peer_inspector(void)
 {
     wchar_t report[6144];
@@ -1774,7 +1858,8 @@ static void update_peer_inspector(void)
         L"Reaper C17 tool is not full .rpr program execution.\r\n"
         L"Pytyliki K3 CLI is signed-int64 only; it is not arbitrary precision.\r\n"
         L"Pytyliki measurements are host evidence, not mathematical proofs.\r\n"
-        L"Git fetch/pull/push use the configured remote and require confirmation.",
+        L"Git fetch/pull/push use the configured remote and require confirmation.\\r\\n"
+        L"CMake builds the native Studio target; CTest runs its C11 contract tests.",
         ks_peer_path_is_executable(g_peers.reaper_cli)
             ? g_peers.reaper_cli : L"NOT LINKED",
         ks_peer_path_is_executable(g_peers.pytyliki_workbench_cli)
@@ -1782,7 +1867,11 @@ static void update_peer_inspector(void)
         ks_peer_path_is_executable(g_peers.pytyliki_k3_cli)
             ? g_peers.pytyliki_k3_cli : L"NOT LINKED",
         ks_peer_path_is_executable(g_peers.git_cli)
-            ? g_peers.git_cli : L"NOT LINKED");
+            ? g_peers.git_cli : L"NOT LINKED",
+        ks_peer_path_is_executable(g_peers.cmake_cli)
+            ? g_peers.cmake_cli : L"NOT LINKED",
+        ks_peer_path_is_executable(g_peers.ctest_cli)
+            ? g_peers.ctest_cli : L"NOT LINKED");
     SetWindowTextW(g_inspector, report);
 }
 
@@ -2055,6 +2144,9 @@ static void layout_controls(HWND window)
     top_x += scale_for_dpi(window, 112) + button_gap;
     MoveWindow(g_buttons[17], top_x, top_button_y,
                scale_for_dpi(window, 90), top_button_height, TRUE);
+    top_x += scale_for_dpi(window, 90) + button_gap;
+    MoveWindow(g_buttons[18], top_x, top_button_y,
+               scale_for_dpi(window, 116), top_button_height, TRUE);
 
     bottom = height - footer_height - margin;
     MoveWindow(g_nav_label, nav_x, work_y, left_width, scale_for_dpi(window, 22), TRUE);
@@ -2244,6 +2336,7 @@ static void create_controls(void)
     (void)create_toolbar_button(L"PY SUITE x3", ID_PY_SUITE_BUTTON);
     (void)create_toolbar_button(L"K3 RUN", ID_K3_RUN_BUTTON);
     (void)create_toolbar_button(L"GIT", ID_GIT_MENU_BUTTON);
+    (void)create_toolbar_button(L"BUILD / TEST", ID_BUILD_MENU_BUTTON);
 
     g_k3_left = create_control(L"EDIT", L"",
         WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL,
@@ -2549,6 +2642,9 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
             return 0;
         case ID_GIT_MENU_BUTTON:
             if (HIWORD(wparam) == BN_CLICKED) show_git_menu(g_buttons[17]);
+            return 0;
+        case ID_BUILD_MENU_BUTTON:
+            if (HIWORD(wparam) == BN_CLICKED) show_build_menu(g_buttons[18]);
             return 0;
         case ID_SEARCH_QUERY:
             if (HIWORD(wparam) == EN_CHANGE) return 0;
