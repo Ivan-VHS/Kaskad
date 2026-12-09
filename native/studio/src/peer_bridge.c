@@ -3,6 +3,7 @@
 #include <shlobj.h>
 
 #include "kaskad/peer_bridge.h"
+#include "kaskad/studio_catalog.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -88,7 +89,7 @@ static int append_quoted_argument(wchar_t *buffer, size_t capacity,
 }
 
 static int build_command_line(const wchar_t *executable,
-                              const wchar_t *const arguments[4],
+                              const wchar_t *const arguments[8],
                               size_t argument_count,
                               wchar_t *command_line,
                               size_t command_capacity)
@@ -179,6 +180,10 @@ int ks_peer_settings_load(ks_peer_settings *settings)
         (DWORD)(sizeof(settings->pytyliki_k3_cli) /
                 sizeof(settings->pytyliki_k3_cli[0])),
         settings->settings_path);
+    (void)GetPrivateProfileStringW(L"Peers", L"GitCli", L"",
+        settings->git_cli,
+        (DWORD)(sizeof(settings->git_cli) / sizeof(settings->git_cli[0])),
+        settings->settings_path);
     return 1;
 }
 
@@ -191,6 +196,78 @@ int ks_peer_settings_save(const ks_peer_settings *settings)
             settings->pytyliki_workbench_cli, settings->settings_path)) return 0;
     if (!WritePrivateProfileStringW(L"Peers", L"PytylikiK3Cli",
             settings->pytyliki_k3_cli, settings->settings_path)) return 0;
+    if (!WritePrivateProfileStringW(L"Peers", L"GitCli",
+            settings->git_cli, settings->settings_path)) return 0;
+    return 1;
+}
+
+static int git_relative_path_valid(const wchar_t *path)
+{
+    const wchar_t *cursor;
+    size_t length;
+    if (path == NULL) return 0;
+    length = wcslen(path);
+    if (length == 0u || length >= KS_GIT_ARGUMENT_CAP ||
+        path[0] == L'-' || path[0] == L'/' || path[0] == L'\\' ||
+        (length >= 2u && path[1] == L':')) return 0;
+    cursor = path;
+    while (*cursor != L'\0') {
+        const wchar_t *segment = cursor;
+        while (*cursor != L'\0' && *cursor != L'/' && *cursor != L'\\') {
+            if (*cursor < 32 || *cursor == L':') return 0;
+            ++cursor;
+        }
+        if ((size_t)(cursor - segment) == 2u &&
+            segment[0] == L'.' && segment[1] == L'.') return 0;
+        if (*cursor != L'\0') ++cursor;
+    }
+    return 1;
+}
+
+static int git_branch_name_valid(const wchar_t *name)
+{
+    const wchar_t *cursor;
+    size_t length;
+    if (name == NULL) return 0;
+    length = wcslen(name);
+    if (length == 0u || length > 120u ||
+        name[0] == L'-' || name[0] == L'.' || name[0] == L'/' ||
+        name[length - 1u] == L'.' || name[length - 1u] == L'/') return 0;
+    if (wcsstr(name, L"..") != NULL || wcsstr(name, L"//") != NULL ||
+        wcsstr(name, L"@{") != NULL) return 0;
+    for (cursor = name; *cursor != L'\0'; ++cursor) {
+        const wchar_t ch = *cursor;
+        if (!((ch >= L'a' && ch <= L'z') ||
+              (ch >= L'A' && ch <= L'Z') ||
+              (ch >= L'0' && ch <= L'9') ||
+              ch == L'_' || ch == L'-' || ch == L'.' || ch == L'/')) return 0;
+    }
+    {
+        const wchar_t *segment = name;
+        for (cursor = name; ; ++cursor) {
+            if (*cursor == L'/' || *cursor == L'\0') {
+                const size_t segment_length = (size_t)(cursor - segment);
+                if (segment_length == 0u || segment[0] == L'.' ||
+                    (segment_length >= 5u &&
+                     _wcsicmp(cursor - 5, L".lock") == 0)) return 0;
+                if (*cursor == L'\0') break;
+                segment = cursor + 1;
+            }
+        }
+    }
+    return 1;
+}
+
+static int git_commit_message_valid(const wchar_t *message)
+{
+    const wchar_t *cursor;
+    size_t length;
+    if (message == NULL) return 0;
+    length = wcslen(message);
+    if (length == 0u || length > 240u) return 0;
+    for (cursor = message; *cursor != L'\0'; ++cursor) {
+        if (*cursor == L'\r' || *cursor == L'\n' || *cursor < 32) return 0;
+    }
     return 1;
 }
 
@@ -199,16 +276,110 @@ static int select_command(const ks_peer_settings *settings,
                           const wchar_t *argument_one,
                           const wchar_t *argument_two,
                           const wchar_t **executable,
-                          const wchar_t *arguments[4],
+                          const wchar_t *arguments[8],
                           size_t *argument_count,
                           DWORD *timeout_ms)
 {
     size_t count = 0u;
+    int git_operation = operation >= KS_PEER_GIT_STATUS &&
+                        operation <= KS_PEER_GIT_PUSH;
+
     if (settings == NULL || executable == NULL || arguments == NULL ||
         argument_count == NULL || timeout_ms == NULL) return 0;
     *executable = NULL;
     *argument_count = 0u;
     *timeout_ms = 10000u;
+
+    if (git_operation) {
+        if (settings->repository_root[0] == L'\0') return 0;
+        *executable = settings->git_cli;
+        arguments[count++] = L"--no-pager";
+        arguments[count++] = L"-C";
+        arguments[count++] = settings->repository_root;
+        switch (operation) {
+        case KS_PEER_GIT_STATUS:
+            arguments[count++] = L"status";
+            arguments[count++] = L"--short";
+            arguments[count++] = L"--branch";
+            *timeout_ms = 20000u;
+            break;
+        case KS_PEER_GIT_DIFF:
+            arguments[count++] = L"diff";
+            arguments[count++] = L"--no-ext-diff";
+            arguments[count++] = L"--no-color";
+            *timeout_ms = 30000u;
+            break;
+        case KS_PEER_GIT_STAGED_DIFF:
+            arguments[count++] = L"diff";
+            arguments[count++] = L"--cached";
+            arguments[count++] = L"--no-ext-diff";
+            arguments[count++] = L"--no-color";
+            *timeout_ms = 30000u;
+            break;
+        case KS_PEER_GIT_LOG:
+            arguments[count++] = L"log";
+            arguments[count++] = L"-20";
+            arguments[count++] = L"--oneline";
+            arguments[count++] = L"--decorate";
+            *timeout_ms = 20000u;
+            break;
+        case KS_PEER_GIT_BRANCHES:
+            arguments[count++] = L"branch";
+            arguments[count++] = L"--all";
+            arguments[count++] = L"--verbose";
+            *timeout_ms = 20000u;
+            break;
+        case KS_PEER_GIT_STAGE:
+        case KS_PEER_GIT_UNSTAGE:
+            if (!git_relative_path_valid(argument_one)) return 0;
+            if (operation == KS_PEER_GIT_STAGE) {
+                arguments[count++] = L"add";
+            } else {
+                arguments[count++] = L"restore";
+                arguments[count++] = L"--staged";
+            }
+            arguments[count++] = L"--";
+            arguments[count++] = argument_one;
+            *timeout_ms = 30000u;
+            break;
+        case KS_PEER_GIT_COMMIT:
+            if (!git_commit_message_valid(argument_one)) return 0;
+            arguments[count++] = L"commit";
+            arguments[count++] = L"-m";
+            arguments[count++] = argument_one;
+            *timeout_ms = 60000u;
+            break;
+        case KS_PEER_GIT_BRANCH_CREATE:
+        case KS_PEER_GIT_BRANCH_SWITCH:
+            if (!git_branch_name_valid(argument_one)) return 0;
+            arguments[count++] = L"switch";
+            if (operation == KS_PEER_GIT_BRANCH_CREATE) {
+                arguments[count++] = L"-c";
+            }
+            arguments[count++] = argument_one;
+            *timeout_ms = 30000u;
+            break;
+        case KS_PEER_GIT_FETCH:
+            arguments[count++] = L"fetch";
+            arguments[count++] = L"--prune";
+            *timeout_ms = 120000u;
+            break;
+        case KS_PEER_GIT_PULL:
+            arguments[count++] = L"pull";
+            arguments[count++] = L"--ff-only";
+            *timeout_ms = 120000u;
+            break;
+        case KS_PEER_GIT_PUSH:
+            arguments[count++] = L"push";
+            *timeout_ms = 120000u;
+            break;
+        default:
+            return 0;
+        }
+        *argument_count = count;
+        (void)argument_two;
+        return 1;
+    }
 
     switch (operation) {
     case KS_PEER_REAPER_VERSION:
@@ -281,7 +452,7 @@ int ks_peer_execute(const ks_peer_settings *settings,
                     size_t error_capacity)
 {
     const wchar_t *executable = NULL;
-    const wchar_t *arguments[4] = { NULL, NULL, NULL, NULL };
+    const wchar_t *arguments[8] = { NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL };
     size_t argument_count = 0u;
     DWORD timeout_ms = 0u;
     wchar_t command_line[8192];
