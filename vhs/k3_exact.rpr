@@ -25,7 +25,10 @@ export craft k3_validate_magnitude(digits) {
         yield ["ERR", "K3-VHS-0001", "magnitude must be a non-empty bounded coefficient list"]
     }
     each digit in digits {
-        when kind(digit) != "number" {\n            yield ["ERR", "K3-VHS-0002", "each base-1000 coefficient must be a numeric integer from 0 through 999", digit]\n        }\n        when digit < 0 or digit > 999 or digit % 1 != 0 {
+        when kind(digit) != "number" {
+            yield ["ERR", "K3-VHS-0002", "each base-1000 coefficient must be a numeric integer from 0 through 999", digit]
+        }
+        when digit < 0 or digit > 999 or digit % 1 != 0 {
             yield ["ERR", "K3-VHS-0002", "each base-1000 coefficient must be an integer from 0 through 999", digit]
         }
     }
@@ -99,7 +102,10 @@ export craft k3_subtract_magnitude(left, right) {
 }
 
 export craft k3_multiply_small(digits, factor) {
-    when kind(factor) != "number" {\n        yield ["ERR", "K3-VHS-0005", "small multiplier must be a numeric integer from 0 through 999"]\n    }\n    when factor < 0 or factor > 999 or factor % 1 != 0 {
+    when kind(factor) != "number" {
+        yield ["ERR", "K3-VHS-0005", "small multiplier must be a numeric integer from 0 through 999"]
+    }
+    when factor < 0 or factor > 999 or factor % 1 != 0 {
         yield ["ERR", "K3-VHS-0005", "small multiplier must be an integer from 0 through 999"]
     }
     when factor == 0 {
@@ -147,7 +153,10 @@ export craft k3_multiply_magnitude(left, right) {
 export craft k3_format(sign, digits) {
     make valid := k3_validate_magnitude(digits)
     when valid[0] != "OK" { yield valid }
-    when kind(sign) != "number" {\n        yield ["ERR", "K3-VHS-0006", "sign must be either positive one or negative one"]\n    }\n    when sign != 1 and sign != -1 {
+    when kind(sign) != "number" {
+        yield ["ERR", "K3-VHS-0006", "sign must be either positive one or negative one"]
+    }
+    when sign != 1 and sign != -1 {
         yield ["ERR", "K3-VHS-0006", "sign must be either positive one or negative one"]
     }
     make normalized := k3_normalize_magnitude(digits)
