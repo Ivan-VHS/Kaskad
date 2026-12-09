@@ -974,11 +974,19 @@ void refresh_studio()
     set_status(L"Workspace refreshed.");
 }
 
-std::vector<std::wstring> build_directory_arguments(const fs::path &root)
+fs::path repository_build_directory(std::size_t index, const fs::path &root)
+{
+    const Repository *catalog = kaskad::studio::repository_catalog(nullptr);
+    const std::wstring directory =
+        catalog[index].id == std::string("Kaskad") ? L"studio-workspace" : L"studio";
+    return root / L"build" / directory;
+}
+
+std::vector<std::wstring> build_directory_arguments(std::size_t index, const fs::path &root)
 {
     return {
         L"-S", root.wstring(),
-        L"-B", (root / L"build" / L"studio").wstring(),
+        L"-B", repository_build_directory(index, root).wstring(),
         L"-DCMAKE_BUILD_TYPE=Release"
     };
 }
@@ -997,7 +1005,7 @@ std::vector<CommandSpec> configure_commands(std::size_t index)
         }};
     }
 
-    std::vector<std::wstring> arguments = build_directory_arguments(root);
+    std::vector<std::wstring> arguments = build_directory_arguments(index, root);
     if (repository.id == std::string("Reaper")) {
         arguments.push_back(L"-DREAPER_BUILD_TESTS=ON");
     } else if (repository.id == std::string("Pytyliki")) {
@@ -1014,7 +1022,7 @@ std::vector<CommandSpec> build_commands(std::size_t index)
     const Repository *catalog = kaskad::studio::repository_catalog(nullptr);
     const fs::path root = g_repo_roots[index];
     if (root.empty()) return {};
-    const fs::path build = root / L"build" / L"studio";
+    const fs::path build = repository_build_directory(index, root);
     if (catalog[index].build_system == BuildSystem::cargo) {
         return {{L"cargo", {L"build", L"--workspace", L"--all-targets"},
                  root, 600000u, L"Cargo workspace build"}};
@@ -1054,7 +1062,7 @@ std::vector<CommandSpec> test_commands(std::size_t index)
              root, 180000u, L"Pytyliki bounded K3 conformance tests"}
         };
     }
-    return {{L"ctest", {L"--test-dir", (root / L"build" / L"studio").wstring(),
+    return {{L"ctest", {L"--test-dir", repository_build_directory(index, root).wstring(),
                         L"-C", L"Release", L"--output-on-failure"},
              root, 900000u, L"CTest"}};
 }
