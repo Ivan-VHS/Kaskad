@@ -1148,6 +1148,7 @@ static void browse_repository_root(void)
     BROWSEINFOW browser;
     PIDLIST_ABSOLUTE item;
     wchar_t path[KS_ROOT_PATH_CAP];
+    if (!confirm_discard_changes()) return;
     ZeroMemory(&browser, sizeof(browser));
     browser.hwndOwner = g_window;
     browser.lpszTitle = L"Choose the local Kaskad repository root";
