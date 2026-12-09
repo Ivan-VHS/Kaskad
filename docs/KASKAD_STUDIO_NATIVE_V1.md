@@ -34,7 +34,7 @@ Keyboard shortcuts: Ctrl+O open source, Ctrl+S save, Ctrl+Shift+F workspace sear
 | Capability | Implementation | Qualification |
 |---|---|---|
 | Repository catalog | Kaskad, Reaper, Pytyliki, DAK, VentuSample, OPlague, Ynifed and MEMENTO | Static product catalog; local checkout must be linked |
-| Workspace linking | Detect sibling folders and manually link a selected checkout | Does not clone, fetch, pull, authenticate or push |
+| Workspace linking | Detect sibling folders and manually link a selected checkout | Linking itself does not clone/fetch/pull/push; those are separate, explicit Git command-deck operations |
 | Source explorer | Bounded recursive file inventory and topic filters | Skips VCS/build/dependency directories; text sources up to 4 MiB are indexed |
 | Source editor | Native multiline editor, strict UTF-8 loading, explicit atomic save | 1 MiB editor buffer; saves only inside the selected linked checkout |
 | Cross-repository search | Reuses `kaskad_search_file` from the existing C11 search library | Offline, explicit files; maximum 5,000 scanned files and 250 stored matches; native line/query/path limits apply |
@@ -106,11 +106,11 @@ D:\\Work\\Ivan-VHS\\
   MEMENTO\\
 ```
 
-Each checkout must already exist locally and contain Git metadata. Missing repositories can be linked individually. Studio does not download or clone source.
+Each checkout must already exist locally and contain Git metadata. Missing repositories can be linked individually. Studio does not clone source automatically; remote fetch/pull/push are explicit Git command-deck actions.
 
 ## Build Kaskad Studio
 
-Requirements: Windows 10/11 x64, Visual Studio 2022 C++ Desktop workload, CMake 3.16 or newer, Windows SDK, Git; CMake/Cargo and the upstream toolchains are required for their respective repository actions.
+Requirements: Windows 10/11 x64, Visual Studio 2022 C++ Desktop workload, Windows SDK, Git and CMake 3.16 or newer for Studio itself. Use CMake 3.21 or newer for the complete DAK/VentuSample companion profiles. OPlague's Cargo workspace requires Rust 1.85 or newer. Reaper reference CLI actions require the Reaper Python package/interpreter; Pytyliki and Reaper native actions require their upstream toolchains.
 
 ```powershell
 cmake -S . -B build/studio -A x64
