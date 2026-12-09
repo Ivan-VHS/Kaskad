@@ -1350,9 +1350,17 @@ void run_git_status()
     launch_process_task({
         {L"git", {L"-C", root.wstring(), L"status", L"--short", L"--branch"},
          root, 30000u, L"Git working tree status"},
-        {L"git", {L"-C", root.wstring(), L"log", L"-1", L"--format=%h %s"},
-         root, 30000u, L"Git HEAD summary"}
-    }, L"Git status · " + widen_utf8(
+        {L"git", {L"-C", root.wstring(), L"branch", L"--show-current"},
+         root, 30000u, L"Git current branch"},
+        {L"git", {L"-C", root.wstring(), L"branch", L"--list", L"--all"},
+         root, 30000u, L"Git branch inventory"},
+        {L"git", {L"-C", root.wstring(), L"diff", L"--stat"},
+         root, 30000u, L"Git unstaged diff summary"},
+        {L"git", {L"-C", root.wstring(), L"diff", L"--cached", L"--stat"},
+         root, 30000u, L"Git staged diff summary"},
+        {L"git", {L"-C", root.wstring(), L"log", L"-5", L"--oneline", L"--decorate"},
+         root, 30000u, L"Git recent history"}
+    }, L"Git repository inspection · " + widen_utf8(
         kaskad::studio::repository_catalog(nullptr)[g_selected_repo].name), true);
 }
 
