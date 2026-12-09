@@ -72,7 +72,8 @@ enum ControlId {
     ID_OUTPUT_LABEL = 1031,
     ID_OUTPUT_CLEAR = 1032,
     ID_REAPER_CHECK = 1033,
-    ID_REAPER_RUN = 1034
+    ID_REAPER_RUN = 1034,
+    ID_COMMAND_MODE = 1035
 };
 
 enum class TaskKind {
@@ -128,6 +129,7 @@ HWND g_status = nullptr;
 HWND g_file_path = nullptr;
 HWND g_workspace_path = nullptr;
 HWND g_global_search = nullptr;
+HWND g_command_mode = nullptr;
 HWND g_k3_left = nullptr;
 HWND g_k3_right = nullptr;
 HWND g_k3_operation = nullptr;
@@ -1197,6 +1199,7 @@ void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &
     EnableWindow(g_file_filter, FALSE);
     EnableWindow(g_file_category, FALSE);
     EnableWindow(g_global_search, FALSE);
+    EnableWindow(g_command_mode, FALSE);
     EnableWindow(g_k3_left, FALSE);
     EnableWindow(g_k3_right, FALSE);
     EnableWindow(g_k3_operation, FALSE);
@@ -1264,6 +1267,7 @@ void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &
         EnableWindow(g_file_filter, TRUE);
         EnableWindow(g_file_category, TRUE);
         EnableWindow(g_global_search, TRUE);
+        EnableWindow(g_command_mode, TRUE);
         EnableWindow(g_k3_left, TRUE);
         EnableWindow(g_k3_right, TRUE);
         EnableWindow(g_k3_operation, TRUE);
@@ -1338,6 +1342,118 @@ void launch_search_task()
         EnableWindow(g_search_button, TRUE);
         set_status(L"Could not start search worker.");
     }
+}
+
+void run_command_deck()
+{
+    const LRESULT selection = SendMessageW(g_command_mode, CB_GETCURSEL, 0, 0);
+    if (selection == CB_ERR) {
+        set_status(L"Choose a command-deck action first.");
+        return;
+    }
+    if (selection == 0) {
+        launch_search_task();
+        return;
+    }
+
+    const fs::path root = g_repo_roots[g_selected_repo];
+    if (root.empty()) {
+        set_status(L"Link the selected repository before running Git operations.");
+        return;
+    }
+    const std::wstring input = get_window_text(g_global_search);
+    if (g_editor_modified) {
+        set_status(L"Save or discard the active source before changing repository state.");
+        return;
+    }
+
+    std::vector<CommandSpec> commands;
+    const std::wstring repository_name =
+        widen_utf8(kaskad::studio::repository_catalog(nullptr)[g_selected_repo].name);
+
+    switch (selection) {
+    case 1: {
+        if (input.empty() || input.front() == L'-' ||
+            input.find(L"..") != std::wstring::npos ||
+            input.find(L" ") != std::wstring::npos) {
+            set_status(L"Enter a valid branch name (for example feature/k3-parser).");
+            return;
+        }
+        const int answer = MessageBoxW(g_window,
+            (L"Create and switch to branch '" + input + L"' in " +
+             repository_name + L"?").c_str(),
+            L"Create Git branch", MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2);
+        if (answer != IDYES) return;
+        commands = {
+            {L"git", {L"-C", root.wstring(), L"check-ref-format", L"--branch", input},
+             root, 30000u, L"Validate branch name"},
+            {L"git", {L"-C", root.wstring(), L"switch", L"-c", input},
+             root, 30000u, L"Create and switch branch"}
+        };
+        break;
+    }
+    case 2: {
+        if (input.empty() || input.size() > 180u) {
+            set_status(L"Enter a commit message between 1 and 180 characters.");
+            return;
+        }
+        const int answer = MessageBoxW(g_window,
+            (L"Stage ALL modified, deleted and untracked files in " +
+             repository_name + L" and create a commit with this message?\r\n\r\n" +
+             input).c_str(),
+            L"Confirm Git commit", MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2);
+        if (answer != IDYES) return;
+        commands = {
+            {L"git", {L"-C", root.wstring(), L"add", L"-A"},
+             root, 60000u, L"Stage all repository changes"},
+            {L"git", {L"-C", root.wstring(), L"commit", L"-m", input},
+             root, 60000u, L"Create local commit"}
+        };
+        break;
+    }
+    case 3: {
+        const int answer = MessageBoxW(g_window,
+            (L"Fetch and prune remote-tracking references for " +
+             repository_name + L"?").c_str(),
+            L"Confirm Git fetch", MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2);
+        if (answer != IDYES) return;
+        commands = {{
+            L"git", {L"-C", root.wstring(), L"fetch", L"--prune"},
+            root, 300000u, L"Fetch and prune remote references"
+        }};
+        break;
+    }
+    case 4: {
+        const int answer = MessageBoxW(g_window,
+            (L"Pull the current upstream branch into " + repository_name +
+             L" using --ff-only? This may update the working tree.").c_str(),
+            L"Confirm fast-forward pull", MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2);
+        if (answer != IDYES) return;
+        commands = {{
+            L"git", {L"-C", root.wstring(), L"pull", L"--ff-only"},
+            root, 300000u, L"Fast-forward-only pull"
+        }};
+        break;
+    }
+    case 5: {
+        const int answer = MessageBoxW(g_window,
+            (L"Push the current branch of " + repository_name +
+             L" to its configured origin/upstream? No force push will be used.").c_str(),
+            L"Confirm Git push", MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2);
+        if (answer != IDYES) return;
+        commands = {{
+            L"git", {L"-C", root.wstring(), L"push", L"-u", L"origin", L"HEAD"},
+            root, 300000u, L"Push current branch to origin"
+        }};
+        break;
+    }
+    default:
+        set_status(L"Unsupported command-deck selection.");
+        return;
+    }
+
+    launch_process_task(std::move(commands),
+        L"Git action · " + repository_name);
 }
 
 void run_git_status()
@@ -1488,6 +1604,9 @@ void create_controls(HWND window)
         WS_CHILD | WS_VISIBLE | SS_LEFT | SS_NOPREFIX, ID_WORKSPACE_PATH);
     g_global_search = child(WS_EX_CLIENTEDGE, L"EDIT", L"",
         WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL, ID_GLOBAL_SEARCH);
+    g_command_mode = child(0, L"COMBOBOX", L"",
+        WS_CHILD | WS_VISIBLE | WS_TABSTOP | CBS_DROPDOWNLIST | WS_VSCROLL,
+        ID_COMMAND_MODE);
     g_k3_left = child(WS_EX_CLIENTEDGE, L"EDIT", L"1k1",
         WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL, ID_K3_LEFT);
     g_k3_right = child(WS_EX_CLIENTEDGE, L"EDIT", L"1",
@@ -1522,7 +1641,7 @@ void create_controls(HWND window)
         button_style, ID_REAPER_CHECK);
     g_reaper_run = child(0, L"BUTTON", L"REAPER RUN",
         button_style, ID_REAPER_RUN);
-    g_search_button = child(0, L"BUTTON", L"FIND IN WORKSPACE",
+    g_search_button = child(0, L"BUTTON", L"RUN ACTION",
         button_style, ID_SEARCH_BUTTON);
     g_k3_run = child(0, L"BUTTON", L"CALCULATE",
         button_style, ID_K3_RUN);
@@ -1541,7 +1660,7 @@ void create_controls(HWND window)
     const std::array<HWND, 24> required{{
         g_repositories, g_files, g_file_filter, g_file_category, g_editor,
         g_inspector, g_output, g_status, g_file_path, g_workspace_path,
-        g_global_search, g_k3_left, g_k3_right, g_k3_operation,
+        g_global_search, g_command_mode, g_k3_left, g_k3_right, g_k3_operation,
         g_choose_workspace, g_link_repository, g_refresh, g_open_file,
         g_save_file, g_configure, g_build, g_test, g_git_status, g_reaper_tools
     }};
@@ -1563,6 +1682,13 @@ void create_controls(HWND window)
             reinterpret_cast<LPARAM>(category.c_str()));
     }
     SendMessageW(g_file_category, CB_SETCURSEL, 0, 0);
+    SendMessageW(g_command_mode, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Search workspace"));
+    SendMessageW(g_command_mode, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"New branch"));
+    SendMessageW(g_command_mode, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Commit all"));
+    SendMessageW(g_command_mode, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Fetch remotes"));
+    SendMessageW(g_command_mode, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Pull --ff-only"));
+    SendMessageW(g_command_mode, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Push upstream"));
+    SendMessageW(g_command_mode, CB_SETCURSEL, 0, 0);
     SendMessageW(g_k3_operation, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"add"));
     SendMessageW(g_k3_operation, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"sub"));
     SendMessageW(g_k3_operation, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"mul"));
@@ -1581,7 +1707,7 @@ void create_controls(HWND window)
     for (HWND control : std::array<HWND, 13>{{
         g_configure, g_build, g_test, g_git_status, g_reaper_tools,
         g_pytiliki_profile, g_reaper_check, g_reaper_run,
-        g_search_button, g_k3_run, g_output_clear, g_status, g_workspace_path
+        g_search_button, g_k3_run, g_output_clear, g_status, g_workspace_path, g_command_mode
     }}) apply_font(control, g_ui_font);
     for (HWND control : std::array<HWND, 4>{{
         g_library_label, g_workspace_label, g_inspector_label, g_output_label
@@ -1639,9 +1765,13 @@ void layout_controls(HWND window)
         MoveWindow(item.first, x, top, item.second, toolbar_height, TRUE);
         x += item.second + gap_button;
     }
-    const int search_width = std::max(120, width - margin - 132 - gap_button - x);
-    MoveWindow(g_global_search, x, top, search_width, toolbar_height, TRUE);
-    MoveWindow(g_search_button, x + search_width + gap_button, top, 132, toolbar_height, TRUE);
+    const int mode_width = 142;
+    const int search_width = std::max(90, width - margin - 132 - mode_width - 2 * gap_button - x);
+    MoveWindow(g_command_mode, x, top, mode_width, toolbar_height + scale_for_dpi(window, 180), TRUE);
+    MoveWindow(g_global_search, x + mode_width + gap_button, top,
+               search_width, toolbar_height, TRUE);
+    MoveWindow(g_search_button, x + mode_width + gap_button + search_width + gap_button,
+               top, 132, toolbar_height, TRUE);
 
     MoveWindow(g_library_label, margin, top + 44, left_width, 22, TRUE);
     MoveWindow(g_repositories, margin, top + 70, left_width, 166, TRUE);
@@ -1733,6 +1863,7 @@ void finish_task(TaskResult *result)
     EnableWindow(g_file_filter, TRUE);
     EnableWindow(g_file_category, TRUE);
     EnableWindow(g_global_search, TRUE);
+    EnableWindow(g_command_mode, TRUE);
     EnableWindow(g_k3_left, TRUE);
     EnableWindow(g_k3_right, TRUE);
     EnableWindow(g_k3_operation, TRUE);
@@ -1914,7 +2045,7 @@ LRESULT CALLBACK window_proc(HWND window, UINT message,
             return 0;
 
         case ID_SEARCH_BUTTON:
-            if (HIWORD(wparam) == BN_CLICKED) launch_search_task();
+            if (HIWORD(wparam) == BN_CLICKED) run_command_deck();
             return 0;
 
         case ID_K3_RUN:
