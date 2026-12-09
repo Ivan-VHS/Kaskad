@@ -289,6 +289,7 @@ static int select_command(const ks_peer_settings *settings,
                           const wchar_t *argument_two,
                           const wchar_t **executable,
                           const wchar_t *arguments[8],
+                          wchar_t generated_arguments[2][KS_PEER_EXECUTABLE_CAP * 3u],
                           size_t *argument_count,
                           DWORD *timeout_ms)
 {
@@ -307,12 +308,15 @@ static int select_command(const ks_peer_settings *settings,
         operation == KS_PEER_CMAKE_BUILD_ALL_NATIVE ||
         operation == KS_PEER_CTEST_STUDIO ||
         operation == KS_PEER_CTEST_ALL_NATIVE) {
-        wchar_t build_directory[KS_PEER_EXECUTABLE_CAP * 2u];
-        wchar_t studio_test_directory[KS_PEER_EXECUTABLE_CAP * 3u];
+        wchar_t *build_directory = generated_arguments[0];
+        wchar_t *studio_test_directory = generated_arguments[1];
         int build_written;
+        if (generated_arguments == NULL) return 0;
+        build_directory[0] = L'\\0';
+        studio_test_directory[0] = L'\\0';
         if (settings->repository_root[0] == L'\0') return 0;
         build_written = swprintf(build_directory,
-            sizeof(build_directory) / sizeof(build_directory[0]),
+            (KS_PEER_EXECUTABLE_CAP * 3u),
             L"%ls\\build\\native", settings->repository_root);
         if (build_written <= 0 ||
             (size_t)build_written >= sizeof(build_directory) / sizeof(build_directory[0])) {
@@ -343,7 +347,7 @@ static int select_command(const ks_peer_settings *settings,
             *timeout_ms = 240000u;
         } else {
             const int test_written = swprintf(studio_test_directory,
-                sizeof(studio_test_directory) / sizeof(studio_test_directory[0]),
+                (KS_PEER_EXECUTABLE_CAP * 3u),
                 L"%ls\\native\\studio", build_directory);
             if (test_written <= 0 ||
                 (size_t)test_written >= sizeof(studio_test_directory) / sizeof(studio_test_directory[0])) {
@@ -527,6 +531,7 @@ int ks_peer_execute(const ks_peer_settings *settings,
 {
     const wchar_t *executable = NULL;
     const wchar_t *arguments[8] = { NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL };
+    wchar_t generated_arguments[2][KS_PEER_EXECUTABLE_CAP * 3u];
     size_t argument_count = 0u;
     DWORD timeout_ms = 0u;
     wchar_t command_line[8192];
@@ -547,7 +552,8 @@ int ks_peer_execute(const ks_peer_settings *settings,
 
     if (output == NULL || output_capacity < 2u || exit_code == NULL ||
         !select_command(settings, operation, argument_one, argument_two,
-                        &executable, arguments, &argument_count, &timeout_ms)) {
+                        &executable, arguments, generated_arguments,
+                        &argument_count, &timeout_ms)) {
         set_error(error_text, error_capacity,
                   L"Peer action is invalid or lacks the required arguments.");
         return 0;
