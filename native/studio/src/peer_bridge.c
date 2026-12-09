@@ -184,6 +184,14 @@ int ks_peer_settings_load(ks_peer_settings *settings)
         settings->git_cli,
         (DWORD)(sizeof(settings->git_cli) / sizeof(settings->git_cli[0])),
         settings->settings_path);
+    (void)GetPrivateProfileStringW(L"Peers", L"CMakeCli", L"",
+        settings->cmake_cli,
+        (DWORD)(sizeof(settings->cmake_cli) / sizeof(settings->cmake_cli[0])),
+        settings->settings_path);
+    (void)GetPrivateProfileStringW(L"Peers", L"CTestCli", L"",
+        settings->ctest_cli,
+        (DWORD)(sizeof(settings->ctest_cli) / sizeof(settings->ctest_cli[0])),
+        settings->settings_path);
     return 1;
 }
 
@@ -198,6 +206,10 @@ int ks_peer_settings_save(const ks_peer_settings *settings)
             settings->pytyliki_k3_cli, settings->settings_path)) return 0;
     if (!WritePrivateProfileStringW(L"Peers", L"GitCli",
             settings->git_cli, settings->settings_path)) return 0;
+    if (!WritePrivateProfileStringW(L"Peers", L"CMakeCli",
+            settings->cmake_cli, settings->settings_path)) return 0;
+    if (!WritePrivateProfileStringW(L"Peers", L"CTestCli",
+            settings->ctest_cli, settings->settings_path)) return 0;
     return 1;
 }
 
@@ -289,6 +301,62 @@ static int select_command(const ks_peer_settings *settings,
     *executable = NULL;
     *argument_count = 0u;
     *timeout_ms = 10000u;
+
+    if (operation == KS_PEER_CMAKE_CONFIGURE_NATIVE ||
+        operation == KS_PEER_CMAKE_BUILD_STUDIO ||
+        operation == KS_PEER_CTEST_STUDIO) {
+        wchar_t build_directory[KS_PEER_EXECUTABLE_CAP * 2u];
+        wchar_t studio_test_directory[KS_PEER_EXECUTABLE_CAP * 3u];
+        int build_written;
+        if (settings->repository_root[0] == L'\0') return 0;
+        build_written = swprintf(build_directory,
+            sizeof(build_directory) / sizeof(build_directory[0]),
+            L"%ls\\build\\native", settings->repository_root);
+        if (build_written <= 0 ||
+            (size_t)build_written >= sizeof(build_directory) / sizeof(build_directory[0])) {
+            return 0;
+        }
+        if (operation == KS_PEER_CMAKE_CONFIGURE_NATIVE) {
+            *executable = settings->cmake_cli;
+            arguments[count++] = L"-S";
+            arguments[count++] = settings->repository_root;
+            arguments[count++] = L"-B";
+            arguments[count++] = build_directory;
+            arguments[count++] = L"-A";
+            arguments[count++] = L"x64";
+            *timeout_ms = 60000u;
+        } else if (operation == KS_PEER_CMAKE_BUILD_STUDIO) {
+            *executable = settings->cmake_cli;
+            arguments[count++] = L"--build";
+            arguments[count++] = build_directory;
+            arguments[count++] = L"--config";
+            arguments[count++] = L"Release";
+            arguments[count++] = L"--target";
+            arguments[count++] = L"kaskad_studio";
+            arguments[count++] = L"--parallel";
+            arguments[count++] = L"2";
+            *timeout_ms = 180000u;
+        } else {
+            const int test_written = swprintf(studio_test_directory,
+                sizeof(studio_test_directory) / sizeof(studio_test_directory[0]),
+                L"%ls\\native\\studio", build_directory);
+            if (test_written <= 0 ||
+                (size_t)test_written >= sizeof(studio_test_directory) / sizeof(studio_test_directory[0])) {
+                return 0;
+            }
+            *executable = settings->ctest_cli;
+            arguments[count++] = L"--test-dir";
+            arguments[count++] = studio_test_directory;
+            arguments[count++] = L"-C";
+            arguments[count++] = L"Release";
+            arguments[count++] = L"--output-on-failure";
+            *timeout_ms = 90000u;
+        }
+        *argument_count = count;
+        (void)argument_one;
+        (void)argument_two;
+        return 1;
+    }
 
     if (git_operation) {
         if (settings->repository_root[0] == L'\0') return 0;
