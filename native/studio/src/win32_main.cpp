@@ -73,7 +73,8 @@ enum ControlId {
     ID_OUTPUT_CLEAR = 1032,
     ID_REAPER_CHECK = 1033,
     ID_REAPER_RUN = 1034,
-    ID_COMMAND_MODE = 1035
+    ID_COMMAND_MODE = 1035,
+    ID_WORKSPACE_SEARCH_SHORTCUT = 1036
 };
 
 enum class TaskKind {
@@ -2068,6 +2069,11 @@ LRESULT CALLBACK window_proc(HWND window, UINT message,
             if (HIWORD(wparam) == BN_CLICKED) run_command_deck();
             return 0;
 
+        case ID_WORKSPACE_SEARCH_SHORTCUT:
+            SendMessageW(g_command_mode, CB_SETCURSEL, 0, 0);
+            launch_search_task();
+            return 0;
+
         case ID_K3_RUN:
             if (HIWORD(wparam) == BN_CLICKED) run_k3_operation();
             return 0;
@@ -2288,7 +2294,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show_command)
     const std::array<ACCEL, 5> shortcuts{{
         {FVIRTKEY | FCONTROL, 'O', ID_OPEN_FILE},
         {FVIRTKEY | FCONTROL, 'S', ID_SAVE_FILE},
-        {FVIRTKEY | FCONTROL | FSHIFT, 'F', ID_SEARCH_BUTTON},
+        {FVIRTKEY | FCONTROL | FSHIFT, 'F', ID_WORKSPACE_SEARCH_SHORTCUT},
         {FVIRTKEY, VK_F7, ID_BUILD},
         {FVIRTKEY | FCONTROL, VK_F7, ID_TEST}
     }};
