@@ -4,7 +4,6 @@
 
 - [Executable research ledger v1](EXECUTABLE_RESEARCH_LEDGER_V1.md) — provenance-linked hypotheses/evidence, contradiction tracking, manual review state and audit hash chain.
 
-
 Kaskad is a mathematical research corpus, not a software shell or application UI. Its visuals are mathematical maps and research-atlas artwork, not screenshots of an app. The [mathematical atlas](../assets/kaskad-jade-atlas.svg) is an orientation graphic; formal meaning remains in the primary theory documents.
 
 Start with the [root README](../README.md) for the project purpose, K3 foundation, evidence distinctions and implementation policy. Use the [full research index](INDEX.md) for the complete catalogue of theories, research programmes and mathematical disciplines.
@@ -18,6 +17,8 @@ Start with the [root README](../README.md) for the project purpose, K3 foundatio
 - [K3 counterexamples and boundaries](K3_COUNTEREXAMPLES_AND_BOUNDARIES.md) — limitations, counterexamples and open conditions.
 - [Formal epistemic and proof framework](FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) — distinguishes definitions, postulates, proofs, conjectures, reviews and computation.
 - [Scientific mathematical documentation standard](SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) — notation, assumptions, proof completeness, citations and review requirements.
+
+- [Repository-wide documentation and semantics standard](https://github.com/Ivan-VHS/DAK/blob/main/docs/UNIFIED_DOCUMENTATION_STANDARD.md) — maturity, evidence, semantic compaction and publication rules.
 
 ## Research architecture
 
