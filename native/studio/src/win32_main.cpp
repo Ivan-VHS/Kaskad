@@ -726,14 +726,13 @@ void update_inspector()
     SetWindowTextW(g_inspector, report.c_str());
 }
 
-void refresh_file_list()
+void refresh_file_list(bool force_reload = false)
 {
     const std::size_t index = selected_repository_index();
     g_selected_repo = index;
     if (g_files == nullptr) return;
     SendMessageW(g_files, LB_RESETCONTENT, 0, 0);
     g_visible_files.clear();
-    g_repo_files[index].clear();
 
     if (g_repo_roots[index].empty()) {
         SetWindowTextW(g_file_path, L"REPOSITORY NOT LINKED");
@@ -741,13 +740,17 @@ void refresh_file_list()
             L"Link this repository or choose a workspace folder containing sibling checkouts.\r\n\r\n"
             L"The Studio does not clone repositories or access the network automatically.");
         g_current_file.clear();
+        g_editor_modified = false;
         g_file_save_allowed = false;
+        SetWindowTextW(g_editor, L"");
         EnableWindow(g_save_file, FALSE);
         update_inspector();
         return;
     }
 
-    g_repo_files[index] = kaskad::studio::enumerate_repository_files(g_repo_roots[index]);
+    if (force_reload || g_repo_files[index].empty()) {
+        g_repo_files[index] = kaskad::studio::enumerate_repository_files(g_repo_roots[index]);
+    }
     const std::wstring filter = get_window_text(g_file_filter);
     const std::string filter_utf8 = narrow_utf8(filter);
     const LRESULT category = SendMessageW(g_file_category, CB_GETCURSEL, 0, 0);
@@ -782,6 +785,18 @@ bool confirm_discard_changes()
 void open_source_file(const fs::path &path, bool require_current_repo)
 {
     if (!confirm_discard_changes()) return;
+    if (!require_current_repo) {
+        for (std::size_t index = 0u; index < g_repo_roots.size(); ++index) {
+            if (!g_repo_roots[index].empty() && is_within_directory(path, g_repo_roots[index])) {
+                if (g_selected_repo != index) {
+                    g_selected_repo = index;
+                    refresh_repository_list();
+                    refresh_file_list();
+                }
+                break;
+            }
+        }
+    }
     if (!kaskad::studio::is_text_source_file(path)) {
         MessageBoxW(g_window, L"This file type is not in the supported source/document list.",
                     L"Kaskad Studio", MB_OK | MB_ICONINFORMATION);
@@ -802,9 +817,8 @@ void open_source_file(const fs::path &path, bool require_current_repo)
     g_current_file = fs::weakly_canonical(path);
     SetWindowTextW(g_file_path, g_current_file.wstring().c_str());
     const fs::path allowed_root = g_repo_roots[g_selected_repo];
-    g_file_save_allowed = !require_current_repo && !allowed_root.empty()
-        ? is_within_directory(g_current_file, allowed_root)
-        : (!allowed_root.empty() && is_within_directory(g_current_file, allowed_root));
+    g_file_save_allowed = !allowed_root.empty() &&
+        is_within_directory(g_current_file, allowed_root);
     g_editor_modified = false;
     EnableWindow(g_save_file, g_file_save_allowed ? TRUE : FALSE);
     set_status(g_file_save_allowed
@@ -909,6 +923,7 @@ void choose_workspace()
 
 void link_selected_repository()
 {
+    if (g_editor_modified && !confirm_discard_changes()) return;
     const std::wstring folder = browse_for_folder(g_window,
         L"Choose the local checkout folder for the selected repository");
     if (folder.empty()) return;
@@ -928,6 +943,13 @@ void link_selected_repository()
         if (answer != IDYES) return;
     }
     g_repo_roots[g_selected_repo] = final_path;
+    g_repo_files[g_selected_repo].clear();
+    g_current_file.clear();
+    g_editor_modified = false;
+    g_file_save_allowed = false;
+    SetWindowTextW(g_editor, L"");
+    SetWindowTextW(g_file_path, L"No source selected");
+    EnableWindow(g_save_file, FALSE);
     if (g_workspace_root.empty()) g_workspace_root = final_path.parent_path();
     refresh_repository_list();
     refresh_file_list();
@@ -935,9 +957,10 @@ void link_selected_repository()
 
 void refresh_studio()
 {
+    for (auto &files : g_repo_files) files.clear();
     refresh_repository_mapping();
     refresh_repository_list();
-    refresh_file_list();
+    refresh_file_list(true);
     set_status(L"Workspace refreshed.");
 }
 
@@ -1006,6 +1029,20 @@ std::vector<CommandSpec> test_commands(std::size_t index)
     if (catalog[index].build_system == BuildSystem::cargo) {
         return {{L"cargo", {L"test", L"--workspace"},
                  root, 900000u, L"Cargo workspace tests"}};
+    }
+    if (catalog[index].id == std::string("Pytyliki")) {
+        const fs::path test_build = root / L"build" / L"studio-tests";
+        return {
+            {L"cmake", {L"-S", root.wstring(), L"-B", test_build.wstring(),
+                        L"-DCMAKE_BUILD_TYPE=Release", L"-DBUILD_TESTING=ON"},
+             root, 300000u, L"Configure Pytyliki K3 test profile"},
+            {L"cmake", {L"--build", test_build.wstring(), L"--config", L"Release",
+                        L"--target", L"pytyliki-k3-tests", L"pytyliki-k3", L"--parallel", L"2"},
+             root, 900000u, L"Build Pytyliki K3 native tests"},
+            {L"ctest", {L"--test-dir", test_build.wstring(), L"-C", L"Release",
+                        L"-R", L"kaskad-k3", L"--output-on-failure"},
+             root, 180000u, L"Pytyliki bounded K3 conformance tests"}
+        };
     }
     return {{L"ctest", {L"--test-dir", (root / L"build" / L"studio").wstring(),
                         L"-C", L"Release", L"--output-on-failure"},
@@ -1097,7 +1134,6 @@ void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &
     } catch (...) {
         g_task_running = false;
         set_status(L"Could not start the worker thread.");
-        delete result;
     }
 }
 
