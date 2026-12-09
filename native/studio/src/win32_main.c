@@ -200,6 +200,37 @@ static void set_status(const wchar_t *message)
     }
 }
 
+static void set_error(wchar_t *destination, size_t capacity,
+                      const wchar_t *message)
+{
+    if (destination != NULL && capacity != 0u) {
+        (void)wcsncpy(destination, message != NULL ? message : L"",
+                      capacity - 1u);
+        destination[capacity - 1u] = L'\\0';
+    }
+}
+
+static void set_win32_error(wchar_t *destination, size_t capacity,
+                            const wchar_t *operation, DWORD error_code)
+{
+    wchar_t detail[256];
+    DWORD written = FormatMessageW(
+        FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+        NULL, error_code, 0u, detail,
+        (DWORD)(sizeof(detail) / sizeof(detail[0])), NULL);
+    if (written == 0u) {
+        (void)swprintf(detail, sizeof(detail) / sizeof(detail[0]),
+                       L"Windows error %lu", (unsigned long)error_code);
+    }
+    if (destination != NULL && capacity != 0u) {
+        (void)swprintf(destination, capacity, L"%ls: %ls",
+                       operation != NULL ? operation : L"Operation failed",
+                       detail);
+        destination[capacity - 1u] = L'\\0';
+    }
+}
+
+
 static void set_control_utf8(HWND control, const char *source)
 {
     int required;
