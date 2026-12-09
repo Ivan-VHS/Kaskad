@@ -1143,7 +1143,7 @@ void launch_search_task()
                 task->output += "\r\n[" + hit.repository + "] " + hit.path +
                     ":" + std::to_string(hit.line_number) + "\r\n" + hit.snippet + "\r\n";
             }
-            if (g_shutting_down || !PostMessageW(target, WM_STUDIO_TASK_DONE,
+            if (g_shutting_down.load() || !PostMessageW(target, WM_STUDIO_TASK_DONE,
                 0, reinterpret_cast<LPARAM>(task))) {
                 delete task;
             }
@@ -1742,7 +1742,7 @@ LRESULT CALLBACK window_proc(HWND window, UINT message,
         if (g_separator_right > 0) {
             separator = {g_separator_right, 122, g_separator_right + 1,
                          client.bottom - 214};
-            FillRect(dc, &separator, g_border_brush);
+            FillRect(dc, &separator, g_panel_brush);
         }
         SelectObject(dc, previous);
         EndPaint(window, &paint);
