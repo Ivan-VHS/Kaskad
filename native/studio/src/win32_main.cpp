@@ -74,7 +74,8 @@ enum ControlId {
     ID_REAPER_CHECK = 1033,
     ID_REAPER_RUN = 1034,
     ID_COMMAND_MODE = 1035,
-    ID_WORKSPACE_SEARCH_SHORTCUT = 1036
+    ID_WORKSPACE_SEARCH_SHORTCUT = 1036,
+    ID_K3_ENGINE = 1037
 };
 
 enum class TaskKind {
@@ -134,6 +135,7 @@ HWND g_command_mode = nullptr;
 HWND g_k3_left = nullptr;
 HWND g_k3_right = nullptr;
 HWND g_k3_operation = nullptr;
+HWND g_k3_engine = nullptr;
 
 HWND g_choose_workspace = nullptr;
 HWND g_link_repository = nullptr;
@@ -1547,6 +1549,40 @@ void run_pytyliki_profile()
 
 void run_k3_operation()
 {
+    const std::wstring left = get_window_text(g_k3_left);
+    const std::wstring right = get_window_text(g_k3_right);
+    const LRESULT operation = SendMessageW(g_k3_operation, CB_GETCURSEL, 0, 0);
+    const LRESULT engine = SendMessageW(g_k3_engine, CB_GETCURSEL, 0, 0);
+    const std::array<std::wstring, 3> operations{{L"add", L"sub", L"mul"}};
+    if (left.empty() || right.empty() || operation == CB_ERR ||
+        operation < 0 || operation > 2 || engine == CB_ERR ||
+        engine < 0 || engine > 1) {
+        set_status(L"Enter two canonical K3 words and choose an operation and engine.");
+        return;
+    }
+
+    if (engine == 0) {
+        const fs::path root = g_repo_roots[0];
+        if (root.empty()) {
+            set_status(L"Link the Kaskad checkout to use its arbitrary-precision reference implementation.");
+            return;
+        }
+        const std::wstring reference_code =
+            L"import sys; sys.path.insert(0, 'src'); "
+            L"from kaskad_k3 import add, subtract, multiply, parse_k3; "
+            L"op,left,right=sys.argv[1:4]; "
+            L"fn={'add':add,'sub':subtract,'mul':multiply}[op]; "
+            L"result=fn(left,right); print(result); "
+            L"print('exact_integer=' + str(parse_k3(result)))";
+        launch_process_task({
+            {L"python", {L"-c", reference_code,
+                         operations[static_cast<std::size_t>(operation)],
+                         left, right},
+             root, 15000u, L"Kaskad arbitrary-precision K3 reference arithmetic"}
+        }, L"Kaskad exact K3 arithmetic", true);
+        return;
+    }
+
     const fs::path root = g_repo_roots[2];
     if (root.empty()) {
         set_status(L"Link Pytyliki to use its independent bounded K3 engine.");
@@ -1557,19 +1593,11 @@ void run_k3_operation()
         set_status(L"pytyliki-k3.exe not found. Configure and build Pytyliki first.");
         return;
     }
-    const std::wstring left = get_window_text(g_k3_left);
-    const std::wstring right = get_window_text(g_k3_right);
-    const LRESULT operation = SendMessageW(g_k3_operation, CB_GETCURSEL, 0, 0);
-    const std::array<std::wstring, 3> operations{{L"add", L"sub", L"mul"}};
-    if (left.empty() || right.empty() || operation == CB_ERR || operation < 0 || operation > 2) {
-        set_status(L"Enter two K3 values and choose an operation.");
-        return;
-    }
     launch_process_task({
         {binary.wstring(), {operations[static_cast<std::size_t>(operation)],
                             left, right},
-         root, 15000u, L"Pytyliki K3 signed-int64 arithmetic"}
-    }, L"K3 exact bounded arithmetic cross-check", true);
+         root, 15000u, L"Pytyliki signed-int64 K3 arithmetic"}
+    }, L"Pytyliki bounded K3 cross-check", true);
 }
 
 void update_save_state()
@@ -1634,6 +1662,8 @@ void create_controls(HWND window)
         WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL, ID_K3_RIGHT);
     g_k3_operation = child(0, L"COMBOBOX", L"",
         WS_CHILD | WS_VISIBLE | WS_TABSTOP | CBS_DROPDOWNLIST, ID_K3_OPERATION);
+    g_k3_engine = child(0, L"COMBOBOX", L"",
+        WS_CHILD | WS_VISIBLE | WS_TABSTOP | CBS_DROPDOWNLIST, ID_K3_ENGINE);
 
     const DWORD button_style = WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW;
     g_choose_workspace = child(0, L"BUTTON", L"WORKSPACE...",
@@ -1681,7 +1711,7 @@ void create_controls(HWND window)
     const std::array<HWND, 25> required{{
         g_repositories, g_files, g_file_filter, g_file_category, g_editor,
         g_inspector, g_output, g_status, g_file_path, g_workspace_path,
-        g_global_search, g_command_mode, g_k3_left, g_k3_right, g_k3_operation,
+        g_global_search, g_command_mode, g_k3_left, g_k3_right, g_k3_operation, g_k3_engine,
         g_choose_workspace, g_link_repository, g_refresh, g_open_file,
         g_save_file, g_configure, g_build, g_test, g_git_status, g_reaper_tools
     }};
@@ -1715,6 +1745,11 @@ void create_controls(HWND window)
     SendMessageW(g_k3_operation, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"sub"));
     SendMessageW(g_k3_operation, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"mul"));
     SendMessageW(g_k3_operation, CB_SETCURSEL, 0, 0);
+    SendMessageW(g_k3_engine, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Kaskad exact reference"));
+    SendMessageW(g_k3_engine, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Pytyliki bounded int64"));
+    SendMessageW(g_k3_engine, CB_SETCURSEL, 0, 0);
+    SendMessageW(g_k3_left, EM_SETLIMITTEXT, 256, 0);
+    SendMessageW(g_k3_right, EM_SETLIMITTEXT, 256, 0);
     EnableWindow(g_save_file, FALSE);
     SendMessageW(g_repositories, LB_SETITEMHEIGHT, 0, 28);
     SendMessageW(g_files, LB_SETITEMHEIGHT, 0, 24);
@@ -1726,10 +1761,11 @@ void create_controls(HWND window)
     for (HWND control : std::array<HWND, 5>{{
         g_choose_workspace, g_link_repository, g_refresh, g_open_file, g_save_file
     }}) apply_font(control, g_ui_font);
-    for (HWND control : std::array<HWND, 14>{{
+    for (HWND control : std::array<HWND, 15>{{
         g_configure, g_build, g_test, g_git_status, g_reaper_tools,
         g_pytiliki_profile, g_reaper_check, g_reaper_run,
-        g_search_button, g_k3_run, g_output_clear, g_status, g_workspace_path, g_command_mode
+        g_search_button, g_k3_run, g_output_clear, g_status, g_workspace_path,
+        g_command_mode, g_k3_engine
     }}) apply_font(control, g_ui_font);
     for (HWND control : std::array<HWND, 4>{{
         g_library_label, g_workspace_label, g_inspector_label, g_output_label
@@ -1807,7 +1843,8 @@ void layout_controls(HWND window)
     MoveWindow(g_editor, center_left, content_top, center_width, middle_height, TRUE);
 
     MoveWindow(g_inspector_label, inspector_left, top + 44, inspector_width, 22, TRUE);
-    MoveWindow(g_inspector, inspector_left, content_top, inspector_width, middle_height - 150, TRUE);
+    MoveWindow(g_inspector, inspector_left, content_top, inspector_width, middle_height - 210, TRUE);
+    MoveWindow(g_k3_engine, inspector_left, content_bottom - 194, 270, 30, TRUE);
     MoveWindow(g_k3_left, inspector_left, content_bottom - 134, 92, 30, TRUE);
     MoveWindow(g_k3_right, inspector_left + 100, content_bottom - 134, 92, 30, TRUE);
     MoveWindow(g_k3_operation, inspector_left, content_bottom - 96, 112, 32, TRUE);
