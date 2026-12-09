@@ -131,3 +131,7 @@ This repository uses the canonical Ivan-VHS portfolio identity. Preserve the exa
 
 - [Cascade Scientific-Mathematical Documentation Standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)
 - [Kaskad Institute Charter](docs/KASKAD_INSTITUTE_CHARTER.md)
+
+## Sovereign repository operations
+
+See [Sovereign repository operations](.ivhs/README.md) for origin auditing, verified offline Git bundles, guarded internal mirroring, and Forgejo migration procedures.
