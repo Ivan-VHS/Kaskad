@@ -1774,7 +1774,9 @@ enum {
     KS_BUILD_MENU_ATTACH_CTEST,
     KS_BUILD_MENU_CONFIGURE,
     KS_BUILD_MENU_BUILD,
-    KS_BUILD_MENU_TEST
+    KS_BUILD_MENU_BUILD_ALL,
+    KS_BUILD_MENU_TEST,
+    KS_BUILD_MENU_TEST_ALL
 };
 
 static void run_build_menu_action(UINT command)
@@ -1805,6 +1807,13 @@ static void run_build_menu_action(UINT command)
         }
         start_peer_job(KS_PEER_CMAKE_BUILD_STUDIO, NULL, NULL,
                        L"Build Kaskad Studio");
+    } else if (command == KS_BUILD_MENU_BUILD_ALL) {
+        if (!ks_peer_path_is_executable(g_peers.cmake_cli)) {
+            set_status(L"Attach cmake.exe first.");
+            return;
+        }
+        start_peer_job(KS_PEER_CMAKE_BUILD_ALL_NATIVE, NULL, NULL,
+                       L"Build all native Kaskad targets");
     } else if (command == KS_BUILD_MENU_TEST) {
         if (!ks_peer_path_is_executable(g_peers.ctest_cli)) {
             set_status(L"Attach ctest.exe first.");
@@ -1812,6 +1821,13 @@ static void run_build_menu_action(UINT command)
         }
         start_peer_job(KS_PEER_CTEST_STUDIO, NULL, NULL,
                        L"CTest Studio suite");
+    } else if (command == KS_BUILD_MENU_TEST_ALL) {
+        if (!ks_peer_path_is_executable(g_peers.ctest_cli)) {
+            set_status(L"Attach ctest.exe first.");
+            return;
+        }
+        start_peer_job(KS_PEER_CTEST_ALL_NATIVE, NULL, NULL,
+                       L"CTest all native repository suites");
     }
 }
 
@@ -1830,7 +1846,10 @@ static void show_build_menu(HWND anchor)
     (void)AppendMenuW(menu, MF_SEPARATOR, 0u, NULL);
     KS_BUILD_ITEM(KS_BUILD_MENU_CONFIGURE, L"Configure native x64 build");
     KS_BUILD_ITEM(KS_BUILD_MENU_BUILD, L"Build Kaskad Studio");
+    KS_BUILD_ITEM(KS_BUILD_MENU_BUILD_ALL, L"Build all native repository targets");
+    (void)AppendMenuW(menu, MF_SEPARATOR, 0u, NULL);
     KS_BUILD_ITEM(KS_BUILD_MENU_TEST, L"Run Studio CTest suite");
+    KS_BUILD_ITEM(KS_BUILD_MENU_TEST_ALL, L"Run all native CTest suites");
 #undef KS_BUILD_ITEM
     if (!GetCursorPos(&point)) {
         RECT bounds;
