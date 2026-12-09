@@ -6,6 +6,7 @@
 #include <commdlg.h>
 #include <commctrl.h>
 #include <richedit.h>
+#include <objbase.h>
 #include <shlobj.h>
 
 #include "ivh/function_access.h"
@@ -159,6 +160,7 @@ static ks_peer_settings g_peers;
 static ks_section_id g_selected_section = KS_SECTION_HOME;
 static int g_loading_document;
 static int g_editor_is_rich_edit;
+static int g_com_initialized;
 static int g_dirty;
 static int g_busy;
 static int g_left_separator;
@@ -906,8 +908,9 @@ static void show_home(void)
         L"Oversized files skipped: %zu\r\n"
         L"Inventory truncated: %ls\r\n\r\n"
         L"RESEARCH WORKSPACES (%zu)\r\n"
-        L"Foundations · K3 theory · Proofs · Open problems · Counterexamples\r\n"
-        L"Computational evidence · Research tracks · Schemas · Tests and vectors\r\n"
+        L"Foundations · K3 theory · Algebra and topology · Classical crosswalks\r\n"
+        L"Proofs · Open problems · Counterexamples · Applied models · Evidence\r\n"
+        L"Research tracks · Schemas · Tests and vectors\r\n"
         L"Native tools · Integrations · CI workflows\r\n\r\n"
         L"CONNECTED PEER SERVICES\r\n"
         L"Reaper C17: %ls\r\n"
@@ -2488,6 +2491,11 @@ static void create_controls(void)
     }
 
     (void)SendMessageW(g_editor, EM_SETBKGNDCOLOR, 0, COLOR_EDITOR);
+    if (g_editor_is_rich_edit) {
+        const LRESULT event_mask = SendMessageW(g_editor, EM_GETEVENTMASK, 0, 0);
+        SendMessageW(g_editor, EM_SETEVENTMASK, 0,
+                     (LPARAM)(event_mask | ENM_SELCHANGE));
+    }
     populate_sections();
 }
 
@@ -2878,7 +2886,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
         DestroyWindow(window);
         return 0;
     case WM_DESTROY:
-            if (g_accelerators != NULL) DestroyAcceleratorTable(g_accelerators);
+        if (g_accelerators != NULL) DestroyAcceleratorTable(g_accelerators);
         if (g_rich_edit_module != NULL) FreeLibrary(g_rich_edit_module);
         if (g_repo_files != NULL) free(g_repo_files);
         if (g_ui_font != NULL) DeleteObject(g_ui_font);
@@ -2891,6 +2899,10 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
         if (g_input_brush != NULL) DeleteObject(g_input_brush);
         if (g_selected_brush != NULL) DeleteObject(g_selected_brush);
         if (g_button_brush != NULL) DeleteObject(g_button_brush);
+        if (g_com_initialized) {
+            CoUninitialize();
+            g_com_initialized = 0;
+        }
         PostQuitMessage(0);
         return 0;
     default:
@@ -2925,6 +2937,19 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous,
     controls.dwSize = sizeof(controls);
     controls.dwICC = ICC_STANDARD_CLASSES | ICC_TAB_CLASSES;
     (void)InitCommonControlsEx(&controls);
+
+    {
+        const HRESULT com_result = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+        if (SUCCEEDED(com_result)) {
+            g_com_initialized = 1;
+        } else if (com_result != RPC_E_CHANGED_MODE) {
+            MessageBoxW(NULL,
+                L"Windows COM initialization failed; native shell dialogs cannot be opened.",
+                L"Kaskad Studio", MB_ICONERROR | MB_OK);
+            return 2;
+        }
+    }
+
 
     if (!ks_studio_catalog_validate() || !kw_catalog_validate() ||
         !fa_registry_validate()) {
