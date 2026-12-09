@@ -1577,7 +1577,7 @@ static void apply_font(HWND control, HFONT font)
 static HWND create_toolbar_button(const wchar_t *text, int id)
 {
     HWND button = create_control(L"BUTTON", text,
-        WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, 0, id);
+        WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW, 0, id);
     if (button != NULL && g_button_count <
         sizeof(g_buttons) / sizeof(g_buttons[0])) {
         g_buttons[g_button_count++] = button;
@@ -1690,117 +1690,169 @@ static void update_line_column_status(void)
 static void layout_controls(HWND window)
 {
     RECT client;
+    const int margin = scale_for_dpi(window, 16);
+    const int gap = scale_for_dpi(window, 10);
+    const int header_height = scale_for_dpi(window, 54);
+    const int top_button_y = scale_for_dpi(window, 62);
+    const int top_button_height = scale_for_dpi(window, 34);
+    const int footer_height = scale_for_dpi(window, 28);
     int width;
     int height;
-    int margin = 16;
-    int gap = 10;
-    int header_height = 54;
-    int toolbar_height = 40;
-    int footer_height = 28;
-    int left_width = 168;
-    int files_width = 306;
-    int inspector_width = 300;
+    int left_width = scale_for_dpi(window, 164);
+    int files_width = scale_for_dpi(window, 270);
+    int inspector_width = scale_for_dpi(window, 286);
     int nav_x = margin;
-    int file_x = nav_x + left_width + gap;
-    int editor_x = file_x + files_width + gap;
+    int file_x;
+    int editor_x;
     int inspector_x;
     int editor_width;
     int bottom;
-    int output_height = 168;
-    int toolbar_y = header_height + 12;
+    int work_y = header_height + scale_for_dpi(window, 48);
+    int output_height = scale_for_dpi(window, 164);
+    int document_top;
+    int output_top;
+    int top_x;
+    int button_gap = scale_for_dpi(window, 7);
+    int right_inner_width;
+    int half_width;
 
     if (window == NULL) return;
     GetClientRect(window, &client);
     width = client.right - client.left;
     height = client.bottom - client.top;
-    if (width <= 760 || height <= 500) return;
+    if (width <= scale_for_dpi(window, 960) ||
+        height <= scale_for_dpi(window, 560)) return;
 
-    if (width < 1420) {
-        left_width = 142;
-        files_width = 232;
-        inspector_width = 250;
+    if (width < scale_for_dpi(window, 1440)) {
+        left_width = scale_for_dpi(window, 142);
+        files_width = scale_for_dpi(window, 230);
+        inspector_width = 0;
     }
+
+    file_x = nav_x + left_width + gap;
+    editor_x = file_x + files_width + gap;
     inspector_x = width - margin - inspector_width;
-    editor_width = inspector_x - gap - editor_x;
-    if (editor_width < 390) {
+    editor_width = (inspector_width > 0)
+        ? inspector_x - gap - editor_x
+        : width - margin - editor_x;
+
+    if (inspector_width > 0 &&
+        editor_width < scale_for_dpi(window, 410)) {
         inspector_width = 0;
         inspector_x = width - margin;
         editor_width = inspector_x - gap - editor_x;
     }
-    if (editor_width < 280) return;
+    if (editor_width < scale_for_dpi(window, 300)) return;
+
+    /* The global command row stays visible at every supported width. */
+    top_x = margin;
+    MoveWindow(g_buttons[0], top_x, top_button_y,
+               scale_for_dpi(window, 70), top_button_height, TRUE);
+    top_x += scale_for_dpi(window, 70) + button_gap;
+    MoveWindow(g_buttons[1], top_x, top_button_y,
+               scale_for_dpi(window, 68), top_button_height, TRUE);
+    top_x += scale_for_dpi(window, 68) + button_gap;
+    MoveWindow(g_buttons[2], top_x, top_button_y,
+               scale_for_dpi(window, 88), top_button_height, TRUE);
+    top_x += scale_for_dpi(window, 88) + button_gap;
+    MoveWindow(g_buttons[4], top_x, top_button_y,
+               scale_for_dpi(window, 82), top_button_height, TRUE);
+    top_x += scale_for_dpi(window, 82) + button_gap;
+    MoveWindow(g_buttons[5], top_x, top_button_y,
+               scale_for_dpi(window, 124), top_button_height, TRUE);
+    top_x += scale_for_dpi(window, 124) + button_gap;
+    MoveWindow(g_buttons[6], top_x, top_button_y,
+               scale_for_dpi(window, 112), top_button_height, TRUE);
 
     bottom = height - footer_height - margin;
-    MoveWindow(g_nav_label, nav_x, toolbar_y, left_width, 22, TRUE);
-    MoveWindow(g_sections, nav_x, toolbar_y + 26, left_width,
-        bottom - toolbar_y - 26, TRUE);
+    MoveWindow(g_nav_label, nav_x, work_y, left_width, scale_for_dpi(window, 22), TRUE);
+    MoveWindow(g_sections, nav_x, work_y + scale_for_dpi(window, 26),
+        left_width, bottom - (work_y + scale_for_dpi(window, 26)), TRUE);
 
-    MoveWindow(g_files_label, file_x, toolbar_y, files_width, 22, TRUE);
-    MoveWindow(g_files, file_x, toolbar_y + 26, files_width,
-        bottom - toolbar_y - 26, TRUE);
+    MoveWindow(g_files_label, file_x, work_y, files_width, scale_for_dpi(window, 22), TRUE);
+    MoveWindow(g_files, file_x, work_y + scale_for_dpi(window, 26),
+        files_width, bottom - (work_y + scale_for_dpi(window, 26)), TRUE);
 
-    MoveWindow(g_editor_label, editor_x, toolbar_y, editor_width, 22, TRUE);
-    MoveWindow(g_path_label, editor_x, toolbar_y + 24, editor_width, 22, TRUE);
+    MoveWindow(g_editor_label, editor_x, work_y, editor_width,
+               scale_for_dpi(window, 22), TRUE);
+    MoveWindow(g_path_label, editor_x, work_y + scale_for_dpi(window, 24),
+               editor_width, scale_for_dpi(window, 22), TRUE);
 
-    MoveWindow(g_search_label, editor_x, toolbar_y + 50, 74, 34, TRUE);
-    MoveWindow(g_search_query, editor_x + 78, toolbar_y + 50,
-               editor_width - 176, 34, TRUE);
-    MoveWindow(g_buttons[3], editor_x + editor_width - 92,
-               toolbar_y + 50, 92, 34, TRUE);
+    MoveWindow(g_search_label, editor_x, work_y + scale_for_dpi(window, 51),
+               scale_for_dpi(window, 78), scale_for_dpi(window, 34), TRUE);
+    MoveWindow(g_search_query, editor_x + scale_for_dpi(window, 82),
+               work_y + scale_for_dpi(window, 51),
+               editor_width - scale_for_dpi(window, 176),
+               scale_for_dpi(window, 34), TRUE);
+    MoveWindow(g_buttons[3], editor_x + editor_width - scale_for_dpi(window, 88),
+               work_y + scale_for_dpi(window, 51),
+               scale_for_dpi(window, 88), scale_for_dpi(window, 34), TRUE);
 
-    {
-        const int document_top = toolbar_y + 92;
-        const int output_top = bottom - output_height;
-        MoveWindow(g_editor, editor_x, document_top, editor_width,
-                   output_top - document_top - 26, TRUE);
-        MoveWindow(g_output_label, editor_x, output_top,
-                   editor_width, 20, TRUE);
-        MoveWindow(g_output, editor_x, output_top + 24,
-                   editor_width, bottom - output_top - 24, TRUE);
+    document_top = work_y + scale_for_dpi(window, 94);
+    output_top = bottom - output_height;
+    if (output_top < document_top + scale_for_dpi(window, 160)) {
+        output_top = document_top + scale_for_dpi(window, 160);
     }
+    MoveWindow(g_editor, editor_x, document_top, editor_width,
+               output_top - document_top - scale_for_dpi(window, 24), TRUE);
+    MoveWindow(g_output_label, editor_x, output_top,
+               editor_width, scale_for_dpi(window, 20), TRUE);
+    MoveWindow(g_output, editor_x, output_top + scale_for_dpi(window, 24),
+               editor_width, bottom - (output_top + scale_for_dpi(window, 24)), TRUE);
 
     if (inspector_width > 0) {
-        MoveWindow(g_inspector_label, inspector_x, toolbar_y,
-                   inspector_width, 22, TRUE);
-        MoveWindow(g_inspector, inspector_x, toolbar_y + 26,
-                   inspector_width, scale_for_dpi(window, 240), TRUE);
-        MoveWindow(g_peer_label, inspector_x, toolbar_y + 276,
-                   inspector_width, 22, TRUE);
-        MoveWindow(g_buttons[6], inspector_x, toolbar_y + 302,
-                   inspector_width, 30, TRUE);
-        MoveWindow(g_buttons[7], inspector_x, toolbar_y + 336,
-                   inspector_width, 30, TRUE);
-        MoveWindow(g_buttons[8], inspector_x, toolbar_y + 370,
-                   inspector_width, 30, TRUE);
-        MoveWindow(g_buttons[9], inspector_x, toolbar_y + 412,
-                   inspector_width, 30, TRUE);
-        MoveWindow(g_buttons[10], inspector_x, toolbar_y + 446,
-                   inspector_width, 30, TRUE);
-        MoveWindow(g_buttons[11], inspector_x, toolbar_y + 480,
-                   inspector_width, 30, TRUE);
-        MoveWindow(g_buttons[12], inspector_x, toolbar_y + 514,
-                   inspector_width, 30, TRUE);
-        MoveWindow(g_buttons[13], inspector_x, toolbar_y + 548,
-                   inspector_width, 30, TRUE);
-        MoveWindow(g_buttons[14], inspector_x, toolbar_y + 582,
-                   inspector_width, 30, TRUE);
-        MoveWindow(g_buttons[15], inspector_x, toolbar_y + 616,
-                   inspector_width, 30, TRUE);
-        MoveWindow(g_buttons[16], inspector_x, toolbar_y + 650,
-                   inspector_width, 30, TRUE);
-        MoveWindow(g_k3_left, inspector_x, toolbar_y + 686,
-                   inspector_width, 28, TRUE);
-        MoveWindow(g_k3_right, inspector_x, toolbar_y + 718,
-                   inspector_width, 28, TRUE);
-        MoveWindow(g_k3_operation, inspector_x, toolbar_y + 750,
-                   inspector_width, 28, TRUE);
-        MoveWindow(g_buttons[17], inspector_x, toolbar_y + 782,
-                   inspector_width, 30, TRUE);
+        right_inner_width = inspector_width;
+        half_width = (right_inner_width - button_gap) / 2;
+        MoveWindow(g_inspector_label, inspector_x, work_y,
+                   inspector_width, scale_for_dpi(window, 22), TRUE);
+        MoveWindow(g_inspector, inspector_x, work_y + scale_for_dpi(window, 26),
+                   inspector_width, scale_for_dpi(window, 190), TRUE);
+        MoveWindow(g_peer_label, inspector_x, work_y + scale_for_dpi(window, 222),
+                   inspector_width, scale_for_dpi(window, 20), TRUE);
+
+        MoveWindow(g_buttons[7], inspector_x, work_y + scale_for_dpi(window, 246),
+                   (inspector_width - 2 * button_gap) / 3, top_button_height, TRUE);
+        MoveWindow(g_buttons[8], inspector_x + (inspector_width - 2 * button_gap) / 3 + button_gap,
+                   work_y + scale_for_dpi(window, 246),
+                   (inspector_width - 2 * button_gap) / 3, top_button_height, TRUE);
+        MoveWindow(g_buttons[9], inspector_x + 2 * ((inspector_width - 2 * button_gap) / 3 + button_gap),
+                   work_y + scale_for_dpi(window, 246),
+                   inspector_width - 2 * ((inspector_width - 2 * button_gap) / 3 + button_gap),
+                   top_button_height, TRUE);
+
+        MoveWindow(g_buttons[10], inspector_x, work_y + scale_for_dpi(window, 288),
+                   half_width, top_button_height, TRUE);
+        MoveWindow(g_buttons[11], inspector_x + half_width + button_gap,
+                   work_y + scale_for_dpi(window, 288),
+                   inspector_width - half_width - button_gap, top_button_height, TRUE);
+        MoveWindow(g_buttons[12], inspector_x, work_y + scale_for_dpi(window, 328),
+                   half_width, top_button_height, TRUE);
+        MoveWindow(g_buttons[13], inspector_x + half_width + button_gap,
+                   work_y + scale_for_dpi(window, 328),
+                   inspector_width - half_width - button_gap, top_button_height, TRUE);
+        MoveWindow(g_buttons[14], inspector_x, work_y + scale_for_dpi(window, 368),
+                   half_width, top_button_height, TRUE);
+        MoveWindow(g_buttons[15], inspector_x + half_width + button_gap,
+                   work_y + scale_for_dpi(window, 368),
+                   inspector_width - half_width - button_gap, top_button_height, TRUE);
+
+        MoveWindow(g_k3_left, inspector_x, work_y + scale_for_dpi(window, 414),
+                   half_width, scale_for_dpi(window, 30), TRUE);
+        MoveWindow(g_k3_right, inspector_x + half_width + button_gap,
+                   work_y + scale_for_dpi(window, 414),
+                   inspector_width - half_width - button_gap,
+                   scale_for_dpi(window, 30), TRUE);
+        MoveWindow(g_k3_operation, inspector_x, work_y + scale_for_dpi(window, 450),
+                   inspector_width, scale_for_dpi(window, 30), TRUE);
+        MoveWindow(g_buttons[16], inspector_x, work_y + scale_for_dpi(window, 486),
+                   inspector_width, top_button_height, TRUE);
+
         ShowWindow(g_inspector_label, SW_SHOWNA);
         ShowWindow(g_inspector, SW_SHOWNA);
         ShowWindow(g_peer_label, SW_SHOWNA);
         {
             size_t index;
-            for (index = 6u; index <= 17u; ++index) {
+            for (index = 7u; index <= 16u; ++index) {
                 if (g_buttons[index] != NULL) ShowWindow(g_buttons[index], SW_SHOWNA);
             }
         }
@@ -1812,13 +1864,14 @@ static void layout_controls(HWND window)
         ShowWindow(g_inspector_label, SW_HIDE);
         ShowWindow(g_inspector, SW_HIDE);
         ShowWindow(g_peer_label, SW_HIDE);
-        for (index = 6u; index <= 17u; ++index) {
+        for (index = 7u; index <= 16u; ++index) {
             if (g_buttons[index] != NULL) ShowWindow(g_buttons[index], SW_HIDE);
         }
         ShowWindow(g_k3_left, SW_HIDE);
         ShowWindow(g_k3_right, SW_HIDE);
         ShowWindow(g_k3_operation, SW_HIDE);
     }
+
     MoveWindow(g_status, margin, height - footer_height + 2,
                width - margin * 2, footer_height - 2, TRUE);
     g_left_separator = file_x - gap / 2;
@@ -1838,10 +1891,12 @@ static void create_controls(void)
 
     g_sections = create_control(L"LISTBOX", L"",
         WS_CHILD | WS_VISIBLE | WS_TABSTOP | WS_VSCROLL |
-        LBS_NOTIFY | LBS_NOINTEGRALHEIGHT, WS_EX_CLIENTEDGE, ID_SECTION_LIST);
+        LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | LBS_OWNERDRAWFIXED | LBS_HASSTRINGS,
+        WS_EX_CLIENTEDGE, ID_SECTION_LIST);
     g_files = create_control(L"LISTBOX", L"",
         WS_CHILD | WS_VISIBLE | WS_TABSTOP | WS_VSCROLL |
-        LBS_NOTIFY | LBS_NOINTEGRALHEIGHT, WS_EX_CLIENTEDGE, ID_FILE_LIST);
+        LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | LBS_OWNERDRAWFIXED | LBS_HASSTRINGS,
+        WS_EX_CLIENTEDGE, ID_FILE_LIST);
     g_editor = create_control(L"RICHEDIT50W", L"",
         editor_style, WS_EX_CLIENTEDGE, ID_EDITOR);
     if (g_editor == NULL) {
@@ -2334,8 +2389,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
         DestroyWindow(window);
         return 0;
     case WM_DESTROY:
-        g_closed = 1;
-        if (g_accelerators != NULL) DestroyAcceleratorTable(g_accelerators);
+            if (g_accelerators != NULL) DestroyAcceleratorTable(g_accelerators);
         if (g_rich_edit_module != NULL) FreeLibrary(g_rich_edit_module);
         if (g_repo_files != NULL) free(g_repo_files);
         if (g_ui_font != NULL) DeleteObject(g_ui_font);
