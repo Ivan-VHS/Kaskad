@@ -116,3 +116,10 @@
 - теорема без доказательства;
 - тесты без описания математической спецификации;
 - новая терминология без определения и классического сопоставления.
+
+
+## 2026-12-09 — candidate implementation sync (not yet accepted)
+
+- PR [#295](https://github.com/Ivan-VHS/Kaskad/pull/295) decodes canonical K3 magnitudes with a reverse Horner-style radix accumulation rather than materializing a power for every group.
+- The regression suite adds a round-trip case with a large sparse/high-order integer to exercise the arbitrary-precision path.
+- **Status:** review-branch candidate. Grammar, canonical encoding, property/regression tests and research-corpus verification remain acceptance requirements; this arithmetic improvement is not a proof of unrelated mathematical claims.
