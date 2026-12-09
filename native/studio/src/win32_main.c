@@ -171,9 +171,12 @@ static const wchar_t *const g_section_labels[KS_SECTION_COUNT] = {
     L"PROJECT",
     L"FOUNDATIONS",
     L"K3 THEORY",
+    L"ALGEBRA & TOPOLOGY",
+    L"CLASSICAL CROSSWALKS",
     L"PROOFS",
     L"OPEN PROBLEMS",
     L"COUNTEREXAMPLES",
+    L"APPLIED MODELS",
     L"EVIDENCE",
     L"RESEARCH TRACKS",
     L"SCHEMAS",
@@ -1881,6 +1884,65 @@ static void update_peer_inspector(void)
     SetWindowTextW(g_inspector, report);
 }
 
+static void show_native_function_catalog(void)
+{
+    char report[32768];
+    size_t count;
+    size_t index;
+    size_t used = 0u;
+    size_t connected = 0u;
+    const fa_item *items = fa_registry_items(&count);
+
+    report[0] = '\0';
+#define KS_FUNCTION_APPEND(...) do { \
+    if (used < sizeof(report)) { \
+        const int written = snprintf(report + used, sizeof(report) - used, __VA_ARGS__); \
+        if (written > 0 && (size_t)written < sizeof(report) - used) used += (size_t)written; \
+        else used = sizeof(report) - 1u; \
+    } \
+} while (0)
+    KS_FUNCTION_APPEND("KASKAD / NATIVE FUNCTION REGISTRY\n");
+    KS_FUNCTION_APPEND("=================================\n\n");
+    KS_FUNCTION_APPEND("This screen reads fa_registry_items() and fa_registry_action_available().\n");
+    KS_FUNCTION_APPEND("Actions are runnable only when the existing C handler is connected.\n\n");
+    for (index = 0u; index < count; ++index) {
+        const int available = fa_registry_action_available(items[index].id);
+        if (available) ++connected;
+        KS_FUNCTION_APPEND("%s\n", items[index].name);
+        KS_FUNCTION_APPEND("  ID: %s\n", items[index].id);
+        KS_FUNCTION_APPEND("  Area: %s\n", items[index].area);
+        KS_FUNCTION_APPEND("  Maturity: %s\n", fa_status_name(items[index].status));
+        KS_FUNCTION_APPEND("  Route: %s\n", fa_route_name(items[index].route));
+        KS_FUNCTION_APPEND("  Native C action: %s\n",
+                           available ? "CONNECTED" : "NOT CONNECTED");
+        KS_FUNCTION_APPEND("  Entry: %s\n", items[index].entry_point);
+        KS_FUNCTION_APPEND("  Boundary: %s\n\n", items[index].boundary);
+    }
+    KS_FUNCTION_APPEND("SUMMARY\n");
+    KS_FUNCTION_APPEND("Entries: %zu\n", count);
+    KS_FUNCTION_APPEND("Connected C actions: %zu\n\n", connected);
+    KS_FUNCTION_APPEND("Only connected actions can be dispatched. Host-only and planned entries are informational.\n");
+    KS_FUNCTION_APPEND("The registry is not a claim graph, proof checker or complete mathematical runtime.\n");
+    set_control_utf8(g_editor, report);
+#undef KS_FUNCTION_APPEND
+    g_current_path[0] = L'\0';
+    g_current_relative[0] = L'\0';
+    SendMessageW(g_editor, EM_SETMODIFY, FALSE, 0);
+    SetWindowTextW(g_path_label, L"KASKAD STUDIO / NATIVE FUNCTION REGISTRY");
+    SetWindowTextW(g_output,
+        L"Registry loaded from native/function_access. Search and source navigation remain available.");
+    SetWindowTextW(g_inspector,
+        L"NATIVE FUNCTION INSPECTOR\r\n\r\n"
+        L"API: fa_registry_items()\r\n"
+        L"Availability: fa_registry_action_available(id)\r\n"
+        L"Dispatch: fa_registry_execute(id, request, output, capacity)\r\n\r\n"
+        L"Connected operation: document-search\r\n"
+        L"Search core: kaskad_search_file()\r\n"
+        L"Scope: one explicitly selected file through the existing C action.\r\n\r\n"
+        L"Other catalogue rows are not executable until a real native C handler exists.");
+    refresh_file_inspector();
+}
+
 static void select_section(ks_section_id section)
 {
     const ks_section *info = ks_studio_section_find(section);
@@ -1892,14 +1954,19 @@ static void select_section(ks_section_id section)
         show_home();
         return;
     }
+    if (section == KS_SECTION_NATIVE) {
+        show_native_function_catalog();
+        return;
+    }
     if (section == KS_SECTION_PEERS) {
         update_peer_inspector();
         SetWindowTextW(g_editor,
             L"KASKAD STUDIO / PEER SERVICES\r\n\r\n"
             L"Attach the native CLI executable from each trusted local checkout.\r\n"
             L"Reaper provides the bounded C17 native source tool.\r\n"
-            L"Pytyliki provides a C11 processor profile, bounded measurements and strict K3 int64 operations.\r\n\r\n"
-            L"Select a peer action in the Inspector area, or use the action buttons to run it.\r\n"
+            L"Pytyliki provides a C11 processor profile, bounded measurements and strict K3 int64 operations.\r\n"
+            L"CMake configures/builds the native target; CTest runs the Studio C11 tests.\r\n\r\n"
+            L"Select a peer action in the Inspector area, or use the action menus to run it.\r\n"
             L"Commands run on worker threads and return captured output to this panel.");
         g_current_path[0] = L'\0';
         g_current_relative[0] = L'\0';
