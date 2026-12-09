@@ -72,3 +72,24 @@ jobs:
           $found = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
           if (-not $found) { throw "kaskad_studio.exe was not produced" }
           Write-Host "Native Kaskad Studio: $found"
+      - name: Package Windows x64 desktop artifact
+        shell: pwsh
+        run: |
+          $candidates = @(
+            "build/native/native/studio/Release/kaskad_studio.exe",
+            "build/native/native/studio/kaskad_studio.exe"
+          )
+          $found = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $found) { throw "kaskad_studio.exe was not produced" }
+          $out = "artifacts/Kaskad-Studio-windows-x64"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          Copy-Item $found "$out/kaskad_studio.exe"
+          Copy-Item "native/studio/README.md" "$out/README.md"
+          Compress-Archive -Path "$out/*" -DestinationPath "artifacts/Kaskad-Studio-windows-x64.zip" -Force
+      - name: Upload Kaskad Studio Windows x64
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kaskad-Studio-windows-x64
+          path: artifacts/Kaskad-Studio-windows-x64.zip
+          if-no-files-found: error
+          retention-days: 14
