@@ -157,6 +157,7 @@ static ks_repository_scan_result g_scan_result;
 static ks_peer_settings g_peers;
 static ks_section_id g_selected_section = KS_SECTION_HOME;
 static int g_loading_document;
+static int g_editor_is_rich_edit;
 static int g_dirty;
 static int g_busy;
 static int g_left_separator;
@@ -669,7 +670,8 @@ static void apply_selection_colour(LONG start, LONG end, COLORREF colour,
     SendMessageW(g_editor, EM_EXSETSEL, 0, (LPARAM)&range);
     ZeroMemory(&format, sizeof(format));
     format.cbSize = sizeof(format);
-    format.dwMask = CFM_COLOR | effects;
+    format.dwMask = CFM_COLOR | (effects != 0u ? CFM_BOLD : 0u);
+    format.dwEffects = effects;
     format.crTextColor = colour;
     SendMessageW(g_editor, EM_SETCHARFORMAT, SCF_SELECTION, (LPARAM)&format);
 }
@@ -679,7 +681,8 @@ static void highlight_reaper_source(void)
     int length;
     wchar_t *text;
     int index = 0;
-    if (g_editor == NULL || g_current_path[0] == L'\0') return;
+    if (g_editor == NULL || !g_editor_is_rich_edit ||
+        g_current_path[0] == L'\0') return;
     {
         const wchar_t *extension = wcsrchr(g_current_path, L'.');
         if (extension == NULL || _wcsicmp(extension, L".rpr") != 0) return;
@@ -747,16 +750,16 @@ static void refresh_file_inspector(void)
     const int inside_repository = g_current_path[0] != L'\0'
         ? path_is_under_root(g_current_path) : 0;
     const int written = swprintf(report, sizeof(report) / sizeof(report[0]),
-        L"KASKAD STUDIO / FILE INSPECTOR\\r\\n\\r\\n"
-        L"Repository:\\r\\n%ls\\r\\n\\r\\n"
-        L"Open source:\\r\\n%ls\\r\\n"
-        L"Repository-owned file: %ls\\r\\n"
-        L"Characters: %d\\r\\n"
-        L"Unsaved changes: %ls\\r\\n"
-        L"Write mode: explicit atomic UTF-8 save\\r\\n"
-        L"Repository search: bounded C11 scanner\\r\\n\\r\\n"
-        L"MATHEMATICAL BOUNDARY\\r\\n"
-        L"Source records remain authoritative. Editor syntax colouring is lexical only.\\r\\n"
+        L"KASKAD STUDIO / FILE INSPECTOR\r\n\r\n"
+        L"Repository:\r\n%ls\r\n\r\n"
+        L"Open source:\r\n%ls\r\n"
+        L"Lexically under repository root: %ls\r\n"
+        L"Characters: %d\r\n"
+        L"Unsaved changes: %ls\r\n"
+        L"Write mode: explicit atomic UTF-8 save\r\n"
+        L"Repository search: bounded C11 scanner\r\n\r\n"
+        L"MATHEMATICAL BOUNDARY\r\n"
+        L"Source records remain authoritative. Editor syntax colouring is lexical only.\r\n"
         L"Computational evidence is not a proof, and claim status is not inferred by the UI.",
         g_root[0] != L'\0' ? g_root : L"(repository root not selected)",
         relative, inside_repository ? L"yes" : L"no",
@@ -1059,6 +1062,11 @@ static void load_document(const wchar_t *path)
                         error, sizeof(error) / sizeof(error[0]))) {
         SetWindowTextW(g_output, error);
         set_status(L"Source could not be loaded.");
+        return;
+    }
+    if (!g_editor_is_rich_edit && text_length > 60000u) {
+        free(text);
+        set_status(L"The fallback editor supports at most 60,000 characters. Load RichEdit to edit this larger document.");
         return;
     }
     g_loading_document = 1;
@@ -2183,6 +2191,7 @@ static void create_controls(void)
         WS_EX_CLIENTEDGE, ID_FILE_LIST);
     g_editor = create_control(L"RICHEDIT50W", L"",
         editor_style, WS_EX_CLIENTEDGE, ID_EDITOR);
+    if (g_editor != NULL) g_editor_is_rich_edit = 1;
     if (g_editor == NULL) {
         g_editor = create_control(L"EDIT", L"",
             editor_style, WS_EX_CLIENTEDGE, ID_EDITOR);
@@ -2256,7 +2265,11 @@ static void create_controls(void)
         return;
     }
 
-    SendMessageW(g_editor, EM_SETLIMITTEXT, KS_MAX_OPEN_BYTES, 0);
+    if (g_editor_is_rich_edit) {
+        SendMessageW(g_editor, EM_EXLIMITTEXT, 0, KS_MAX_OPEN_BYTES);
+    } else {
+        SendMessageW(g_editor, EM_SETLIMITTEXT, 60000, 0);
+    }
     SendMessageW(g_output, EM_SETLIMITTEXT, KS_OUTPUT_TEXT_CAP, 0);
     SendMessageW(g_inspector, EM_SETLIMITTEXT, 8192, 0);
     SendMessageW(g_search_query, EM_SETLIMITTEXT, 256, 0);
