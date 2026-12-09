@@ -1621,7 +1621,9 @@ void finish_task(TaskResult *result)
 
     append_output(widen_utf8(result->output));
     if (result->kind == TaskKind::search) {
-        set_status(L"Search completed. Results are navigation evidence, not mathematical proof.");
+        set_status(result->succeeded
+            ? L"Search completed. Results are navigation evidence, not mathematical proof."
+            : L"Workspace search failed; inspect command output.");
     } else if (result->timed_out) {
         set_status(result->label + L" timed out.");
     } else {
