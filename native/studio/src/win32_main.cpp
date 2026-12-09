@@ -753,6 +753,7 @@ void clear_active_document(const wchar_t *message)
     g_editor_modified = false;
     g_file_save_allowed = false;
     SetWindowTextW(g_file_path, L"No source selected");
+    SendMessageW(g_editor, EM_SETREADONLY, FALSE, 0);
     EnableWindow(g_save_file, FALSE);
 }
 
@@ -845,6 +846,7 @@ void open_source_file(const fs::path &path, bool require_current_repo)
     const fs::path allowed_root = g_repo_roots[g_selected_repo];
     g_file_save_allowed = !allowed_root.empty() &&
         is_within_directory(g_current_file, allowed_root);
+    SendMessageW(g_editor, EM_SETREADONLY, g_file_save_allowed ? FALSE : TRUE, 0);
     g_editor_modified = false;
     EnableWindow(g_save_file, g_file_save_allowed ? TRUE : FALSE);
     set_status(g_file_save_allowed
