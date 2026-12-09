@@ -87,4 +87,5 @@ make invalid_format_coefficient := k3["k3_format"](1, ["x"])
 assert(invalid_format_coefficient[0] == "ERR" and invalid_format_coefficient[1] == "K3-VHS-0002", "format rejects nonnumeric coefficients without runtime type faults")
 make invalid_small_factor := k3["k3_multiply_small"]([1], "x")
 assert(invalid_small_factor[0] == "ERR" and invalid_small_factor[1] == "K3-VHS-0005", "small multiplication rejects nonnumeric factors")
-\nemit "KASKAD_K3_EXACT_ARITHMETIC_OK"
+
+emit "KASKAD_K3_EXACT_ARITHMETIC_OK"
