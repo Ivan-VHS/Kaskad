@@ -38,83 +38,37 @@ Every theorem needs explicit domains, quantifiers, assumptions, dependencies and
 
 Kaskad is organized as a repository-native virtual research institute. The charter is an internal governance model, not a claim of legal incorporation, academic accreditation or external scientific recognition.
 
-Before proposing a substantial research change:
-
-1. Identify the primary theory and its canonical source. Do not merge independent axiomatics.
+Before a substantial research change:
+1. Identify the primary theory and canonical source; do not merge independent axiomatics.
 2. State the exact question, domain, assumptions, expected result and possible counterexample.
-3. Search for classical definitions and results before making a novelty or priority claim.
-4. Add or update stable claim IDs, dependencies and proof obligations.
+3. Check classical definitions and results before making novelty or priority claims.
+4. Add/update stable claim IDs, dependencies and proof obligations.
 5. Separate mathematical proof from computational, implementation and empirical evidence.
-6. Request independent review for any status that claims independent verification.
+6. Request independent review for any status claiming independent verification.
 7. Update the primary document, claim registry, schemas, index, language register and dependent material in the same coordinated change where applicable.
 
-A GitHub pull request review is useful project review, but it is not automatically academic peer review. Preserve the reviewer, date, scope, exact revision and report for every independent assessment. Use the [main consolidation protocol](docs/KASKAD_CENTRAL_CONSOLIDATION.md) when a change affects multiple documents or research tracks.
+A GitHub PR review is useful project review, but is not automatically academic peer review. Preserve reviewer, date, scope, exact revision and report for every independent assessment. Use the [main consolidation protocol](docs/KASKAD_CENTRAL_CONSOLIDATION.md) when a change affects multiple documents or research tracks.
 
+### Evidence and maturity
 
-- Mathematical: definition, conjecture, proof written, independent proof review, formal proof checking.
-- Computational: procedure specified, executed on an exact commit, finite exhaustive verification, independent reproduction.
-- Implementation: not implemented, specified only, partial, implemented, conformance checked in a stated scope.
-- External reception: preprint, submitted work, peer-reviewed publication, independent use or citation.
-- Institutional/legal: only externally documented registration or accreditation; repository naming does not create it.
+- **Mathematical:** definition, conjecture, proof written, independent proof review, formal proof checking.
+- **Computational:** procedure specified, executed on an exact commit, finite exhaustive verification, independent reproduction.
+- **Implementation:** not implemented, specified only, partial, implemented, conformance checked in a stated scope.
+- **External reception:** preprint, submitted work, peer-reviewed publication, independent use or citation.
+- **Institutional/legal:** only externally documented registration or accreditation; repository naming does not create it.
 
-A test run is not a proof. A finite enumeration proves a universal claim only when its entire finite domain is exhausted and the checked predicate matches the claim. CI validates only the checks actually executed on the identified commit. An application model does not inherit theorem status from the theory to which it is mapped.
+### Claim classification
 
-Every theorem needs explicit domains, quantifiers, assumptions, dependencies and a complete proof. Every new construction needs a signature, semantics, examples, edge cases and a classical mathematical crosswalk. Missing independent review must remain visible; an author cannot certify their own work as independently reviewed.
+1. Definition or convention.
+2. Postulate.
+3. Theorem with a complete proof.
+4. Corollary with its dependency.
+5. Conjecture or open problem.
+6. Computational observation or finite test result.
 
-## Institute research workflow
+A test run is not a proof. A finite enumeration proves a universal claim only when its entire finite domain is exhausted and the checked predicate matches the claim. CI validates only checks executed on the identified commit. An application model does not inherit theorem status from the theory to which it is mapped.
 
-Kaskad is organized as a repository-native virtual research institute. The charter is an internal governance model, not a claim of legal incorporation, academic accreditation or external scientific recognition.
-
-Before proposing a substantial research change:
-
-1. Identify the primary theory and its canonical source. Do not merge independent axiomatics.
-2. State the exact question, domain, assumptions, expected result and possible counterexample.
-3. Search for classical definitions and results before making a novelty or priority claim.
-4. Add or update stable claim IDs, dependencies and proof obligations.
-5. Separate mathematical proof from computational, implementation and empirical evidence.
-6. Request independent review for any status that claims independent verification.
-7. Update the primary document, claim registry, schemas, index, language register and dependent material in the same coordinated change where applicable.
-
-A GitHub pull request review is useful project review, but it is not automatically academic peer review. Preserve the reviewer, date, scope, exact revision and report for every independent assessment. Use the [main consolidation protocol](docs/KASKAD_CENTRAL_CONSOLIDATION.md) when a change affects multiple documents or research tracks.
-
-
-- Mathematical: definition, conjecture, proof written, independent proof review, formal proof checking.
-- Computational: procedure specified, executed on an exact commit, finite exhaustive verification, independent reproduction.
-- Implementation: not implemented, specified only, partial, implemented, conformance checked in a stated scope.
-- External reception: preprint, submitted work, peer-reviewed publication, independent use or citation.
-- Institutional/legal: only externally documented registration or accreditation; repository naming does not create it.
-
-A test run is not a proof. A finite enumeration proves a universal claim only when its entire finite domain is exhausted and the checked predicate matches the claim. CI validates only the checks actually executed on the identified commit. An application model does not inherit theorem status from the theory to which it is mapped.
-
-Every theorem needs explicit domains, quantifiers, assumptions, dependencies and a complete proof. Every new construction needs a signature, semantics, examples, edge cases and a classical mathematical crosswalk. Missing independent review must remain visible; an author cannot certify their own work as independently reviewed.
-
-## Institute research workflow
-
-Kaskad is organized as a repository-native virtual research institute. The charter is an internal governance model, not a claim of legal incorporation, academic accreditation or external scientific recognition.
-
-Before proposing a substantial research change:
-
-1. Identify the primary theory and its canonical source. Do not merge independent axiomatics.
-2. State the exact question, domain, assumptions, expected result and possible counterexample.
-3. Search for classical definitions and results before making a novelty or priority claim.
-4. Add or update stable claim IDs, dependencies and proof obligations.
-5. Separate mathematical proof from computational, implementation and empirical evidence.
-6. Request independent review for any status that claims independent verification.
-7. Update the primary document, claim registry, schemas, index, language register and dependent material in the same coordinated change where applicable.
-
-A GitHub pull request review is useful project review, but it is not automatically academic peer review. Preserve the reviewer, date, scope, exact revision and report for every independent assessment. Use the [main consolidation protocol](docs/KASKAD_CENTRAL_CONSOLIDATION.md) when a change affects multiple documents or research tracks.
-
-
-1. definition or convention;
-2. postulate;
-3. theorem with a complete proof;
-4. corollary with its dependency;
-5. conjecture or open problem;
-6. computational observation or finite test result.
-
-Passing tests is evidence about the reference implementation, not a proof of
-an unrestricted mathematical theorem. Avoid claims of novelty or superiority
-that are not supported by precise definitions and comparison.
+Every theorem needs explicit domains, quantifiers, assumptions, dependencies and a complete proof. Every construction needs a signature, semantics, examples, edge cases and a classical mathematical crosswalk. Missing independent review must remain visible; an author cannot certify their own work as independently reviewed.
 
 ## Working on the reference implementation
 
@@ -182,3 +136,7 @@ The [PNO independent approval protocol](docs/INDEPENDENT_APPROVAL_PROTOCOL.md) g
 ## Naming review
 
 For a naming change, follow [the Infernal naming standard](docs/INFERNAL_NAMING_STANDARD.md). Include the current name, A/B/C alternatives, selected canonical name (or a reason to retain the existing name), semantic rationale, compatibility impact and exact verification evidence in the PR. Keep naming-only changes focused and do not silently break public, persisted or cross-repository contracts.
+
+## Documentation changes
+
+Update technical documentation with every change to code, schemas, commands or public contracts. Follow [the compression and integrity standard](docs/DOCUMENTATION_COMPRESSION_STANDARD.md); preserve proof obligations, interface details, limitations, recovery and evidence status.
