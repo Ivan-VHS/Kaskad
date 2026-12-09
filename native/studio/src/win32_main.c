@@ -955,7 +955,6 @@ static int section_path_matches(ks_section_id section,
 
 static void add_visible_file(size_t repo_index)
 {
-    wchar_t label[KS_REPOSITORY_RELATIVE_CAP + 16u];
     LRESULT row;
     if (g_visible_count >= KS_MAX_VISIBLE) return;
     row = SendMessageW(g_files, LB_ADDSTRING, 0,
@@ -963,7 +962,6 @@ static void add_visible_file(size_t repo_index)
     if (row == LB_ERR || row == LB_ERRSPACE) return;
     SendMessageW(g_files, LB_SETITEMDATA, (WPARAM)row, (LPARAM)repo_index);
     g_visible_indices[g_visible_count++] = repo_index;
-    (void)label;
 }
 
 static void refresh_file_list(void)
@@ -1638,7 +1636,6 @@ static void open_k3_operation(void)
 {
     wchar_t left[256];
     wchar_t right[256];
-    wchar_t error[KS_PEER_ERROR_CAP];
     const LRESULT selected = SendMessageW(g_k3_operation, CB_GETCURSEL, 0, 0);
     ks_peer_operation operation;
 
