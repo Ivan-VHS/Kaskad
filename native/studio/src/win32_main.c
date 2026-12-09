@@ -162,6 +162,8 @@ static int g_busy;
 static int g_left_separator;
 static int g_editor_right_separator;
 
+static void update_peer_inspector(void);
+
 static const wchar_t *const g_section_labels[KS_SECTION_COUNT] = {
     L"HOME",
     L"PROJECT",
@@ -1586,9 +1588,9 @@ static int get_git_text_argument(wchar_t *value, size_t capacity,
                                  const wchar_t *purpose)
 {
     if (value == NULL || capacity == 0u) return 0;
-    value[0] = L'\\0';
+    value[0] = L'\0';
     GetWindowTextW(g_search_query, value, (int)capacity);
-    if (value[0] == L'\\0') {
+    if (value[0] == L'\0') {
         wchar_t message[256];
         (void)swprintf(message, sizeof(message) / sizeof(message[0]),
                        L"Enter %ls in the Search / Git input field first.", purpose);
@@ -1615,7 +1617,7 @@ static void run_git_menu_action(UINT command)
         update_peer_inspector();
         return;
     }
-    if (g_root[0] == L'\\0') {
+    if (g_root[0] == L'\0') {
         set_status(L"Select the local Kaskad repository before using Git operations.");
         return;
     }
@@ -1656,9 +1658,9 @@ static void run_git_menu_action(UINT command)
         return;
     }
 
-    argument[0] = L'\\0';
+    argument[0] = L'\0';
     if (needs_current_file) {
-        if (g_current_relative[0] == L'\\0') {
+        if (g_current_relative[0] == L'\0') {
             set_status(L"Open a repository-owned file before staging or unstaging it.");
             return;
         }
@@ -1672,7 +1674,7 @@ static void run_git_menu_action(UINT command)
 
     if (command == KS_GIT_MENU_COMMIT &&
         MessageBoxW(g_window,
-            L"Commit the currently staged changes using the message in the Git input field?\\r\\n\\r\\n"
+            L"Commit the currently staged changes using the message in the Git input field?\r\n\r\n"
             L"Git hooks configured in this repository may run as part of the commit.",
             L"Kaskad Studio / Git", MB_ICONWARNING | MB_YESNO) != IDYES) return;
 
@@ -1690,7 +1692,7 @@ static void run_git_menu_action(UINT command)
     }
 
     start_peer_job(operation,
-        argument[0] != L'\\0' ? argument : NULL, NULL, label);
+        argument[0] != L'\0' ? argument : NULL, NULL, label);
 }
 
 static void show_git_menu(HWND anchor)
@@ -2220,7 +2222,6 @@ static void create_controls(void)
     (void)create_toolbar_button(L"PY PROFILE", ID_PY_PROFILE_BUTTON);
     (void)create_toolbar_button(L"PY SUITE x3", ID_PY_SUITE_BUTTON);
     (void)create_toolbar_button(L"K3 RUN", ID_K3_RUN_BUTTON);
-    (void)create_toolbar_button(L"GIT", ID_GIT_MENU_BUTTON);
     (void)create_toolbar_button(L"GIT", ID_GIT_MENU_BUTTON);
 
     g_k3_left = create_control(L"EDIT", L"",
