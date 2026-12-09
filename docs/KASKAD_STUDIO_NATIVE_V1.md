@@ -36,7 +36,7 @@ Keyboard shortcuts: Ctrl+O open source, Ctrl+S save, Ctrl+Shift+F workspace sear
 | Repository catalog | Kaskad, Reaper, Pytyliki, DAK, VentuSample, OPlague, Ynifed and MEMENTO | Static product catalog; local checkout must be linked |
 | Workspace linking | Detect sibling folders and manually link a selected checkout | Linking itself does not clone/fetch/pull/push; those are separate, explicit Git command-deck operations |
 | Source explorer | Bounded recursive file inventory and topic filters | Skips VCS/build/dependency directories; text sources up to 4 MiB are indexed |
-| Source editor | Native multiline editor, strict UTF-8 loading, explicit atomic save | 1 MiB editor buffer; saves only inside the selected linked checkout |
+| Source editor | Native multiline editor, strict UTF-8 loading, explicit atomic save | 1 MiB editor buffer; files outside the selected linked checkout are read-only; saves only inside that checkout |
 | Cross-repository search | Reuses `kaskad_search_file` from the existing C11 search library | Offline, explicit files; maximum 5,000 scanned files and 250 stored matches; native line/query/path limits apply |
 | Git management | Working-tree status, branch inventory, create a branch or switch to an existing branch, stage-all + commit, fetch/prune, fast-forward-only pull and push current branch | Commit, pull and push require confirmation; `--force` and arbitrary shell execution are not exposed; remote PR creation remains outside this milestone |
 | Configure/build/test | CMake profiles for CMake repos and Cargo profile for OPlague | Runs upstream build/test commands; does not certify scientific claims |
