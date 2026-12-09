@@ -1393,6 +1393,26 @@ void run_command_deck()
         break;
     }
     case 2: {
+        if (input.empty() || input.front() == L'-' ||
+            input.find(L"..") != std::wstring::npos ||
+            input.find(L" ") != std::wstring::npos) {
+            set_status(L"Enter an existing branch name (for example main or feature/k3-parser).");
+            return;
+        }
+        const int answer = MessageBoxW(g_window,
+            (L"Switch " + repository_name + L" to branch '" + input +
+             L"'? Git may update tracked files in the working tree.").c_str(),
+            L"Switch Git branch", MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2);
+        if (answer != IDYES) return;
+        commands = {
+            {L"git", {L"-C", root.wstring(), L"check-ref-format", L"--branch", input},
+             root, 30000u, L"Validate existing branch name"},
+            {L"git", {L"-C", root.wstring(), L"switch", input},
+             root, 30000u, L"Switch existing branch"}
+        };
+        break;
+    }
+    case 3: {
         if (input.empty() || input.size() > 180u) {
             set_status(L"Enter a commit message between 1 and 180 characters.");
             return;
@@ -1423,7 +1443,7 @@ void run_command_deck()
         }};
         break;
     }
-    case 4: {
+    case 6: {
         const int answer = MessageBoxW(g_window,
             (L"Pull the current upstream branch into " + repository_name +
              L" using --ff-only? This may update the working tree.").c_str(),
@@ -1684,6 +1704,7 @@ void create_controls(HWND window)
     SendMessageW(g_file_category, CB_SETCURSEL, 0, 0);
     SendMessageW(g_command_mode, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Search workspace"));
     SendMessageW(g_command_mode, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"New branch"));
+    SendMessageW(g_command_mode, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Switch branch"));
     SendMessageW(g_command_mode, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Commit all"));
     SendMessageW(g_command_mode, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Fetch remotes"));
     SendMessageW(g_command_mode, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(L"Pull --ff-only"));
