@@ -49,14 +49,6 @@ Before a substantial research change:
 
 A GitHub PR review is useful project review, but is not automatically academic peer review. Preserve reviewer, date, scope, exact revision and report for every independent assessment. Use the [main consolidation protocol](docs/KASKAD_CENTRAL_CONSOLIDATION.md) when a change affects multiple documents or research tracks.
 
-### Evidence and maturity
-
-- **Mathematical:** definition, conjecture, proof written, independent proof review, formal proof checking.
-- **Computational:** procedure specified, executed on an exact commit, finite exhaustive verification, independent reproduction.
-- **Implementation:** not implemented, specified only, partial, implemented, conformance checked in a stated scope.
-- **External reception:** preprint, submitted work, peer-reviewed publication, independent use or citation.
-- **Institutional/legal:** only externally documented registration or accreditation; repository naming does not create it.
-
 ### Claim classification
 
 1. Definition or convention.
@@ -65,10 +57,6 @@ A GitHub PR review is useful project review, but is not automatically academic p
 4. Corollary with its dependency.
 5. Conjecture or open problem.
 6. Computational observation or finite test result.
-
-A test run is not a proof. A finite enumeration proves a universal claim only when its entire finite domain is exhausted and the checked predicate matches the claim. CI validates only checks executed on the identified commit. An application model does not inherit theorem status from the theory to which it is mapped.
-
-Every theorem needs explicit domains, quantifiers, assumptions, dependencies and a complete proof. Every construction needs a signature, semantics, examples, edge cases and a classical mathematical crosswalk. Missing independent review must remain visible; an author cannot certify their own work as independently reviewed.
 
 ## Working on the reference implementation
 
@@ -100,3 +88,39 @@ Every behavior change must include tests for:
 - carry and borrow across group boundaries;
 - exact preservation of the weighted value;
 - divisibility and residue edge cases when affected.
+
+## Documentation changes
+
+Keep the canonical semantics synchronized across:
+
+- docs/VYUNENKO_THEORY.md;
+- docs/CHAPTER_II_CASCADE_BALANCE.md;
+- docs/K3_CANONICAL_SYNTAX.md;
+- docs/CLASSICAL_MATHEMATICS_CROSSWALK.md;
+- docs/CONSTRUCTIVE_RESEARCH_ROADMAP.md;
+- docs/REFERENCE_IMPLEMENTATION.md.
+
+Use the established mathematical notation and define every new symbol before use.
+State the domain and quantifiers in every theorem. Do not call a statement a theorem until its proof is present and its assumptions are explicit. Follow the [documentation compression and integrity standard](docs/DOCUMENTATION_COMPRESSION_STANDARD.md): preserve proof obligations, notation, edge cases, provenance and evidence while removing repeated exposition.
+
+## Pull requests
+
+Use a focused branch and a Conventional Commit title, for example:
+
+- docs: clarify the K3 completion construction
+- feat: add a K3 residue operation
+- test: cover negative carry normalization
+- fix: reject a noncanonical terminal zero group
+
+Describe the mathematical rule, implementation change (if any), evidence,
+tests, and remaining proof obligations. Do not present a software milestone as
+a mathematical theorem or as completion of the overall research programme.
+
+## Independent approval
+
+The [PNO independent approval protocol](docs/INDEPENDENT_APPROVAL_PROTOCOL.md) governs review attestations for repository changes. PNO is a workflow/procedure gate and does not update mathematical claim statuses. A GitHub pull-request review is not automatically academic peer review; proof review, formal proof checking, independent reproduction and external scientific recognition remain separate.
+
+## Naming review
+
+For a naming change, follow [the Infernal naming standard](docs/INFERNAL_NAMING_STANDARD.md). Include the current name, A/B/C alternatives, selected canonical name (or a reason to retain the existing name), semantic rationale, compatibility impact and exact verification evidence in the PR. Keep naming-only changes focused and do not silently break public, persisted or cross-repository contracts.
+
