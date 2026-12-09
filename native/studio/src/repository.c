@@ -1,7 +1,9 @@
+#include "kaskad/repository.h"
+
+#ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-#include "kaskad/repository.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -240,7 +242,8 @@ int ks_repository_search(const ks_repository_file *files,
         if (files[index].is_directory != 0u ||
             files[index].size_bytes > (uint64_t)KS_REPOSITORY_FILE_SIZE_CAP ||
             !wide_to_utf8(files[index].full_path, path_utf8,
-                          (int)sizeof(path_utf8))) {
+                          (int)sizeof(path_utf8)) ||
+            strlen(path_utf8) >= KASKAD_SEARCH_PATH_CAP) {
             ++result->files_skipped;
             continue;
         }
@@ -257,6 +260,9 @@ int ks_repository_search(const ks_repository_file *files,
         result->total_hits += summary.total_hits;
         stored = summary.stored_hits;
         copy_count = stored;
+        if (summary.total_hits > summary.stored_hits) {
+            result->truncated = 1;
+        }
         if (hits == NULL || result->stored_hits >= hit_capacity) {
             if (summary.total_hits != 0u) result->truncated = 1;
             continue;
