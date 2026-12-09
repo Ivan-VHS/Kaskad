@@ -751,6 +751,7 @@ void refresh_file_list(bool force_reload = false)
         clear_active_document(
             L"Link this repository or choose a workspace folder containing sibling checkouts.\r\n\r\n"
             L"The Studio does not clone repositories or access the network automatically.");
+        SetWindowTextW(g_file_path, L"REPOSITORY NOT LINKED");
         update_inspector();
         return;
     }
@@ -947,7 +948,8 @@ void link_selected_repository()
     }
     g_repo_roots[g_selected_repo] = final_path;
     g_repo_files[g_selected_repo].clear();
-    clear_active_document(L"");    if (g_workspace_root.empty()) g_workspace_root = final_path.parent_path();
+    clear_active_document(L"");
+    if (g_workspace_root.empty()) g_workspace_root = final_path.parent_path();
     refresh_repository_list();
     refresh_file_list();
 }
@@ -1519,12 +1521,7 @@ void choose_repository(std::size_t index)
 {
     if (index >= g_repo_roots.size()) return;
     if (g_editor_modified && !confirm_discard_changes()) return;
-    g_current_file.clear();
-    g_editor_modified = false;
-    g_file_save_allowed = false;
-    SetWindowTextW(g_editor, L"");
-    SetWindowTextW(g_file_path, L"No source selected");
-    EnableWindow(g_save_file, FALSE);
+    clear_active_document(L"");
     g_selected_repo = index;
     refresh_file_list();
     const Repository *repository = kaskad::studio::repository_catalog(nullptr) + index;
