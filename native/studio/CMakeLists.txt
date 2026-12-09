@@ -12,7 +12,7 @@ add_library(kaskad_studio_core STATIC
 )
 target_include_directories(kaskad_studio_core
     PUBLIC include
-    PRIVATE \${CMAKE_CURRENT_SOURCE_DIR}/../research_search/include
+    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../research_search/include
 )
 target_link_libraries(kaskad_studio_core PUBLIC kaskad_research_search)
 if(MSVC)
@@ -24,8 +24,8 @@ endif()
 if(WIN32)
     add_executable(kaskad_studio WIN32 src/win32_main.cpp)
     target_include_directories(kaskad_studio PRIVATE
-        \${CMAKE_CURRENT_SOURCE_DIR}/../function_access/include
-        \${CMAKE_CURRENT_SOURCE_DIR}/../research_search/include
+        ${CMAKE_CURRENT_SOURCE_DIR}/../function_access/include
+        ${CMAKE_CURRENT_SOURCE_DIR}/../research_search/include
     )
     target_link_libraries(kaskad_studio PRIVATE
         kaskad_studio_core ivh_function_access
