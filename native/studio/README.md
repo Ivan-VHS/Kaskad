@@ -22,11 +22,11 @@ Use WORKSPACE to select the parent folder containing the local Ivan-VHS checkout
 
 The repository selector exposes Kaskad, Reaper, Pytyliki, DAK, VentuSample, OPlague, Ynifed and MEMENTO. CONFIGURE, BUILD and TEST call each upstream repository's CMake or Cargo profile. Git status is read-only.
 
-REAPER TOOLS runs the built `reaper-c.exe` version, C17 capabilities and framework catalog. PYTYLIKI PROFILE runs the existing read-only native profile CLI. The K3 command panel invokes `pytyliki-k3.exe` for add/subtract/multiply. Its signed-int64 domain is a bounded independent cross-check, not arbitrary-precision Kaskad semantics or a theorem prover.
+REAPER TOOLS runs the built `reaper-c.exe` version, C17 capabilities, framework catalog and source tokens. REAPER CHECK performs the Reaper reference static check for a selected saved `.rpr` without execution. REAPER RUN requires explicit confirmation and executes the source through the repository-owned reference runtime under step/item/text/heap/resource limits. PYTYLIKI PROFILE runs the read-only host profile and a three-repeat bounded CPU/memory suite. The K3 command panel invokes `pytyliki-k3.exe` for add/subtract/multiply. Its signed-int64 domain is a bounded independent cross-check, not arbitrary-precision Kaskad semantics or a theorem prover.
 
 ## Search, source and evidence
 
-- Source discovery supports .rpr/.ka, Markdown, JSON, C/C++, YAML, TOML, CMake, shell and PowerShell text sources.
+- Source discovery supports `.rpr`/`.ka`, Markdown, JSON, C/C++, Rust, Swift, Assembly, XML/HTML/CSS, Python/JavaScript/TypeScript legacy sources, YAML/TOML, CMake, shell and PowerShell text sources.
 - The explorer skips VCS, build, dependency, cache and generated output folders.
 - Files above 4 MiB are not enumerated; the editor accepts UTF-8 files up to 1 MiB.
 - SAVE is explicit and atomic, and is enabled only for files inside the currently selected linked checkout.
@@ -37,4 +37,4 @@ REAPER TOOLS runs the built `reaper-c.exe` version, C17 capabilities and framewo
 
 Kaskad documents and claim records remain authoritative. Reaper owns language semantics and compiler/runtime behaviour. Pytyliki owns its native bounded validators and computational kernels. Finite computation remains computational evidence only. A passing software test, bounded calculation or CLI exit status is never promoted to proof status by Studio.
 
-See [Kaskad Native Studio v1](../../docs/KASKAD_STUDIO_NATIVE_V1.md) for the repository integration matrix, exact upstream profiles and unavailable capabilities.
+Kaskad's own Configure/Build/Test action uses `build/studio-workspace`, not the directory containing the running Studio executable. Pytyliki's focused K3 test action uses the separate `build/studio-tests` directory. See [Kaskad Native Studio v1](../../docs/KASKAD_STUDIO_NATIVE_V1.md) for the repository integration matrix, exact upstream profiles and unavailable capabilities.
