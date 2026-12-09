@@ -867,6 +867,8 @@ static void layout_controls(HWND window)
 
     MoveWindow(g_status, margin, height - footer + scale_for_dpi(window, 4),
                width - margin * 2, scale_for_dpi(window, 26), TRUE);
+    g_layout_left_edge = library_right + gap / 2;
+    g_layout_right_edge = show_inspector ? inspector_left - gap / 2 : 0;
     InvalidateRect(window, NULL, FALSE);
 }
 
