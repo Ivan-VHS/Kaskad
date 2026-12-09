@@ -25,7 +25,7 @@ The Win32 desktop contains three working zones and a command surface:
 1. **Repository / Library:** the eight-repository workspace list, local checkout status, source explorer, path filter and topic filters for claims, proofs, evidence, source, and documentation.
 2. **Workbench:** UTF-8 source/document viewer and editor for supported text formats. Open, edit and explicit SAVE are local file operations.
 3. **Inspector:** repository identity, remote URL, linked local path, responsibility description and scientific/implementation boundary reminders.
-4. **Command Deck / Output:** configure, build, test, Git status, Reaper native tools, Pytyliki profile, cross-repository search and bounded K3 arithmetic; command output remains visible in the lower panel.
+4. **Command Deck / Output:** configure, build, test, Git inspection and confirmed local Git operations, Reaper tools/reference CLI, Pytyliki profile/measurements, cross-repository search and dual-engine K3 arithmetic; command output remains visible in the lower panel.
 
 Keyboard shortcuts: Ctrl+O open source, Ctrl+S save, Ctrl+Shift+F workspace search, F7 build, Ctrl+F7 test.
 
@@ -42,7 +42,7 @@ Keyboard shortcuts: Ctrl+O open source, Ctrl+S save, Ctrl+Shift+F workspace sear
 | Configure/build/test | CMake profiles for CMake repos and Cargo profile for OPlague | Runs upstream build/test commands; does not certify scientific claims |
 | Reaper tools and authoring | `reaper-c.exe` version/capabilities/frameworks/tokens; Reaper reference CLI token, plugin, product, embedded-target, language/architecture/ecosystem catalog commands; `--check --json` and confirmed bounded runtime for selected `.rpr` | C17 is a partial subset; full reference check/runtime uses Reaper's own interpreter process, not a Python UI/runtime embedded in Studio; execution may have effects and requires confirmation |
 | Pytyliki profile and measurements | Runs `pytyliki-workbench-cli --profile --json` and `--suite --repeat 3 --json` | Read-only profile and bounded host measurements; results apply to the recorded host/run and are not mathematical results |
-| K3 arithmetic | Runs `pytyliki-k3` add/sub/mul | Independent signed-int64 bounded conformance engine; strict canonical K3 only |
+| Kaskad exact K3 | Invokes the official `kaskad_k3` package (`add`, `subtract`, `multiply`, `parse_k3`) through the repository's Python 3.11+ interpreter | Arbitrary-precision exact finite K3 reference semantics from Kaskad; output is a calculation, not a proof |\n| Pytyliki bounded K3 | Runs `pytyliki-k3` add/sub/mul as a second, independently maintained engine | Strict-canonical signed-int64 bounds only; it is not the arbitrary-precision reference and may reject values outside its domain |
 | Source-backed claim browsing | Opens canonical claim registries, dependency graphs, proof and evidence records through the explorer | No generated verdict; the source record remains authoritative |
 
 ## Upstream integration matrix
@@ -51,7 +51,7 @@ The Studio uses the public CLI/build surfaces already declared by each repositor
 
 | Repository | Native/build integration | Boundary |
 |---|---|---|
-| Kaskad | Root CMake, C11 search, existing native function registry | The C registry currently exposes the document-search action; Studio does not invent missing actions |
+| Kaskad | Root CMake/C11/C++17 build, C11 search/registry, Python reference package compile and full unittest suite | Exact arithmetic uses the official `kaskad_k3` package; the existing C registry still exposes only the implemented document-search action |
 | Reaper | CMake build, `reaper-c` capabilities/frameworks/tokens; reference CLI `--check` and bounded runtime | Full `.rpr` semantics remain in Reaper's reference interpreter; the C17 backend remains partial |
 | Pytyliki | CMake targets `pytyliki-workbench-cli`, `pytyliki-k3`; profile/suite measurement and focused K3 test profiles | K3 is signed-int64 bounded and does not replace Kaskad's arbitrary-precision reference semantics |
 | DAK | Root CMake configure/build/test | MORA host desktop and tested C contracts are not a complete kernel/user session |
@@ -62,15 +62,22 @@ The Studio uses the public CLI/build surfaces already declared by each repositor
 
 ## Build profiles and paths
 
-The Studio uses `<repository>/build/studio` for normal configure/build profiles. **Kaskad is the exception:** its Configure/Build/Test profile uses `<Kaskad>/build/studio-workspace`, so a running `kaskad_studio.exe` in `<Kaskad>/build/studio/native/studio/Release` is never overwritten by the same build operation. Pytyliki's focused K3 tests use the separate `<Pytyliki>/build/studio-tests` directory so the test profile does not change its normal CLI build.
+The Studio uses `<repository>/build/studio` for normal configure/build profiles. **Kaskad is the exception:** its Configure/Build/Test profile uses `<Kaskad>/build/studio-workspace`, so a running `kaskad_studio.exe` in `<Kaskad>/build/studio/native/studio/Release` is never overwritten by the same build operation. Kaskad BUILD also runs `compileall` over `src` and `tests`; Kaskad TEST runs the native CTest suite and the full Python unittest suite with `PYTHONPATH=src`. Pytyliki's focused K3 tests use the separate `<Pytyliki>/build/studio-tests` directory so the test profile does not change its normal CLI build.
 
 Examples of commands issued by the Studio:
 
 ```powershell
-# Kaskad / Reaper / DAK / Ynifed / MEMENTO
+# Reaper / DAK / Ynifed / MEMENTO
 cmake -S <repo> -B <repo>/build/studio -DCMAKE_BUILD_TYPE=Release
 cmake --build <repo>/build/studio --config Release --parallel 2
 ctest --test-dir <repo>/build/studio -C Release --output-on-failure
+
+# Kaskad (isolated self-build)
+cmake -S <Kaskad> -B <Kaskad>/build/studio-workspace -DCMAKE_BUILD_TYPE=Release
+cmake --build <Kaskad>/build/studio-workspace --config Release --parallel 2
+ctest --test-dir <Kaskad>/build/studio-workspace -C Release --output-on-failure
+python -m compileall -q src tests
+PYTHONPATH=src python -m unittest discover -s tests -v
 
 # VentuSample core-only profile
 cmake -S <repo> -B <repo>/build/studio -DCMAKE_BUILD_TYPE=Release -DVENTU_BUILD_DESKTOP=OFF -DVENTU_BUILD_TESTS=ON
@@ -110,7 +117,7 @@ Each checkout must already exist locally and contain Git metadata. Missing repos
 
 ## Build Kaskad Studio
 
-Requirements: Windows 10/11 x64, Visual Studio 2022 C++ Desktop workload, Windows SDK, Git and CMake 3.16 or newer for Studio itself. Use CMake 3.21 or newer for the complete DAK/VentuSample companion profiles. OPlague's Cargo workspace requires Rust 1.85 or newer. Reaper reference CLI actions require the Reaper Python package/interpreter; Pytyliki and Reaper native actions require their upstream toolchains.
+Requirements: Windows 10/11 x64, Visual Studio 2022 C++ Desktop workload, Windows SDK, Git, CMake 3.16+ and Python 3.11+ for the Kaskad reference package. Use CMake 3.21 or newer for the complete DAK/VentuSample companion profiles. OPlague's Cargo workspace requires Rust 1.85 or newer. Reaper reference CLI actions require the Reaper Python package/interpreter; Pytyliki and Reaper native actions require their upstream toolchains.
 
 ```powershell
 cmake -S . -B build/studio -A x64
