@@ -1672,9 +1672,9 @@ void create_controls(HWND window)
         WS_CHILD | WS_VISIBLE | SS_LEFT | SS_NOPREFIX, ID_LIBRARY_LABEL);
     g_workspace_label = child(0, L"STATIC", L"WORKSPACE / LOCAL CHECKOUTS",
         WS_CHILD | WS_VISIBLE | SS_LEFT | SS_NOPREFIX, ID_WORKSPACE_LABEL);
-    g_inspector_label = child(0, L"STATIC", L"CAPABILITIES / K3 TOOL",
+    g_inspector_label = child(0, L"STATIC", L"INSPECTOR / REPOSITORY + TOOLCHAIN",
         WS_CHILD | WS_VISIBLE | SS_LEFT | SS_NOPREFIX, ID_INSPECTOR_LABEL);
-    g_output_label = child(0, L"STATIC", L"COMMAND OUTPUT / BUILD / TEST / SEARCH",
+    g_output_label = child(0, L"STATIC", L"COMMAND OUTPUT / BUILD / GIT / TEST / SEARCH",
         WS_CHILD | WS_VISIBLE | SS_LEFT | SS_NOPREFIX, ID_OUTPUT_LABEL);
 
     const std::array<HWND, 25> required{{
