@@ -10,7 +10,7 @@ namespace {
 
 bool is_allowed_extension(const std::string &extension) noexcept
 {
-    static constexpr std::array<const char *, 40> allowed{{
+    static constexpr std::array<const char *, 41> allowed{{
         ".rpr", ".ka", ".md", ".markdown", ".json", ".jsonl",
         ".schema", ".c", ".h", ".cpp", ".hpp", ".cc", ".txt",
         ".yml", ".yaml", ".toml", ".cmake", ".sh", ".ps1",
