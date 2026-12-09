@@ -129,6 +129,9 @@ A passing software test is not a mathematical proof. A draft proof is not indepe
 
 ## Research navigation
 
+- [Documentation index](docs/README.md) — mathematical topics, research evidence and implementation references.
+- [Documentation control](docs/DOCUMENTATION_CONTROL.md) — mathematical notation, proof status and provenance gates.
+- [Compression and integrity standard](docs/DOCUMENTATION_COMPRESSION_STANDARD.md) — lossless documentation maintenance without removing proof obligations.
 - [Research index](docs/INDEX.md)
 - [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
 - [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md)
