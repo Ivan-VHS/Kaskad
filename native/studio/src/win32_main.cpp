@@ -722,7 +722,8 @@ void update_inspector()
     report += L"Reaper owns .rpr language semantics; Pytyliki supplies independent native validators.\r\n";
     report += L"\r\nEVIDENCE STATUS\r\n";
     report += L"Mathematical proof, proof checking, finite computation and implementation maturity are separate axes.\r\n";
-    report += L"An exit code or passing test is not a theorem verdict.";
+    report += L"An exit code or passing test is not a theorem verdict.\r\n";
+    report += L"K3 tool panel: Pytyliki strict-canonical signed-int64 arithmetic only; not arbitrary precision and not proof.";
     SetWindowTextW(g_inspector, report.c_str());
 }
 
@@ -1320,7 +1321,7 @@ void create_controls(HWND window)
     g_k3_operation = child(0, L"COMBOBOX", L"",
         WS_CHILD | WS_VISIBLE | WS_TABSTOP | CBS_DROPDOWNLIST, ID_K3_OPERATION);
 
-    const DWORD button_style = WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON;
+    const DWORD button_style = WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW;
     g_choose_workspace = child(0, L"BUTTON", L"WORKSPACE...",
         button_style, ID_CHOOSE_WORKSPACE);
     g_link_repository = child(0, L"BUTTON", L"LINK REPO",
@@ -1437,33 +1438,31 @@ void layout_controls(HWND window)
     const int output_height = 170;
     const int workspace_row = 24;
     const int toolbar_height = 34;
-    const int content_top = top + 72;
+    const int content_top = top + 114;
     const int content_bottom = bottom - output_height - 16;
     const int middle_height = content_bottom - content_top;
 
     MoveWindow(g_workspace_label, margin, 14, 350, 24, TRUE);
-    MoveWindow(g_workspace_path, margin + 350, 14, width - 2 * margin - 650, 24, TRUE);
+    const int workspace_path_x = margin + 350;
+    const int workspace_path_width = std::max(100, width - margin - 286 - workspace_path_x - 10);
+    MoveWindow(g_workspace_path, workspace_path_x, 14, workspace_path_width, 24, TRUE);
     MoveWindow(g_choose_workspace, width - margin - 286, 10, 116, toolbar_height, TRUE);
     MoveWindow(g_link_repository, width - margin - 164, 10, 88, toolbar_height, TRUE);
     MoveWindow(g_refresh, width - margin - 70, 10, 70, toolbar_height, TRUE);
 
     int x = margin;
     const int gap_button = 6;
-    const std::array<std::pair<HWND, int>, 8> toolbar{{
+    const std::array<std::pair<HWND, int>, 6> toolbar{{
         {g_configure, 98}, {g_build, 72}, {g_test, 68}, {g_git_status, 94},
-        {g_reaper_tools, 112}, {g_pytiliki_profile, 130},
-        {g_global_search, std::max(100, center_width - 98 - 72 - 68 - 94 - 112 - 130 - 7 * gap_button)},
-        {g_search_button, 132}
+        {g_reaper_tools, 112}, {g_pytiliki_profile, 130}
     }};
-    for (std::size_t index = 0u; index < toolbar.size(); ++index) {
-        const HWND control = toolbar[index].first;
-        const int control_width = toolbar[index].second;
-        const int control_x = index == 6u ? center_left :
-            (index == 7u ? center_right - control_width :
-             x);
-        MoveWindow(control, control_x, top, control_width, toolbar_height, TRUE);
-        if (index < 6u) x += control_width + gap_button;
+    for (const auto &item : toolbar) {
+        MoveWindow(item.first, x, top, item.second, toolbar_height, TRUE);
+        x += item.second + gap_button;
     }
+    const int search_width = std::max(120, width - margin - 132 - gap_button - x);
+    MoveWindow(g_global_search, x, top, search_width, toolbar_height, TRUE);
+    MoveWindow(g_search_button, x + search_width + gap_button, top, 132, toolbar_height, TRUE);
 
     MoveWindow(g_library_label, margin, top + 44, left_width, 22, TRUE);
     MoveWindow(g_repositories, margin, top + 70, left_width, 166, TRUE);
