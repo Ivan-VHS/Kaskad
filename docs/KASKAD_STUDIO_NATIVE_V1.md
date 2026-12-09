@@ -38,7 +38,7 @@ Keyboard shortcuts: Ctrl+O open source, Ctrl+S save, Ctrl+Shift+F workspace sear
 | Source explorer | Bounded recursive file inventory and topic filters | Skips VCS/build/dependency directories; text sources up to 4 MiB are indexed |
 | Source editor | Native multiline editor, strict UTF-8 loading, explicit atomic save | 1 MiB editor buffer; saves only inside the selected linked checkout |
 | Cross-repository search | Reuses `kaskad_search_file` from the existing C11 search library | Offline, explicit files; maximum 5,000 scanned files and 250 stored matches; native line/query/path limits apply |
-| Git inspection | Working-tree status, current branch, branch inventory, staged/unstaged diff summaries and last five commits | Read-only; no commit, branch mutation, push or PR operation |
+| Git management | Working-tree status, branch inventory, create/switch branch, stage-all + commit, fetch/prune, fast-forward-only pull and push current branch | Commit, pull and push require confirmation; `--force` and arbitrary shell execution are not exposed; remote PR creation remains outside this milestone |
 | Configure/build/test | CMake profiles for CMake repos and Cargo profile for OPlague | Runs upstream build/test commands; does not certify scientific claims |
 | Reaper tools and authoring | `reaper-c.exe` version/capabilities/frameworks/tokens; Reaper reference CLI token, plugin, product, embedded-target, language/architecture/ecosystem catalog commands; `--check --json` and confirmed bounded runtime for selected `.rpr` | C17 is a partial subset; full reference check/runtime uses Reaper's own interpreter process, not a Python UI/runtime embedded in Studio; execution may have effects and requires confirmation |
 | Pytyliki profile and measurements | Runs `pytyliki-workbench-cli --profile --json` and `--suite --repeat 3 --json` | Read-only profile and bounded host measurements; results apply to the recorded host/run and are not mathematical results |
@@ -131,7 +131,7 @@ This first native Studio milestone does **not** implement:
 - Reaper's complete reference runtime reimplemented in native C17, full LSP/DAP parity, profiler UI or debugger UI; Studio can invoke the repository-owned reference CLI but does not embed it;
 - arbitrary-precision K3 in Pytyliki's bounded signed-int64 engine;
 - automatic external peer review, mathematical novelty/priority checks or scientific recognition claims;
-- remote GitHub operations, cloning, pushes, merges, PR creation, cloud workspace synchronization or account access;
+- repository cloning, merge/rebase conflict resolution, remote GitHub PR/review/issue creation, cloud workspace synchronization or account access;
 - a generic terminal/shell or arbitrary command-line execution box.
 
 These capabilities remain in their owning repositories or remain planned work. The Studio does not relabel absent APIs as available.
