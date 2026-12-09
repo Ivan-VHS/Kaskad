@@ -5,7 +5,10 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 
-add_library(kaskad_studio_catalog STATIC src/studio_catalog.c)
+add_library(kaskad_studio_catalog STATIC
+    src/studio_catalog.c
+    src/repository_contract.c
+)
 target_include_directories(kaskad_studio_catalog PUBLIC include)
 if(MSVC)
     target_compile_options(kaskad_studio_catalog PRIVATE /W4 /sdl /utf-8)
@@ -44,4 +47,8 @@ if(BUILD_TESTING)
     add_executable(kaskad_studio_catalog_tests tests/test_studio_catalog.c)
     target_link_libraries(kaskad_studio_catalog_tests PRIVATE kaskad_studio_catalog)
     add_test(NAME kaskad_studio_catalog COMMAND kaskad_studio_catalog_tests)
+
+    add_executable(kaskad_studio_repository_tests tests/test_repository_contract.c)
+    target_link_libraries(kaskad_studio_repository_tests PRIVATE kaskad_studio_catalog)
+    add_test(NAME kaskad_studio_repository_contract COMMAND kaskad_studio_repository_tests)
 endif()
