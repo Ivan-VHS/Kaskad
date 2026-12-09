@@ -7,13 +7,34 @@ Kaskad keeps mathematical definitions, claims, proof obligations, computational 
 [![CI](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml)
 
-## Desktop application
+## Desktop applications
+
+### Kaskad Studio — native repository environment
+
+Kaskad Studio is the native Windows x64 desktop workspace for the complete local Kaskad checkout: repository navigation and editing, multi-file C11 search, native function registry, Git workflow, CMake/CTest, and explicit Reaper/Pytyliki peer tools.
+
+The Windows CI workflow builds kaskad_studio.exe, packages it as Kaskad-Studio-windows-x64.zip, and retains the artifact for 30 days:
+
+[**Open Kaskad Studio Windows x64 build artifacts**](https://github.com/Ivan-VHS/Kaskad/actions/workflows/kaskad-studio-native.yml)
+
+Build from source:
+
+~~~powershell
+cmake -S . -B build/native -A x64
+cmake --build build/native --config Release --parallel 2
+ctest --test-dir build/native -C Release --output-on-failure
+cmake --install build/native --config Release --prefix dist/kaskad-studio
+~~~
+
+The installed executable is dist/kaskad-studio/kaskad_studio.exe. See [Kaskad Studio native architecture](docs/KASKAD_STUDIO_NATIVE.md) for the implemented features, peer-service contracts and limits.
+
+### Kaskad Workbench — finite K3 calculator
 
 [**Download Kaskad Workbench — Windows x64**](https://github.com/Ivan-VHS/Kaskad/releases)
 
-Kaskad Workbench provides exact finite K3 parsing, arithmetic, comparison and positional inspection. Version tags (v*) run the package tests, build the standalone desktop executable and attach Kaskad-Workbench-windows-x64.zip alongside the Python distributions. Its outputs are calculations, not proofs of conjectures.
+Workbench is the separate finite K3 calculation and positional-inspection utility. Its outputs are calculations, not proofs of conjectures. It is not the full-repository Studio environment.
 
-Run from source after installing the package with `python desktop/kaskad_desktop.py`.
+The legacy Python desktop preview can still be started from source with python desktop/kaskad_desktop.py; it is not the native Kaskad Studio target.
 
 
 ## Research structure
