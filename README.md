@@ -11,7 +11,7 @@ Kaskad keeps mathematical definitions, claims, proof obligations, computational 
 
 **Kaskad Studio — native Windows x64 desktop**
 
-The native Studio is implemented in `native/studio` with C++17 and the Win32 API. It brings local Kaskad, Reaper, Pytyliki, DAK, VentuSample, OPlague, Ynifed and MEMENTO checkouts into one research/repository workspace. Source editing is local-first; configure/build/test, companion tools and confirmed local Git branch/commit/fetch/pull/push actions run through each repository's own build system and CLI.
+The native Studio is implemented in `native/studio` with C++17 and the Win32 API. It brings local Kaskad, Reaper, Pytyliki, DAK, VentuSample, OPlague, Ynifed and MEMENTO checkouts into one research/repository workspace. Source editing is local-first; configure/build/test, companion tools and confirmed local Git branch/commit/fetch/pull/push actions run through each repository's own build system and CLI. The K3 panel separates Kaskad's arbitrary-precision exact reference package from Pytyliki's independent signed-int64 bounded check.
 
 Build from a Windows x64 developer shell with Visual Studio 2022 and CMake:
 
