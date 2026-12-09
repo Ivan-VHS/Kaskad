@@ -70,7 +70,9 @@ enum ControlId {
     ID_WORKSPACE_LABEL = 1029,
     ID_INSPECTOR_LABEL = 1030,
     ID_OUTPUT_LABEL = 1031,
-    ID_OUTPUT_CLEAR = 1032
+    ID_OUTPUT_CLEAR = 1032,
+    ID_REAPER_CHECK = 1033,
+    ID_REAPER_RUN = 1034
 };
 
 enum class TaskKind {
@@ -141,6 +143,8 @@ HWND g_test = nullptr;
 HWND g_git_status = nullptr;
 HWND g_reaper_tools = nullptr;
 HWND g_pytiliki_profile = nullptr;
+HWND g_reaper_check = nullptr;
+HWND g_reaper_run = nullptr;
 HWND g_search_button = nullptr;
 HWND g_k3_run = nullptr;
 HWND g_output_clear = nullptr;
@@ -1096,14 +1100,47 @@ std::vector<CommandSpec> reaper_native_commands()
     };
 }
 
+std::vector<CommandSpec> reaper_reference_check_commands()
+{
+    if (g_repo_roots[1].empty() || g_current_file.empty() ||
+        g_current_file.extension() != L".rpr" ||
+        !is_within_directory(g_current_file, g_repo_roots[1])) return {};
+    return {{
+        L"python",
+        {L"-m", L"reaper", g_current_file.wstring(), L"--check", L"--json",
+         L"--steps", L"1000000", L"--items", L"100000",
+         L"--text-length", L"1000000"},
+        g_repo_roots[1], 120000u, L"Reaper reference syntax and static type check"
+    }};
+}
+
+std::vector<CommandSpec> reaper_reference_run_commands()
+{
+    if (g_repo_roots[1].empty() || g_current_file.empty() ||
+        g_current_file.extension() != L".rpr" ||
+        !is_within_directory(g_current_file, g_repo_roots[1])) return {};
+    return {{
+        L"python",
+        {L"-m", L"reaper", g_current_file.wstring(), L"--json",
+         L"--steps", L"100000", L"--items", L"10000",
+         L"--text-length", L"250000", L"--heap-bytes", L"16777216",
+         L"--open-resources", L"16"},
+        g_repo_roots[1], 120000u, L"Reaper bounded reference runtime"
+    }};
+}
+
 std::vector<CommandSpec> pytyliki_profile_commands()
 {
     const fs::path root = g_repo_roots[2];
     if (root.empty()) return {};
     const fs::path binary = find_binary(root, L"pytyliki-workbench-cli.exe");
     if (binary.empty()) return {};
-    return {{binary.wstring(), {L"--profile", L"--json"}, root, 60000u,
-             L"Pytyliki read-only processor profile"}};
+    return {
+        {binary.wstring(), {L"--profile", L"--json"}, root, 60000u,
+         L"Pytyliki read-only processor profile"},
+        {binary.wstring(), {L"--suite", L"--repeat", L"3", L"--json"}, root, 300000u,
+         L"Pytyliki bounded CPU/memory measurement suite"}
+    };
 }
 
 void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &label)
@@ -1121,6 +1158,8 @@ void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &
     EnableWindow(g_git_status, FALSE);
     EnableWindow(g_reaper_tools, FALSE);
     EnableWindow(g_pytiliki_profile, FALSE);
+    EnableWindow(g_reaper_check, FALSE);
+    EnableWindow(g_reaper_run, FALSE);
     EnableWindow(g_search_button, FALSE);
     EnableWindow(g_editor, FALSE);
     EnableWindow(g_open_file, FALSE);
@@ -1176,6 +1215,8 @@ void launch_process_task(std::vector<CommandSpec> commands, const std::wstring &
         EnableWindow(g_git_status, TRUE);
         EnableWindow(g_reaper_tools, TRUE);
         EnableWindow(g_pytiliki_profile, TRUE);
+        EnableWindow(g_reaper_check, TRUE);
+        EnableWindow(g_reaper_run, TRUE);
         EnableWindow(g_search_button, TRUE);
         EnableWindow(g_editor, TRUE);
         EnableWindow(g_open_file, TRUE);
@@ -1416,8 +1457,12 @@ void create_controls(HWND window)
         button_style, ID_GIT_STATUS);
     g_reaper_tools = child(0, L"BUTTON", L"REAPER TOOLS",
         button_style, ID_REAPER_TOOLS);
-    g_pytiliki_profile = child(0, L"BUTTON", L"PYTYLIKI PROFILE",
+    g_pytiliki_profile = child(0, L"BUTTON", L"PYTYLIKI PROFILE + SUITE",
         button_style, ID_PYTYLIKI_PROFILE);
+    g_reaper_check = child(0, L"BUTTON", L"REAPER CHECK",
+        button_style, ID_REAPER_CHECK);
+    g_reaper_run = child(0, L"BUTTON", L"REAPER RUN",
+        button_style, ID_REAPER_RUN);
     g_search_button = child(0, L"BUTTON", L"FIND IN WORKSPACE",
         button_style, ID_SEARCH_BUTTON);
     g_k3_run = child(0, L"BUTTON", L"CALCULATE",
@@ -1442,7 +1487,8 @@ void create_controls(HWND window)
         g_save_file, g_configure, g_build, g_test, g_git_status, g_reaper_tools
     }};
     if (std::find(required.begin(), required.end(), nullptr) != required.end() ||
-        g_pytiliki_profile == nullptr || g_search_button == nullptr ||
+        g_pytiliki_profile == nullptr || g_reaper_check == nullptr ||
+        g_reaper_run == nullptr || g_search_button == nullptr ||
         g_k3_run == nullptr || g_output_clear == nullptr ||
         g_library_label == nullptr || g_workspace_label == nullptr ||
         g_inspector_label == nullptr || g_output_label == nullptr) {
@@ -1473,10 +1519,10 @@ void create_controls(HWND window)
     for (HWND control : std::array<HWND, 5>{{
         g_choose_workspace, g_link_repository, g_refresh, g_open_file, g_save_file
     }}) apply_font(control, g_ui_font);
-    for (HWND control : std::array<HWND, 11>{{
+    for (HWND control : std::array<HWND, 13>{{
         g_configure, g_build, g_test, g_git_status, g_reaper_tools,
-        g_pytiliki_profile, g_search_button, g_k3_run, g_output_clear,
-        g_status, g_workspace_path
+        g_pytiliki_profile, g_reaper_check, g_reaper_run,
+        g_search_button, g_k3_run, g_output_clear, g_status, g_workspace_path
     }}) apply_font(control, g_ui_font);
     for (HWND control : std::array<HWND, 4>{{
         g_library_label, g_workspace_label, g_inspector_label, g_output_label
@@ -1556,6 +1602,8 @@ void layout_controls(HWND window)
     MoveWindow(g_k3_right, inspector_left + 100, content_bottom - 134, 92, 30, TRUE);
     MoveWindow(g_k3_operation, inspector_left, content_bottom - 96, 112, 32, TRUE);
     MoveWindow(g_k3_run, inspector_left + 122, content_bottom - 96, 112, 32, TRUE);
+    MoveWindow(g_reaper_check, inspector_left, content_bottom - 54, 132, 30, TRUE);
+    MoveWindow(g_reaper_run, inspector_left + 138, content_bottom - 54, 132, 30, TRUE);
 
     MoveWindow(g_output_label, margin, content_bottom + 8, width - 2 * margin - 124, 20, TRUE);
     MoveWindow(g_output_clear, width - margin - 118, content_bottom + 2, 118, 28, TRUE);
@@ -1612,6 +1660,8 @@ void finish_task(TaskResult *result)
     EnableWindow(g_git_status, TRUE);
     EnableWindow(g_reaper_tools, TRUE);
     EnableWindow(g_pytiliki_profile, TRUE);
+    EnableWindow(g_reaper_check, TRUE);
+    EnableWindow(g_reaper_run, TRUE);
     EnableWindow(g_search_button, TRUE);
     EnableWindow(g_editor, TRUE);
     EnableWindow(g_open_file, TRUE);
@@ -1750,6 +1800,44 @@ LRESULT CALLBACK window_proc(HWND window, UINT message,
 
         case ID_REAPER_TOOLS:
             if (HIWORD(wparam) == BN_CLICKED) run_reaper_tools();
+            return 0;
+
+        case ID_REAPER_CHECK:
+            if (HIWORD(wparam) == BN_CLICKED) {
+                if (g_editor_modified) {
+                    set_status(L"Save the .rpr source before static analysis.");
+                } else {
+                    const auto commands = reaper_reference_check_commands();
+                    if (commands.empty()) {
+                        set_status(L"Select a saved .rpr file inside the linked Reaper checkout.");
+                    } else {
+                        launch_process_task(commands, L"Reaper full reference static check");
+                    }
+                }
+            }
+            return 0;
+
+        case ID_REAPER_RUN:
+            if (HIWORD(wparam) == BN_CLICKED) {
+                if (g_editor_modified) {
+                    set_status(L"Save the .rpr source before execution.");
+                } else {
+                    const auto commands = reaper_reference_run_commands();
+                    if (commands.empty()) {
+                        set_status(L"Select a saved .rpr file inside the linked Reaper checkout.");
+                    } else {
+                        const int answer = MessageBoxW(window,
+                            L"This runs the selected .rpr source in Reaper's reference runtime. "
+                            L"The source may perform file or other allowed runtime effects. "
+                            L"Execution is bounded by step, item, text, heap and open-resource limits.\r\n\r\nRun it now?",
+                            L"Confirm Reaper source execution",
+                            MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2);
+                        if (answer == IDYES) {
+                            launch_process_task(commands, L"Reaper bounded reference execution");
+                        }
+                    }
+                }
+            }
             return 0;
 
         case ID_PYTYLIKI_PROFILE:
