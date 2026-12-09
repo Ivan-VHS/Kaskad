@@ -96,16 +96,23 @@ class KaskadWorkbench(tk.Tk):
                 result = summary
             groups = to_groups(value)
             trailing_zero_groups = valuation_1000(value)
-            details = (
-                f"Left integer:  {left}\n"
-                f"Right integer: {right}\n"
-                f"Result word:   {result}\n"
-                f"Result integer:{value}\n"
-                f"Canonical groups (least-significant first): {groups}\n"
-                f"Representation depth: {k3_depth(value)}\n"
-                f"Trailing zero groups: {trailing_zero_groups}\n"
-                f"Round-trip: {format_k3(value) == format_k3(parse_k3(format_k3(value)))}"
-            )
+            if operation == "compare":
+                details = (
+                    f"Left integer:  {left}\n"
+                    f"Right integer: {right}\n"
+                    f"Comparison: {result}\n"
+                )
+            else:
+                details = (
+                    f"Left integer:  {left}\n"
+                    f"Right integer: {right}\n"
+                    f"Result word:   {result}\n"
+                    f"Result integer:{value}\n"
+                    f"Canonical groups (least-significant first): {groups}\n"
+                    f"Representation depth: {k3_depth(value)}\n"
+                    f"Trailing zero groups: {trailing_zero_groups}\n"
+                    f"Round-trip: {parse_k3(format_k3(value)) == value}"
+                )
         except (TypeError, ValueError, ArithmeticError) as exc:
             messagebox.showerror("Invalid K3 operation", str(exc))
             return
