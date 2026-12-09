@@ -158,7 +158,6 @@ static ks_section_id g_selected_section = KS_SECTION_HOME;
 static int g_loading_document;
 static int g_dirty;
 static int g_busy;
-static int g_closed;
 static int g_left_separator;
 static int g_editor_right_separator;
 
@@ -234,6 +233,26 @@ static void set_output_text(const wchar_t *message)
 static void set_output_utf8(const char *message)
 {
     set_control_utf8(g_output, message != NULL ? message : "");
+}
+
+static int scale_for_dpi(HWND window, int value)
+{
+    HMODULE user32 = GetModuleHandleW(L"user32.dll");
+    typedef UINT (WINAPI *get_dpi_for_window_fn)(HWND);
+    get_dpi_for_window_fn get_dpi = user32 != NULL
+        ? (get_dpi_for_window_fn)GetProcAddress(user32, "GetDpiForWindow")
+        : NULL;
+    UINT dpi = get_dpi != NULL ? get_dpi(window) : 0u;
+    if (dpi == 0u) {
+        HDC dc = GetDC(window);
+        if (dc != NULL) {
+            const int value_dpi = GetDeviceCaps(dc, LOGPIXELSX);
+            if (value_dpi > 0) dpi = (UINT)value_dpi;
+            ReleaseDC(window, dc);
+        }
+    }
+    if (dpi == 0u) dpi = 96u;
+    return MulDiv(value, (int)dpi, 96);
 }
 
 static int path_join(wchar_t *destination, size_t capacity,
@@ -673,30 +692,30 @@ static void highlight_reaper_source(void)
 static void refresh_file_inspector(void)
 {
     wchar_t report[4096];
-    DWORD attributes = INVALID_FILE_ATTRIBUTES;
-    const wchar_t *relative = g_current_relative[0] != L'\0'
+    const wchar_t *relative = g_current_relative[0] != L'\\0'
         ? g_current_relative : L"(not a repository file)";
     const int length = g_editor != NULL ? GetWindowTextLengthW(g_editor) : 0;
-    const int dirty = g_editor != NULL ? (int)SendMessageW(g_editor, EM_GETMODIFY, 0, 0) : 0;
+    const int dirty = g_editor != NULL
+        ? (int)SendMessageW(g_editor, EM_GETMODIFY, 0, 0) : 0;
+    const int inside_repository = g_current_path[0] != L'\\0'
+        ? path_is_under_root(g_current_path) : 0;
     const int written = swprintf(report, sizeof(report) / sizeof(report[0]),
-        L"KASKAD STUDIO / FILE INSPECTOR\r\n\r\n"
-        L"Repository:\r\n%ls\r\n\r\n"
-        L"Open source:\r\n%ls\r\n\r\n"
-        L"Characters: %d\r\n"
-        L"Unsaved changes: %ls\r\n"
-        L"Write mode: explicit local save\r\n"
-        L"Repository search: bounded C11 scanner\r\n\r\n"
-        L"MATHEMATICAL BOUNDARY\r\n"
-        L"Source records remain authoritative. Editor syntax colouring is lexical only.\r\n"
+        L"KASKAD STUDIO / FILE INSPECTOR\\r\\n\\r\\n"
+        L"Repository:\\r\\n%ls\\r\\n\\r\\n"
+        L"Open source:\\r\\n%ls\\r\\n"
+        L"Repository-owned file: %ls\\r\\n"
+        L"Characters: %d\\r\\n"
+        L"Unsaved changes: %ls\\r\\n"
+        L"Write mode: explicit atomic UTF-8 save\\r\\n"
+        L"Repository search: bounded C11 scanner\\r\\n\\r\\n"
+        L"MATHEMATICAL BOUNDARY\\r\\n"
+        L"Source records remain authoritative. Editor syntax colouring is lexical only.\\r\\n"
         L"Computational evidence is not a proof, and claim status is not inferred by the UI.",
-        g_root[0] != L'\0' ? g_root : L"(repository root not selected)",
-        relative, length, dirty ? L"YES" : L"no");
+        g_root[0] != L'\\0' ? g_root : L"(repository root not selected)",
+        relative, inside_repository ? L"yes" : L"no",
+        length, dirty ? L"YES" : L"no");
     if (written > 0 && (size_t)written < sizeof(report) / sizeof(report[0])) {
         SetWindowTextW(g_inspector, report);
-    }
-    if (g_current_path[0] != L'\0') attributes = GetFileAttributesW(g_current_path);
-    if (attributes == INVALID_FILE_ATTRIBUTES) {
-        /* An unsaved synthetic view has no filesystem attributes yet. */
     }
 }
 
@@ -820,50 +839,52 @@ static int save_current_document(void)
 
 static void show_home(void)
 {
-    char summary[8192];
-    size_t used = 0u;
+    wchar_t summary[8192];
     const size_t sections = (size_t)KS_SECTION_COUNT;
-    (void)snprintf(summary, sizeof(summary),
-        "KASKAD STUDIO\n"
-        "Native research environment / C11 + Win32\n"
-        "=========================================\n\n"
-        "WORKSPACE\n"
-        "Root: %ls\n"
-        "Indexed source files: %zu\n"
-        "Directories skipped: %zu\n"
-        "Oversized files skipped: %zu\n"
-        "Inventory truncated: %s\n\n"
-        "RESEARCH WORKSPACES (%zu)\n"
-        "Foundations · K3 theory · Proofs · Open problems · Counterexamples\n"
-        "Computational evidence · Research tracks · Schemas · Tests and vectors\n"
-        "Native tools · Integrations · CI workflows\n\n"
-        "CONNECTED PEER SERVICES\n"
-        "Reaper C17: %s\n"
-        "Pytyliki Workbench C11: %s\n"
-        "Pytyliki K3 bounded engine: %s\n\n"
-        "FIRST ACTIONS\n"
-        "1. Choose a section on the left.\n"
-        "2. Open a canonical source from the file inventory.\n"
-        "3. Edit and save explicitly; opening a file never executes it.\n"
-        "4. Use Corpus Search for repository-wide text navigation.\n"
-        "5. Attach trusted Reaper/Pytyliki executables in Peer Services.\n\n"
-        "TRUTH BOUNDARY\n"
-        "Kaskad documents and registries remain authoritative. Reaper owns .rpr\n"
-        "language semantics. Pytyliki supplies bounded independent native tools.\n"
-        "A passing computation is not a mathematical proof.\n",
-        g_root[0] != L'\0' ? "repository path is set" : "not selected",
+    const int written = swprintf(summary, sizeof(summary) / sizeof(summary[0]),
+        L"KASKAD STUDIO\\r\\n"
+        L"Native research environment / C11 + Win32\\r\\n"
+        L"=========================================\\r\\n\\r\\n"
+        L"WORKSPACE\\r\\n"
+        L"Root: %ls\\r\\n"
+        L"Indexed source files: %zu\\r\\n"
+        L"Directories skipped: %zu\\r\\n"
+        L"Oversized files skipped: %zu\\r\\n"
+        L"Inventory truncated: %ls\\r\\n\\r\\n"
+        L"RESEARCH WORKSPACES (%zu)\\r\\n"
+        L"Foundations · K3 theory · Proofs · Open problems · Counterexamples\\r\\n"
+        L"Computational evidence · Research tracks · Schemas · Tests and vectors\\r\\n"
+        L"Native tools · Integrations · CI workflows\\r\\n\\r\\n"
+        L"CONNECTED PEER SERVICES\\r\\n"
+        L"Reaper C17: %ls\\r\\n"
+        L"Pytyliki Workbench C11: %ls\\r\\n"
+        L"Pytyliki K3 bounded engine: %ls\\r\\n\\r\\n"
+        L"FIRST ACTIONS\\r\\n"
+        L"1. Choose a section on the left.\\r\\n"
+        L"2. Open a canonical source from the file inventory.\\r\\n"
+        L"3. Edit and save explicitly; opening a file never executes it.\\r\\n"
+        L"4. Use Corpus Search for repository-wide text navigation.\\r\\n"
+        L"5. Attach trusted Reaper/Pytyliki executables in Peer Services.\\r\\n\\r\\n"
+        L"TRUTH BOUNDARY\\r\\n"
+        L"Kaskad documents and registries remain authoritative. Reaper owns .rpr\\r\\n"
+        L"language semantics. Pytyliki supplies bounded independent native tools.\\r\\n"
+        L"A passing computation is not a mathematical proof.\\r\\n",
+        g_root[0] != L'\\0' ? g_root : L"(not selected)",
         g_repo_file_count,
         g_scan_result.directories_skipped,
         g_scan_result.oversized_files_skipped,
-        g_scan_result.truncated ? "yes" : "no",
+        g_scan_result.truncated ? L"yes" : L"no",
         sections,
-        ks_peer_path_is_executable(g_peers.reaper_cli) ? "linked" : "not linked",
-        ks_peer_path_is_executable(g_peers.pytyliki_workbench_cli) ? "linked" : "not linked",
-        ks_peer_path_is_executable(g_peers.pytyliki_k3_cli) ? "linked" : "not linked");
-    (void)used;
-    set_control_utf8(g_editor, summary);
-    g_current_path[0] = L'\0';
-    g_current_relative[0] = L'\0';
+        ks_peer_path_is_executable(g_peers.reaper_cli) ? L"linked" : L"not linked",
+        ks_peer_path_is_executable(g_peers.pytyliki_workbench_cli) ? L"linked" : L"not linked",
+        ks_peer_path_is_executable(g_peers.pytyliki_k3_cli) ? L"linked" : L"not linked");
+    if (written > 0 && (size_t)written < sizeof(summary) / sizeof(summary[0])) {
+        SetWindowTextW(g_editor, summary);
+    } else {
+        SetWindowTextW(g_editor, L"Kaskad Studio / Research Home");
+    }
+    g_current_path[0] = L'\\0';
+    g_current_relative[0] = L'\\0';
     SendMessageW(g_editor, EM_SETMODIFY, FALSE, 0);
     SetWindowTextW(g_path_label, L"KASKAD STUDIO / RESEARCH HOME");
     SetWindowTextW(g_output, L"Native Studio services are idle. No external command has been executed.");
@@ -1165,6 +1186,10 @@ static int run_local_native_checks(void)
         set_output_text(L"Select a local Kaskad repository before running checks.");
         return 0;
     }
+    char root_utf8[KS_ROOT_PATH_CAP * 4u];
+    if (!wide_to_utf8(g_root, root_utf8, (int)sizeof(root_utf8))) {
+        (void)strcpy(root_utf8, "(path cannot be represented as UTF-8)");
+    }
     report[0] = '\0';
 #define KS_APPEND(...) do { \
     if (used < sizeof(report)) { \
@@ -1175,7 +1200,8 @@ static int run_local_native_checks(void)
 } while (0)
 
     KS_APPEND("KASKAD STUDIO / LOCAL NATIVE CHECKS\n");
-    KS_APPEND("==================================\n\n");
+    KS_APPEND("==================================\n");
+    KS_APPEND("Repository: %s\n\n", root_utf8);
     if (fa_registry_validate()) KS_APPEND("[PASS] Native function registry\n");
     else KS_APPEND("[FAIL] Native function registry\n");
     if (kw_catalog_validate()) KS_APPEND("[PASS] Native source catalog\n");
@@ -1190,7 +1216,6 @@ static int run_local_native_checks(void)
     for (index = 0u; index < sizeof(required) / sizeof(required[0]); ++index) {
         wchar_t path[KS_ROOT_PATH_CAP * 2u];
         DWORD attributes;
-        if (!path_join(path, sizeof(path) / sizeof(path[0]), g_root, L"")) continue;
         {
             wchar_t suffix[KS_REPOSITORY_RELATIVE_CAP];
             (void)utf8_to_wide(required[index], suffix,
