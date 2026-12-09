@@ -23,4 +23,5 @@ make quota_invalid_used := research["kaskad_computation_quota_decision"](-1, 2, 
 assert(quota_invalid_used[0] == "ERR" and quota_invalid_used[1] == "KASKAD-WORKSPACE-0001", "negative usage is rejected")
 make quota_invalid_fraction := research["kaskad_computation_quota_decision"](10, 1.5, 100)
 assert(quota_invalid_fraction[0] == "ERR" and quota_invalid_fraction[1] == "KASKAD-WORKSPACE-0001", "fractional quota counters are rejected")
-\nemit "KASKAD_SAAS_RESEARCH_WORKSPACE_V1:PASS"
+
+emit "KASKAD_SAAS_RESEARCH_WORKSPACE_V1:PASS"
