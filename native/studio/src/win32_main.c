@@ -209,7 +209,7 @@ static void set_error(wchar_t *destination, size_t capacity,
     if (destination != NULL && capacity != 0u) {
         (void)wcsncpy(destination, message != NULL ? message : L"",
                       capacity - 1u);
-        destination[capacity - 1u] = L'\\0';
+        destination[capacity - 1u] = L'\0';
     }
 }
 
@@ -229,7 +229,7 @@ static void set_win32_error(wchar_t *destination, size_t capacity,
         (void)swprintf(destination, capacity, L"%ls: %ls",
                        operation != NULL ? operation : L"Operation failed",
                        detail);
-        destination[capacity - 1u] = L'\\0';
+        destination[capacity - 1u] = L'\0';
     }
 }
 
@@ -739,12 +739,12 @@ static void highlight_reaper_source(void)
 static void refresh_file_inspector(void)
 {
     wchar_t report[4096];
-    const wchar_t *relative = g_current_relative[0] != L'\\0'
+    const wchar_t *relative = g_current_relative[0] != L'\0'
         ? g_current_relative : L"(not a repository file)";
     const int length = g_editor != NULL ? GetWindowTextLengthW(g_editor) : 0;
     const int dirty = g_editor != NULL
         ? (int)SendMessageW(g_editor, EM_GETMODIFY, 0, 0) : 0;
-    const int inside_repository = g_current_path[0] != L'\\0'
+    const int inside_repository = g_current_path[0] != L'\0'
         ? path_is_under_root(g_current_path) : 0;
     const int written = swprintf(report, sizeof(report) / sizeof(report[0]),
         L"KASKAD STUDIO / FILE INSPECTOR\\r\\n\\r\\n"
@@ -758,7 +758,7 @@ static void refresh_file_inspector(void)
         L"MATHEMATICAL BOUNDARY\\r\\n"
         L"Source records remain authoritative. Editor syntax colouring is lexical only.\\r\\n"
         L"Computational evidence is not a proof, and claim status is not inferred by the UI.",
-        g_root[0] != L'\\0' ? g_root : L"(repository root not selected)",
+        g_root[0] != L'\0' ? g_root : L"(repository root not selected)",
         relative, inside_repository ? L"yes" : L"no",
         length, dirty ? L"YES" : L"no");
     if (written > 0 && (size_t)written < sizeof(report) / sizeof(report[0])) {
@@ -916,7 +916,7 @@ static void show_home(void)
         L"Kaskad documents and registries remain authoritative. Reaper owns .rpr\\r\\n"
         L"language semantics. Pytyliki supplies bounded independent native tools.\\r\\n"
         L"A passing computation is not a mathematical proof.\\r\\n",
-        g_root[0] != L'\\0' ? g_root : L"(not selected)",
+        g_root[0] != L'\0' ? g_root : L"(not selected)",
         g_repo_file_count,
         g_scan_result.directories_skipped,
         g_scan_result.oversized_files_skipped,
@@ -930,8 +930,8 @@ static void show_home(void)
     } else {
         SetWindowTextW(g_editor, L"Kaskad Studio / Research Home");
     }
-    g_current_path[0] = L'\\0';
-    g_current_relative[0] = L'\\0';
+    g_current_path[0] = L'\0';
+    g_current_relative[0] = L'\0';
     SendMessageW(g_editor, EM_SETMODIFY, FALSE, 0);
     SetWindowTextW(g_path_label, L"KASKAD STUDIO / RESEARCH HOME");
     SetWindowTextW(g_output, L"Native Studio services are idle. No external command has been executed.");
@@ -1214,11 +1214,11 @@ static void attach_git_executable(void)
     OPENFILENAMEW dialog;
     wchar_t path[KS_PEER_EXECUTABLE_CAP];
     static const wchar_t filter[] =
-        L"Git for Windows executable\\0git.exe\\0All files\\0*.*\\0\\0";
+        L"Git for Windows executable\0git.exe\0All files\0*.*\0\0";
 
     ZeroMemory(&dialog, sizeof(dialog));
     ZeroMemory(path, sizeof(path));
-    if (g_peers.git_cli[0] != L'\\0') {
+    if (g_peers.git_cli[0] != L'\0') {
         (void)wcsncpy(path, g_peers.git_cli,
                       sizeof(path) / sizeof(path[0]) - 1u);
     }
@@ -1237,7 +1237,7 @@ static void attach_git_executable(void)
         return;
     }
     (void)wcsncpy(g_peers.git_cli, path, KS_PEER_EXECUTABLE_CAP - 1u);
-    g_peers.git_cli[KS_PEER_EXECUTABLE_CAP - 1u] = L'\\0';
+    g_peers.git_cli[KS_PEER_EXECUTABLE_CAP - 1u] = L'\0';
     if (!ks_peer_settings_save(&g_peers)) {
         set_status(L"Git selected but peer settings could not be saved.");
     } else {
@@ -1379,7 +1379,7 @@ static void start_peer_job(ks_peer_operation operation,
         sizeof(job->settings.repository_root[0]) - 1u);
     job->settings.repository_root[
         sizeof(job->settings.repository_root) /
-        sizeof(job->settings.repository_root[0]) - 1u] = L'\\0';
+        sizeof(job->settings.repository_root[0]) - 1u] = L'\0';
     job->operation = operation;
     if (argument_one != NULL) {
         (void)wcsncpy(job->argument_one, argument_one,
