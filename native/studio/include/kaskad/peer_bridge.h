@@ -11,6 +11,7 @@ extern "C" {
 #define KS_PEER_EXECUTABLE_CAP 1024u
 #define KS_PEER_OUTPUT_CAP (256u * 1024u)
 #define KS_PEER_ERROR_CAP 512u
+#define KS_GIT_ARGUMENT_CAP 512u
 
 typedef enum ks_peer_operation {
     KS_PEER_REAPER_VERSION = 0,
@@ -23,13 +24,28 @@ typedef enum ks_peer_operation {
     KS_PEER_K3_FORMAT,
     KS_PEER_K3_ADD,
     KS_PEER_K3_SUBTRACT,
-    KS_PEER_K3_MULTIPLY
+    KS_PEER_K3_MULTIPLY,
+    KS_PEER_GIT_STATUS,
+    KS_PEER_GIT_DIFF,
+    KS_PEER_GIT_STAGED_DIFF,
+    KS_PEER_GIT_LOG,
+    KS_PEER_GIT_BRANCHES,
+    KS_PEER_GIT_STAGE,
+    KS_PEER_GIT_UNSTAGE,
+    KS_PEER_GIT_COMMIT,
+    KS_PEER_GIT_BRANCH_CREATE,
+    KS_PEER_GIT_BRANCH_SWITCH,
+    KS_PEER_GIT_FETCH,
+    KS_PEER_GIT_PULL,
+    KS_PEER_GIT_PUSH
 } ks_peer_operation;
 
 typedef struct ks_peer_settings {
     wchar_t reaper_cli[KS_PEER_EXECUTABLE_CAP];
     wchar_t pytyliki_workbench_cli[KS_PEER_EXECUTABLE_CAP];
     wchar_t pytyliki_k3_cli[KS_PEER_EXECUTABLE_CAP];
+    wchar_t git_cli[KS_PEER_EXECUTABLE_CAP];
+    wchar_t repository_root[KS_PEER_EXECUTABLE_CAP];
     wchar_t settings_path[KS_PEER_EXECUTABLE_CAP * 2u];
 } ks_peer_settings;
 
