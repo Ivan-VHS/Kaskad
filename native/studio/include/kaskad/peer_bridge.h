@@ -37,7 +37,10 @@ typedef enum ks_peer_operation {
     KS_PEER_GIT_BRANCH_SWITCH,
     KS_PEER_GIT_FETCH,
     KS_PEER_GIT_PULL,
-    KS_PEER_GIT_PUSH
+    KS_PEER_GIT_PUSH,
+    KS_PEER_CMAKE_CONFIGURE_NATIVE,
+    KS_PEER_CMAKE_BUILD_STUDIO,
+    KS_PEER_CTEST_STUDIO
 } ks_peer_operation;
 
 typedef struct ks_peer_settings {
@@ -45,6 +48,8 @@ typedef struct ks_peer_settings {
     wchar_t pytyliki_workbench_cli[KS_PEER_EXECUTABLE_CAP];
     wchar_t pytyliki_k3_cli[KS_PEER_EXECUTABLE_CAP];
     wchar_t git_cli[KS_PEER_EXECUTABLE_CAP];
+    wchar_t cmake_cli[KS_PEER_EXECUTABLE_CAP];
+    wchar_t ctest_cli[KS_PEER_EXECUTABLE_CAP];
     wchar_t repository_root[KS_PEER_EXECUTABLE_CAP];
     wchar_t settings_path[KS_PEER_EXECUTABLE_CAP * 2u];
 } ks_peer_settings;
