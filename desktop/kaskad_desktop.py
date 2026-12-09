@@ -9,6 +9,8 @@ from tkinter import messagebox, ttk
 _SOURCE_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_SOURCE_ROOT / "src"))
 
+from triad_theme import THEME_LABELS, THEME_OPTIONS, apply_theme, load_theme  # noqa: E402
+
 from kaskad_k3 import (  # noqa: E402
     add, compare, format_k3, k3_depth, multiply, parse_k3,
     subtract, to_groups, valuation_1000,
@@ -25,12 +27,22 @@ class KaskadWorkbench(tk.Tk):
         self.right_value = tk.StringVar(value="999")
         self.operation = tk.StringVar(value="add")
         self.result_text = tk.StringVar(value="Enter two canonical K3 integers and calculate.")
+        self._theme_mode = load_theme("Kaskad", "triad-3-pine-saffron")
         self._build()
+        apply_theme(self, "Kaskad", self._theme_mode)
 
     def _build(self) -> None:
         page = ttk.Frame(self, padding=22)
         page.pack(fill="both", expand=True)
-        ttk.Label(page, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(anchor="w")
+        header = ttk.Frame(page)
+        header.pack(fill="x")
+        ttk.Label(header, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(side="left")
+        self.theme_choice = ttk.Combobox(header, state="readonly", width=28, values=THEME_LABELS)
+        selected_label = next((label for label, key in THEME_OPTIONS.items()
+                               if key == self._theme_mode), THEME_LABELS[2])
+        self.theme_choice.set(selected_label)
+        self.theme_choice.pack(side="right")
+        self.theme_choice.bind("<<ComboboxSelected>>", self._select_theme)
         ttk.Label(page, text="K3 · EXACT FINITE ARITHMETIC", font=("Segoe UI", 9)).pack(anchor="w", pady=(0, 18))
         form = ttk.LabelFrame(page, text="Operands", padding=14)
         form.pack(fill="x")
@@ -48,7 +60,7 @@ class KaskadWorkbench(tk.Tk):
             values=("add", "subtract", "multiply", "compare"),
         )
         choices.pack(side="left", padx=10)
-        ttk.Button(controls, text="Calculate exactly", command=self.calculate).pack(side="left")
+        ttk.Button(controls, text="Calculate exactly", style="Primary.TButton", command=self.calculate).pack(side="left")
         output = ttk.LabelFrame(page, text="Result", padding=16)
         output.pack(fill="both", expand=True, pady=(16, 0))
         ttk.Label(output, textvariable=self.result_text, font=("Cascadia Mono", 12), wraplength=880).pack(anchor="w")
@@ -59,6 +71,11 @@ class KaskadWorkbench(tk.Tk):
             text="Exact integer operations only. A passing calculation or software test is not a proof of a mathematical conjecture.",
             wraplength=900,
         ).pack(anchor="w", pady=(12, 0))
+
+    def _select_theme(self, _event: object = None) -> None:
+        self._theme_mode = apply_theme(
+            self, "Kaskad", THEME_OPTIONS.get(self.theme_choice.get(), self._theme_mode)
+        )
 
     def _show_details(self, text: str) -> None:
         self.details.configure(state="normal")
