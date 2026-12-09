@@ -40,8 +40,8 @@ Keyboard shortcuts: Ctrl+O open source, Ctrl+S save, Ctrl+Shift+F workspace sear
 | Cross-repository search | Reuses `kaskad_search_file` from the existing C11 search library | Offline, explicit files; maximum 5,000 scanned files and 250 stored matches; native line/query/path limits apply |
 | Git inspection | `git status --short --branch` and latest commit summary | Read-only; no commit, branch mutation, push or PR operation |
 | Configure/build/test | CMake profiles for CMake repos and Cargo profile for OPlague | Runs upstream build/test commands; does not certify scientific claims |
-| Reaper native tools | Runs the local `reaper-c.exe` version, capability and framework catalogs | C17 subset only; not full `.rpr` semantic parity or a proof kernel |
-| Pytyliki profile | Runs `pytyliki-workbench-cli --profile --json` | Read-only host profile; not a mathematical result |
+| Reaper tools and authoring | `reaper-c.exe` version/capabilities/frameworks/tokens; reference `python -m reaper --check --json` and confirmed bounded runtime for selected `.rpr` | C17 is a partial subset; full reference check/runtime uses Reaper's own interpreter process, not a Python UI/runtime embedded in Studio; execution may have effects and requires confirmation |
+| Pytyliki profile and measurements | Runs `pytyliki-workbench-cli --profile --json` and `--suite --repeat 3 --json` | Read-only profile and bounded host measurements; results apply to the recorded host/run and are not mathematical results |
 | K3 arithmetic | Runs `pytyliki-k3` add/sub/mul | Independent signed-int64 bounded conformance engine; strict canonical K3 only |
 | Source-backed claim browsing | Opens canonical claim registries, dependency graphs, proof and evidence records through the explorer | No generated verdict; the source record remains authoritative |
 
@@ -52,8 +52,8 @@ The Studio uses the public CLI/build surfaces already declared by each repositor
 | Repository | Native/build integration | Boundary |
 |---|---|---|
 | Kaskad | Root CMake, C11 search, existing native function registry | The C registry currently exposes the document-search action; Studio does not invent missing actions |
-| Reaper | CMake build, `reaper-c --version`, `--capabilities`, `--frameworks` | Reaper's C17 backend is partial; expression AST/evaluation commands only cover the declared native subset |
-| Pytyliki | CMake targets `pytyliki-workbench-cli`, `pytyliki-k3`; a focused K3 test profile | K3 is signed-int64 bounded and does not replace Kaskad's arbitrary-precision reference semantics |
+| Reaper | CMake build, `reaper-c` capabilities/frameworks/tokens; reference CLI `--check` and bounded runtime | Full `.rpr` semantics remain in Reaper's reference interpreter; the C17 backend remains partial |
+| Pytyliki | CMake targets `pytyliki-workbench-cli`, `pytyliki-k3`; profile/suite measurement and focused K3 test profiles | K3 is signed-int64 bounded and does not replace Kaskad's arbitrary-precision reference semantics |
 | DAK | Root CMake configure/build/test | MORA host desktop and tested C contracts are not a complete kernel/user session |
 | VentuSample | Root CMake with `VENTU_BUILD_DESKTOP=OFF` and tests enabled | Core/toolchain build; no audio modules or DSP are reimplemented in Studio |
 | OPlague | `cargo metadata`, `cargo build --workspace --all-targets`, `cargo test --workspace` | The upstream repository remains the authority for its Rust/Slint application and read-only device contracts |
@@ -62,7 +62,7 @@ The Studio uses the public CLI/build surfaces already declared by each repositor
 
 ## Build profiles and paths
 
-The Studio uses `<repository>/build/studio` for the normal configure/build profile. Pytyliki's focused K3 tests use the separate `<repository>/build/studio-tests` directory so the benchmark/verification test profile does not silently change its normal workstation build.
+The Studio uses `<repository>/build/studio` for normal configure/build profiles. **Kaskad is the exception:** its Configure/Build/Test profile uses `<Kaskad>/build/studio-workspace`, so a running `kaskad_studio.exe` in `<Kaskad>/build/studio/native/studio/Release` is never overwritten by the same build operation. Pytyliki's focused K3 tests use the separate `<Pytyliki>/build/studio-tests` directory so the test profile does not change its normal CLI build.
 
 Examples of commands issued by the Studio:
 
@@ -128,7 +128,7 @@ This first native Studio milestone does **not** implement:
 
 - KMIR, a Kaskad mathematical typechecker, a proof kernel or formal proof assistant;
 - a claim-graph visualizer or an automatic reclassification engine;
-- Reaper's complete reference runtime in native C17, full LSP/DAP parity, profiler UI or debugger UI;
+- Reaper's complete reference runtime reimplemented in native C17, full LSP/DAP parity, profiler UI or debugger UI; Studio can invoke the repository-owned reference CLI but does not embed it;
 - arbitrary-precision K3 in Pytyliki's bounded signed-int64 engine;
 - automatic external peer review, mathematical novelty/priority checks or scientific recognition claims;
 - remote GitHub operations, cloning, pushes, merges, PR creation, cloud workspace synchronization or account access;
