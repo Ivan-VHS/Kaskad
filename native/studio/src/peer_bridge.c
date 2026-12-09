@@ -308,10 +308,12 @@ static int select_command(const ks_peer_settings *settings,
         operation == KS_PEER_CMAKE_BUILD_ALL_NATIVE ||
         operation == KS_PEER_CTEST_STUDIO ||
         operation == KS_PEER_CTEST_ALL_NATIVE) {
-        wchar_t *build_directory = generated_arguments[0];
-        wchar_t *studio_test_directory = generated_arguments[1];
+        wchar_t *build_directory;
+        wchar_t *studio_test_directory;
         int build_written;
         if (generated_arguments == NULL) return 0;
+        build_directory = generated_arguments[0];
+        studio_test_directory = generated_arguments[1];
         build_directory[0] = L'\\0';
         studio_test_directory[0] = L'\\0';
         if (settings->repository_root[0] == L'\0') return 0;
@@ -319,7 +321,7 @@ static int select_command(const ks_peer_settings *settings,
             (KS_PEER_EXECUTABLE_CAP * 3u),
             L"%ls\\build\\native", settings->repository_root);
         if (build_written <= 0 ||
-            (size_t)build_written >= sizeof(build_directory) / sizeof(build_directory[0])) {
+            (size_t)build_written >= (KS_PEER_EXECUTABLE_CAP * 3u)) {
             return 0;
         }
         if (operation == KS_PEER_CMAKE_CONFIGURE_NATIVE) {
@@ -350,7 +352,7 @@ static int select_command(const ks_peer_settings *settings,
                 (KS_PEER_EXECUTABLE_CAP * 3u),
                 L"%ls\\native\\studio", build_directory);
             if (test_written <= 0 ||
-                (size_t)test_written >= sizeof(studio_test_directory) / sizeof(studio_test_directory[0])) {
+                (size_t)test_written >= (KS_PEER_EXECUTABLE_CAP * 3u)) {
                 return 0;
             }
             *executable = settings->ctest_cli;
