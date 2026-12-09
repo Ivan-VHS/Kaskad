@@ -7,9 +7,9 @@ A native Windows desktop surface for reading canonical Kaskad research records a
 From the repository root on Windows with CMake and MSVC:
 
 ```powershell
-cmake -S . -B build -A x64
-cmake --build build --config Release --target kaskad_research_workbench
-ctest --test-dir build -C Release --output-on-failure
+cmake -S . -B build/native -A x64
+cmake --build build/native --config Release --target kaskad_research_workbench
+ctest --test-dir build/native/native/research_workbench -C Release --output-on-failure
 ```
 
 The executable is emitted below `build/native/native/research_workbench/Release/` for multi-configuration generators. Single-configuration generators place it below `build/native/native/research_workbench/`.
