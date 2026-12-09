@@ -77,8 +77,8 @@ The Python reference package and native utilities are independent implementation
 The C11/Win32 desktop target provides a read-only three-zone research workspace over canonical local documents and the existing native function registry. It reuses the explicit-file C search action; it does not add a proof engine, recursively index the corpus, or replace the static research site.
 
 ~~~powershell
-cmake -S . -B build -A x64
-cmake --build build --config Release --target kaskad_research_workbench
+cmake -S . -B build/native -A x64
+cmake --build build/native --config Release --target kaskad_research_workbench
 ctest --test-dir build/native/native/research_workbench -C Release --output-on-failure
 ~~~
 
