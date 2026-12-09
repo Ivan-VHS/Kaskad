@@ -45,9 +45,9 @@ All successful operations return an `OK` record. Invalid inputs return an `ERR` 
 - Coefficients are integers in `[0, 999]`; whole K3 values are not converted into a machine integer.
 - `k3_low_groups` accepts counts from 0 through 128.
 - `k3_congruent_mod_radix_power` accepts depths from 0 through 128.
-- `k3_residue_radix_power` accepts depths from 0 through 127. The extra position needed to represent `1000^depth) for a negative nonzero residue must remain inside the 128-position result bound.
+- `k3_residue_radix_power` accepts depths from 0 through 127. The extra position needed to represent `1000^depth` for a negative nonzero residue must remain inside the 128-position result bound.
 - `k3_divmod_radix` uses Euclidean semantics: `n = q*1000 + r`, `0 <= r < 1000`. For example, `-1 = (-1)*1000 + 999`.
-- The unit test is exact because `gcd(n, 1000) = 1) precisely when the least-significant base-1000 group is divisible by neither 2 nor 5.
+- The unit test is exact because `gcd(n, 1000) = 1` precisely when the least-significant base-1000 group is divisible by neither 2 nor 5.
 
 ## Workspace quota helper
 
