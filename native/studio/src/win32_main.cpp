@@ -162,6 +162,7 @@ HBRUSH g_selected_brush = nullptr;
 HACCEL g_accelerators = nullptr;
 
 std::array<fs::path, 8> g_repo_roots{};
+std::array<bool, 8> g_repo_manual_links{};
 std::array<std::vector<FileEntry>, 8> g_repo_files{};
 std::size_t g_selected_repo = 0u;
 fs::path g_workspace_root;
@@ -651,6 +652,11 @@ void refresh_repository_mapping()
     std::size_t count = 0u;
     const Repository *catalog = kaskad::studio::repository_catalog(&count);
     for (std::size_t index = 0u; index < count; ++index) {
+        if (g_repo_manual_links[index]) {
+            if (has_git_metadata(g_repo_roots[index])) continue;
+            g_repo_manual_links[index] = false;
+            g_repo_roots[index].clear();
+        }
         const fs::path candidate = g_workspace_root / widen_utf8(catalog[index].id);
         std::error_code error;
         if (fs::is_directory(candidate, error) && !error && has_git_metadata(candidate)) {
@@ -919,6 +925,7 @@ void choose_workspace()
         g_workspace_root = selected;
     }
     for (auto &files : g_repo_files) files.clear();
+    g_repo_manual_links.fill(false);
     clear_active_document(L"");
     refresh_repository_mapping();
     refresh_repository_list();
@@ -948,6 +955,7 @@ void link_selected_repository()
         if (answer != IDYES) return;
     }
     g_repo_roots[g_selected_repo] = final_path;
+    g_repo_manual_links[g_selected_repo] = true;
     g_repo_files[g_selected_repo].clear();
     clear_active_document(L"");
     if (g_workspace_root.empty()) g_workspace_root = final_path.parent_path();
@@ -1213,6 +1221,17 @@ void run_reaper_tools()
     if (commands.empty()) {
         set_status(L"Reaper reaper-c.exe not found. Configure and build the Reaper checkout first.");
         return;
+    }
+    if (!g_current_file.empty() && g_current_file.extension() == L".rpr") {
+        if (g_editor_modified) {
+            set_status(L"Save the active .rpr source before running the Reaper native lexer.");
+            return;
+        }
+        const fs::path binary = find_binary(g_repo_roots[1], L"reaper-c.exe");
+        if (!binary.empty()) {
+            commands.push_back({binary.wstring(), {L"--tokens", g_current_file.wstring()},
+                g_repo_roots[1], 30000u, L"Reaper C17 lexer on selected .rpr source"});
+        }
     }
     launch_process_task(std::move(commands),
         L"Reaper native C17 tools (limited subset)");
