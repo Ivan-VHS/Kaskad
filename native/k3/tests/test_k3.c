@@ -87,6 +87,7 @@ static void test_large_round_trip(void) {
     assert(negative_value.groups[0] == 1U);
     assert(negative_value.groups[1] == 0U);
     assert(negative_value.groups[2] == 50U);
+    for (size_t index = 3U; index < 33U; ++index) assert(negative_value.groups[index] == 0U);
     assert(negative_value.groups[33] == 10U);
 }
 
@@ -174,7 +175,12 @@ static void test_normalization(void) {
     expect_word(&value, "50k0k1");
 
     const int64_t minimum[] = {INT64_MIN};
+    k3_value from_i64_minimum;
     assert(k3_normalize_i64(minimum, 1U, &value, &error) == K3_OK);
+    assert(k3_from_i64(INT64_MIN, &from_i64_minimum, &error) == K3_OK);
+    int ordering = 1;
+    assert(k3_compare(&value, &from_i64_minimum, &ordering, &error) == K3_OK);
+    assert(ordering == 0);
     assert(k3_value_is_valid(&value));
 }
 
