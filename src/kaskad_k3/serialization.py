@@ -67,7 +67,9 @@ def deserialize_k3(payload: str) -> int:
         return 0
     if groups[-1] == 0:
         raise ValueError("a nonzero canonical vector must have a nonzero high group")
-    magnitude = sum(group * RADIX**index for index, group in enumerate(groups))
+    magnitude = 0
+    for group in reversed(groups):
+        magnitude = magnitude * RADIX + group
     if magnitude == 0:
         raise ValueError("nonzero sign cannot encode zero")
     return sign * magnitude
