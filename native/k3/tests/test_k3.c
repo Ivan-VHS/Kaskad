@@ -71,14 +71,23 @@ static void test_canonical_syntax(void) {
 
 static void test_large_round_trip(void) {
     const char *large =
-        "10k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k";
+        "10k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k";
     k3_value value = parse_word(large);
     expect_word(&value, large);
+    assert(value.length == 34U);
+    for (size_t index = 0U; index < 33U; ++index) assert(value.groups[index] == 0U);
+    assert(value.groups[33] == 10U);
 
     const char *negative =
-        "-10k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k50k0k1";
+        "-10k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k0k50k0k1";
     k3_value negative_value = parse_word(negative);
     expect_word(&negative_value, negative);
+    assert(negative_value.sign == -1);
+    assert(negative_value.length == 34U);
+    assert(negative_value.groups[0] == 1U);
+    assert(negative_value.groups[1] == 0U);
+    assert(negative_value.groups[2] == 50U);
+    assert(negative_value.groups[33] == 10U);
 }
 
 static void test_arithmetic(void) {
