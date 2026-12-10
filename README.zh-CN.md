@@ -91,3 +91,8 @@ Python reference package 与 Native 工具是独立实现。构建成功并不�
 - [Scientific documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)
 
 修改研究材料时请保留作者归属、来源引用和第三方 notices。请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [ATTRIBUTION_AND_RIGHTS.md](docs/ATTRIBUTION_AND_RIGHTS.md)。许可证：[Apache-2.0](LICENSE)。
+
+## 新手资源
+
+- [入门指南](GETTING_STARTED.zh-CN.md)
+- [常见问题](FAQ.zh-CN.md)
