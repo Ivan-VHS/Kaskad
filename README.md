@@ -9,11 +9,21 @@ Kaskad keeps mathematical definitions, claims, proof obligations, computational 
 
 ## Desktop application
 
-[**Download Kaskad Workbench — Windows x64**](https://github.com/Ivan-VHS/Kaskad/releases)
+**Kaskad Studio — native Windows x64 desktop**
 
-Kaskad Workbench provides exact finite K3 parsing, arithmetic, comparison and positional inspection. Version tags (v*) run the package tests, build the standalone desktop executable and attach Kaskad-Workbench-windows-x64.zip alongside the Python distributions. Its outputs are calculations, not proofs of conjectures.
+The native Studio is implemented in `native/studio` with C++17 and the Win32 API. It brings local Kaskad, Reaper, Pytyliki, DAK, VentuSample, OPlague, Ynifed and MEMENTO checkouts into one research/repository workspace. Source editing is local-first; configure/build/test, companion tools and confirmed local Git branch/commit/fetch/pull/push actions run through each repository's own build system and CLI. The K3 panel separates Kaskad's arbitrary-precision exact reference package from Pytyliki's independent signed-int64 bounded check.
 
-Run from source after installing the package with `python desktop/kaskad_desktop.py`.
+Build from a Windows x64 developer shell with Visual Studio 2022 and CMake:
+
+~~~powershell
+cmake -S . -B build/studio -A x64
+cmake --build build/studio --config Release --target kaskad_studio
+ctest --test-dir build/studio/native/studio -C Release --output-on-failure
+~~~
+
+The executable is generated at `build/studio/native/studio/Release/kaskad_studio.exe`. Release packaging is kept separate from this source-build milestone until the Windows runtime acceptance and release workflow are complete.
+
+The previous `desktop/kaskad_desktop.py` file is a legacy Python/Tkinter K3 prototype; it is not Kaskad Studio and is not used by the native Studio executable.
 
 
 ## Research structure
@@ -71,7 +81,7 @@ Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The static site is a presen
 
 ## Build native utilities
 
-The root CMake project contains native research-search and function-access targets:
+The root CMake project contains native C11 research-search/function-access targets and a C++17 Studio core (plus the Win32 Studio application on Windows):
 
 ~~~sh
 cmake -S . -B build
@@ -79,19 +89,11 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ~~~
 
-The Python reference package and native utilities are independent implementations. A successful native build does not establish the truth of a mathematical claim.
+The Python reference package and native utilities are independent implementations. A successful native build does not establish the truth of a mathematical claim. Kaskad Studio exposes two explicitly separate K3 arithmetic engines: the arbitrary-precision `kaskad_k3` reference package and Pytyliki's independent signed-int64 bounded C11 cross-check.
 
-### Native Windows research workbench
+### Native research workbench
 
-The C11/Win32 desktop target provides a read-only three-zone research workspace over canonical local documents and the existing native function registry. It reuses the explicit-file C search action; it does not add a proof engine, recursively index the corpus, or replace the static research site.
-
-~~~powershell
-cmake -S . -B build/native -A x64
-cmake --build build/native --config Release --target kaskad_research_workbench
-ctest --test-dir build/native/native/research_workbench -C Release --output-on-failure
-~~~
-
-See [Native Research Workbench](docs/KASKAD_NATIVE_WORKBENCH.md) for its supported operations and boundaries. The executable is emitted under `build/native/native/research_workbench/Release/` with Visual Studio generators.
+The earlier C11/Win32 Workbench remains a focused read-only document viewer and function registry browser. Kaskad Studio is the broader multi-repository research and development environment. See [Kaskad Studio — Native Desktop v1](docs/KASKAD_STUDIO_NATIVE_V1.md) for the integration matrix, build profiles and boundaries.
 
 ## How to read research evidence
 

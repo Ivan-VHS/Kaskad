@@ -1,4 +1,4 @@
-name: Native C Function Access
+name: Native C and Kaskad Studio
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - "native/function_access/**"
       - "native/research_search/**"
       - "native/research_workbench/**"
+      - "native/studio/**"
       - "CMakeLists.txt"
       - ".github/workflows/function-access-c.yml"
   pull_request:
@@ -13,6 +14,7 @@ on:
       - "native/function_access/**"
       - "native/research_search/**"
       - "native/research_workbench/**"
+      - "native/studio/**"
       - "CMakeLists.txt"
       - ".github/workflows/function-access-c.yml"
   workflow_dispatch:
@@ -21,48 +23,74 @@ permissions:
   contents: read
 
 jobs:
-  c11:
-    name: C11 core, catalog and tests
+  native-core:
+    name: C11 + C++17 core and tests
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
       - name: Configure full native project
         run: cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release
-      - name: Build native C11 targets
+      - name: Build native C11 and C++17 targets
         run: cmake --build build/native --parallel 2
-      - name: Test native search
+      - name: Test native research search
         run: ctest --test-dir build/native/native/research_search --output-on-failure
       - name: Test native function access
         run: ctest --test-dir build/native/native/function_access --output-on-failure
-      - name: Test native workbench catalog
+      - name: Test native research workbench
         run: ctest --test-dir build/native/native/research_workbench --output-on-failure
-      - name: Smoke-test the registry
+      - name: Test Kaskad Studio core
+        run: ctest --test-dir build/native/native/studio --output-on-failure
+      - name: Smoke-test the function registry
         run: build/native/native/function_access/function_access check
 
-  windows-gui:
-    name: Win32 native research workbench
+  windows-studio:
+    name: Native Win32 Kaskad Studio
     runs-on: windows-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-      - name: Configure full native project
+      - name: Configure x64 native project
         run: cmake -S . -B build/native -A x64
-      - name: Build C11 core, existing GUI and research workbench
+      - name: Build C11 libraries and Win32 Studio
         run: cmake --build build/native --config Release --parallel 2
-      - name: Run native search tests
+      - name: Test native research search
         run: ctest --test-dir build/native/native/research_search -C Release --output-on-failure
-      - name: Run function-access tests
+      - name: Test native function access
         run: ctest --test-dir build/native/native/function_access -C Release --output-on-failure
-      - name: Run workbench catalog tests
+      - name: Test native research workbench
         run: ctest --test-dir build/native/native/research_workbench -C Release --output-on-failure
-      - name: Verify workbench executable exists
+      - name: Test Studio portable core
+        run: ctest --test-dir build/native/native/studio -C Release --output-on-failure
+      - name: Verify Studio executable
         shell: pwsh
         run: |
           $candidates = @(
-            "build/native/native/research_workbench/Release/kaskad_research_workbench.exe",
-            "build/native/native/research_workbench/kaskad_research_workbench.exe"
+            "build/native/native/studio/Release/kaskad_studio.exe",
+            "build/native/native/studio/kaskad_studio.exe"
           )
           $found = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
-          if (-not $found) { throw "kaskad_research_workbench.exe was not produced" }
-          Write-Host "Native workbench: $found"
+          if (-not $found) { throw "kaskad_studio.exe was not produced" }
+          Write-Host "Native Kaskad Studio: $found"
+      - name: Package Windows x64 desktop artifact
+        shell: pwsh
+        run: |
+          $candidates = @(
+            "build/native/native/studio/Release/kaskad_studio.exe",
+            "build/native/native/studio/kaskad_studio.exe"
+          )
+          $found = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $found) { throw "kaskad_studio.exe was not produced" }
+          $out = "artifacts/Kaskad-Studio-windows-x64"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          Copy-Item $found "$out/kaskad_studio.exe"
+          Copy-Item "native/studio/README.md" "$out/README.md"
+          Copy-Item "LICENSE" "$out/LICENSE"
+          Compress-Archive -Path "$out/*" -DestinationPath "artifacts/Kaskad-Studio-windows-x64.zip" -Force
+      - name: Upload Kaskad Studio Windows x64
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kaskad-Studio-windows-x64
+          path: artifacts/Kaskad-Studio-windows-x64.zip
+          if-no-files-found: error
+          retention-days: 14
