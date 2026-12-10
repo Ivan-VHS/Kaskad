@@ -44,6 +44,8 @@ jobs:
         run: cmake --build build/native-k3 --parallel
       - name: Run conformance and boundary tests
         run: ctest --test-dir build/native-k3 --output-on-failure
+      - name: Capture native operation throughput baseline
+        run: build/native-k3/kaskad-k3-native-bench
       - name: Build and run AddressSanitizer and UndefinedBehaviorSanitizer
         run: |
           cmake -S native/k3 -B build/native-k3-sanitized \
