@@ -76,3 +76,17 @@ __all__ = [
     "build_review_frontier",
     "build_proof_frontier",
 ]
+
+from .computation_pipeline import (
+    ComputationPlan,
+    ComputationPlanError,
+    ComputationTask,
+    InputArtifact,
+    PlanValidation,
+    ResourceBudget,
+    TaskResult,
+    result_chain_payload,
+    sha256_json,
+    validate_plan,
+    validate_result_chain,
+)
