@@ -31,3 +31,24 @@ jobs:
         env:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
+
+  native-k3:
+    name: Native K3 C11 conformance
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Configure native core
+        run: cmake -S native/k3 -B build/native-k3 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+      - name: Compile with warnings as errors
+        run: cmake --build build/native-k3 --parallel
+      - name: Run conformance and boundary tests
+        run: ctest --test-dir build/native-k3 --output-on-failure
+      - name: Build and run AddressSanitizer and UndefinedBehaviorSanitizer
+        run: |
+          cmake -S native/k3 -B build/native-k3-sanitized \
+            -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON \
+            -DCMAKE_C_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer" \
+            -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+          cmake --build build/native-k3-sanitized --parallel
+          ctest --test-dir build/native-k3-sanitized --output-on-failure
