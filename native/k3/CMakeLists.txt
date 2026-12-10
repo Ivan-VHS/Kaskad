@@ -17,10 +17,10 @@ target_include_directories(kaskad_k3_native PUBLIC
 )
 
 if(MSVC)
-    target_compile_options(kaskad_k3_native PRIVATE /W4 /sdl)
+    target_compile_options(kaskad_k3_native PRIVATE /W4 /WX /sdl)
 else()
     target_compile_options(kaskad_k3_native PRIVATE
-        -Wall -Wextra -Wpedantic -Wconversion -Wshadow
+        -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror
     )
 endif()
 
