@@ -36,9 +36,17 @@ const char *k3_status_name(k3_status status) {
 
 void k3_value_zero(k3_value *value) {
     if (value == NULL) return;
+    (void)memset(value, 0, sizeof *value);
     value->sign = 0;
     value->length = 1U;
-    value->groups[0] = 0U;
+}
+
+static void copy_value(k3_value *destination, const k3_value *source) {
+    k3_value_zero(destination);
+    destination->sign = source->sign;
+    destination->length = source->length;
+    (void)memcpy(destination->groups, source->groups,
+                 source->length * sizeof source->groups[0]);
 }
 
 static void normalize_length(k3_value *value) {
@@ -77,7 +85,7 @@ static int compare_magnitude(const k3_value *left, const k3_value *right) {
     return 0;
 }
 
-static void add_magnitude(const k3_value *left, const k3_value *right,
+static bool add_magnitude(const k3_value *left, const k3_value *right,
                           int sign, k3_value *out) {
     size_t length = left->length > right->length ? left->length : right->length;
     uint32_t carry = 0U;
@@ -91,10 +99,12 @@ static void add_magnitude(const k3_value *left, const k3_value *right,
         out->groups[index] = (uint16_t)(sum % K3_RADIX);
         carry = sum / K3_RADIX;
     }
-    if (carry != 0U && out->length < K3_MAX_GROUPS) {
+    if (carry != 0U) {
+        if (out->length >= K3_MAX_GROUPS) return false;
         out->groups[out->length++] = (uint16_t)carry;
     }
     normalize_length(out);
+    return true;
 }
 
 static void subtract_magnitude(const k3_value *larger, const k3_value *smaller,
@@ -325,16 +335,13 @@ k3_status k3_add(const k3_value *left, const k3_value *right,
 
     k3_value result;
     if (left->sign == 0) {
-        result = *right;
+        copy_value(&result, right);
     } else if (right->sign == 0) {
-        result = *left;
+        copy_value(&result, left);
     } else if (left->sign == right->sign) {
-        size_t length = left->length > right->length ? left->length : right->length;
-        if (length == K3_MAX_GROUPS &&
-            left->groups[length - 1U] + right->groups[length - 1U] >= K3_RADIX) {
+        if (!add_magnitude(left, right, left->sign, &result)) {
             return set_error(error, K3_CAPACITY_EXCEEDED, "sum exceeds the maximum K3 group count");
         }
-        add_magnitude(left, right, left->sign, &result);
     } else {
         int ordering = compare_magnitude(left, right);
         if (ordering == 0) {
@@ -358,7 +365,8 @@ k3_status k3_subtract(const k3_value *left, const k3_value *right,
     if (!k3_value_is_valid(left) || !k3_value_is_valid(right)) {
         return set_error(error, K3_NONCANONICAL_VALUE, "operand is not a canonical K3 value");
     }
-    k3_value negated = *right;
+    k3_value negated;
+    copy_value(&negated, right);
     negated.sign = -negated.sign;
     return k3_add(left, &negated, out, error);
 }
