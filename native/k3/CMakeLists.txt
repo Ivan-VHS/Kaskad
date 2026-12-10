@@ -25,6 +25,16 @@ else()
 endif()
 
 if(BUILD_TESTING)
+    add_executable(kaskad-k3-native-bench tests/bench_k3.c)
+    target_link_libraries(kaskad-k3-native-bench PRIVATE kaskad_k3_native)
+    if(MSVC)
+        target_compile_options(kaskad-k3-native-bench PRIVATE /W4 /WX /sdl)
+    else()
+        target_compile_options(kaskad-k3-native-bench PRIVATE
+            -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror
+        )
+    endif()
+
     add_executable(kaskad-k3-native-tests tests/test_k3.c)
     target_link_libraries(kaskad-k3-native-tests PRIVATE kaskad_k3_native)
     if(MSVC)
