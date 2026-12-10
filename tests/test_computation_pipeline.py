@@ -87,11 +87,10 @@ class ComputationPlanTests(unittest.TestCase):
         with self.assertRaises(ComputationPlanError):
             ResourceBudget(max_steps=True)
 
-    def test_canonical_payload_is_finite(self) -> None:
-        task = ComputationTask("task.nan", "property_check", "check", (), (),
-                               {"value": float("nan")}, ResourceBudget())
+    def test_non_finite_task_parameters_are_rejected_at_construction(self) -> None:
         with self.assertRaises(ComputationPlanError):
-            plan_payload(make_plan((task,)))
+            ComputationTask("task.nan", "property_check", "check", (), (),
+                            {"value": float("nan")}, ResourceBudget())
 
     def test_task_result_must_match_output_hash(self) -> None:
         with self.assertRaises(ComputationPlanError):
