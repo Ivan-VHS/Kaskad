@@ -1,5 +1,7 @@
 # Kaskad
 
+![Ivan-VHS](assets/ivan-vhs-brand.svg)
+
 **A mathematical research repository for the K3 positional system and its formal, computational and explanatory records.**
 
 Kaskad keeps mathematical definitions, claims, proof obligations, computational experiments and reader-facing publications in one traceable repository. Its Python package provides an exact reference implementation for finite K3 operations; native C tools and the static research website are separate implementation surfaces.
