@@ -1,19 +1,19 @@
-# NEXT-10 — Kaskad research workspace shell
+# NEXT-10 — Kaskad K3 workbench shell
 
 | Stage / outcome | Dependency and reason | Acceptance gate | Risk / contingency | Confidence | Status |
 |---|---|---|---|---|---|
-| 1. Inspect mathematics-first project boundary | Keeps this a research workspace | No generic IDE/OS scope introduced | Existing desktop adapter remains legacy | High | Verified |
-| 2. Add Reaper section and action contract | Unifies optional research navigation | All known research sections route | Renderer may not load Reaper directly | High | Ready |
-| 3. Separate proof from finite computation | Epistemic distinction is mandatory | Evidence kinds remain distinct | UI labels must preserve type | High | Ready |
-| 4. Guard scientific source mutation | Avoid accidental edits to research truth | Shell exposes read-only source navigation | Editing uses existing external source workflow | High | Ready |
-| 5. Add computation and report confirmation gates | Actions may produce records | Checks/export require explicit confirmation | Host destination validation needed | High | Ready |
-| 6. Run Reaper shell fixture | Validates source grammar and routing | Fixture executes in reference runtime | No local clone in this environment | Medium | Blocked |
-| 7. Bind desktop navigation to sections | Host integration is separate | Existing research desktop maps to section IDs | Needs real native view inspection | Medium | Predicted |
-| 8. Test exact arithmetic / provenance panels | Domain-critical UI | Reference vectors and provenance shown | Needs numerical host integration | Medium | Predicted |
-| 9. Review scientific accessibility and long documents | Dense corpus needs navigability | Keyboard and source-reading checks pass | Needs screenshots | Low | Predicted |
-| 10. Promote workspace integration | Final evidence gate | CI and host review attached | Never infer proof completion from computation | High | Predicted |
+| 1. Inspect the Tk workbench and exact K3 API | Preserve the actual desktop product boundary | Operands, add/subtract/multiply/compare, parser and representation inspections are covered | New screens require an updated route contract | High | Verified |
+| 2. Add Reaper navigation and capability routes | Shell policy belongs to Reaper | Every workbench section has a validated route | Native Tk host is not yet importing Reaper | High | Ready |
+| 3. Route pure arithmetic operations | K3 operations are exact and local | Add, subtract, multiply and compare are pure finite computations | Input limits remain host-side validation | High | Ready |
+| 4. Add representation inspection routes | K3 representation is part of the product | Parse/format/canonical form, groups, valuation, depth and round-trip views exist | Exactness must remain visible in result presentation | High | Ready |
+| 5. Preserve evidence boundaries | A software calculation is not a conjecture proof | Computation cannot promote theorem status | Formal proof remains a distinct evidence class | High | Ready |
+| 6. Add report and preference approval | Exports and persistent settings are side effects | Explicit confirmation required | Host validates output destinations | High | Ready |
+| 7. Run Reaper shell fixture | Validate contract syntax and behavior | Fixture passes in reference runtime | Reaper package unavailable locally in this run | Medium | Blocked |
+| 8. Bind Tk panes to shell states | Required for actual visual integration | Operand/result panes consume shared route IDs | Requires host adapter implementation | Medium | Predicted |
+| 9. Test boundary operands, accessibility and resizing | Exact integer input is user-facing | 120-character limit, keyboard and resize tests pass | Needs native UI test environment | Medium | Predicted |
+| 10. Promote shell integration | Needs CI and rendered UI evidence | Reaper, Tk and exact arithmetic tests pass | Keep maturity partial until proven | High | Predicted |
 
 ## Known / Inferred / Unknown
-- **Known:** Kaskad is mathematics-first and documentation-first; Reaper is permitted for workflow and deterministic report logic.
-- **Inferred:** A section-based shell contract improves navigation without turning the repository into a general-purpose application.
-- **Unknown:** Exact route support in the existing desktop adapter and whether it currently consumes Reaper policy.
+- **Known:** The current desktop is a Tk K3 workbench with left/right operands, add/subtract/multiply/compare, exact result text, integer conversion, groups, representation depth, trailing zero valuation and round-trip validation.
+- **Inferred:** Reaper can describe its route and action policy while the Tk host performs rendering and calls Kaskad's exact API.
+- **Unknown:** The existing Tk entry point does not yet consume Reaper shell modules; this PR defines a contract and does not claim a rendered UI replacement.
