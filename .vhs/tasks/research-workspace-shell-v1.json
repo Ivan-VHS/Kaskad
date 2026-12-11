@@ -1,0 +1,10 @@
+{
+  "schema": "vhs.task-language-plan.v1",
+  "task_id": "research-workspace-shell-v1",
+  "repository": "Ivan-VHS/Kaskad",
+  "task_kind": "code",
+  "primary_workstream": "domain-integration-engineering",
+  "primary_language": "reaper",
+  "selected_languages": ["reaper"],
+  "rationale": "Reaper owns optional research workflow policy and deterministic reports; mathematical notation and scientific claims remain authoritative source material."
+}
