@@ -71,6 +71,19 @@ The current Reaper implementation still has a compatibility runtime and a partia
 | Notebook, workflow canvas and data explorer | Specified target; not shipped |
 | Optimizers, ODE/PDE solvers, ML and GPU providers | Roadmap; not shipped |
 
+## Versioned workspace contracts
+
+The first portable envelopes now have JSON Schema contracts:
+
+- [Project manifest](../schemas/kaskad_project_v1.schema.json)
+- [Dataset manifest](../schemas/kaskad_dataset_v1.schema.json)
+- [Workflow graph](../schemas/kaskad_workflow_v1.schema.json)
+- [Notebook](../schemas/kaskad_notebook_v1.schema.json)
+- [Experiment record](../schemas/kaskad_experiment_v1.schema.json)
+- [Plot scene](../schemas/kaskad_plot_v1.schema.json)
+
+These schemas define metadata and interchange boundaries, not a completed runtime, importer, scheduler or renderer. Schema validation and versioned migration fixtures still need to be added to Kaskad CI.
+
 ## Local development
 
 The Reaper starter module is platform/reaper/scientific_numerics.rpr. It uses the implemented Reaper syntax profile: craft, make, vary, change, each, loop while, when, yield, indexing and the :: pipeline operator.
