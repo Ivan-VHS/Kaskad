@@ -16,6 +16,23 @@ claims.
 | `test_terminal.py` | Exact finite atomic integration, weighted masses, rational values, K3 conversion boundaries, and postfix LaTeX rendering |
 | `test_right_zero_words.py` | Finite tuple-word right projection, empty words, arbitrary tokens, associativity, idempotence, and repeated application |
 
+## CASCADE-H chromatic harmony
+
+- Source module: ../reaper/chromatic_harmony.rpr
+- Formula registry: ../docs/CHROMATIC_HARMONY_MODELS_V1.json
+- Reference vectors: vectors/chromatic-harmony-v1.json
+- The Reaper source contains ch_self_test(), which checks finite examples across M01–M53 and emits a summary when the file is executed.
+- The source has not yet been executed against a Reaper runtime in this change. The current Kaskad CI does not run Reaper programs, and Reaper's current native AOT backend does not support the list/loop operations used by this module. Do not interpret parsing, source presence or repository CI success as native backend conformance.
+
+Temporary reference-runtime check, from a Reaper checkout with the Kaskad checkout at ../Kaskad:
+
+~~~sh
+python -m reaper --check ../Kaskad/reaper/chromatic_harmony.rpr
+python -m reaper ../Kaskad/reaper/chromatic_harmony.rpr
+~~~
+
+This is a temporary compatibility-runtime check only. It is not a production Kaskad dependency and is not a claim of native AOT support.
+
 ## Reference data
 
 - `vectors/k3-vectors.json` is the package conformance fixture.
