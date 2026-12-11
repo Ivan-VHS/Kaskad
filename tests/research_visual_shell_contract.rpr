@@ -16,3 +16,10 @@ assert(visual["export_scope_decision"]("local-publication", true, false) == "den
 assert(visual["export_scope_decision"]("local-report", true, true) == "allow-local-research-export", "confirmed local report export is allowed")
 assert(visual["motion_duration"](180, true, false) == 0, "reduced motion is supported")
 emit "KASKAD_RESEARCH_REAPER_SHELL:PASS"
+
+make manifest := visual["shell_manifest"]()
+assert(manifest["schema"] == "vhs.application-shell.v1", "Kaskad shell manifest schema")
+assert(manifest["layout"] == "mathematical-research-workbench", "Kaskad is mathematics-first")
+assert(size(manifest["navigation"]) == 12, "Kaskad research navigation is complete")
+assert(manifest["evidence"]["computation"] == "computational-observation-not-proof", "computation is not proof")
+assert(manifest["interaction"]["external_transfer"] == "deny-by-default", "Kaskad export is local first")
