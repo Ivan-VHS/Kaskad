@@ -27,6 +27,8 @@ class KaskadWorkbench(tk.Tk):
         self.operation = tk.StringVar(value="add")
         self.result_text = tk.StringVar(value="Enter two canonical K3 integers and calculate.")
         self._build()
+        self.bind("<Control-Return>", lambda _event: self.calculate())
+        self.bind("<Control-l>", lambda _event: self.clear_inputs())
 
     def _apply_ivhs_theme(self) -> None:
         palette = {
