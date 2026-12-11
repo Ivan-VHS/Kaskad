@@ -472,6 +472,11 @@ static void create_controls(HWND window)
 static LRESULT CALLBACK app_proc(HWND window,UINT message,WPARAM wparam,LPARAM lparam)
 {
     switch(message) {
+    case WM_GETMINMAXINFO: {
+        MINMAXINFO *limits=(MINMAXINFO*)lparam;
+        if(limits){limits->ptMinTrackSize.x=1100;limits->ptMinTrackSize.y=720;}
+        return 0;
+    }
     case WM_CREATE:
         create_controls(window); layout_controls(window); return 0;
     case WM_SIZE:layout_controls(window); return 0;
