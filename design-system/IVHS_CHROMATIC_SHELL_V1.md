@@ -49,7 +49,7 @@ The context vector is immutable input: theme, minimum/maximum backdrop luminance
 
 \`seal_glass_luminance\` solves for the minimum alpha that preserves 4.5:1 text contrast against the worst backdrop endpoint. If requested transparency fails, the solver increases opacity by a bounded 20-step search. High-contrast, monochrome and no-GPU contexts force an opaque surface and disable blur/refraction. Reduced motion returns zero-duration transitions.
 
-The browser adapter applies glass only to transient chrome (the site header). Formula, evidence and research panels stay opaque so blur and backdrop texture cannot weaken scientific reading.
+The browser adapter applies glass only to transient chrome (the site header). It consumes host-applied `--kontexa-alpha` and `--kontexa-blur` custom properties, with conservative fallbacks; the Reaper descriptor remains the source of computed context values. Formula, evidence and research panels stay opaque so blur and backdrop texture cannot weaken scientific reading. The current static site does not run a client-side Kontexa controller, so automatic live context injection is an adapter seam rather than a claimed deployed runtime.
 
 ## Geometry, typography and motion
 
