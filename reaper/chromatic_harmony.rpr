@@ -1126,28 +1126,7 @@ export craft ch_colour_to_srgb(record) {
     ]
 }
 
-export craft ch_evaluate_palette(
-    records,
-    area_weights,
-    light_targets,
-    chroma_targets,
-    light_penalties,
-    chroma_penalties,
-    adjacency,
-    pair_angle_targets,
-    pair_penalties,
-    contrast_pairs,
-    contrast_minimums,
-    contrast_penalties,
-    target_balance,
-    separation_pairs,
-    separation_minimums,
-    separation_penalties,
-    context_probability,
-    metric_weights,
-    energy_weights,
-    reference_energy
-) {
+export craft ch_evaluate_palette(records, area_weights, light_targets, chroma_targets, light_penalties, chroma_penalties, adjacency, pair_angle_targets, pair_penalties, contrast_pairs, contrast_minimums, contrast_penalties, target_balance, separation_pairs, separation_minimums, separation_penalties, context_probability, metric_weights, energy_weights, reference_energy) {
     when size(records) == 0 { yield [false, "palette-empty"] }
     when size(records) != size(area_weights) {
         yield [false, "area-weight-count"]
