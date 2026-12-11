@@ -30,11 +30,12 @@ class KaskadWorkbench(tk.Tk):
 
     def _apply_ivhs_theme(self) -> None:
         palette = {
-            "page": "#050505", "surface": "#141414", "raised": "#1F1F1F",
-            "active": "#2E2E2E", "ink": "#0A0A0A", "text": "#FFFFFF",
-            "secondary": "#F5EED6", "muted": "#D4D4D4", "border": "#4A4A4A",
-            "accent": "#FFE600", "hover": "#E09F00", "warning": "#FFC400",
-            "selection": "#2E2E2E",
+            "page": "#0C0B09", "surface": "#181511", "raised": "#25201A",
+            "active": "#403326", "ink": "#21180F", "text": "#F3EDE4",
+            "secondary": "#D8C9B6", "muted": "#B3A18D", "border": "#5A4937",
+            "accent": "#E8BE76", "hover": "#F1D39A", "warning": "#E8BE76",
+            "selection": "#403326", "success": "#8FC6A0", "danger": "#E8897D",
+            "info": "#86B9D5",
         }
         self.configure(background=palette["page"])
         self.option_add("*Font", ("Segoe UI", 10))
@@ -83,13 +84,14 @@ class KaskadWorkbench(tk.Tk):
             values=("add", "subtract", "multiply", "compare"),
         )
         choices.pack(side="left", padx=10)
-        ttk.Button(controls, text="Calculate exactly", command=self.calculate, style="Accent.TButton").pack(side="left")
+        ttk.Button(controls, text="Calculate exactly  ↵", command=self.calculate, style="Accent.TButton").pack(side="left")
+        ttk.Button(controls, text="Copy output", command=self.copy_result).pack(side="left", padx=(8, 0))
         output = ttk.LabelFrame(page, text="Result", padding=16)
         output.pack(fill="both", expand=True, pady=(16, 0))
         ttk.Label(output, textvariable=self.result_text, font=("Cascadia Mono", 12), wraplength=880).pack(anchor="w")
         self.details = tk.Text(output, height=12, wrap="word", font=("Cascadia Mono", 10), state="disabled")
         self.details.pack(fill="both", expand=True, pady=(12, 0))
-        self.details.configure(background="#0A0A0A", foreground="#FFFFFF", insertbackground="#FFE600", selectbackground="#CCA000", selectforeground="#0A0A0A", relief="flat", highlightthickness=1, highlightbackground="#4A4A4A", highlightcolor="#F7FF00")
+        self.details.configure(background="#0C0B09", foreground="#F3EDE4", insertbackground="#E8BE76", selectbackground="#403326", selectforeground="#F3EDE4", relief="flat", highlightthickness=1, highlightbackground="#5A4937", highlightcolor="#E8BE76")
         ttk.Label(
             page,
             text="Exact integer operations only. A passing calculation or software test is not a proof of a mathematical conjecture.",
@@ -101,6 +103,24 @@ class KaskadWorkbench(tk.Tk):
         self.details.delete("1.0", "end")
         self.details.insert("1.0", text)
         self.details.configure(state="disabled")
+
+    def copy_result(self) -> None:
+        """Copy the current summary and full exact-result detail."""
+        detail = self.details.get("1.0", "end-1c").strip()
+        summary = self.result_text.get().strip()
+        payload = summary if not detail else f"{summary}\\n\\n{detail}"
+        if not payload:
+            return
+        self.clipboard_clear()
+        self.clipboard_append(payload)
+        self.update_idletasks()
+
+    def clear_inputs(self) -> None:
+        """Reset operands and clear the previous result without changing data."""
+        self.left_value.set("")
+        self.right_value.set("")
+        self.result_text.set("Enter two canonical K3 integers and calculate.")
+        self._show_details("")
 
     def calculate(self) -> None:
         left_word = self.left_value.get().strip()
