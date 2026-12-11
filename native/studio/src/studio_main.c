@@ -4,6 +4,7 @@
 #define _CRT_SECURE_NO_WARNINGS
 
 #include <windows.h>
+#include <windowsx.h>
 #include <commdlg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -38,6 +39,7 @@ static size_t g_count;
 static ksp_series g_series;
 static ksp_bounds g_bounds;
 static int g_plot_ready,g_run_active;
+static HANDLE g_worker_thread;
 
 static void status_text(const wchar_t *text)
 {
@@ -274,7 +276,7 @@ static DWORD WINAPI run_reaper_thread(LPVOID unused)
         L"py.exe -3 -m reaper --engine treewalk --steps 1000000 \"%ls\"",g_source_path)<=0) goto done;
     if(!CreateProcessW(NULL,command,NULL,NULL,TRUE,CREATE_NO_WINDOW,NULL,NULL,&startup,&process)) goto done;
     CloseHandle(write_pipe); write_pipe=NULL;
-    bytes=(char*)malloc(capacity);
+    bytes=(char*)malloc(capacity+1u);
     if(!bytes) { TerminateProcess(process.hProcess,2); WaitForSingleObject(process.hProcess,INFINITE); CloseHandle(process.hThread); CloseHandle(process.hProcess); goto done; }
     for(;;) {
         if(used+4096u>capacity) {
@@ -282,7 +284,7 @@ static DWORD WINAPI run_reaper_thread(LPVOID unused)
             char *grown;
             if(next>MAX_LOG) next=MAX_LOG;
             if(next<=capacity) { char discard[4096]; if(!ReadFile(read_pipe,discard,sizeof(discard),&read_count,NULL)||read_count==0u) break; continue; }
-            grown=(char*)realloc(bytes,next); if(!grown) break;
+            grown=(char*)realloc(bytes,next+1u); if(!grown) break;
             bytes=grown; capacity=next;
         }
         if(!ReadFile(read_pipe,bytes+used,(DWORD)((capacity-used)>4096u?4096u:(capacity-used)),&read_count,NULL)||read_count==0u) break;
@@ -323,8 +325,9 @@ static void run_source(void)
     g_run_active=1;
     EnableWindow(g_run,FALSE);
     thread=CreateThread(NULL,0,run_reaper_thread,NULL,0,NULL);
-    if(!thread) { g_run_active=0; EnableWindow(g_run,TRUE); status_text(L"Could not create Reaper worker thread."); return; }
-    CloseHandle(thread);
+    if(!thread) { g_run_active=0; EnableWindow(g_run,TRUE);
+        if(g_worker_thread){CloseHandle(g_worker_thread);g_worker_thread=NULL;} status_text(L"Could not create Reaper worker thread."); return; }
+    g_worker_thread=thread;
     status_text(L"Reaper is running. The console will show its result.");
 }
 static void draw_plot(HWND window,HDC dc)
@@ -517,6 +520,9 @@ static LRESULT CALLBACK app_proc(HWND window,UINT message,WPARAM wparam,LPARAM l
         MoveToEx(dc,12,45,NULL); LineTo(dc,r.right-12,45);
         EndPaint(window,&ps); return 0;
     }
+    case WM_CLOSE:
+        if(g_run_active){MessageBoxW(window,L"Reaper is still running. Wait for its result before closing Studio.",L"Kaskad Studio",MB_ICONINFORMATION|MB_OK);return 0;}
+        DestroyWindow(window);return 0;
     case WM_DESTROY:
         free(g_x); free(g_y);
         if(g_ui_font)DeleteObject(g_ui_font);if(g_heading_font)DeleteObject(g_heading_font);
