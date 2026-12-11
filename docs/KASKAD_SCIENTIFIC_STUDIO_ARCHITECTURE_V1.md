@@ -161,16 +161,16 @@ The initial project format should remain inspectable and versioned:
 
 | Artifact | Target format | Main invariants |
 |---|---|---|
-| Project metadata | kaskad.project.json | Stable ID, schema version, relative paths |
+| Project metadata | [kaskad.project.json schema](../schemas/kaskad_project_v1.schema.json) | Stable ID, schema version, relative paths |
 | Source | .rpr | Canonical Reaper source and source map |
-| Workflow | .kflow.json | Typed nodes, stable IDs, dependency graph |
-| Notebook | .knb.json plus source cells | Ordered cells, dependency and output references |
-| Dataset metadata | .kdata.json | Schema, units, null semantics and content hash |
-| Experiment | .kexp.json | Source/data hashes, parameters, backend and seed |
-| Plot scene | .kplot.json | Data bindings, scales, units, visual mapping |
+| Workflow | [kflow schema](../schemas/kaskad_workflow_v1.schema.json) | Typed nodes, stable IDs, dependency graph |
+| Notebook | [notebook schema](../schemas/kaskad_notebook_v1.schema.json) | Ordered cells, dependency and output references |
+| Dataset metadata | [dataset schema](../schemas/kaskad_dataset_v1.schema.json) | Schema, units, null semantics and content hash |
+| Experiment | [experiment schema](../schemas/kaskad_experiment_v1.schema.json) | Source/data hashes, parameters, backend and seed |
+| Plot scene | [plot schema](../schemas/kaskad_plot_v1.schema.json) | Data bindings, scales, units, visual mapping |
 | Report bundle | .kreport directory/archive | Inputs, outputs, figures and provenance |
 
-These are target contracts; they are not represented as already implemented file formats. Data adapters should be selected through an explicit import preview that reports unsupported types and lossy conversions before commit.
+These are versioned metadata schemas; they do not yet imply a completed project loader, dataset adapter, workflow scheduler, notebook runtime or plot renderer. Data adapters should be selected through an explicit import preview that reports unsupported types and lossy conversions before commit.
 
 ## 5. Evidence and trust model
 
