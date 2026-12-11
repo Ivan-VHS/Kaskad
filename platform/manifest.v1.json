@@ -26,7 +26,11 @@
       "domain": "mathematics",
       "status": "implemented_existing",
       "owner": "Reaper",
-      "evidence": ["src/kaskad_k3", "tests", "vectors/k3-vectors.json"],
+      "evidence": [
+        "src/kaskad_k3",
+        "tests",
+        "vectors/k3-vectors.json"
+      ],
       "boundary": "The current reference implementation is legacy Python and the migration policy is not complete; do not claim a fully native Reaper runtime."
     },
     {
@@ -35,7 +39,10 @@
       "domain": "research",
       "status": "implemented_existing",
       "owner": "Kaskad research corpus",
-      "evidence": ["docs/K3_CLAIM_REGISTRY.json", "docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md"],
+      "evidence": [
+        "docs/K3_CLAIM_REGISTRY.json",
+        "docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md"
+      ],
       "boundary": "A finite computation or passing software test does not automatically prove a theorem."
     },
     {
@@ -44,7 +51,9 @@
       "domain": "desktop",
       "status": "implemented_existing",
       "owner": "C11 platform adapter",
-      "evidence": ["native/research_workbench"],
+      "evidence": [
+        "native/research_workbench"
+      ],
       "boundary": "This is not the full Kaskad Studio shell and does not edit records or execute proofs."
     },
     {
@@ -175,6 +184,22 @@
       "status": "specified",
       "owner": "Kaskad research corpus",
       "boundary": "Must bind source hashes, data hashes, runtime, backend, parameters, precision, seed and outputs."
+    },
+    {
+      "id": "workspace-interchange-contracts",
+      "name": "Versioned project, dataset, workflow, notebook, experiment and plot schemas",
+      "domain": "platform",
+      "status": "specified",
+      "owner": "Kaskad platform contracts",
+      "evidence": [
+        "schemas/kaskad_project_v1.schema.json",
+        "schemas/kaskad_dataset_v1.schema.json",
+        "schemas/kaskad_workflow_v1.schema.json",
+        "schemas/kaskad_notebook_v1.schema.json",
+        "schemas/kaskad_experiment_v1.schema.json",
+        "schemas/kaskad_plot_v1.schema.json"
+      ],
+      "boundary": "Schemas define portable data contracts only; loaders, validators in CI, serializers and runtime services are not shipped."
     }
   ]
 }
