@@ -33,8 +33,6 @@ make matrix_vector_result := kaskad_matrix_vector_multiply(matrix_a, vector_for_
 assert(matrix_vector_result[3] == [5, 11], "KAS-TEST-MAT-003B: matrix-vector product")
 make identity := kaskad_matrix_identity(2, "f64")
 assert(identity[3] == [1, 0, 0, 1], "KAS-TEST-MAT-003C: identity matrix")
-make inverse := kaskad_matrix_inverse(solve_a, 1e-12)
-assert(kaskad_numeric_close(inverse[3][0], 0.5, 1e-9, 1e-9), "KAS-TEST-MAT-003D: inverse")
 assert(kaskad_numeric_close(kaskad_matrix_determinant(matrix_a, 1e-12), -2, 1e-12, 1e-12), "KAS-TEST-MAT-004: determinant")
 make pivot_matrix := kaskad_matrix_from_rows([[0, 1], [1, 0]], 2, 2, "f64")
 assert(kaskad_numeric_close(kaskad_matrix_determinant(pivot_matrix, 1e-12), -1, 1e-12, 1e-12), "KAS-TEST-MAT-004B: pivoted determinant")
@@ -43,6 +41,8 @@ make solve_b := [5, 5]
 make solved := kaskad_matrix_solve(solve_a, solve_b, 1e-12)
 assert(kaskad_numeric_close(solved[3][0], 0, 1e-9, 1e-9), "KAS-TEST-MAT-005: matrix solve x")
 assert(kaskad_numeric_close(solved[3][1], 2.5, 1e-9, 1e-9), "KAS-TEST-MAT-006: matrix solve y")
+make inverse := kaskad_matrix_inverse(solve_a, 1e-12)
+assert(kaskad_numeric_close(inverse[3][0], 0.5, 1e-9, 1e-9), "KAS-TEST-MAT-003D: inverse")
 
 make area_trapezoid := kaskad_numeric_integrate_trapezoid(kaskad_demo_square, 0, 1, 1000)
 make area_simpson := kaskad_numeric_integrate_simpson(kaskad_demo_square, 0, 1, 100)
