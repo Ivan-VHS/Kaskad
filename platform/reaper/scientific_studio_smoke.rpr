@@ -1,0 +1,56 @@
+# Kaskad Studio Reaper runtime smoke and conformance examples.
+import "typed_array_engine.rpr"
+import "matrix_engine.rpr"
+import "numerical_runtime.rpr"
+import "plot_engine.rpr"
+
+craft kaskad_demo_square(value) {
+    yield value * value
+}
+
+craft kaskad_demo_cubic_minus_two(value) {
+    yield value * value * value - 2
+}
+
+make vector_a := kaskad_array_make("f64", [3], [1, 2, 3])
+make vector_b := kaskad_array_make("f64", [3], [4, 5, 6])
+assert(kaskad_array_dot(vector_a, vector_b) == 32, "KAS-TEST-ARR-001: dot product")
+assert(kaskad_array_sum(vector_a) == 6, "KAS-TEST-ARR-002: array sum")
+assert(kaskad_array_at(kaskad_array_slice(vector_a, 1, 3, 1), 0) == 2, "KAS-TEST-ARR-003: array slice")
+
+make matrix_a := kaskad_matrix_from_rows([[1, 2], [3, 4]], 2, 2, "f64")
+make matrix_b := kaskad_matrix_from_rows([[5, 6], [7, 8]], 2, 2, "f64")
+make product := kaskad_matrix_multiply(matrix_a, matrix_b)
+assert(kaskad_matrix_get(product, 0, 0) == 19, "KAS-TEST-MAT-001: matrix multiplication")
+assert(kaskad_matrix_get(product, 1, 1) == 50, "KAS-TEST-MAT-002: matrix multiplication")
+assert(kaskad_matrix_trace(matrix_a) == 5, "KAS-TEST-MAT-003: trace")
+assert(kaskad_numeric_close(kaskad_matrix_determinant(matrix_a, 1e-12), -2, 1e-12, 1e-12), "KAS-TEST-MAT-004: determinant")
+make pivot_matrix := kaskad_matrix_from_rows([[0, 1], [1, 0]], 2, 2, "f64")
+assert(kaskad_numeric_close(kaskad_matrix_determinant(pivot_matrix, 1e-12), -1, 1e-12, 1e-12), "KAS-TEST-MAT-004B: pivoted determinant")
+make solve_a := kaskad_matrix_from_rows([[3, 2], [1, 2]], 2, 2, "f64")
+make solve_b := [5, 5]
+make solved := kaskad_matrix_solve(solve_a, solve_b, 1e-12)
+assert(kaskad_numeric_close(solved[3][0], 0, 1e-9, 1e-9), "KAS-TEST-MAT-005: matrix solve x")
+assert(kaskad_numeric_close(solved[3][1], 2.5, 1e-9, 1e-9), "KAS-TEST-MAT-006: matrix solve y")
+
+make area_trapezoid := kaskad_numeric_integrate_trapezoid(kaskad_demo_square, 0, 1, 1000)
+make area_simpson := kaskad_numeric_integrate_simpson(kaskad_demo_square, 0, 1, 100)
+assert(kaskad_numeric_close(area_trapezoid, 1 / 3, 1e-5, 1e-5), "KAS-TEST-NUM-001: trapezoid integral")
+assert(kaskad_numeric_close(area_simpson, 1 / 3, 1e-10, 1e-10), "KAS-TEST-NUM-002: Simpson integral")
+make root := kaskad_numeric_bisect(kaskad_demo_cubic_minus_two, 1, 2, 1e-9, 100)
+assert(root[2] == true, "KAS-TEST-NUM-003: bisection convergence")
+assert(kaskad_numeric_close(root[0] * root[0] * root[0], 2, 1e-7, 1e-7), "KAS-TEST-NUM-004: bisection root")
+
+make xs := kaskad_array_make("f64", [4], [0, 1, 2, 3])
+make ys := kaskad_array_make("f64", [4], [0, 1, 4, 9])
+make plot := kaskad_plot_line("Square curve", "x", "y", xs, ys)
+make bounds := kaskad_plot_bounds(plot)
+assert(bounds == [0, 3, 0, 9], "KAS-TEST-PLOT-001: automatic bounds")
+assert(kaskad_plot_scene_validate(plot), "KAS-TEST-PLOT-002: plot descriptor")
+
+emit "Kaskad Studio Reaper engine smoke: PASS"
+emit "array-dot = " ++ text(kaskad_array_dot(vector_a, vector_b))
+emit "matrix-det = " ++ text(kaskad_matrix_determinant(matrix_a, 1e-12))
+emit "simpson-integral-x2 = " ++ text(area_simpson)
+emit "sqrt(2)-root = " ++ text(root[0])
+emit "plot-bounds = " ++ text(bounds)
