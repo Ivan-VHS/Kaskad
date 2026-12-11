@@ -93,7 +93,7 @@ These schemas define metadata and interchange boundaries, not a completed runtim
 The Reaper modules are split by responsibility:
 
 - [Typed Array Engine](reaper/typed_array_engine.rpr) — portable flat descriptor with dtype, rank, shape and row-major data; constructors, casts, validation, indexing, reshape, rank-one slicing and elementwise operations.
-- [Matrix Engine](reaper/matrix_engine.rpr) — rank-two construction, row/column access, element access, addition/subtraction, transpose, multiplication, trace, Frobenius norm squared, partial-pivot f64 determinant and f64 Gaussian solve.
+- [Matrix Engine](reaper/matrix_engine.rpr) — rank-two construction, row/column access, element access, addition/subtraction, transpose, row/column extraction, matrix-vector and matrix multiplication, identity, trace, Frobenius norm squared, partial-pivot f64 determinant, Gaussian solve and inverse.
 - [Numerical Runtime](reaper/numerical_runtime.rpr) — finite-difference derivative/gradient, trapezoid and Simpson quadrature, bisection, Newton and scalar RK4.
 - [Plot Engine](reaper/plot_engine.rpr) — validated 2D line scene descriptor and automatic numeric bounds.
 - [Studio smoke source](reaper/scientific_studio_smoke.rpr) — array, matrix, quadrature, root and plotting assertions used by CI.
