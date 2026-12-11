@@ -65,9 +65,13 @@ The current Reaper implementation still has a compatibility runtime and a partia
 | Research documents and claim/evidence records | Existing canonical corpus |
 | Native search and function-access utilities | Existing C11 targets |
 | Research desktop | Existing read-only Win32 workbench; not yet Kaskad Studio |
-| Reaper numerical primitives | Starter source added in this branch; runtime and CI verification pending |
-| Full arrays/tensors and matrix library | Specified target; not shipped |
-| 2D/3D plotting and interactive visualization | Specified target; not shipped |
+| Typed arrays and dense matrices | Reaper v1 source added; runtime smoke pending CI |
+| Numerical Runtime | Reaper v1 source added: quadrature, derivative, root finding, gradient and scalar RK4; runtime smoke pending CI |
+| Plot geometry | Portable C11 bounds, mapping, hit-testing and ticks; local unit test passed |
+| Plot Studio scene | Reaper line-scene descriptor plus native 2D GDI plot; first increment |
+| Kaskad Studio Desktop | Native Win32 source added; Windows compile/runtime pending CI |
+| Full tensors, sparse matrices and optimized matrix kernels | Specified target; not shipped |
+| Interactive 3D plotting, dashboards and animation | Specified target; not shipped |
 | Notebook, workflow canvas and data explorer | Specified target; not shipped |
 | Optimizers, ODE/PDE solvers, ML and GPU providers | Roadmap; not shipped |
 
@@ -84,6 +88,22 @@ The first portable envelopes now have JSON Schema contracts:
 
 These schemas define metadata and interchange boundaries, not a completed runtime, importer, scheduler or renderer. Schema validation and versioned migration fixtures still need to be added to Kaskad CI.
 
+## Engine implementation v1
+
+The Reaper modules are split by responsibility:
+
+- [Typed Array Engine](reaper/typed_array_engine.rpr) — portable flat descriptor with dtype, rank, shape and row-major data; constructors, casts, validation, indexing, reshape, rank-one slicing and elementwise operations.
+- [Matrix Engine](reaper/matrix_engine.rpr) — rank-two construction, row/column access, element access, addition/subtraction, transpose, multiplication, trace, Frobenius norm squared, partial-pivot f64 determinant and f64 Gaussian solve.
+- [Numerical Runtime](reaper/numerical_runtime.rpr) — finite-difference derivative/gradient, trapezoid and Simpson quadrature, bisection, Newton and scalar RK4.
+- [Plot Engine](reaper/plot_engine.rpr) — validated 2D line scene descriptor and automatic numeric bounds.
+- [Studio smoke source](reaper/scientific_studio_smoke.rpr) — array, matrix, quadrature, root and plotting assertions used by CI.
+
+The Array descriptor is list-backed in the current Reaper reference runtime. It is a typed logical representation, not yet a zero-copy native buffer. Matrix solve and determinant convert to f64 and are approximate numerical procedures; they do not preserve exact arithmetic. The array v1 slice is limited to rank 1..8, with slicing only for rank-one arrays. These limitations are deliberate and visible in the module contracts.
+
+The portable native Plot Engine lives in ../native/studio/. It validates finite point series, computes plot bounds, maps data coordinates to a viewport, performs hit tests and generates readable axis ticks. Its C11 unit test is portable to Linux and Windows.
+
+The Windows-only kaskad_studio target is a real Win32 desktop host with source editing, open/save, Reaper CLI execution, bounded CSV preview, a GDI plot surface and a console. It calls the installed Reaper CLI; it does not embed Python or reimplement numerical algorithms in C. See [Native Studio Desktop](../native/studio/README.md).
+
 ## Local development
 
 The Reaper starter module is platform/reaper/scientific_numerics.rpr. It uses the implemented Reaper syntax profile: craft, make, vary, change, each, loop while, when, yield, indexing and the :: pipeline operator.
@@ -91,10 +111,26 @@ The Reaper starter module is platform/reaper/scientific_numerics.rpr. It uses th
 Check it with a compatible Reaper checkout/toolchain:
 
 ~~~sh
-python -m reaper --check platform/reaper/scientific_numerics.rpr
+python -m reaper --check --syntax-only platform/reaper/typed_array_engine.rpr
+python -m reaper --check --syntax-only platform/reaper/matrix_engine.rpr
+python -m reaper --check --syntax-only platform/reaper/numerical_runtime.rpr
+python -m reaper --check --syntax-only platform/reaper/plot_engine.rpr
+python -m reaper platform/reaper/scientific_studio_smoke.rpr
 ~~~
 
 This command exercises the current compatibility frontend/runtime path. It does not establish native AOT support. Kaskad CI still needs a Reaper conformance invocation before this source can be called verified.
+
+## Native desktop build
+
+On Windows with CMake and a C11 compiler:
+
+~~~powershell
+cmake -S . -B build/studio -A x64
+cmake --build build/studio --config Release --target kaskad_studio
+ctest --test-dir build/studio -C Release --output-on-failure
+~~~
+
+The project-wide Scientific Studio workflow pins the Reaper toolchain revision, parses the new modules, executes the smoke program and builds/tests the native C11 targets on Linux and Windows.
 
 ## Engineering rule
 
