@@ -479,6 +479,11 @@ export craft bind_shell_surface(component, theme, state, context, information_de
         or information_density > 1 { yield ["ERR", "density"] }
     when not (component in shell_component_catalog()) { yield ["ERR", "unknown-component"] }
     when not (state in shell_state_catalog()) { yield ["ERR", "unknown-state"] }
+    when kind(context) != "list" or size(context) != 10 { yield ["ERR", "context-shape"] }
+    when context[0] != theme { yield ["ERR", "theme-context-mismatch"] }
+    make tokens := forge_chromatic_basis(theme)
+    when tokens[0] == "ERR" { yield tokens }
+    make roles := tokens[3]
     make material := kontexa_resolve(context)
     when material[0] == "ERR" { yield material }
     make geometry := forge_shell_geometry()
@@ -488,22 +493,40 @@ export craft bind_shell_surface(component, theme, state, context, information_de
     make typography := [font_size, font_weight, line_height, information_density]
     make motion := temper_motion_curve("panel", context[7])
     yield ["ivhs.shell.surface.v1", component, theme, state,
-        material, geometry, typography, motion]
+        tokens, roles, material, geometry, typography, motion]
 }
 
 export craft shell_state_transition_admissible(previous, next, reduced_motion) {
     when kind(reduced_motion) != "boolean" { yield false }
+    when not (previous in shell_state_catalog()) or not (next in shell_state_catalog()) { yield false }
     when previous == next { yield true }
     when previous == "normal" {
         yield next == "hover" or next == "focus" or next == "selected"
             or next == "disabled" or next == "loading" or next == "error"
+            or next == "warning" or next == "empty" or next == "unavailable"
     }
-    when previous == "hover" { yield next == "normal" or next == "pressed" or next == "focus" }
-    when previous == "focus" { yield next == "normal" or next == "pressed" or next == "selected" }
+    when previous == "hover" {
+        yield next == "normal" or next == "pressed" or next == "focus" or next == "disabled"
+    }
+    when previous == "focus" {
+        yield next == "normal" or next == "pressed" or next == "selected"
+            or next == "disabled" or next == "error"
+    }
     when previous == "pressed" { yield next == "normal" or next == "selected" }
-    when previous == "loading" {
-        yield next == "success" or next == "error" or next == "partial" or next == "unavailable"
+    when previous == "selected" {
+        yield next == "normal" or next == "hover" or next == "focus"
+            or next == "disabled" or next == "loading"
     }
+    when previous == "disabled" { yield next == "normal" }
+    when previous == "loading" {
+        yield next == "success" or next == "warning" or next == "error"
+            or next == "partial" or next == "unavailable" or next == "failed"
+    }
+    when previous == "empty" { yield next == "normal" or next == "loading" or next == "stale" }
+    when previous == "stale" { yield next == "normal" or next == "loading" or next == "unavailable" }
+    when previous == "unavailable" { yield next == "normal" or next == "loading" or next == "stale" }
+    when previous == "partial" { yield next == "normal" or next == "loading" or next == "unavailable" }
+    when previous == "failed" { yield next == "normal" or next == "loading" or next == "focus" }
     when previous == "error" or previous == "warning" or previous == "success" {
         yield next == "normal" or next == "loading" or next == "focus"
     }
@@ -521,10 +544,15 @@ export craft verify_shell_dag() {
 export craft export_shell_descriptor(theme, context) {
     when theme != "dark" and theme != "light" { yield ["ERR", "theme"] }
     when not verify_shell_dag() { yield ["ERR", "cyclic-shell-pipeline"] }
+    when kind(context) != "list" or size(context) != 10 { yield ["ERR", "context-shape"] }
+    when context[0] != theme { yield ["ERR", "theme-context-mismatch"] }
+    make tokens := forge_chromatic_basis(theme)
+    when tokens[0] == "ERR" { yield tokens }
     make material := kontexa_resolve(context)
     when material[0] == "ERR" { yield material }
-    yield ["ivhs.shell.profile.v1", theme, shell_component_catalog(),
-        shell_state_catalog(), forge_shell_geometry(), material, "data-only-descriptors"]
+    yield ["ivhs.shell.profile.v1", theme, tokens, tokens[3],
+        shell_component_catalog(), shell_state_catalog(), forge_shell_geometry(),
+        material, "data-only-descriptors"]
 }
 
 export craft chromatic_fingerprint(tokens) {
