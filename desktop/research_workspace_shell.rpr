@@ -1,0 +1,79 @@
+# Kaskad research workspace interaction contract.
+# This does not turn the research corpus into a general-purpose software product.
+
+export craft workspace_id() {
+    yield "kaskad-research-workspace"
+}
+
+export craft section_valid(section) {
+    when kind(section) != "text" {
+        yield false
+    }
+    yield section == "papers" or section == "definitions" or section == "claims" or section == "proofs" or section == "counterexamples" or section == "datasets" or section == "citations" or section == "computations" or section == "reports"
+}
+
+export craft section_capability(section) {
+    when not section_valid(section) {
+        yield ""
+    }
+    when section == "computations" {
+        yield "kaskad.computation.inspect"
+    }
+    when section == "reports" {
+        yield "kaskad.report.export"
+    }
+    yield "kaskad.research.read"
+}
+
+export craft action_valid(section, action) {
+    when not section_valid(section) or kind(action) != "text" {
+        yield false
+    }
+    when section == "papers" or section == "definitions" or section == "claims" or section == "proofs" or section == "counterexamples" or section == "datasets" or section == "citations" {
+        yield action == "list" or action == "open-source" or action == "search" or action == "inspect" or action == "compare-source"
+    }
+    when section == "computations" {
+        yield action == "inspect" or action == "preview-check" or action == "run-finite-check" or action == "attach-observation"
+    }
+    yield action == "inspect" or action == "preview-report" or action == "export-report"
+}
+
+export craft command_decision(section, action, capability_granted, confirmed) {
+    when not action_valid(section, action) {
+        yield "deny-unknown-action"
+    }
+    when kind(capability_granted) != "boolean" or kind(confirmed) != "boolean" {
+        yield "deny-invalid-authority"
+    }
+    when capability_granted != true {
+        yield "deny-capability"
+    }
+    when action == "preview-check" or action == "preview-report" {
+        yield "allow-preview-only"
+    }
+    when action == "run-finite-check" or action == "attach-observation" or action == "export-report" {
+        when confirmed != true {
+            yield "deny-confirmation-required"
+        }
+        yield "request-bounded-research-operation"
+    }
+    yield "allow-read-only"
+}
+
+export craft evidence_kind_valid(kind_name) {
+    when kind(kind_name) != "text" {
+        yield false
+    }
+    yield kind_name == "formal-proof" or kind_name == "finite-verification" or kind_name == "computation-observation" or kind_name == "numerical-approximation" or kind_name == "source-reference"
+}
+
+export craft promotion_to_theorem_allowed(evidence_kind) {
+    when not evidence_kind_valid(evidence_kind) {
+        yield false
+    }
+    yield false
+}
+
+export craft scientific_source_mutation_allowed() {
+    yield false
+}
