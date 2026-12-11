@@ -215,7 +215,7 @@ static int rg_audit(const char *manifest_path, int release_mode, const char *que
     int header_seen = 0, errors = 0, pending = 0;
     rg_counts counts = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
     if (queue_path != NULL && rg_paths_same_file(manifest_path, queue_path)) {
-        (void)fprintf(stderr, "realization-gate: queue output must not refer to the input manifest\\n");
+        (void)fprintf(stderr, "realization-gate: queue output must not refer to the input manifest\n");
         return 2;
     }
     file = fopen(manifest_path, "rb");
