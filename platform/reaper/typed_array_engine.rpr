@@ -207,3 +207,37 @@ export craft kaskad_array_map(array, function, output_dtype) {
     }
     yield kaskad_array_make(output_dtype, array[2], output)
 }
+
+export craft kaskad_array_offset(array, coordinates) {
+    kaskad_array_validate(array)
+    make rank := size(array[2])
+    assert(size(coordinates) == rank, "KAS-ARR-E036: coordinate rank differs from array rank")
+    vary offset := 0
+    vary stride := 1
+    vary axis := rank - 1
+    loop while axis >= 0 {
+        make coordinate := coordinates[axis]
+        make dimension := array[2][axis]
+        assert(kind(coordinate) == "integer", "KAS-ARR-E037: coordinates must be integers")
+        assert(coordinate >= 0 and coordinate < dimension, "KAS-ARR-E038: coordinate is out of bounds")
+        change offset := offset + coordinate * stride
+        change stride := stride * dimension
+        change axis := axis - 1
+    }
+    yield offset
+}
+
+export craft kaskad_array_get_nd(array, coordinates) {
+    make offset := kaskad_array_offset(array, coordinates)
+    yield array[3][offset]
+}
+
+export craft kaskad_array_set_nd(array, coordinates, value) {
+    make offset := kaskad_array_offset(array, coordinates)
+    yield kaskad_array_set(array, offset, value)
+}
+
+export craft kaskad_array_flatten(array) {
+    kaskad_array_validate(array)
+    yield kaskad_array_make(array[1], [size(array[3])], array[3])
+}
