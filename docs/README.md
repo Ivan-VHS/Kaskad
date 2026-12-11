@@ -58,3 +58,11 @@ For each formula, state the formula and then read it in words. Define every symb
 
 - [Documentation compression and integrity standard](DOCUMENTATION_COMPRESSION_STANDARD.md) — Preserves commands, contracts, limits, warnings, diagnostics, rollback steps and evidence while removing repetition; required for documentation edits.
 - [Documentation control](DOCUMENTATION_CONTROL.md) — repository-specific publication and evidence gates.
+
+## CASCADE-H — color harmony
+
+- [CASCADE-H mathematical theory v1](COLOR_HARMONY_THEORY_V1.md) — four geometric pillars, 53 computational models, coordinate definitions, objective terms, theorem obligations and numerical limits.
+- [Reaper implementation](../research/color_harmony.rpr) and [Reaper conformance tests](../tests/color_harmony_tests.rpr) — sRGB-to-OKLab conversion, palette geometry, cyclic schemes, energy models and bounded optimization primitives.
+- [Model manifest](../research/color_harmony/manifest.v1.json), [claim register](../research/color_harmony/claims.v1.json), [manifest schema](../schemas/color-harmony-manifest.v1.schema.json) and [claim schema](../schemas/color-harmony-claims.v1.schema.json) — stable model IDs and conditional theorem/evidence status.
+
+CASCADE-H is an applied research model independent of K3 positional axioms. A passing software test does not prove an aesthetic claim or promote a mathematical statement.
