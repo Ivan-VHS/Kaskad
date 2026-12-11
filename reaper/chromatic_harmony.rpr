@@ -808,8 +808,7 @@ export craft ch_m45_minimum_separation_energy(records, pairs, minimums, weights,
 
 # M46: negative log contextual probability; probability must be in (0, 1].
 export craft ch_m46_context_energy(probability) {
-    when probability <= 0 { yield 1000000000 }
-    when probability > 1 { yield 0 }
+    when probability <= 0 or probability > 1 { yield 1000000000 }
     yield -ch_ln(probability)
 }
 
@@ -901,12 +900,18 @@ export craft ch_m51_positive_definite(hessian, tolerance) {
     vary row := 0
     loop while row < dimension {
         when size(hessian[row]) != dimension { yield [false, []] }
-        vary column := 0
-        loop while column < dimension {
-            when ch_abs(hessian[row][column] - hessian[column][row]) > tolerance { yield [false, []] }
-            change column := column + 1
-        }
         change row := row + 1
+    }
+    vary symmetry_row := 0
+    loop while symmetry_row < dimension {
+        vary symmetry_column := 0
+        loop while symmetry_column < dimension {
+            when ch_abs(hessian[symmetry_row][symmetry_column] - hessian[symmetry_column][symmetry_row]) > tolerance {
+                yield [false, []]
+            }
+            change symmetry_column := symmetry_column + 1
+        }
+        change symmetry_row := symmetry_row + 1
     }
     make minor_one := hessian[0][0]
     when minor_one <= tolerance { yield [false, [minor_one]] }
@@ -1021,6 +1026,173 @@ craft ch_test_robust_objective(point, scenario) {
 
 craft ch_close(actual, expected, tolerance) {
     yield ch_abs(actual - expected) <= tolerance
+}
+
+
+# Practical colour construction and palette evaluation API.
+# L/C/h specifications use OKLab lightness, OKLab chroma and radians.
+
+export craft ch_color_from_lch(lightness, chroma, hue) {
+    when not is_finite(lightness) or not is_finite(chroma) or not is_finite(hue) {
+        yield [false, "non-finite-lch"]
+    }
+    when lightness < 0 or lightness > 1 or chroma < 0 {
+        yield [false, "lch-range"]
+    }
+    make angle := ch_wrap_angle(hue)
+    make lab := [
+        lightness,
+        chroma * ch_cos(angle),
+        chroma * ch_sin(angle)
+    ]
+    yield [true, ch_record_from_oklab(lab)]
+}
+
+export craft ch_palette_from_lch_specs(specifications) {
+    when kind(specifications) != "list" or size(specifications) == 0 {
+        yield [false, "palette-specifications-empty"]
+    }
+    vary records := []
+    each specification in specifications {
+        when kind(specification) != "list" or size(specification) != 3 {
+            yield [false, "lch-specification-shape"]
+        }
+        make colour := ch_color_from_lch(specification[0], specification[1], specification[2])
+        when not colour[0] { yield [false, colour[1]] }
+        change records := push(records, colour[1])
+    }
+    yield [true, records]
+}
+
+export craft ch_palette_from_offsets(lightness, chroma, base_hue, offsets) {
+    when size(offsets) == 0 { yield [false, "hue-offsets-empty"] }
+    vary specifications := []
+    each offset in offsets {
+        change specifications := push(
+            specifications,
+            [lightness, chroma, ch_wrap_angle(base_hue + offset)]
+        )
+    }
+    yield ch_palette_from_lch_specs(specifications)
+}
+
+export craft ch_complementary_palette(lightness, chroma, base_hue) {
+    yield ch_palette_from_offsets(lightness, chroma, base_hue, [0, ch_pi])
+}
+
+export craft ch_triadic_palette(lightness, chroma, base_hue) {
+    yield ch_palette_from_offsets(
+        lightness, chroma, base_hue,
+        [0, 2 * ch_pi / 3, 4 * ch_pi / 3]
+    )
+}
+
+export craft ch_tetradic_palette(lightness, chroma, base_hue) {
+    yield ch_palette_from_offsets(
+        lightness, chroma, base_hue,
+        [0, ch_pi / 2, ch_pi, 3 * ch_pi / 2]
+    )
+}
+
+export craft ch_analogous_palette(lightness, chroma, base_hue, half_span, count) {
+    when count < 2 or count > 32 { yield [false, "analogous-count-range"] }
+    when half_span < 0 or half_span > ch_pi { yield [false, "analogous-span-range"] }
+    vary offsets := []
+    vary index := 0
+    loop while index < count {
+        change offsets := push(
+            offsets,
+            -half_span + 2 * half_span * index / (count - 1)
+        )
+        change index := index + 1
+    }
+    yield ch_palette_from_offsets(lightness, chroma, base_hue, offsets)
+}
+
+export craft ch_colour_to_srgb(record) {
+    make inside := ch_inside_srgb_gamut([record[6], record[7], record[8]])
+    make red_linear := ch_clamp(record[6], 0, 1)
+    make green_linear := ch_clamp(record[7], 0, 1)
+    make blue_linear := ch_clamp(record[8], 0, 1)
+    yield [
+        ch_clamp(ch_linear_to_srgb(red_linear), 0, 1),
+        ch_clamp(ch_linear_to_srgb(green_linear), 0, 1),
+        ch_clamp(ch_linear_to_srgb(blue_linear), 0, 1),
+        inside
+    ]
+}
+
+export craft ch_evaluate_palette(
+    records,
+    area_weights,
+    light_targets,
+    chroma_targets,
+    light_penalties,
+    chroma_penalties,
+    adjacency,
+    pair_angle_targets,
+    pair_penalties,
+    contrast_pairs,
+    contrast_minimums,
+    contrast_penalties,
+    target_balance,
+    separation_pairs,
+    separation_minimums,
+    separation_penalties,
+    context_probability,
+    metric_weights,
+    energy_weights,
+    reference_energy
+) {
+    when size(records) == 0 { yield [false, "palette-empty"] }
+    when size(records) != size(area_weights) {
+        yield [false, "area-weight-count"]
+    }
+    make normalized_areas := ch_m08_normalize_weights(area_weights)
+    when size(normalized_areas) != size(records) {
+        yield [false, "area-weights-invalid"]
+    }
+    vary lightness_values := []
+    vary chroma_values := []
+    each record in records {
+        change lightness_values := push(lightness_values, record[0])
+        change chroma_values := push(chroma_values, record[3])
+    }
+    make light_energy := ch_m39_lightness_energy(
+        lightness_values, light_targets, normalized_areas, light_penalties
+    )
+    make chroma_energy := ch_m40_chroma_energy(
+        chroma_values, chroma_targets, normalized_areas, chroma_penalties
+    )
+    make hue_energy := ch_m41_hue_energy(
+        records, adjacency, pair_angle_targets, pair_penalties
+    )
+    make contrast_energy := ch_m42_contrast_energy(
+        records, contrast_pairs, contrast_minimums, contrast_penalties
+    )
+    make balance_energy := ch_m43_balance_energy(
+        records, normalized_areas, target_balance
+    )
+    make gamut_energy := ch_m44_gamut_energy(records, normalized_areas)
+    make separation_energy := ch_m45_minimum_separation_energy(
+        records, separation_pairs, separation_minimums,
+        separation_penalties, metric_weights
+    )
+    make context_energy := ch_m46_context_energy(context_probability)
+    make terms := [
+        light_energy, chroma_energy, hue_energy, contrast_energy,
+        balance_energy, gamut_energy, separation_energy, context_energy
+    ]
+    when size(energy_weights) != 8 {
+        yield [false, "energy-weight-count"]
+    }
+    make total_energy := ch_m47_total_energy(terms, energy_weights)
+    yield [
+        true,
+        total_energy,
+        ch_m48_harmony_index(total_energy, reference_energy),
+        terms
+    ]
 }
 
 # Executable smoke/regression suite. A PASS is finite implementation evidence,
