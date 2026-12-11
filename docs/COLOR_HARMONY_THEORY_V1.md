@@ -124,7 +124,18 @@ x/12.92,&x\leq0.04045\\
 (L,a,b)=M_2(l,m,s),
 \]
 
-with the standard OKLab D65 matrices encoded in the Reaper module.
+with the D65 coefficients:
+
+\[
+\begin{aligned}
+l&=\sqrt[3]{.8189330101X+.3618667424Y-.1288597137Z},\\
+m&=\sqrt[3]{.0329845436X+.9293118715Y+.0361456387Z},\\
+s&=\sqrt[3]{.0482003018X+.2643662691Y+.6338517070Z},\\
+L&=.2104542553l+.7936177850m-.0040720468s,\\
+a&=1.9779984951l-2.4285922050m+.4505937099s,\\
+b&=.0259040371l+.7827717662m-.8086757660s.
+\end{aligned}
+\]
 
 4. **M04 — Chroma:** C = sqrt(a²+b²).
 
@@ -249,7 +260,7 @@ CR=\frac{\max(Y_1,Y_2)+0.05}{\min(Y_1,Y_2)+0.05}.
 D_{\min}^{CVD}=\min_{T\in\mathcal T}D(T(c_1),T(c_2)).
 \]
 
-The caller supplies the transformation matrices. This model does not claim that one fixed matrix family captures every observer or viewing condition.
+The caller supplies transformation matrices acting on linear sRGB values. This model does not claim that one fixed matrix family captures every observer or viewing condition.
 
 ### C. Color-circle geometry — M27–M38
 
@@ -403,6 +414,23 @@ The following are conditional mathematical statements about the formal model. Th
 | CH-THM-003 | Hue penalty vanishes as a neutral color's chroma tends to zero | C₀ > 0, finite other inputs, salience q(C) as defined | Limit follows directly from definition |
 | CH-THM-004 | Positive-definite Hessian at a stationary feasible point implies strict local minimum | Twice differentiability and admissible tangent-space condition | Standard second-order sufficient condition |
 | CH-THM-005 | A Pareto-optimal point exists for continuous finite objectives on a nonempty compact feasible set | Finite objective count and compact feasible domain | Conditional theorem; proof record requires independent review |
+
+
+### Conditional proof sketches
+
+**CH-THM-001 — existence.** Let F be nonempty and compact, and let E:F→R be continuous. By the Weierstrass extreme value theorem, E(F) is compact in R and therefore contains its infimum. Hence there is P* in F with E(P*) = min(P in F) E(P). The assumptions are essential: an empty feasible set has no minimizer, and continuity on a noncompact domain does not guarantee attainment.
+
+**CH-THM-002 — common hue rotation.** Suppose each angular term is a function only of wrapped pairwise differences. Under hᵢ' = hᵢ + φ, each difference becomes (hᵢ+φ)−(hⱼ+φ)=hᵢ−hⱼ. Its wrapped value and every pairwise angular term are unchanged. Their finite sum is unchanged. The complete objective is invariant only when its non-angular terms and feasible set are also invariant under the same rotation.
+
+**CH-THM-003 — neutral hue salience.** For C₀>0,
+\[
+0\leq q(C)=\frac{C^2}{C^2+C_0^2}\leq\frac{C^2}{C_0^2}.
+\]
+The upper bound tends to zero as C→0, so by the squeeze theorem q(C)→0. This proves the declared salience limit, not a universal model of human color perception.
+
+**CH-THM-004 — strict local minimum.** Let x* be a stationary feasible point of a twice continuously differentiable objective. Assume the Hessian restricted to the feasible tangent space is positive definite. Then there is m>0 such that the restricted quadratic form is at least m‖v‖² for every tangent direction v. Taylor expansion gives E(x*+v)−E(x*) = ½vᵀHv + o(‖v‖²), which is positive for every sufficiently small nonzero feasible displacement. Thus x* is a strict local minimum. For equality-constrained problems, regularity and the correct restricted (Lagrangian) Hessian must be used. The implementation check expects the caller to supply the gradient and Hessian in the relevant local coordinates (or tangent basis).
+
+**CH-THM-005 — existence of a Pareto point.** Let F be nonempty compact and let f₁,…,fₘ:F→R be continuous, with m finite. The scalar function S(x)=Σⱼfⱼ(x) is continuous, so it attains a minimum at some x*. If a point y were no worse in every objective and strictly better in at least one, then S(y)<S(x*), contradicting minimality. Therefore x* is Pareto-optimal. This proof uses strictly positive weights (unit weights shown); it proves existence, not uniqueness or a preferred trade-off.
 
 The implementation checks some finite predicates and numerical conditions; it is not a proof assistant and does not generate machine-checked proof objects. No test result promotes a claim status.
 

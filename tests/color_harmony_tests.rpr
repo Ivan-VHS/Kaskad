@@ -102,7 +102,6 @@ assert(color["pillar_02_anisotropic_perceptual_metric"]()[0] == "CH-PILLAR-02", 
 assert(color["pillar_03_orbital_symmetry_geometry"]()[0] == "CH-PILLAR-03", "pillar III")
 assert(color["pillar_04_harmony_potential_geometry"]()[0] == "CH-PILLAR-04", "pillar IV")
 
-emit "KASKAD_COLOR_HARMONY_V1:PASS"
 
 
 # End-to-end sRGB and scheme APIs.
