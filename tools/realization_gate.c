@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #define RG_MAX_LINE 8192U
 #define RG_MAX_ROWS 4096U
 #define RG_FIELD_COUNT 6U
@@ -167,6 +168,8 @@ static int rg_self_test(void)
     RG_EXPECT(!rg_valid_id("Kernel Memory Manager"), "invalid feature id");
     RG_EXPECT(rg_valid_state("VERIFIED"), "known lifecycle state");
     RG_EXPECT(!rg_valid_state("DONE"), "unknown lifecycle state");
+    RG_EXPECT(rg_paths_same_file("manifest.tsv", "manifest.tsv"),
+              "queue output alias guard");
     RG_EXPECT(rg_safe_relative_path("src/core/module.c"), "relative path");
     RG_EXPECT(!rg_safe_relative_path("../../outside.c"), "parent traversal rejected");
     RG_EXPECT(!rg_safe_relative_path("/etc/passwd"), "absolute path rejected");
@@ -191,15 +194,31 @@ static int rg_self_test(void)
     (void)puts("realization-gate self-test: PASS");
     return 0;
 }
+static int rg_paths_same_file(const char *left, const char *right)
+{
+    struct stat left_status;
+    struct stat right_status;
+    if (left == NULL || right == NULL) return 0;
+    if (strcmp(left, right) == 0) return 1;
+    if (stat(left, &left_status) != 0 || stat(right, &right_status) != 0) return 0;
+    return left_status.st_dev == right_status.st_dev &&
+        left_status.st_ino == right_status.st_ino;
+}
+
 static int rg_audit(const char *manifest_path, int release_mode, const char *queue_path)
 {
-    FILE *file = fopen(manifest_path, "rb");
+    FILE *file;
     FILE *queue = NULL;
     char line[RG_MAX_LINE];
     char ids[RG_MAX_ROWS][128];
     size_t id_count = 0U, line_number = 0U;
     int header_seen = 0, errors = 0, pending = 0;
     rg_counts counts = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};
+    if (queue_path != NULL && rg_paths_same_file(manifest_path, queue_path)) {
+        (void)fprintf(stderr, "realization-gate: queue output must not refer to the input manifest\n");
+        return 2;
+    }
+    file = fopen(manifest_path, "rb");
     if (file == NULL) {
         (void)fprintf(stderr, "realization-gate: cannot open manifest: %s\n", manifest_path);
         return 2;
