@@ -56,7 +56,7 @@ def test_wcag_contrast_reference_values():
     black, white = hex_to_srgb("#000000"), hex_to_srgb("#FFFFFF")
     assert contrast_ratio(black, white) == pytest.approx(21.0, abs=1e-9)
     assert wcag_text_pass(black, white)
-    assert not wcag_text_pass(hex_to_srgb("#737373"), white)
+    assert not wcag_text_pass(hex_to_srgb("#808080"), white)
 
 
 def test_relative_luminance_is_bounded_for_srgb():
