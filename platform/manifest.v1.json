@@ -1,0 +1,180 @@
+{
+  "schema": "kaskad.platform-capability-manifest/v1",
+  "product": {
+    "id": "kaskad-studio",
+    "name": "Kaskad Studio",
+    "positioning": "Integrated scientific-computing and research environment",
+    "design_principles": [
+      "local-first",
+      "reproducible-by-default",
+      "evidence-aware",
+      "Reaper-owned-domain-logic",
+      "capability-gated-acceleration",
+      "accessible-workspace"
+    ]
+  },
+  "status_legend": {
+    "implemented_existing": "Present in the inspected repository baseline with a documented implementation surface.",
+    "added_unverified": "Source added in this change; execution and conformance have not yet been verified in Kaskad CI.",
+    "specified": "Architecture and contract are defined; implementation is not shipped.",
+    "planned": "Roadmap item without a complete implementation contract."
+  },
+  "capabilities": [
+    {
+      "id": "k3-exact-core",
+      "name": "K3 exact finite arithmetic",
+      "domain": "mathematics",
+      "status": "implemented_existing",
+      "owner": "Reaper",
+      "evidence": ["src/kaskad_k3", "tests", "vectors/k3-vectors.json"],
+      "boundary": "The current reference implementation is legacy Python and the migration policy is not complete; do not claim a fully native Reaper runtime."
+    },
+    {
+      "id": "research-evidence",
+      "name": "Research records and evidence boundaries",
+      "domain": "research",
+      "status": "implemented_existing",
+      "owner": "Kaskad research corpus",
+      "evidence": ["docs/K3_CLAIM_REGISTRY.json", "docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md"],
+      "boundary": "A finite computation or passing software test does not automatically prove a theorem."
+    },
+    {
+      "id": "research-workbench",
+      "name": "Native read-only research workbench",
+      "domain": "desktop",
+      "status": "implemented_existing",
+      "owner": "C11 platform adapter",
+      "evidence": ["native/research_workbench"],
+      "boundary": "This is not the full Kaskad Studio shell and does not edit records or execute proofs."
+    },
+    {
+      "id": "scientific-numeric-primitives",
+      "name": "Reaper scientific numerical primitives",
+      "domain": "numerics",
+      "status": "added_unverified",
+      "owner": "Reaper",
+      "source": "platform/reaper/scientific_numerics.rpr",
+      "boundary": "Scalar reductions and indexed matrix operations only; no complete array runtime, static type system or native backend parity is implied."
+    },
+    {
+      "id": "array-tensor-runtime",
+      "name": "Typed arrays, matrices and tensors",
+      "domain": "core-computing",
+      "status": "specified",
+      "owner": "Reaper",
+      "boundary": "Requires versioned shape, stride, dtype, ownership, slicing, broadcasting, missing-value and memory-layout contracts."
+    },
+    {
+      "id": "linear-algebra",
+      "name": "Dense and sparse linear algebra",
+      "domain": "numerics",
+      "status": "specified",
+      "owner": "Reaper",
+      "boundary": "Requires tested factorization, decomposition, conditioning, sparse formats and backend conformance."
+    },
+    {
+      "id": "symbolic-computation",
+      "name": "Symbolic mathematics and assumptions",
+      "domain": "mathematics",
+      "status": "specified",
+      "owner": "Reaper",
+      "boundary": "Exact transformation rules must be separated from heuristic simplification and numeric approximation."
+    },
+    {
+      "id": "data-explorer",
+      "name": "Data import, inspection and transformation",
+      "domain": "data-science",
+      "status": "specified",
+      "owner": "Reaper",
+      "boundary": "Format adapters, schema inference, null semantics and lossy-conversion reporting remain to be implemented."
+    },
+    {
+      "id": "plot-studio",
+      "name": "Interactive scientific visualization",
+      "domain": "visualization",
+      "status": "specified",
+      "owner": "Native visualization host",
+      "boundary": "2D/3D scenes, export, accessibility, hit-testing and data-to-visual mapping require independent tests."
+    },
+    {
+      "id": "notebook-workspace",
+      "name": "Reproducible notebooks and reports",
+      "domain": "research-operations",
+      "status": "specified",
+      "owner": "Reaper",
+      "boundary": "Cell dependency, execution ordering, cached outputs, invalidation and provenance contracts remain to be implemented."
+    },
+    {
+      "id": "workflow-canvas",
+      "name": "Typed visual workflow graph",
+      "domain": "automation",
+      "status": "specified",
+      "owner": "Reaper",
+      "boundary": "Graph validation, deterministic scheduling, cancellation and resource admission remain to be implemented."
+    },
+    {
+      "id": "numerical-analysis",
+      "name": "Interpolation, quadrature, differentiation and root solving",
+      "domain": "numerics",
+      "status": "specified",
+      "owner": "Reaper",
+      "boundary": "Each algorithm requires method-specific assumptions, convergence criteria and error estimates."
+    },
+    {
+      "id": "optimization-statistics",
+      "name": "Optimization, statistics and uncertainty analysis",
+      "domain": "data-science",
+      "status": "specified",
+      "owner": "Reaper",
+      "boundary": "Numerical tolerances, random seeds, distribution assumptions and diagnostics must be explicit."
+    },
+    {
+      "id": "signal-image-processing",
+      "name": "Signal and image processing",
+      "domain": "engineering",
+      "status": "specified",
+      "owner": "Reaper",
+      "boundary": "Sampling, units, boundary conditions, color spaces and transform conventions must be declared."
+    },
+    {
+      "id": "simulation-systems",
+      "name": "ODE/PDE, control and system simulation",
+      "domain": "engineering",
+      "status": "specified",
+      "owner": "Reaper",
+      "boundary": "Solver stability, stiffness, discretization, conservation and residual tests are required."
+    },
+    {
+      "id": "machine-learning",
+      "name": "Machine learning experiment environment",
+      "domain": "ai-ml",
+      "status": "planned",
+      "owner": "Reaper",
+      "boundary": "Training and inference backends must expose model provenance, determinism and device capabilities."
+    },
+    {
+      "id": "parallel-accelerators",
+      "name": "SIMD, parallel CPU and GPU execution providers",
+      "domain": "runtime",
+      "status": "planned",
+      "owner": "Native capability providers",
+      "boundary": "No acceleration is claimed until numerical parity, resource isolation and benchmark gates pass."
+    },
+    {
+      "id": "toolbox-packages",
+      "name": "Versioned toolbox and extension packages",
+      "domain": "extensibility",
+      "status": "specified",
+      "owner": "Reaper",
+      "boundary": "Requires package identity, dependency lock, signature/trust policy, API compatibility and reproducible resolution."
+    },
+    {
+      "id": "experiment-provenance",
+      "name": "Experiment history and reproducibility bundle",
+      "domain": "research-operations",
+      "status": "specified",
+      "owner": "Kaskad research corpus",
+      "boundary": "Must bind source hashes, data hashes, runtime, backend, parameters, precision, seed and outputs."
+    }
+  ]
+}
