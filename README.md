@@ -16,7 +16,14 @@ This is an active architecture direction, not a claim that the full MATLAB-class
 - [Kaskad Studio product layer](platform/README.md)
 - [Scientific Studio architecture v1](docs/KASKAD_SCIENTIFIC_STUDIO_ARCHITECTURE_V1.md)
 - [Capability and maturity manifest](platform/manifest.v1.json)
-- [Reaper numerical starter source](platform/reaper/scientific_numerics.rpr)
+- [Typed Array Engine](platform/reaper/typed_array_engine.rpr)
+- [Matrix Engine](platform/reaper/matrix_engine.rpr)
+- [Numerical Runtime](platform/reaper/numerical_runtime.rpr)
+- [Reaper Plot Engine](platform/reaper/plot_engine.rpr)
+- [Native Win32 Studio Desktop](native/studio/README.md)
+- [Portable Plot Engine tests](native/studio/tests/test_plot_engine.c)
+- [Scientific Studio CI](.github/workflows/scientific-studio.yml)
+- [Reaper engine smoke program](platform/reaper/scientific_studio_smoke.rpr)
 - [Independent numerical reference vectors](platform/tests/scientific_numerics.vectors.json)
 
 ## Desktop application
