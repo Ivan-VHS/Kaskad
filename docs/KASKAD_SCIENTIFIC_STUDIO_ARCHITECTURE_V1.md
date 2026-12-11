@@ -251,8 +251,8 @@ The current implementation branch adds the following source surfaces:
 
 | Surface | Added source | Current qualification |
 |---|---|---|
-| Typed arrays | platform/reaper/typed_array_engine.rpr | Reaper flat descriptors; rank/shape/dtype validation, access/update/reshape, rank-one slice, elementwise operations, sum and dot |
-| Dense matrices | platform/reaper/matrix_engine.rpr | Row-major matrix construction/access, arithmetic, transpose, multiplication, trace, Frobenius norm, f64 partial-pivot determinant and solve |
+| Typed arrays | platform/reaper/typed_array_engine.rpr | Reaper flat descriptors; rank/shape/dtype validation, flat and multidimensional indexing, update/reshape, rank-one slice, flatten, elementwise operations, sum and dot |
+| Dense matrices | platform/reaper/matrix_engine.rpr | Row-major matrix construction/access, row/column extraction, arithmetic, transpose, matrix-vector/matrix multiplication, identity, trace, Frobenius norm, f64 partial-pivot determinant, solve and inverse |
 | Numerical runtime | platform/reaper/numerical_runtime.rpr | Derivative/gradient, trapezoid and Simpson quadrature, bisection, Newton and scalar RK4 |
 | Plot scenes | platform/reaper/plot_engine.rpr | Validated 2D line scene and bounds |
 | Plot geometry | native/studio/src/plot_engine.c | Portable C11 series validation, auto-bounds, viewport transform, hit testing and nice ticks |
