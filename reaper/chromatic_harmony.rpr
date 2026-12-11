@@ -679,22 +679,26 @@ export craft ch_m37_gap_entropy(hues) {
 # M38: best-rotation weighted alignment with a target geometry.
 export craft ch_m38_alignment_score(hues, targets, weights) {
     when size(hues) != size(targets) or size(hues) != size(weights) or size(hues) == 0 { yield 0 }
-    vary offsets := []
+    vary horizontal := 0
+    vary vertical := 0
+    vary denominator := 0
     vary index := 0
     loop while index < size(hues) {
-        change offsets := push(offsets, ch_m06_delta_hue(hues[index], targets[index]))
+        make offset := ch_m06_delta_hue(hues[index], targets[index])
+        change horizontal := horizontal + weights[index] * ch_cos(offset)
+        change vertical := vertical + weights[index] * ch_sin(offset)
+        change denominator := denominator + weights[index]
         change index := index + 1
     }
-    make rotation := ch_circular_mean(offsets)
+    when denominator <= ch_eps { yield 0 }
+    make rotation := ch_atan2(vertical, horizontal)
     vary numerator := 0
-    vary denominator := 0
     vary cursor := 0
     loop while cursor < size(hues) {
-        change numerator := numerator + weights[cursor] * ch_cos(ch_m06_delta_hue(hues[cursor], targets[cursor] + rotation))
-        change denominator := denominator + weights[cursor]
+        make residual := ch_m06_delta_hue(hues[cursor], targets[cursor] + rotation)
+        change numerator := numerator + weights[cursor] * ch_cos(residual)
         change cursor := cursor + 1
     }
-    when denominator <= ch_eps { yield 0 }
     yield numerator / denominator
 }
 
