@@ -67,19 +67,28 @@
     },
     {
       "id": "array-tensor-runtime",
-      "name": "Typed arrays, matrices and tensors",
+      "name": "Typed Array and Matrix Engine v1",
       "domain": "core-computing",
-      "status": "specified",
+      "status": "added_unverified",
       "owner": "Reaper",
-      "boundary": "Requires versioned shape, stride, dtype, ownership, slicing, broadcasting, missing-value and memory-layout contracts."
+      "boundary": "Reaper-owned typed flat arrays with dtype, shape and row-major layout; v1 supports rank 1..8 arrays, rank-two matrices, get/set, reshape, rank-one slicing, arithmetic, dot, matrix multiplication, transpose, trace, Frobenius norm squared, determinant and Gaussian solve. Storage is list-backed in the current Reaper runtime; no native typed buffer, sparse matrix, tensor views, broadcasting engine or backend performance claim.",
+      "evidence": [
+        "platform/reaper/typed_array_engine.rpr",
+        "platform/reaper/matrix_engine.rpr",
+        "platform/reaper/scientific_studio_smoke.rpr"
+      ]
     },
     {
       "id": "linear-algebra",
-      "name": "Dense and sparse linear algebra",
+      "name": "Dense Matrix Engine v1",
       "domain": "numerics",
-      "status": "specified",
+      "status": "added_unverified",
       "owner": "Reaper",
-      "boundary": "Requires tested factorization, decomposition, conditioning, sparse formats and backend conformance."
+      "boundary": "Dense row-major matrix operations with f64 partial-pivot determinant and solve. Sparse formats, QR/SVD/Cholesky/LU APIs, condition estimates and optimized native kernels are not implemented.",
+      "evidence": [
+        "platform/reaper/matrix_engine.rpr",
+        "platform/reaper/scientific_studio_smoke.rpr"
+      ]
     },
     {
       "id": "symbolic-computation",
@@ -99,11 +108,17 @@
     },
     {
       "id": "plot-studio",
-      "name": "Interactive scientific visualization",
+      "name": "Plot Scene and Native Plot Engine v1",
       "domain": "visualization",
-      "status": "specified",
-      "owner": "Native visualization host",
-      "boundary": "2D/3D scenes, export, accessibility, hit-testing and data-to-visual mapping require independent tests."
+      "status": "added_unverified",
+      "owner": "Reaper scene descriptors + C11 native renderer",
+      "boundary": "Reaper creates validated 2D line scene descriptors; C11 geometry implements finite series validation, bounds, screen mapping, hit-testing and nice ticks. Win32 GDI renders the first line plot. This is not a complete 3D plotting system.",
+      "evidence": [
+        "platform/reaper/plot_engine.rpr",
+        "native/studio/include/plot_engine.h",
+        "native/studio/src/plot_engine.c",
+        "native/studio/tests/test_plot_engine.c"
+      ]
     },
     {
       "id": "notebook-workspace",
@@ -123,11 +138,15 @@
     },
     {
       "id": "numerical-analysis",
-      "name": "Interpolation, quadrature, differentiation and root solving",
+      "name": "Numerical Runtime v1",
       "domain": "numerics",
-      "status": "specified",
+      "status": "added_unverified",
       "owner": "Reaper",
-      "boundary": "Each algorithm requires method-specific assumptions, convergence criteria and error estimates."
+      "boundary": "Finite-difference derivative and gradient, trapezoid/Simpson quadrature, bisection, Newton and scalar RK4 are present in Reaper source. Runtime smoke is pending CI; convergence is reported explicitly, and no stiff solver, adaptive solver, interval arithmetic or PDE implementation is included.",
+      "evidence": [
+        "platform/reaper/numerical_runtime.rpr",
+        "platform/reaper/scientific_studio_smoke.rpr"
+      ]
     },
     {
       "id": "optimization-statistics",
@@ -200,6 +219,30 @@
         "schemas/kaskad_plot_v1.schema.json"
       ],
       "boundary": "Schemas define portable data contracts only; loaders, validators in CI, serializers and runtime services are not shipped."
+    },
+    {
+      "id": "native-studio-desktop",
+      "name": "Kaskad Studio native Win32 desktop host",
+      "domain": "desktop",
+      "status": "added_unverified",
+      "owner": "C11 Win32 platform adapter",
+      "evidence": [
+        "native/studio/src/studio_main.c",
+        "native/studio/CMakeLists.txt",
+        "native/studio/README.md"
+      ],
+      "boundary": "Native Win32 workspace provides Reaper source editor, open/save, CLI execution, CSV preview, 2D plotting and console. The Windows build is delegated to CI; no local Windows compiler/runtime was available for this session. Notebook cells, dockable layout, full data grid, 3D, project serialization and remote execution remain absent."
+    },
+    {
+      "id": "studio-ci",
+      "name": "Studio conformance and Windows build workflow",
+      "domain": "quality",
+      "status": "added_unverified",
+      "owner": "GitHub Actions",
+      "evidence": [
+        ".github/workflows/scientific-studio.yml"
+      ],
+      "boundary": "Pinned Reaper compatibility runner parses and executes the Reaper smoke source; Linux and Windows CMake jobs build native targets and run portable Plot Engine tests. Workflow result is the release gate, not a mathematical proof."
     }
   ]
 }
