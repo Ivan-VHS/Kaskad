@@ -261,7 +261,7 @@ export craft ch_m04_chroma(lab) {
 # M05: cyclic OKLab hue angle in radians.
 export craft ch_m05_hue(lab) {
     when ch_m04_chroma(lab) <= ch_eps { yield 0 }
-    make hue := ch_atan2(lab[2], lab[1])
+    vary hue := ch_atan2(lab[2], lab[1])
     when hue < 0 { change hue := hue + ch_tau }
     yield hue
 }
