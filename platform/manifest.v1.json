@@ -71,7 +71,7 @@
       "domain": "core-computing",
       "status": "added_unverified",
       "owner": "Reaper",
-      "boundary": "Reaper-owned typed flat arrays with dtype, shape and row-major layout; v1 supports rank 1..8 arrays, rank-two matrices, get/set, reshape, rank-one slicing, arithmetic, dot, matrix multiplication, transpose, trace, Frobenius norm squared, determinant and Gaussian solve. Storage is list-backed in the current Reaper runtime; no native typed buffer, sparse matrix, tensor views, broadcasting engine or backend performance claim.",
+      "boundary": "Reaper-owned typed flat arrays with dtype, shape, rank and row-major layout; supports rank 1..8, validated construction/casts, flat and multidimensional indexing, update, reshape, rank-one slicing, flattening, elementwise operations, sum and dot. Storage is list-backed in the current Reaper runtime; no native typed buffer, zero-copy views, sparse formats, full broadcasting engine or backend performance claim.",
       "evidence": [
         "platform/reaper/typed_array_engine.rpr",
         "platform/reaper/matrix_engine.rpr",
@@ -84,7 +84,7 @@
       "domain": "numerics",
       "status": "added_unverified",
       "owner": "Reaper",
-      "boundary": "Dense row-major matrix operations with f64 partial-pivot determinant and solve. Sparse formats, QR/SVD/Cholesky/LU APIs, condition estimates and optimized native kernels are not implemented.",
+      "boundary": "Dense row-major operations include matrix-vector and matrix-matrix products, transpose, row/column extraction, identity, trace, Frobenius norm squared, f64 partial-pivot determinant, solve and inverse. Sparse formats, QR/SVD/Cholesky/LU APIs, condition estimates and optimized native kernels are not implemented.",
       "evidence": [
         "platform/reaper/matrix_engine.rpr",
         "platform/reaper/scientific_studio_smoke.rpr"
