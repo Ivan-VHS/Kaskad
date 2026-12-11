@@ -52,3 +52,21 @@ export craft export_scope_decision(target, local_only, confirmed) {
     when confirmed != true { yield "deny-confirmation" }
     yield "allow-local-research-export"
 }
+
+export craft shell_manifest() {
+    yield {
+        "schema": "vhs.application-shell.v1",
+        "product": "Kaskad Research Workbench",
+        "layout": "mathematical-research-workbench",
+        "navigation": ["research_home", "foundations", "theory", "definitions", "claim_graph", "proofs", "counterexamples", "computational_evidence", "crosswalks", "review", "publications", "settings"],
+        "chrome": ["title-bar", "corpus-navigator", "search-palette", "citation-panel", "review-rail", "notification-center", "status-bar"],
+        "panels": [
+            {"id": "corpus", "dock": "left", "role": "source-corpus-navigation"},
+            {"id": "claim-graph", "dock": "center", "role": "claim-dependency-graph"},
+            {"id": "proof-viewer", "dock": "right", "role": "formal-proof-inspection"},
+            {"id": "evidence-inspector", "dock": "bottom", "role": "typed-proof-computation-counterexample"}
+        ],
+        "evidence": {"proof": "formal-proof", "computation": "computational-observation-not-proof", "counterexample": "counterexample-under-review"},
+        "interaction": {"minimum_target_px": 44, "external_transfer": "deny-by-default", "local_exports": "confirmed"}
+    }
+}
