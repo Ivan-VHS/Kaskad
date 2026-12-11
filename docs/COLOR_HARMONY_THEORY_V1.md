@@ -34,10 +34,11 @@ Angles are radians throughout the .rpr API. A UI may display degrees, but must c
 ### PILLAR 01 — Cyclic Chromatic Manifold (CCM)
 
 \[
-\mathcal M=\{(L,C,h):L\in\mathbb R,\ C\geq0,\ h\in S^1\}.
+\mathcal M=\mathbb R\times\bigl([0,\infty)\times S^1\bigr)/\sim,\qquad
+(0,h)\sim(0,h')\ \text{for all }h,h'\in S^1.
 \]
 
-Hue belongs to the circle S¹, so 0 and 2π are the same point. Hue salience tends to zero with chroma:
+For C > 0, hue belongs to S¹, so 0 and 2π are the same point. At C = 0 all hue labels are identified as one neutral point. Away from that neutral stratum the coordinate space is a 3D manifold; the neutral point is the polar-coordinate singular stratum. Hue salience tends to zero with chroma:
 
 \[
 q(C)=\frac{C^2}{C^2+C_0^2},\qquad \lim_{C\to0}q(C)=0.
@@ -58,7 +59,7 @@ w_L&0&0\\
 \end{bmatrix}.
 \]
 
-For positive weights and C > 0, the tensor is positive definite. At C = 0, the hue coordinate degenerates intentionally: hue is not perceptually identifiable for a neutral color under this model.
+For strictly positive weights and C > 0, the tensor is positive definite. At C = 0, the hue component vanishes intentionally: hue is not perceptually identifiable for a neutral color under this model. Thus this is a Riemannian metric on the non-neutral stratum and a degenerate extension at the neutral stratum.
 
 The line element is ds² = d𝒙ᵀGd𝒙. The implemented finite pair metric and polyline path metric are computational approximations, not a general exact geodesic solver.
 
@@ -404,6 +405,23 @@ The following are conditional mathematical statements about the formal model. Th
 | CH-THM-005 | A Pareto-optimal point exists for continuous finite objectives on a nonempty compact feasible set | Finite objective count and compact feasible domain | Conditional theorem; proof record requires independent review |
 
 The implementation checks some finite predicates and numerical conditions; it is not a proof assistant and does not generate machine-checked proof objects. No test result promotes a claim status.
+
+
+### Conditional proof sketches
+
+**CH-THM-001 — existence.** Let F be nonempty and compact, and let E:F→R be continuous. By the Weierstrass extreme value theorem, E(F) is compact in R and therefore contains its infimum. Hence there is P* in F with E(P*) = min(P in F) E(P). The assumptions are essential: an empty feasible set has no minimizer, and continuity on a noncompact domain does not guarantee attainment.
+
+**CH-THM-002 — common hue rotation.** Suppose each angular term is a function only of wrapped pairwise differences. Under hᵢ' = hᵢ + φ, each difference becomes (hᵢ+φ)−(hⱼ+φ)=hᵢ−hⱼ. Its wrapped value and every pairwise angular term are unchanged. Their finite sum is unchanged. The complete objective is invariant only when its non-angular terms and feasible set are also invariant under the same rotation.
+
+**CH-THM-003 — neutral hue salience.** For C₀>0,
+\[
+0\leq q(C)=\frac{C^2}{C^2+C_0^2}\leq\frac{C^2}{C_0^2}.
+\]
+The upper bound tends to zero as C→0, so by the squeeze theorem q(C)→0. This proves the declared salience limit, not a universal model of human color perception.
+
+**CH-THM-004 — strict local minimum.** Let x* be a stationary feasible point of a twice continuously differentiable objective. Assume the Hessian restricted to the feasible tangent space is positive definite. Then there is m>0 such that the restricted quadratic form is at least m‖v‖² for every tangent direction v. Taylor expansion gives E(x*+v)−E(x*) = ½vᵀHv + o(‖v‖²), which is positive for every sufficiently small nonzero feasible displacement. Thus x* is a strict local minimum. For equality-constrained problems, regularity and the correct restricted (Lagrangian) Hessian must be used.
+
+**CH-THM-005 — existence of a Pareto point.** Let F be nonempty compact and let f₁,…,fₘ:F→R be continuous, with m finite. The scalar function S(x)=Σⱼfⱼ(x) is continuous, so it attains a minimum at some x*. If a point y were no worse in every objective and strictly better in at least one, then S(y)<S(x*), contradicting minimality. Therefore x* is Pareto-optimal. This proof uses strictly positive weights (unit weights shown); it proves existence, not uniqueness or a preferred trade-off.
 
 ### Evidence classes
 

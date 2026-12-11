@@ -816,7 +816,7 @@ export craft m53_robust_objective(samples, variance_weight) {
 
 # Four geometric pillars as typed, stable descriptors.
 export craft pillar_01_cyclic_chromatic_manifold() {
-    yield ["CH-PILLAR-01", "cyclic_chromatic_manifold", "(L,C,h), h in S1; chroma-dependent hue salience", "M01-M13"]
+    yield ["CH-PILLAR-01", "cyclic_chromatic_manifold", "polar OKLab space; all zero-chroma hue labels are identified; hue salience depends on chroma", "M01-M13"]
 }
 
 export craft pillar_02_anisotropic_perceptual_metric() {

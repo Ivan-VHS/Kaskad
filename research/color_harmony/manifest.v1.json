@@ -35,7 +35,7 @@
       "id": "CH-PILLAR-01",
       "name": "Cyclic Chromatic Manifold",
       "short_name": "CCM",
-      "scope": "Hue lives on S1; chroma controls hue salience; display gamut is a constrained subset.",
+      "scope": "Polar OKLab chromatic space; all zero-chroma hue labels are identified as one neutral point; hue salience is chroma-dependent; display gamut is a constrained subset.",
       "models": [
         "M01",
         "M02",
