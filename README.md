@@ -7,6 +7,25 @@ Kaskad keeps mathematical definitions, claims, proof obligations, computational 
 [![CI](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml)
 
+## Kaskad Studio — scientific-computing platform
+
+Kaskad is being expanded beyond a mathematical research corpus into **Kaskad Studio**, an integrated environment for numerical computing, data analysis, scientific visualization, simulation, engineering workflows and reproducible research. K3 remains a first-class mathematical subsystem rather than the entire product.
+
+This is an active architecture direction, not a claim that the full MATLAB-class application is already shipped. The current desktop executable remains the read-only Native Research Workbench.
+
+- [Kaskad Studio product layer](platform/README.md)
+- [Scientific Studio architecture v1](docs/KASKAD_SCIENTIFIC_STUDIO_ARCHITECTURE_V1.md)
+- [Capability and maturity manifest](platform/manifest.v1.json)
+- [Typed Array Engine](platform/reaper/typed_array_engine.rpr)
+- [Matrix Engine](platform/reaper/matrix_engine.rpr)
+- [Numerical Runtime](platform/reaper/numerical_runtime.rpr)
+- [Reaper Plot Engine](platform/reaper/plot_engine.rpr)
+- [Native Win32 Studio Desktop](native/studio/README.md)
+- [Portable Plot Engine tests](native/studio/tests/test_plot_engine.c)
+- [Scientific Studio CI](.github/workflows/scientific-studio.yml)
+- [Reaper engine smoke program](platform/reaper/scientific_studio_smoke.rpr)
+- [Independent numerical reference vectors](platform/tests/scientific_numerics.vectors.json)
+
 ## Desktop application
 
 [**Download Kaskad Workbench — Windows x64**](https://github.com/Ivan-VHS/Kaskad/releases)

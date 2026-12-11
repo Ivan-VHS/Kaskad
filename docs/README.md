@@ -1,5 +1,11 @@
 # Kaskad — mathematical documentation
 
+## Scientific-computing platform
+
+- [Kaskad Scientific Studio architecture v1](KASKAD_SCIENTIFIC_STUDIO_ARCHITECTURE_V1.md) — integrated scientific-computing product architecture, desktop workspace, numerical/data/visualization layers, reproducibility and performance gates.
+- [Kaskad Studio platform layer](../platform/README.md) — product surfaces, module inventory and current implementation boundaries.
+- [Capability manifest](../platform/manifest.v1.json) — canonical status of existing, added-unverified, specified and planned capabilities.
+
 ## Executable implementation
 
 - [Executable research ledger v1](EXECUTABLE_RESEARCH_LEDGER_V1.md) — provenance-linked hypotheses/evidence, contradiction tracking, manual review state and audit hash chain.
