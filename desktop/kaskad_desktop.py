@@ -110,7 +110,7 @@ class KaskadWorkbench(tk.Tk):
         """Copy the current summary and full exact-result detail."""
         detail = self.details.get("1.0", "end-1c").strip()
         summary = self.result_text.get().strip()
-        payload = summary if not detail else f"{summary}\\n\\n{detail}"
+        payload = summary if not detail else f"{summary}\n\n{detail}"
         if not payload:
             return
         self.clipboard_clear()
