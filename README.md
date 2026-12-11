@@ -7,6 +7,18 @@ Kaskad keeps mathematical definitions, claims, proof obligations, computational 
 [![CI](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml)
 
+## Kaskad Studio — scientific-computing platform
+
+Kaskad is being expanded beyond a mathematical research corpus into **Kaskad Studio**, an integrated environment for numerical computing, data analysis, scientific visualization, simulation, engineering workflows and reproducible research. K3 remains a first-class mathematical subsystem rather than the entire product.
+
+This is an active architecture direction, not a claim that the full MATLAB-class application is already shipped. The current desktop executable remains the read-only Native Research Workbench.
+
+- [Kaskad Studio product layer](platform/README.md)
+- [Scientific Studio architecture v1](docs/KASKAD_SCIENTIFIC_STUDIO_ARCHITECTURE_V1.md)
+- [Capability and maturity manifest](platform/manifest.v1.json)
+- [Reaper numerical starter source](platform/reaper/scientific_numerics.rpr)
+- [Independent numerical reference vectors](platform/tests/scientific_numerics.vectors.json)
+
 ## Desktop application
 
 [**Download Kaskad Workbench — Windows x64**](https://github.com/Ivan-VHS/Kaskad/releases)
