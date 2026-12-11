@@ -28,7 +28,9 @@
     "harmony_scheme",
     "palette_geometry_report",
     "model_catalog",
-    "color_harmony_contract_report"
+    "color_harmony_contract_report",
+    "color_to_srgb",
+    "harmony_palette_srgb"
   ],
   "pillars": [
     {
@@ -508,6 +510,7 @@
     "M49 optimizes only an explicit finite candidate set",
     "M50 performs one projected gradient step",
     "M51 checks a caller-supplied gradient and Hessian",
-    "M53 is a finite-sample mean-variance statistic"
+    "M53 is a finite-sample mean-variance statistic",
+    "harmony_palette_srgb performs bounded per-hue chroma bisection and assumes the in-gamut interval from neutral to the chroma boundary is contiguous; it is an sRGB-specific fitting heuristic"
   ]
 }

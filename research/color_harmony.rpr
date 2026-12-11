@@ -965,3 +965,82 @@ export craft palette_geometry_report(colors, composition_weights, adjacency, met
     make balance_energy := m43_balance_energy(colors, normalized_weights, [0, 0])
     yield [mean_hue, concentration, gap_variance, palette_distance, balance_energy, size(colors)]
 }
+
+
+craft ch_srgb_encode(linear_value) {
+    make x := ch_clamp(linear_value, 0, 1)
+    when x <= 0.0031308 { yield 12.92 * x }
+    yield 1.055 * (x ** (1 / 2.4)) - 0.055
+}
+
+# Convert OKLCH-like [L,C,h] into encoded sRGB.
+# Returns nothing instead of silently clipping an out-of-gamut color.
+export craft color_to_srgb(color) {
+    when kind(color) != "list" or size(color) != 3 { yield nothing }
+    make lightness := color[0]
+    make chroma := color[1]
+    make hue := color[2]
+    when kind(lightness) != "number" or kind(chroma) != "number" or kind(hue) != "number" { yield nothing }
+    when lightness < 0 or lightness > 1 or chroma < 0 { yield nothing }
+    make a := chroma * ch_cos(hue)
+    make b := chroma * ch_sin(hue)
+    make l_root := lightness + 0.3963377774 * a + 0.2158037573 * b
+    make m_root := lightness - 0.1055613458 * a - 0.0638541728 * b
+    make s_root := lightness - 0.0894841775 * a - 1.2914855480 * b
+    make l := l_root * l_root * l_root
+    make m := m_root * m_root * m_root
+    make s := s_root * s_root * s_root
+    make x := 1.2270138511 * l - 0.5577999807 * m + 0.2812561490 * s
+    make y := 0 - 0.0405801784 * l + 1.1122568696 * m - 0.0716766787 * s
+    make z := 0 - 0.0763812845 * l - 0.4214819784 * m + 1.5861632204 * s
+    make red := 3.24045484 * x - 1.53713885 * y - 0.49853155 * z
+    make green := 0 - 0.96926639 * x + 1.87601093 * y + 0.04155608 * z
+    make blue := 0.05564342 * x - 0.20402585 * y + 1.05722516 * z
+    make tolerance := 0.000000001
+    when red < (0 - tolerance) or red > 1 + tolerance { yield nothing }
+    when green < (0 - tolerance) or green > 1 + tolerance { yield nothing }
+    when blue < (0 - tolerance) or blue > 1 + tolerance { yield nothing }
+    yield [
+        ch_srgb_encode(red),
+        ch_srgb_encode(green),
+        ch_srgb_encode(blue)
+    ]
+}
+
+# Generate actual sRGB swatches for a hue-wheel scheme.
+# Each row is [L, fitted_C, hue_radians, R_sRGB, G_sRGB, B_sRGB].
+# When fit_chroma=true, a 28-step bisection finds an in-gamut chroma per hue.
+export craft harmony_palette_srgb(scheme_name, origin_hue, lightness, chroma, fit_chroma) {
+    when lightness < 0 or lightness > 1 or chroma < 0 { yield nothing }
+    make hues := harmony_scheme(scheme_name, origin_hue)
+    when hues == nothing or size(hues) == 0 { yield nothing }
+    vary result := []
+    each hue in hues {
+        vary rgb := color_to_srgb([lightness, chroma, hue])
+        vary fitted_chroma := chroma
+        when rgb == nothing {
+            when not fit_chroma { yield nothing }
+            make neutral := color_to_srgb([lightness, 0, hue])
+            when neutral == nothing { yield nothing }
+            vary lower := 0
+            vary upper := chroma
+            vary iteration := 0
+            while iteration < 28 {
+                make middle := (lower + upper) / 2
+                make probe := color_to_srgb([lightness, middle, hue])
+                when probe == nothing {
+                    change upper := middle
+                }
+                otherwise {
+                    change lower := middle
+                }
+                change iteration := iteration + 1
+            }
+            change fitted_chroma := lower
+            change rgb := color_to_srgb([lightness, fitted_chroma, hue])
+        }
+        when rgb == nothing { yield nothing }
+        change result := result ++: [[lightness, fitted_chroma, hue, rgb[0], rgb[1], rgb[2]]]
+    }
+    yield result
+}

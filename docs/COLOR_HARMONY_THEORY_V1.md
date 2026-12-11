@@ -394,6 +394,8 @@ The module is implemented in research/color_harmony.rpr.
 | Function | Contract |
 |---|---|
 | color_from_srgb(rgb) | Encoded sRGB triple → [L,C,h]; returns nothing for wrong shape or out-of-range channels |
+| color_to_srgb(color) | [L,C,h] → encoded sRGB; rejects out-of-gamut colors instead of clipping |
+| harmony_palette_srgb(name, origin, lightness, chroma, fit_chroma) | Builds actual RGB swatches for a hue scheme; optional bounded chroma fitting |
 | palette_from_srgb(rgb_colors) | Converts 1–128 sRGB triples; returns nothing if any item is invalid |
 | harmony_scheme(name, origin) | complement, triad, tetrad, analogous-3, analogous-5, regular-5, regular-6 |
 | palette_geometry_report(colors, weights, adjacency, metric_weights, chroma_floor) | Returns circular mean, hue concentration, gap variance, graph distance, balance energy and count |
@@ -402,6 +404,46 @@ The module is implemented in research/color_harmony.rpr.
 | pillar_01...pillar_04...() | Four stable pillar descriptors |
 
 The low-level M01–M53 exports are available for custom workflows. Inputs are explicit; no network, filesystem writes, device interrogation or implicit preference model is performed.
+
+
+### Inverse color rendering and gamut handling
+
+The implementation also converts polar OKLab coordinates back to sRGB. For a = C cos(h), b = C sin(h), it computes:
+
+\[
+\begin{aligned}
+l'&=L+.3963377774a+.2158037573b,\\
+m'&=L-.1055613458a-.0638541728b,\\
+s'&=L-.0894841775a-1.2914855480b,\\
+(l,m,s)&=((l')^3,(m')^3,(s')^3).
+\end{aligned}
+\]
+
+Then the inverse OKLab matrix gives XYZ:
+
+\[
+\begin{aligned}
+X&=1.2270138511l-.5577999807m+.2812561490s,\\
+Y&=-.0405801784l+1.1122568696m-.0716766787s,\\
+Z&=-.0763812845l-.4214819784m+1.5861632204s.
+\end{aligned}
+\]
+
+The inverse of the M02 D65 matrix gives linear sRGB:
+
+\[
+\begin{bmatrix}R\\G\\B\end{bmatrix}=
+\begin{bmatrix}
+3.24045484&-1.53713885&-.49853155\\
+-.96926639&1.87601093&.04155608\\
+.05564342&-.20402585&1.05722516
+\end{bmatrix}
+\begin{bmatrix}X\\Y\\Z\end{bmatrix}.
+\]
+
+The standard sRGB encoding transfer function is then applied. color_to_srgb rejects channels outside [0,1] by more than a small numerical tolerance; it only clamps floating-point overshoot within that tolerance.
+
+harmony_palette_srgb can optionally reduce chroma independently for each hue using 28 bisection iterations while preserving lightness and hue. It returns rows [L, fitted_C, hue, R, G, B]. This is a bounded sRGB gamut-fitting heuristic, not a certified maximum-chroma solver for every possible gamut profile. The base converter never silently clips a genuinely out-of-gamut color.
 
 ## 5. Mathematical status and theorem obligations
 
@@ -465,7 +507,7 @@ The upper bound tends to zero as C→0, so by the squeeze theorem q(C)→0. This
 1. Trigonometric, square-root, logarithm, exponential and cube-root helpers are implemented as bounded iterative/series routines in Reaper source. They are deterministic approximations, not correctly-rounded replacements for a certified numerical library.
 2. Hue is unstable near zero chroma; M07 reduces its influence but does not eliminate all numerical conditioning issues.
 3. OKLab is the default perceptual coordinate model. No perceptual metric is exact for all observers, displays, adaptation states and surround conditions.
-4. M13 requires a sampled boundary and a supplied inside/outside label.
+4. M13 requires a sampled boundary and a supplied inside/outside label. The inverse renderer targets the sRGB gamut; its optional chroma bisection is bounded and assumes a neutral-to-boundary in-gamut interval along each fixed-L/fixed-hue ray.
 5. M21 approximates a geodesic by a supplied polyline.
 6. M26 requires externally supplied CVD transforms.
 7. M34/M38 perform a one-degree phase-grid scan.

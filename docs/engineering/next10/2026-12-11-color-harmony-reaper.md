@@ -19,7 +19,7 @@
 | 03 | Implement perceptual metrics and composition graph | Required by M14-M26; Pair-distance, adjacency and contrast cases pass | M13 and M26 require externally supplied data | Medium | Implemented |
 | 04 | Implement circular geometry and scheme generators | Required by M27-M38; Complement, triad, tetrad, gaps and invariance fixtures | Grid search is approximate | High | Implemented |
 | 05 | Implement potentials and optimizer primitives | Required by M39-M53; Energy, finite argmin, Hessian and Pareto fixtures pass | No global continuous optimizer yet | Medium | Implemented |
-| 06 | Add end-to-end palette API | Connect sRGB input, scheme selection and geometry report; Valid palettes convert and report; invalid channels reject | A combined context-specific optimizer remains future work | Medium | Implemented |
+| 06 | Add end-to-end palette and swatch API | Connect sRGB input, inverse OKLab rendering, scheme selection and gamut fitting; RGB round-trip, out-of-gamut rejection and fitted triad fixtures | Chroma bisection is bounded and profile-specific | Medium | Implemented |
 | 07 | Add complete Reaper conformance suite | Exercise all M01-M53 and four pillars; Reaper CI prints KASKAD_COLOR_HARMONY_V1:PASS | Must be run on pinned Reaper reference commit | Medium | In progress |
 | 08 | Add mathematical evidence registry and theory | Record assumptions, proof obligations and computational boundaries; 53 model manifest and five claim records are linked | Independent proof review pending | High | In progress |
 | 09 | Integrate into Kaskad research navigation and CI | Make the module discoverable and continuously validated; PR workflow checks source and test files | CI execution is an external check | High | Predicted |
@@ -27,4 +27,4 @@
 
 ## Delivery boundary
 
-This branch delivers the first Reaper implementation, model catalogue, end-to-end sRGB/palette APIs, Reaper conformance tests, theory document and claim/manifest records. It does not claim observer validation, certified numerical error bounds, a full continuous global optimizer, or independently reviewed proofs. The Reaper reference runtime in the existing workflow must execute the test suite before the implementation is marked verified.
+This branch delivers the first Reaper implementation, model catalogue, end-to-end sRGB/OKLab palette and gamut-aware RGB swatch APIs, Reaper conformance tests, theory document and claim/manifest records. It does not claim observer validation, certified numerical error bounds, a full continuous global optimizer, or independently reviewed proofs. The Reaper reference runtime in the existing workflow must execute the test suite before the implementation is marked verified.

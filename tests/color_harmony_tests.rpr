@@ -116,4 +116,21 @@ assert(color["harmony_scheme"]("unknown-scheme", 0.25) == nothing, "unknown sche
 make geometry := color["palette_geometry_report"](rgb_palette, [1, 1, 1], [[0, 1, 1], [1, 0, 1], [1, 1, 0]], [1, 1, 1], 0.01)
 assert(geometry != nothing and geometry[5] == 3, "end-to-end palette geometry report")
 
+
+
+# Inverse sRGB conversion and gamut-aware color-wheel swatches.
+make red_rgb_roundtrip := color["color_to_srgb"](red_oklch)
+assert(red_rgb_roundtrip != nothing, "OKLCH to sRGB conversion")
+assert(color["ch_abs"](red_rgb_roundtrip[0] - 1) < 0.00001, "red round-trip red channel")
+assert(red_rgb_roundtrip[1] < 0.00001 and red_rgb_roundtrip[2] < 0.00001, "red round-trip neutral channels")
+assert(color["color_to_srgb"]([0.6, 1, 0.2]) == nothing, "out-of-gamut OKLCH is not silently clipped")
+make triad_swatches := color["harmony_palette_srgb"]("triad", 0.25, 0.6, 0.5, true)
+assert(size(triad_swatches) == 3, "gamut-fitted triad returns three swatches")
+each swatch in triad_swatches {
+    assert(size(swatch) == 6, "swatch includes L, fitted chroma, hue and RGB")
+    assert(swatch[3] >= 0 and swatch[3] <= 1, "swatch red is in sRGB gamut")
+    assert(swatch[4] >= 0 and swatch[4] <= 1, "swatch green is in sRGB gamut")
+    assert(swatch[5] >= 0 and swatch[5] <= 1, "swatch blue is in sRGB gamut")
+}
+
 emit "KASKAD_COLOR_HARMONY_V1:PASS"
