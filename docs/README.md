@@ -31,6 +31,8 @@ Start with the [root README](../README.md) for the project purpose, K3 foundatio
 - [Attribution and rights](ATTRIBUTION_AND_RIGHTS.md) — authorship, citations and third-party material.
 
 ## Computation and implementation
+- [CASCADE-H chromatic harmony theory v1](CHROMATIC_HARMONY_THEORY_V1.md) — four geometric pillars, 53 mathematical models, five conditional theorems, and explicit perceptual/solver limitations.
+- [CASCADE-H model registry](CHROMATIC_HARMONY_MODELS_V1.json) — machine-readable M01–M53 identifiers and implementation mapping.
 
 - [Implementation traceability](08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md) — formula-to-source/test mapping.
 - [Computational evidence](08-computational-evidence/README.md) — reproducible inputs, finite checks and implementation status.
