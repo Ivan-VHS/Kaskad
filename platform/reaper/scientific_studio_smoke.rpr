@@ -13,7 +13,7 @@ craft kaskad_demo_cubic_minus_two(value) {
 }
 
 craft kaskad_demo_multivar(point) {
-    yield point[0] * point[0] + point[1] * point[1]
+    yield point[3][0] * point[3][0] + point[3][1] * point[3][1]
 }
 
 craft kaskad_demo_exponential_rate(time, state) {
