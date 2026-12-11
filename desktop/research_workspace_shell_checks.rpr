@@ -1,0 +1,17 @@
+# Kaskad research workspace shell regressions.
+import "research_workspace_shell.rpr" as shell
+
+assert(shell["section_valid"]("proofs") and shell["section_valid"]("counterexamples"), "proof sections registered")
+assert(shell["section_valid"]("computations") and shell["section_valid"]("citations"), "computation and citation sections")
+assert(not shell["section_valid"]("system-settings"), "research workspace is not an OS settings product")
+assert(shell["command_decision"]("proofs", "open-source", true, false) == "allow-read-only", "proof source remains read-only")
+assert(shell["command_decision"]("computations", "preview-check", true, false) == "allow-preview-only", "computation preview")
+assert(shell["command_decision"]("computations", "run-finite-check", true, false) == "deny-confirmation-required", "finite check requires explicit request")
+assert(shell["command_decision"]("computations", "run-finite-check", true, true) == "request-bounded-research-operation", "finite check is a bounded operation")
+assert(shell["evidence_kind_valid"]("formal-proof"), "formal proof evidence recognized")
+assert(shell["evidence_kind_valid"]("computation-observation"), "computation observation recognized")
+assert(shell["promotion_to_theorem_allowed"]("computation-observation") == false, "computation cannot promote theorem")
+assert(shell["promotion_to_theorem_allowed"]("formal-proof") == false, "shell cannot modify theorem status")
+assert(shell["scientific_source_mutation_allowed"]() == false, "research sources are not mutated by shell")
+
+emit "KASKAD_RESEARCH_WORKSPACE_SHELL:PASS"
