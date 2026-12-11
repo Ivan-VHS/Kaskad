@@ -69,3 +69,10 @@ jobs:
         run: cmake --build build/studio --config Release --parallel
       - name: Run portable plot engine tests
         run: ctest --test-dir build/studio -C Release --output-on-failure
+      - name: Publish Windows Studio executable
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaskad-studio-windows-x64
+          path: build/studio/native/studio/Release/kaskad_studio.exe
+          if-no-files-found: error
