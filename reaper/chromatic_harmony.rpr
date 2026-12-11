@@ -47,7 +47,7 @@ craft ch_sqrt(value) {
 
 craft ch_cbrt(value) {
     when value == 0 { yield 0 }
-    make sign := 1
+    vary sign := 1
     make magnitude := ch_abs(value)
     when value < 0 { change sign := -1 }
     vary guess := magnitude
@@ -61,19 +61,19 @@ craft ch_cbrt(value) {
 }
 
 craft ch_wrap_angle(angle) {
-    make reduced := angle % ch_tau
+    vary reduced := angle % ch_tau
     when reduced < 0 { change reduced := reduced + ch_tau }
     yield reduced
 }
 
 craft ch_delta_angle(left, right) {
-    make difference := (left - right + ch_pi) % ch_tau
+    vary difference := (left - right + ch_pi) % ch_tau
     when difference < 0 { change difference := difference + ch_tau }
     yield difference - ch_pi
 }
 
 craft ch_sin(angle) {
-    make reduced := ch_wrap_angle(angle)
+    vary reduced := ch_wrap_angle(angle)
     when reduced > ch_pi { change reduced := reduced - ch_tau }
     make square := reduced * reduced
     vary term := reduced
@@ -108,7 +108,7 @@ craft ch_atan_series(value) {
 
 craft ch_atan(value) {
     make magnitude := ch_abs(value)
-    make sign := 1
+    vary sign := 1
     when value < 0 { change sign := -1 }
     when magnitude > 1 {
         yield sign * (ch_pi / 2 - ch_atan_series(1 / magnitude))
@@ -214,7 +214,7 @@ craft ch_oklab_to_linear_srgb(lab) {
 
 craft ch_record_from_oklab(lab) {
     make chroma := ch_sqrt(lab[1] * lab[1] + lab[2] * lab[2])
-    make hue := 0
+    vary hue := 0
     when chroma > ch_eps {
         change hue := ch_atan2(lab[2], lab[1])
         when hue < 0 { change hue := hue + ch_tau }
@@ -323,7 +323,7 @@ export craft ch_m11_mean_hue(records, weights) {
     make horizontal := ch_m09_horizontal_resultant(records, weights)
     make vertical := ch_m10_vertical_resultant(records, weights)
     when ch_abs(horizontal) + ch_abs(vertical) <= ch_eps { yield 0 }
-    make hue := ch_atan2(vertical, horizontal)
+    vary hue := ch_atan2(vertical, horizontal)
     when hue < 0 { change hue := hue + ch_tau }
     yield hue
 }
@@ -435,27 +435,26 @@ export craft ch_m21_geodesic_path_length(left, right, weights, reference_chroma)
 
 # M22: symmetric adjacency matrix from undirected edge pairs [i, j].
 export craft ch_m22_adjacency_matrix(count, edges) {
+    when count < 0 or count > 64 { yield [] }
     vary matrix := []
     vary row_index := 0
     loop while row_index < count {
         vary row := []
         vary column_index := 0
         loop while column_index < count {
-            change row := push(row, 0)
+            vary edge_hit := 0
+            each edge in edges {
+                when size(edge) == 2 {
+                    when (edge[0] == row_index and edge[1] == column_index) or (edge[0] == column_index and edge[1] == row_index) {
+                        change edge_hit := 1
+                    }
+                }
+            }
+            change row := push(row, edge_hit)
             change column_index := column_index + 1
         }
         change matrix := push(matrix, row)
         change row_index := row_index + 1
-    }
-    each edge in edges {
-        when size(edge) == 2 and edge[0] >= 0 and edge[1] >= 0 and edge[0] < count and edge[1] < count {
-            make left_row := matrix[edge[0]]
-            make right_row := matrix[edge[1]]
-            change left_row[edge[1]] := 1
-            change right_row[edge[0]] := 1
-            change matrix[edge[0]] := left_row
-            change matrix[edge[1]] := right_row
-        }
     }
     yield matrix
 }
@@ -613,7 +612,7 @@ craft ch_circular_mean(values) {
         change y_total := y_total + ch_sin(value)
     }
     when ch_abs(x_total) + ch_abs(y_total) <= ch_eps { yield 0 }
-    make result := ch_atan2(y_total, x_total)
+    vary result := ch_atan2(y_total, x_total)
     when result < 0 { change result := result + ch_tau }
     yield result
 }
@@ -1032,33 +1031,73 @@ export craft ch_self_test() {
     vary failures := []
 
     make linear_test := ch_close(ch_m01_linearize_srgb(0.04045), 0.0031308, 0.0000001)
-    when linear_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M01") }
+    when linear_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M01")
+    }
 
     make xyz_white := ch_m02_linear_rgb_to_xyz([1, 1, 1])
     make xyz_test := ch_close(xyz_white[1], 1, 0.00001)
-    when xyz_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M02") }
+    when xyz_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M02")
+    }
 
     make red_lab := ch_m03_linear_rgb_to_oklab([1, 0, 0])
     make red_test := ch_close(red_lab[0], 0.627955, 0.001)
-    when red_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M03") }
+    when red_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M03")
+    }
 
     make red_chroma := ch_m04_chroma(red_lab)
     make chroma_test := ch_close(red_chroma, 0.2577, 0.002)
-    when chroma_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M04") }
+    when chroma_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M04")
+    }
 
     make red_hue := ch_m05_hue(red_lab)
     make hue_test := red_hue >= 0 and red_hue < ch_tau
-    when hue_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M05") }
+    when hue_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M05")
+    }
 
     make delta_test := ch_close(ch_m06_delta_hue(350 * ch_pi / 180, 10 * ch_pi / 180), -20 * ch_pi / 180, 0.00001)
-    when delta_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M06") }
+    when delta_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M06")
+    }
 
     make confidence_test := ch_close(ch_m07_hue_confidence(0, ch_c0), 0, ch_eps)
-    when confidence_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M07") }
+    when confidence_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M07")
+    }
 
     make normalized := ch_m08_normalize_weights([1, 2, 1])
     make weights_test := ch_close(normalized[0] + normalized[1] + normalized[2], 1, ch_eps)
-    when weights_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M08") }
+    when weights_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M08")
+    }
 
     make red_record := ch_record_from_oklab(red_lab)
     make blue_record := ch_record_from_oklab(ch_m03_linear_rgb_to_oklab([0, 0, 1]))
@@ -1070,143 +1109,353 @@ export craft ch_self_test() {
     make mean_hue := ch_m11_mean_hue(records, pair_weights)
     make concentration := ch_m12_hue_concentration(records, pair_weights)
     make resultant_test := is_finite(horizontal) and is_finite(vertical) and mean_hue >= 0 and concentration >= 0 and concentration <= 1.00001
-    when resultant_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M09-M12") }
+    when resultant_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M09-M12")
+    }
 
     make gamut_test := ch_m13_radial_gamut_margin(red_record) >= -0.0001
-    when gamut_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M13") }
+    when gamut_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M13")
+    }
 
     make lightness_test := ch_close(ch_m14_delta_lightness(red_record, blue_record), red_record[0] - blue_record[0], ch_eps)
-    when lightness_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M14") }
+    when lightness_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M14")
+    }
 
     make chroma_delta_test := is_finite(ch_m15_delta_chroma(red_record, blue_record))
-    when chroma_delta_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M15") }
+    when chroma_delta_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M15")
+    }
 
     make pair_chroma_test := ch_m16_pair_chroma(red_record, blue_record) >= 0
-    when pair_chroma_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M16") }
+    when pair_chroma_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M16")
+    }
 
     make chord_test := ch_m17_hue_chord(red_record, blue_record) >= 0
-    when chord_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M17") }
+    when chord_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M17")
+    }
 
     make metric_weights := [1, 1, 1]
     make distance := ch_m18_perceptual_distance(red_record, blue_record, metric_weights)
     make distance_test := distance > 0
-    when distance_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M18") }
+    when distance_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M18")
+    }
 
     make tensor := ch_m19_metric_tensor(red_record, metric_weights, ch_c0)
     make tensor_test := size(tensor) == 3 and size(tensor[0]) == 3
-    when tensor_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M19") }
+    when tensor_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M19")
+    }
 
     make line_test := ch_m20_metric_line_element([0.1, 0.1, 0.1], 0.2, metric_weights, ch_c0) > 0
-    when line_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M20") }
+    when line_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M20")
+    }
 
     make geodesic_test := ch_m21_geodesic_path_length(red_record, blue_record, metric_weights, ch_c0) > 0
-    when geodesic_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M21") }
+    when geodesic_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M21")
+    }
 
     make adjacency := ch_m22_adjacency_matrix(2, [[0, 1]])
     make adjacency_test := adjacency[0][1] == 1 and adjacency[1][0] == 1
-    when adjacency_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M22") }
+    when adjacency_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M22")
+    }
 
     make palette_distance_test := ch_m23_palette_distance(records, adjacency, metric_weights) > 0
-    when palette_distance_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M23") }
+    when palette_distance_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M23")
+    }
 
     make luminance_test := ch_close(ch_m24_relative_luminance(red_record), 0.2126, 0.001)
-    when luminance_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M24") }
+    when luminance_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M24")
+    }
 
     make contrast_test := ch_m25_contrast_ratio(0, 1) > 20
-    when contrast_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M25") }
+    when contrast_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M25")
+    }
 
     make cvd_test := size(ch_m26_cvd_simulation(red_record, "deutan")) == 9
-    when cvd_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M26") }
+    when cvd_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M26")
+    }
 
     make cycle := ch_m27_regular_cycle(4, 0)
     make cycle_test := size(cycle) == 4
-    when cycle_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M27") }
+    when cycle_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M27")
+    }
 
     make asymmetric := ch_m28_asymmetric_cycle(0, [0, 1, 2])
     make asymmetric_test := size(asymmetric) == 3
-    when asymmetric_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M28") }
+    when asymmetric_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M28")
+    }
 
     make complement_test := ch_close(ch_m06_delta_hue(ch_m29_complement(0)[1], ch_m29_complement(0)[0]), -ch_pi, 0.00001) or ch_close(ch_m06_delta_hue(ch_m29_complement(0)[1], ch_m29_complement(0)[0]), ch_pi, 0.00001)
-    when complement_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M29") }
+    when complement_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M29")
+    }
 
     make triad_test := size(ch_m30_triad(0)) == 3
-    when triad_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M30") }
+    when triad_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M30")
+    }
 
     make tetrad_test := size(ch_m31_tetrad(0)) == 4
-    when tetrad_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M31") }
+    when tetrad_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M31")
+    }
 
     make reflection_test := ch_close(ch_m32_reflect(0.2, 0.5), 0.8, 0.00001)
-    when reflection_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M32") }
+    when reflection_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M32")
+    }
 
     make orbit_test := size(ch_m33_orbit(0, [0, ch_pi / 2, ch_pi, 3 * ch_pi / 2], false)) == 4
-    when orbit_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M33") }
+    when orbit_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M33")
+    }
 
     make symmetry_test := ch_m34_symmetry_error([0, ch_pi], [0, ch_pi]) < 0.00001
-    when symmetry_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M34") }
+    when symmetry_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M34")
+    }
 
     make gaps := ch_m35_cyclic_gaps([0, ch_pi / 2, ch_pi, 3 * ch_pi / 2])
     make gap_test := size(gaps) == 4 and ch_close(gaps[0], ch_pi / 2, 0.00001)
-    when gap_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M35") }
+    when gap_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M35")
+    }
 
     make gap_variance_test := ch_m36_gap_variance([0, ch_pi / 2, ch_pi, 3 * ch_pi / 2]) < 0.00001
-    when gap_variance_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M36") }
+    when gap_variance_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M36")
+    }
 
     make entropy_test := ch_close(ch_m37_gap_entropy([0, ch_pi / 2, ch_pi, 3 * ch_pi / 2]), 1.386294, 0.001)
-    when entropy_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M37") }
+    when entropy_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M37")
+    }
 
     make alignment_test := ch_close(ch_m38_alignment_score([0, ch_pi], [0, ch_pi], [1, 1]), 1, 0.00001)
-    when alignment_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M38") }
+    when alignment_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M38")
+    }
 
     make energy_test := ch_m39_lightness_energy([0.5], [0.5], [1], [1]) == 0
-    when energy_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M39") }
+    when energy_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M39")
+    }
 
     make chroma_energy_test := ch_m40_chroma_energy([0.2], [0.1], [1], [1]) > 0
-    when chroma_energy_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M40") }
+    when chroma_energy_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M40")
+    }
 
     make hue_energy_test := ch_m41_hue_energy(records, adjacency, [[0, ch_pi], [-ch_pi, 0]], [[0, 1], [1, 0]]) >= 0
-    when hue_energy_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M41") }
+    when hue_energy_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M41")
+    }
 
     make contrast_energy_test := ch_m42_contrast_energy(records, [[0, 1]], [4.5], [1]) >= 0
-    when contrast_energy_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M42") }
+    when contrast_energy_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M42")
+    }
 
     make balance_test := ch_m43_balance_energy(records, pair_weights, [0, 0]) >= 0
-    when balance_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M43") }
+    when balance_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M43")
+    }
 
     make gamut_test_two := ch_m44_gamut_energy(records, [1, 1]) >= 0
-    when gamut_test_two { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M44") }
+    when gamut_test_two {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M44")
+    }
 
     make separation_test := ch_m45_minimum_separation_energy(records, [[0, 1]], [0.1], [1], metric_weights) >= 0
-    when separation_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M45") }
+    when separation_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M45")
+    }
 
     make context_test := ch_close(ch_m46_context_energy(1), 0, ch_eps)
-    when context_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M46") }
+    when context_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M46")
+    }
 
     make total_energy := ch_m47_total_energy([1, 2, 3], [1, 1, 1])
     make total_energy_test := total_energy == 6
-    when total_energy_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M47") }
+    when total_energy_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M47")
+    }
 
     make harmony_test := ch_close(ch_m48_harmony_index(0, 1), 1, ch_eps)
-    when harmony_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M48") }
+    when harmony_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M48")
+    }
 
     make candidates := [[1], [-1], [0.25]]
     make global_min := ch_m49_discrete_global_min(ch_test_objective, candidates)
     make global_test := global_min[0] and ch_close(global_min[2], 0, 0.00001)
-    when global_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M49") }
+    when global_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M49")
+    }
 
     make descent := ch_m50_projected_descent(ch_test_objective, [1], [-2], [2], 8, 0.1)
     make descent_test := descent[2] == 8 and is_finite(descent[1])
-    when descent_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M50") }
+    when descent_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M50")
+    }
 
     make positive_test := ch_m51_positive_definite([[2, 0], [0, 3]], 0.0000001)
-    when positive_test[0] { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M51") }
+    when positive_test[0] {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M51")
+    }
 
     make frontier := ch_m52_pareto_frontier([[1, 3], [2, 2], [3, 1], [4, 4]], 0.0000001)
     make frontier_test := size(frontier) == 3
-    when frontier_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M52") }
+    when frontier_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M52")
+    }
 
     make robust := ch_m53_robust_objective(ch_test_robust_objective, [0], [-1, 1], 0.5)
     make robust_test := ch_close(robust, 1, 0.00001)
-    when robust_test { change passed := passed + 1 } otherwise { change failed := failed + 1; change failures := push(failures, "M53") }
+    when robust_test {
+        change passed := passed + 1
+    } otherwise {
+        change failed := failed + 1
+        change failures := push(failures, "M53")
+    }
 
     yield ["CASCADE-H", "1.0.0", 53, passed, failed, failures]
 }
