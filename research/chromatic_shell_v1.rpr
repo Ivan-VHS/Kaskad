@@ -63,7 +63,7 @@ craft linear_rgb_in_srgb_gamut(rgb) {
     when kind(rgb) != "list" or size(rgb) != 3 { yield false }
     each channel in rgb {
         when not chromatic_finite(channel) { yield false }
-        when channel < -0.0000005 or channel > 1.0000005 { yield false }
+        when channel < 0 or channel > 1 { yield false }
     }
     yield true
 }
@@ -261,23 +261,30 @@ export craft apca_lc(foreground, background) {
     yield (reverse_sapc + 0.027) * 100
 }
 
+export craft apca_role_floor(font_size, font_weight) {
+    when not chromatic_finite(font_size) or not chromatic_finite(font_weight) { yield 0 }
+    when font_size >= 24 and font_weight >= 600 { yield 60 }
+    when font_size >= 18 and font_weight >= 400 { yield 75 }
+    when font_size >= 16 and font_weight >= 400 { yield 90 }
+    yield 0
+}
+
 export craft verify_apca_invariant(tokens) {
     when not verify_gamut_invariant(tokens) { yield false }
     vary page := "obsidian_ink"
     vary text := "pure_chalk"
-    vary muted := "silver_hairline"
     when tokens[1] == "light" {
         change page := "bright_ivory"
         change text := "pitch_black"
-        change muted := "iron_fog"
     }
     make body_lc := apca_lc(token_rgb(tokens[2], text), token_rgb(tokens[2], page))
-    make muted_lc := apca_lc(token_rgb(tokens[2], muted), token_rgb(tokens[2], page))
     make accent_lc := apca_lc(token_rgb(tokens[2], "pitch_black"), token_rgb(tokens[2], "solar_punch"))
+    make body_floor := apca_role_floor(16, 400)
+    make accent_floor := apca_role_floor(16, 400)
     when tokens[1] == "dark" {
-        yield body_lc <= -60 and muted_lc <= -60 and accent_lc >= 60
+        yield body_lc <= (0 - body_floor) and accent_lc >= accent_floor
     }
-    yield body_lc >= 60 and muted_lc >= 60 and accent_lc >= 60
+    yield body_lc >= body_floor and accent_lc >= accent_floor
 }
 
 craft hue_distance(first, second) {

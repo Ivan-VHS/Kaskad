@@ -24,7 +24,7 @@ s' &= L - 0.0894841775a - 1.2914855480b
 \end{aligned}
 \]
 
-Cube \(l',m',s'\), then apply the linear-sRGB inverse matrix. The trigonometric helper reduces hue to \([-\pi,\pi]\) and uses eight deterministic Taylor terms; its analytic approximation bound on this interval is below \(1.4\times10^{-7}\). Out-of-gamut colors are compressed by a fixed 20-iteration chroma bisection. Lightness and hue remain invariant; only chroma is reduced.
+Cube \(l',m',s'\), then apply the linear-sRGB inverse matrix. The trigonometric helper reduces hue to \([-\pi,\pi]\) and uses eight deterministic Taylor terms; its analytic approximation bound on this interval is below \(1.4\times10^{-7}\). Out-of-gamut colors are compressed by a fixed 20-iteration chroma bisection against strict linear-sRGB bounds. Lightness and hue remain invariant; only chroma is reduced. Because sRGB is contained in Display-P3, the accepted output is also within Display-P3.
 
 The generated set contains exactly 22 anchors. Derived harmony is kept in a separate expansion and never mutates the canonical basis.
 
@@ -40,7 +40,7 @@ The spectral functions create bounded analytic Lorentzian control envelopes over
 
 - WCAG relative luminance is evaluated from computed linear-sRGB channels.
 - Normal text roles meet 4.5:1; focus indicators meet at least 3:1. Large-text roles may use the 3:1 threshold where the host role declaration permits it.
-- The additional APCA check uses the 0.0.98G-4g base constants as a supplementary readability projection. APCA is not a WCAG 2.2 AA replacement or a pass/fail criterion in WCAG 2.2. Its Lc interpretation depends on font size, weight and spatial frequency; the present \(|Lc|\geq60\) gate is a coarse engineering floor, not a complete font lookup-table decision.
+- The additional APCA check uses the 0.0.98G-4g base constants as a supplementary readability projection. The role screen uses the published comparison points 16 px / 400 weight → 90 Lc, 18 px / 400 → 75 Lc, and 24 px / 600 → 60 Lc for the body/display roles tested. These are comparison values, **not conformance levels**; the full APCA method uses font-size/weight lookup tables and spatial-frequency considerations. APCA is not a WCAG 2.2 AA replacement and is reported independently.
 - APCA reference: [APCA implementation overview and 0.0.98G-4g constants](https://git.apcacontrast.com/documentation/README.html). APCA guidance distinguishes polarity and uses a font-size/weight lookup, so the certificate reports APCA separately from WCAG.
 
 ## Kontexa materials

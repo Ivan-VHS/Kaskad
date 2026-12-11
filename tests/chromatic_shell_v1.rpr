@@ -11,6 +11,9 @@ assert(chroma["verify_contrast_invariant"](dark), "dark WCAG AA pair set failed"
 assert(chroma["verify_contrast_invariant"](light), "light WCAG AA pair set failed")
 assert(chroma["verify_apca_invariant"](dark), "dark supplementary APCA floor failed")
 assert(chroma["verify_apca_invariant"](light), "light supplementary APCA floor failed")
+assert(chroma["apca_role_floor"](16, 400) == 90, "body role APCA screen must be 90 Lc")
+assert(chroma["apca_role_floor"](18, 400) == 75, "display role APCA screen must be 75 Lc")
+assert(chroma["apca_role_floor"](24, 600) == 60, "large bold role APCA screen must be 60 Lc")
 
 make harmony := chroma["adjudicate_harmony"](dark)
 assert(harmony[0], "derived OKLab counterpoint must be orthogonal")
