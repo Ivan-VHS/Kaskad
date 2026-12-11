@@ -245,6 +245,23 @@ On the inspected baseline, Kaskad has an exact finite K3 reference package, a ma
 
 This architecture and the starter Reaper source do not convert those planned capabilities into shipped software. The next acceptance milestone is a Kaskad CI job that checks the starter .rpr source against the versioned Reaper conformance profile, followed by independently tested array and matrix contracts.
 
+## 8.1. Implemented foundation increment on the Studio branch
+
+The current implementation branch adds the following source surfaces:
+
+| Surface | Added source | Current qualification |
+|---|---|---|
+| Typed arrays | platform/reaper/typed_array_engine.rpr | Reaper flat descriptors; rank/shape/dtype validation, access/update/reshape, rank-one slice, elementwise operations, sum and dot |
+| Dense matrices | platform/reaper/matrix_engine.rpr | Row-major matrix construction/access, arithmetic, transpose, multiplication, trace, Frobenius norm, f64 partial-pivot determinant and solve |
+| Numerical runtime | platform/reaper/numerical_runtime.rpr | Derivative/gradient, trapezoid and Simpson quadrature, bisection, Newton and scalar RK4 |
+| Plot scenes | platform/reaper/plot_engine.rpr | Validated 2D line scene and bounds |
+| Plot geometry | native/studio/src/plot_engine.c | Portable C11 series validation, auto-bounds, viewport transform, hit testing and nice ticks |
+| Desktop host | native/studio/src/studio_main.c | Win32 project/source surface, open/save, Reaper CLI worker, numeric CSV preview, 2D GDI plot and console |
+
+This is an initial vertical slice, not a complete MATLAB replacement. Reaper arrays are currently represented by bounded runtime lists; there are no native zero-copy numeric buffers, stride views, SIMD kernels or sparse matrices. Determinant and solve use f64 partial pivoting and are approximate. The desktop imports only two numeric CSV columns and currently renders 2D line plots. There is no 3D scene renderer, notebook runtime, full workflow canvas or GPU provider in this increment.
+
+The native Plot Engine has portable unit tests. The Reaper source is checked by the new pinned-runtime workflow and the Win32 desktop is compiled by the Windows CI matrix. Until those jobs pass on this branch, these new source features retain the manifest state added_unverified.
+
 ## 9. Acceptance checklist
 
 - [ ] Project, experiment, dataset, workflow and plot formats have versioned schemas.
