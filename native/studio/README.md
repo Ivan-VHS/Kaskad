@@ -35,4 +35,4 @@ cmake --build build/studio --parallel
 ctest --test-dir build/studio --output-on-failure
 ~~~
 
-On Windows, CMake additionally builds the kaskad_studio GUI executable. The Windows CI job is the compiler gate for that target.
+On Windows, CMake additionally builds the kaskad_studio GUI executable. A successful Windows Scientific Studio workflow uploads the executable as the kaskad-studio-windows-x64 artifact. The CI build is the compiler gate for that target; this session has not run the binary on an interactive Windows desktop.
