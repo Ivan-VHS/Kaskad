@@ -115,6 +115,11 @@ A passing software test is not a mathematical proof. A draft proof is not indepe
 - [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
 - [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md)
 - [K3 claim registry](docs/K3_CLAIM_REGISTRY.json)
+- [K3 scientific consolidation](docs/K3_SCIENTIFIC_CONSOLIDATION.md) — consolidated definitions, dependencies and evidence boundaries.
+- [K3 reference vectors](docs/K3_REFERENCE_VECTORS.json) — finite, reproducible notation and arithmetic fixtures.
+- [Original cascade formulas](docs/K3_ORIGINAL_CASCADE_FORMULAS.md) — source formulas with stated interpretation boundaries.
+- [Biprime geometry and carry law](docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md) — factorization and carry-related derivations.
+- [Composite-radix arithmetic](docs/K3_COMPOSITE_RADIX_ARITHMETIC.md) — exact arithmetic and CRT structure for radix 1000.
 - [Formal epistemic and proof framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
 - [Counterexamples and boundaries](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)
 - [Implementation traceability](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md)
