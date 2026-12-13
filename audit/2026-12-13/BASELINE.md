@@ -39,3 +39,8 @@ The CSV enumerates every tracked file in the captured tree. Owner area and role 
 3. Merge implementation only after semantic equivalence, boundary and regression tests.
 4. Remediate failed CI gates without weakening scientific/OS safety assertions.
 5. Release only after independent review, full required checks and reproducible evidence.
+
+
+## Remediation tickets (deep CI inspection)
+
+- P1: [#346 — K3 claim, notation and independent research gates](https://github.com/Ivan-VHS/Kaskad/issues/346). The observed run reports failing notation/reference validation, research foundation, independent review, identity and changed-file policy checks. Distinguish proof from finite computational evidence in every remediation.
