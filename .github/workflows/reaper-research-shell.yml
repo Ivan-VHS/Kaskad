@@ -12,6 +12,7 @@ on:
   push:
     branches: [main, "feat/**"]
     paths:
+      - "research/reaper_evidence_main.rpr"
       - "research/experience_shell.rpr"
       - "tests/research_experience_shell.rpr"
       - "research/reaper_evidence_workflow.rpr"
