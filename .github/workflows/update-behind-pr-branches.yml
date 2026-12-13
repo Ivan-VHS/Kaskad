@@ -43,7 +43,10 @@ jobs:
           dispatch_required_workflows() {
             local pr_number="$1"
             local head_branch="$2"
-            local policy_base64 policy_json required_workflows
+            local policy_base64 policy_json required_workflows pr_payload head_sha base_sha
+            pr_payload="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr_number")"
+            head_sha="$(jq -r '.head.sha' <<< "$pr_payload")"
+            base_sha="$(jq -r '.base.sha' <<< "$pr_payload")"
             policy_base64="$(gh api "repos/$GITHUB_REPOSITORY/contents/.github/auto-merge-omega-policy.v1.json" --jq '.content')"
             policy_json="$(printf '%s' "$policy_base64" | base64 --decode)"
             required_workflows="$(jq -r '.required_workflows[]' <<< "$policy_json")"
@@ -57,7 +60,12 @@ jobs:
                 return 1
               fi
               echo "DISPATCH PR #$pr_number: $required_workflow on $head_branch"
-              gh workflow run "$workflow_id" --ref "$head_branch"
+              if [[ "$required_workflow" == "Independent Review Gate" ]]; then
+                gh workflow run "$workflow_id" --ref "$head_branch" \
+                  -f "pr_number=$pr_number" -f "head_sha=$head_sha" -f "base_sha=$base_sha"
+              else
+                gh workflow run "$workflow_id" --ref "$head_branch"
+              fi
             done <<< "$required_workflows"
           }
 
