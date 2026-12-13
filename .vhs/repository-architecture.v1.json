@@ -182,6 +182,38 @@
       "transfer_mode": "reference_artifact",
       "maturity": "candidate",
       "effect": "artifact_only"
+    },
+    {
+      "peer": "Ivan-VHS/OPlague",
+      "direction": "incoming",
+      "artifact": "Device/package lifecycle records do not supply mathematical proof evidence; preserve only source provenance when relevant.",
+      "transfer_mode": "reference_artifact",
+      "maturity": "not_applicable",
+      "effect": "artifact_only"
+    },
+    {
+      "peer": "Ivan-VHS/VentuSample",
+      "direction": "incoming",
+      "artifact": "Deterministic signal and sample vectors may serve as bounded finite-computation fixtures, never as a proof of general claims.",
+      "transfer_mode": "reference_artifact",
+      "maturity": "candidate",
+      "effect": "artifact_only"
+    },
+    {
+      "peer": "Ivan-VHS/DAK",
+      "direction": "incoming",
+      "artifact": "Boot/ABI numeric boundaries may supply exact finite test cases for arithmetic claims; no kernel semantics are imported.",
+      "transfer_mode": "reference_artifact",
+      "maturity": "candidate",
+      "effect": "artifact_only"
+    },
+    {
+      "peer": "Ivan-VHS/Kungen",
+      "direction": "outgoing",
+      "artifact": "Claim-source and evidence-status discipline can strengthen authored historical/technical statements in the curriculum.",
+      "transfer_mode": "knowledge_pattern",
+      "maturity": "candidate",
+      "effect": "artifact_only"
     }
   ],
   "guardrails": [
