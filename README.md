@@ -7,11 +7,11 @@ Kaskad keeps mathematical definitions, claims, proof obligations, computational 
 [![CI](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml)
 
-## Desktop application
+## Workbench build and release
 
-[**Download Kaskad Workbench — Windows x64**](https://github.com/Ivan-VHS/Kaskad/releases)
+[**Kaskad release workflow**](.github/workflows/release.yml) · [GitHub Releases](https://github.com/Ivan-VHS/Kaskad/releases)
 
-Kaskad Workbench provides exact finite K3 parsing, arithmetic, comparison and positional inspection. Version tags (v*) run the package tests, build the standalone desktop executable and attach Kaskad-Workbench-windows-x64.zip alongside the Python distributions. Its outputs are calculations, not proofs of conjectures.
+Kaskad Workbench provides exact finite K3 parsing, arithmetic, comparison and positional inspection. The `v*` release workflow runs package tests, builds the standalone desktop application and publishes `Kaskad-Workbench-windows-x64.zip` alongside the Python distributions. As of 2026-12-09, the published Releases page contains only a source-only preview with no attached Workbench or Python distribution assets. Its outputs are calculations, not proofs of conjectures.
 
 Run from source after installing the package with `python desktop/kaskad_desktop.py`.
 
