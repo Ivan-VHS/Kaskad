@@ -49,3 +49,8 @@ The CSV enumerates every tracked file in the captured tree. Owner area and role 
 ## Main-branch protection remediation
 
 - P1: [#348 — enforce default-branch review and required CI protection](https://github.com/Ivan-VHS/Kaskad/issues/348). This issue is an administrator action; branch protection/ruleset writes are not available through the connected GitHub integration in this session.
+
+
+## Technical debt register
+
+See [`DEBT_REGISTER.md`](DEBT_REGISTER.md) for confirmed P1 blockers, P2 follow-up work and the evidence boundary for P0/P3 classification.
