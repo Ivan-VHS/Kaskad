@@ -44,3 +44,8 @@ The CSV enumerates every tracked file in the captured tree. Owner area and role 
 ## Remediation tickets (deep CI inspection)
 
 - P1: [#346 — K3 claim, notation and independent research gates](https://github.com/Ivan-VHS/Kaskad/issues/346). The observed run reports failing notation/reference validation, research foundation, independent review, identity and changed-file policy checks. Distinguish proof from finite computational evidence in every remediation.
+
+
+## Main-branch protection remediation
+
+- P1: [#348 — enforce default-branch review and required CI protection](https://github.com/Ivan-VHS/Kaskad/issues/348). This issue is an administrator action; branch protection/ruleset writes are not available through the connected GitHub integration in this session.
