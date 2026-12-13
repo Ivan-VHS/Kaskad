@@ -34,15 +34,16 @@ This repository remains authoritative for its domain. Peer contributions are rev
 
 ## Peer contribution routes
 
-- **Reaper — incoming, candidate:** Declared research workflow and structured report contracts.
-- **Pytyliki — incoming, candidate:** Bounded exact arithmetic and deterministic numeric kernels with parity checks.
-- **Pytyliki — outgoing, candidate:** Reference vectors and numeric boundary cases.
-- **Ynifed — outgoing, candidate:** Decision/review references and claim-source provenance.
-- **SAM — incoming, candidate:** Reproducible publication-build and release-gate patterns.
-- **MEMENTO — incoming, candidate:** Optional reminders for open proof obligations; no task duplication.
-
-Every transfer requires source/owner inspection, provenance and license review, compatibility analysis, adaptation, tests and a recorded ownership decision. Existing federations and language boundaries remain authoritative until explicitly versioned.
-
+- **Reaper — incoming, candidate:** Declared research workflow and structured report contracts
+- **Pytyliki — incoming, candidate:** Bounded exact arithmetic and deterministic numeric kernels with parity checks
+- **Pytyliki — outgoing, candidate:** Reference vectors and numeric boundary cases
+- **Ynifed — outgoing, candidate:** Decision/review references and claim-source provenance
+- **SAM — incoming, candidate:** Reproducible publication-build and release-gate patterns
+- **MEMENTO — incoming, candidate:** Optional reminders for open proof obligations; no task duplication
+- **OPlague — incoming, not_applicable:** Device/package lifecycle records do not supply mathematical proof evidence; preserve only source provenance when relevant.
+- **VentuSample — incoming, candidate:** Deterministic signal and sample vectors may serve as bounded finite-computation fixtures, never as a proof of general claims.
+- **DAK — incoming, candidate:** Boot/ABI numeric boundaries may supply exact finite test cases for arithmetic claims; no kernel semantics are imported.
+- **Kungen — outgoing, candidate:** Claim-source and evidence-status discipline can strengthen authored historical/technical statements in the curriculum.
 ## Local guardrails
 
 - Kaskad owns mathematical definitions and claim status.
