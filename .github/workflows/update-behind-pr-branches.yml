@@ -58,10 +58,11 @@ jobs:
               fi
               echo "DISPATCH PR #$pr_number: $required_workflow on $head_branch"
               if [[ "$required_workflow" == "Independent Review Gate" ]]; then
-                gh workflow run "$workflow_id" --ref "$head_branch" \
-                  -f "pr_number=$pr_number" -f "head_sha=$head_sha" -f "base_sha=$base_sha"
+                gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow_id/dispatches" \
+                  -f "ref=$head_branch" -f "inputs[pr_number]=$pr_number" \
+                  -f "inputs[head_sha]=$head_sha" -f "inputs[base_sha]=$base_sha"
               else
-                gh workflow run "$workflow_id" --ref "$head_branch"
+                gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow_id/dispatches" -f "ref=$head_branch"
               fi
             done <<< "$required_workflows"
           }
