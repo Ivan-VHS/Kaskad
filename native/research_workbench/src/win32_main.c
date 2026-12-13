@@ -1218,24 +1218,8 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
         return 0;
     }
     case WM_DESTROY:
-        if (g_accelerators != NULL) {
-            DestroyAcceleratorTable(g_accelerators);
-            g_accelerators = NULL;
-        }
-        if (g_rich_edit_module != NULL) {
-            FreeLibrary(g_rich_edit_module);
-            g_rich_edit_module = NULL;
-        }
-        if (g_ui_font != NULL) DeleteObject(g_ui_font);
-        if (g_heading_font != NULL) DeleteObject(g_heading_font);
-        if (g_mono_font != NULL) DeleteObject(g_mono_font);
-        if (g_background_brush != NULL) DeleteObject(g_background_brush);
-        if (g_header_brush != NULL) DeleteObject(g_header_brush);
-        if (g_panel_brush != NULL) DeleteObject(g_panel_brush);
-        if (g_work_brush != NULL) DeleteObject(g_work_brush);
-        if (g_input_brush != NULL) DeleteObject(g_input_brush);
-        if (g_selected_brush != NULL) DeleteObject(g_selected_brush);
-        if (g_button_brush != NULL) DeleteObject(g_button_brush);
+        // Tear down the HWND tree here, but release process-wide GDI and
+        // RichEdit resources after the message loop has fully returned.
         PostQuitMessage(0);
         return 0;
     default:
@@ -1358,5 +1342,19 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous,
         DestroyAcceleratorTable(g_accelerators);
         g_accelerators = NULL;
     }
+    if (g_rich_edit_module != NULL) {
+        FreeLibrary(g_rich_edit_module);
+        g_rich_edit_module = NULL;
+    }
+    if (g_ui_font != NULL) DeleteObject(g_ui_font);
+    if (g_heading_font != NULL) DeleteObject(g_heading_font);
+    if (g_mono_font != NULL) DeleteObject(g_mono_font);
+    if (g_background_brush != NULL) DeleteObject(g_background_brush);
+    if (g_header_brush != NULL) DeleteObject(g_header_brush);
+    if (g_panel_brush != NULL) DeleteObject(g_panel_brush);
+    if (g_work_brush != NULL) DeleteObject(g_work_brush);
+    if (g_input_brush != NULL) DeleteObject(g_input_brush);
+    if (g_selected_brush != NULL) DeleteObject(g_selected_brush);
+    if (g_button_brush != NULL) DeleteObject(g_button_brush);
     return message_result == -1 ? 2 : (int)message.wParam;
 }
