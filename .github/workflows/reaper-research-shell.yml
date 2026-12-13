@@ -5,12 +5,16 @@ on:
     paths:
       - "research/experience_shell.rpr"
       - "tests/research_experience_shell.rpr"
+      - "research/reaper_evidence_workflow.rpr"
+      - "tests/reaper_evidence_workflow_checks.rpr"
       - ".github/workflows/reaper-research-shell.yml"
   push:
     branches: [main, "feat/**"]
     paths:
       - "research/experience_shell.rpr"
       - "tests/research_experience_shell.rpr"
+      - "research/reaper_evidence_workflow.rpr"
+      - "tests/reaper_evidence_workflow_checks.rpr"
       - ".github/workflows/reaper-research-shell.yml"
   workflow_dispatch:
 
@@ -49,3 +53,18 @@ jobs:
           python -m reaper --check tests/tenant_workspace_tests.rpr
           python -m reaper tests/tenant_workspace_tests.rpr | tee tenant-workspace.txt
           grep -qx "KASKAD_SAAS_RESEARCH_WORKSPACE_V1:PASS" tenant-workspace.txt
+
+      - name: Validate Reaper research evidence workflow
+        env:
+          PYTHONPATH: ${{ github.workspace }}/_deps/Reaper
+        run: |
+          python -m reaper --check research/reaper_evidence_workflow.rpr
+          python -m reaper --check tests/reaper_evidence_workflow_checks.rpr
+      - name: Execute Reaper research evidence workflow
+        shell: bash
+        env:
+          PYTHONPATH: ${{ github.workspace }}/_deps/Reaper
+        run: |
+          set -euo pipefail
+          python -m reaper tests/reaper_evidence_workflow_checks.rpr | tee research-evidence-workflow.txt
+          grep -qx "KASKAD_REAPER_EVIDENCE_WORKFLOW:PASS" research-evidence-workflow.txt
