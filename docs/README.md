@@ -1,5 +1,9 @@
 # Kaskad — mathematical documentation
 
+## Controlled architecture
+
+- [Controlled Implosion Standard v1](CONTROLLED_IMPLOSION_V1.md) — lossless research consolidation that preserves assumptions, proof obligations and counterexamples.
+
 ## Documentation governance
 
 - [Unified documentation standard](UNIFIED_DOCUMENTATION_STANDARD.md) — shared terminology, evidence and consolidation policy, adapted for research.
