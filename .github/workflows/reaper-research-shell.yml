@@ -7,6 +7,7 @@ on:
       - "tests/research_experience_shell.rpr"
       - "research/reaper_evidence_workflow.rpr"
       - "tests/reaper_evidence_workflow_checks.rpr"
+      - "research/reaper_evidence_main.rpr"
       - ".github/workflows/reaper-research-shell.yml"
   push:
     branches: [main, "feat/**"]
@@ -68,3 +69,16 @@ jobs:
           set -euo pipefail
           python -m reaper tests/reaper_evidence_workflow_checks.rpr | tee research-evidence-workflow.txt
           grep -qx "KASKAD_REAPER_EVIDENCE_WORKFLOW:PASS" research-evidence-workflow.txt
+
+      - name: Validate Reaper application CLI entry point
+        env:
+          PYTHONPATH: ${{ github.workspace }}/_deps/Reaper
+        run: python -m reaper --check research/reaper_evidence_main.rpr
+      - name: Execute Reaper application CLI entry point
+        shell: bash
+        env:
+          PYTHONPATH: ${{ github.workspace }}/_deps/Reaper
+        run: |
+          set -euo pipefail
+          python -m reaper research/reaper_evidence_main.rpr | tee reaper-application-main.txt
+          grep -qx "KASKAD_REAPER_EVIDENCE_APP:READY" reaper-application-main.txt
