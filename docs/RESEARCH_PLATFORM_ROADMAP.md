@@ -1,3 +1,5 @@
+> **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
+
 # Дорожная карта исследовательской платформы Kaskad
 
 **Статус:** план работ; этапы не считаются реализованными до прохождения критериев приёмки  
