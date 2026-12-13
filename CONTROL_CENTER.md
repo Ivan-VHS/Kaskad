@@ -24,7 +24,7 @@ Desktop-поверхность точных конечных операций K3
 
 ### Системные приложения
 
-- **Research Workbench** — `native/research_workbench/src/main.c`: Нативная исследовательская поверхность. [partial]
+- **Research Workbench** — `native/research_workbench/src`: Нативная исследовательская поверхность; entrypoint находится внутри исходного слоя. [partial]
 - **Research Search** — `native/research_search/src/main.c`: Поиск исследовательских данных. [partial]
 - **K3 Desktop** — `desktop/kaskad_desktop.py`: Пользовательский Workbench. [primary]
 
