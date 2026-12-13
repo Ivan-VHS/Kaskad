@@ -1,5 +1,15 @@
 # Kaskad
 
+> **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
+
+**Главный центр приложения:** [Control Center](control-center/) · [Карта системы](CONTROL_CENTER.md).
+
+
+![Kaskad unified UI/UX hero](docs/uiux/hero.svg)
+
+**Unified UI/UX 2026:** shared components, accessibility and motion contract; [50-pattern product UX specification](docs/UTKA_UNIFIED_UI_UX_2026.md) (design inventory, not an implementation-status claim).
+
+
 **A mathematical research repository for the K3 positional system and its formal, computational and explanatory records.**
 
 Kaskad keeps mathematical definitions, claims, proof obligations, computational experiments and reader-facing publications in one traceable repository. Its Python package provides an exact reference implementation for finite K3 operations; native C tools and the static research website are separate implementation surfaces.
