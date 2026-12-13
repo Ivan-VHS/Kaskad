@@ -40,17 +40,17 @@ enum {
 #define KW_SEARCH_OUTPUT_CAP 16384u
 #define KW_CATALOG_OUTPUT_CAP 32768u
 
-static const COLORREF KW_COLOR_BACKGROUND = RGB(12, 16, 14);
-static const COLORREF COLOR_HEADER = RGB(20, 27, 23);
-static const COLORREF COLOR_PANEL = RGB(22, 29, 25);
-static const COLORREF COLOR_WORK = RGB(15, 21, 18);
-static const COLORREF COLOR_INPUT = RGB(10, 15, 12);
-static const COLORREF COLOR_TEXT = RGB(231, 237, 229);
-static const COLORREF COLOR_MUTED = RGB(158, 172, 160);
-static const COLORREF COLOR_JADE = RGB(164, 205, 164);
-static const COLORREF COLOR_GOLD = RGB(216, 173, 88);
-static const COLORREF COLOR_SELECTED = RGB(35, 54, 43);
-static const COLORREF COLOR_BUTTON = RGB(34, 45, 38);
+static const COLORREF KW_COLOR_BACKGROUND = RGB(5, 5, 5);
+static const COLORREF COLOR_HEADER = RGB(20, 20, 20);
+static const COLORREF COLOR_PANEL = RGB(31, 31, 31);
+static const COLORREF COLOR_WORK = RGB(10, 10, 10);
+static const COLORREF COLOR_INPUT = RGB(20, 20, 20);
+static const COLORREF COLOR_TEXT = RGB(255, 255, 255);
+static const COLORREF COLOR_MUTED = RGB(166, 166, 166);
+static const COLORREF COLOR_JADE = RGB(255, 230, 0);
+static const COLORREF COLOR_GOLD = RGB(255, 230, 0);
+static const COLORREF COLOR_SELECTED = RGB(51, 42, 0);
+static const COLORREF COLOR_BUTTON = RGB(31, 31, 31);
 
 static HWND g_window;
 static HWND g_source_list;
