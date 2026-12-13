@@ -4,12 +4,19 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "07 04 * * 1"
 
 permissions:
   contents: read
 
+concurrency:
+  group: kaskad-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
+    if: matrix.python-version == '3.12' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     name: Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
