@@ -1,5 +1,15 @@
 # Kaskad
 
+> **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
+
+**Главный центр приложения:** [Control Center](control-center/) · [Карта системы](CONTROL_CENTER.md).
+
+
+![Kaskad unified UI/UX hero](docs/uiux/hero.svg)
+
+**Unified UI/UX 2026:** shared components, accessibility and motion contract; [50-pattern product UX specification](docs/UTKA_UNIFIED_UI_UX_2026.md) (design inventory, not an implementation-status claim).
+
+
 **A mathematical research repository for the K3 positional system and its formal, computational and explanatory records.**
 
 Kaskad keeps mathematical definitions, claims, proof obligations, computational experiments and reader-facing publications in one traceable repository. Its Python package provides an exact reference implementation for finite K3 operations; native C tools and the static research website are separate implementation surfaces.
@@ -111,7 +121,8 @@ A passing software test is not a mathematical proof. A draft proof is not indepe
 - [CASCADE-H color harmony theory](docs/COLOR_HARMONY_THEORY_V1.md) — Reaper implementation of 53 color models, four geometric pillars, palette geometry and evidence limits.
 
 - [Documentation index](docs/README.md) — mathematical topics, research evidence and implementation references.
-- [Documentation control](docs/DOCUMENTATION_CONTROL.md) — mathematical notation, proof status and provenance gates.
+- [Documentation control](docs/DOCUMENTATION_CONTROL.md)
+- [Unified documentation standard](docs/UNIFIED_DOCUMENTATION_STANDARD.md) — mathematical notation, proof status and provenance gates.
 - [Compression and integrity standard](docs/DOCUMENTATION_COMPRESSION_STANDARD.md) — lossless documentation maintenance without removing proof obligations.
 - [Research index](docs/INDEX.md)
 - [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
