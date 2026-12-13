@@ -40,7 +40,7 @@ enum {
 #define KW_SEARCH_OUTPUT_CAP 16384u
 #define KW_CATALOG_OUTPUT_CAP 32768u
 
-static const COLORREF COLOR_BACKGROUND = RGB(12, 16, 14);
+static const COLORREF KW_COLOR_BACKGROUND = RGB(12, 16, 14);
 static const COLORREF COLOR_HEADER = RGB(20, 27, 23);
 static const COLORREF COLOR_PANEL = RGB(22, 29, 25);
 static const COLORREF COLOR_WORK = RGB(15, 21, 18);
@@ -105,6 +105,24 @@ static int wide_to_utf8(const wchar_t *source, char *destination, int capacity)
     }
     return WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, source, -1,
                                destination, capacity, NULL, NULL);
+}
+
+static void copy_wide_text(wchar_t *target, const wchar_t *source, size_t max_count)
+{
+    size_t index = 0u;
+
+    if (target == NULL || max_count == 0u) {
+        return;
+    }
+    if (source == NULL) {
+        target[0] = L'\0';
+        return;
+    }
+    while (index < max_count && source[index] != L'\0') {
+        target[index] = source[index];
+        ++index;
+    }
+    target[index] = L'\0';
 }
 
 static int append_text(char *destination, size_t capacity, size_t *used,
@@ -234,7 +252,7 @@ static void discover_repository_root(void)
     }
     for (depth = 0u; depth < 12u; ++depth) {
         if (directory_has_repository(executable)) {
-            (void)wcsncpy(g_repository_root, executable,
+            (void)copy_wide_text(g_repository_root, executable,
                           (sizeof(g_repository_root) / sizeof(g_repository_root[0])) - 1u);
             g_repository_root[(sizeof(g_repository_root) / sizeof(g_repository_root[0])) - 1u] = L'\0';
             return;
@@ -250,7 +268,7 @@ static void discover_repository_root(void)
         (size_t)length < sizeof(executable) / sizeof(executable[0])) {
         for (depth = 0u; depth < 12u; ++depth) {
             if (directory_has_repository(executable)) {
-                (void)wcsncpy(g_repository_root, executable,
+                (void)copy_wide_text(g_repository_root, executable,
                               (sizeof(g_repository_root) / sizeof(g_repository_root[0])) - 1u);
                 g_repository_root[(sizeof(g_repository_root) / sizeof(g_repository_root[0])) - 1u] = L'\0';
                 return;
@@ -284,7 +302,7 @@ static void update_path_state(const wchar_t *path)
         g_path_is_searchable = 0;
         return;
     }
-    (void)wcsncpy(g_current_path, path,
+    (void)copy_wide_text(g_current_path, path,
                   (sizeof(g_current_path) / sizeof(g_current_path[0])) - 1u);
     g_current_path[(sizeof(g_current_path) / sizeof(g_current_path[0])) - 1u] = L'\0';
     g_path_is_searchable = wide_to_utf8(g_current_path, g_current_path_utf8,
@@ -569,7 +587,7 @@ static void open_external_source(void)
     ZeroMemory(&dialog, sizeof(dialog));
     ZeroMemory(path, sizeof(path));
     if (g_current_path[0] != L'\0') {
-        (void)wcsncpy(path, g_current_path,
+        (void)copy_wide_text(path, g_current_path,
                       (sizeof(path) / sizeof(path[0])) - 1u);
     }
     dialog.lStructSize = sizeof(dialog);
@@ -1126,13 +1144,13 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
         SetBkMode(dc, OPAQUE);
         if (control == g_status || control == g_path_label) {
             SetTextColor(dc, COLOR_MUTED);
-            SetBkColor(dc, COLOR_BACKGROUND);
+            SetBkColor(dc, KW_COLOR_BACKGROUND);
             return (LRESULT)g_background_brush;
         }
         if (control == g_library_label || control == g_workbench_label ||
             control == g_inspector_label || control == g_results_label) {
             SetTextColor(dc, COLOR_JADE);
-            SetBkColor(dc, COLOR_BACKGROUND);
+            SetBkColor(dc, KW_COLOR_BACKGROUND);
             return (LRESULT)g_background_brush;
         }
         SetTextColor(dc, COLOR_TEXT);
@@ -1255,7 +1273,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous,
         return 2;
     }
 
-    g_background_brush = CreateSolidBrush(COLOR_BACKGROUND);
+    g_background_brush = CreateSolidBrush(KW_COLOR_BACKGROUND);
     g_header_brush = CreateSolidBrush(COLOR_HEADER);
     g_panel_brush = CreateSolidBrush(COLOR_PANEL);
     g_work_brush = CreateSolidBrush(COLOR_WORK);
