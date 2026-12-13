@@ -47,7 +47,7 @@ static const COLORREF COLOR_WORK = RGB(10, 10, 10);
 static const COLORREF COLOR_INPUT = RGB(20, 20, 20);
 static const COLORREF COLOR_TEXT = RGB(255, 255, 255);
 static const COLORREF COLOR_MUTED = RGB(166, 166, 166);
-static const COLORREF COLOR_JADE = RGB(255, 230, 0);
+static const COLORREF COLOR_ACCENT = RGB(255, 230, 0);
 static const COLORREF COLOR_GOLD = RGB(255, 230, 0);
 static const COLORREF COLOR_SELECTED = RGB(51, 42, 0);
 static const COLORREF COLOR_BUTTON = RGB(31, 31, 31);
@@ -907,7 +907,7 @@ static void draw_button(const DRAWITEMSTRUCT *item)
         text_color = COLOR_MUTED;
     } else if (item->CtlID == ID_FIND) {
         brush = g_selected_brush;
-        text_color = COLOR_JADE;
+        text_color = COLOR_ACCENT;
     } else {
         brush = g_button_brush;
         text_color = COLOR_TEXT;
@@ -943,7 +943,7 @@ static void draw_source_row(const DRAWITEMSTRUCT *item)
                        (WPARAM)item->itemID, (LPARAM)title);
     if ((item->itemState & ODS_SELECTED) != 0u) {
         brush = g_selected_brush;
-        color = COLOR_JADE;
+        color = COLOR_ACCENT;
     } else {
         brush = g_panel_brush;
         color = COLOR_TEXT;
@@ -1149,7 +1149,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
         }
         if (control == g_library_label || control == g_workbench_label ||
             control == g_inspector_label || control == g_results_label) {
-            SetTextColor(dc, COLOR_JADE);
+            SetTextColor(dc, COLOR_ACCENT);
             SetBkColor(dc, KW_COLOR_BACKGROUND);
             return (LRESULT)g_background_brush;
         }
@@ -1166,7 +1166,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
             return (LRESULT)g_work_brush;
         }
         if (control == g_search) {
-            SetTextColor(dc, COLOR_JADE);
+            SetTextColor(dc, COLOR_ACCENT);
             SetBkColor(dc, COLOR_INPUT);
             return (LRESULT)g_input_brush;
         }
