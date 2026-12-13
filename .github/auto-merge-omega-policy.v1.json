@@ -12,7 +12,10 @@
   "required_workflows": [
     "Repository structure",
     "Independent Review Gate",
-    "Scientific review gate"
+    "Scientific review gate",
+    "Orchestration Contract"
   ],
-  "require_copilot_approval": false
+  "require_copilot_approval": false,
+  "require_branch_protection": false,
+  "allow_branch_protection_bypass": false
 }
