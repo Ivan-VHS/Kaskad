@@ -49,5 +49,5 @@ jobs:
         shell: pwsh
         run: |
           $exe = (Resolve-Path "build/native/native/research_workbench/Release/kaskad_research_workbench.exe").Path
-          & pwsh -NoProfile -File ".dak-qa/tools/desktop-qa/Invoke-WindowQualification.ps1" -FilePath $exe -WorkingDirectory (Resolve-Path ".").Path -StartupSeconds 25
+          & pwsh -NoProfile -File ".dak-qa/tools/desktop-qa/Invoke-WindowQualification.ps1" -FilePath $exe -WorkingDirectory (Resolve-Path ".").Path -StartupSeconds 25 -WindowTitlePattern '^Kaskad \| Native Research Workbench$'
           if ($LASTEXITCODE -ne 0) { throw "Kaskad live-window qualification failed." }
