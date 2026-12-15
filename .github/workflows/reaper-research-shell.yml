@@ -3,6 +3,7 @@ name: Reaper research shell contracts
 on:
   pull_request:
     paths:
+      - "reaper_ecosystem/**"
       - "research/experience_shell.rpr"
       - "tests/research_experience_shell.rpr"
       - ".github/workflows/reaper-research-shell.yml"
@@ -49,3 +50,12 @@ jobs:
           python -m reaper --check tests/tenant_workspace_tests.rpr
           python -m reaper tests/tenant_workspace_tests.rpr | tee tenant-workspace.txt
           grep -qx "KASKAD_SAAS_RESEARCH_WORKSPACE_V1:PASS" tenant-workspace.txt
+
+      - name: Execute Reaper exact-math and research provenance contract
+        env:
+          PYTHONPATH: ${{ github.workspace }}/_deps/Reaper
+        run: |
+          set -euo pipefail
+          python -m reaper --check reaper_ecosystem/domain_contract_v1.rpr
+          python -m reaper reaper_ecosystem/domain_contract_smoke_v1.rpr | tee reaper-ecosystem.txt
+          grep -qx "KASKAD_REAPER_ECOSYSTEM_CONTRACT_V1:PASS" reaper-ecosystem.txt
