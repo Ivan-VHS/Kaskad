@@ -11,7 +11,7 @@ Read `AGENTS.md`, `.github/copilot-instructions.md`, canonical definitions, proo
 - **Python (`.py`)** is the exact reference implementation and research tooling. Prefer integer/rational arithmetic where the definition requires exactness; never silently introduce floating-point approximation.
 - **Reaper (`.rpr`)** expresses shared application/query policy and cross-project orchestration. Mathematical semantics remain defined by Kaskad's canonical research specifications.
 - **C (`.c`, `.h`)** provides bounded native support. Preserve exact numeric ranges, endianness, parsing semantics and overflow behavior; prove equivalence with reference fixtures.
-- **Swift (`.swift`)** and **JavaScript/MJS (`.swift`, `.js`, `.mjs`)** are client/presentation surfaces; they must not independently redefine arithmetic or claim proof verification without a checked contract.
+- **Swift (`.swift`)** and **JavaScript/MJS (`.js`, `.mjs`)** are client/presentation surfaces; they must not independently redefine arithmetic or claim proof verification without a checked contract.
 - **Shell (`.sh`)** is reproducible build/research glue only. Preserve source hashes, tool versions and input provenance.
 - **HTML/CSS/QSS** present research and workbench views. Label conjectures, computational evidence, written arguments and formal verification distinctly.
 - **Assembly (`.s`, `.asm`)** may only optimize a proven primitive after the reference behavior and ABI are fixed; retain a portable tested fallback.
