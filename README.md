@@ -5,9 +5,9 @@
 **Главный центр приложения:** [Control Center](control-center/) · [Карта системы](CONTROL_CENTER.md).
 
 
-![Kaskad unified UI/UX hero](docs/uiux/hero.svg)
+![Kaskad — Proof Cartography](docs/uiux/hero.svg)
 
-**Unified UI/UX 2026:** shared components, accessibility and motion contract; [50-pattern product UX specification](docs/UTKA_UNIFIED_UI_UX_2026.md) (design inventory, not an implementation-status claim).
+**Visual atlas:** [Identity Profile](docs/visual-atlas/IDENTITY.md) · [Research Atlas (SVG)](docs/visual-atlas/atlas.svg).
 
 
 **A mathematical research repository for the K3 positional system and its formal, computational and explanatory records.**
