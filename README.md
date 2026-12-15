@@ -7,7 +7,7 @@
 
 ![Kaskad — Proof Cartography](docs/uiux/hero.svg)
 
-**Visual atlas:** [Identity Profile](docs/visual-atlas/IDENTITY.md) · [Research Atlas (SVG)](docs/visual-atlas/atlas.svg).
+**Visual atlas:** [Identity Profile](docs/visual-atlas/IDENTITY.md) · [Research Atlas (SVG)](docs/visual-atlas/atlas.svg) · [Tooling Map (SVG)](docs/visual-atlas/TOOLING.svg).
 
 
 **A mathematical research repository for the K3 positional system and its formal, computational and explanatory records.**
