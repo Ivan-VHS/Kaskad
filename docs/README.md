@@ -65,3 +65,7 @@ For each formula, state the formula and then read it in words. Define every symb
 
 - [Documentation compression and integrity standard](DOCUMENTATION_COMPRESSION_STANDARD.md) — Preserves commands, contracts, limits, warnings, diagnostics, rollback steps and evidence while removing repetition; required for documentation edits.
 - [Documentation control](DOCUMENTATION_CONTROL.md) — repository-specific publication and evidence gates.
+
+## Language identity additions
+
+- [K3 Research Tape v1](K3_RESEARCH_TAPE_V1.md) — proposed exact-mathematics claim, derivation, computation and evidence notation.
