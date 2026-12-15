@@ -8,6 +8,8 @@ on:
       - "pyproject.toml"
       - "desktop/**"
       - ".github/workflows/release.yml"
+      - "scripts/ivhs_release.py"
+      - "schemas/ivhs.application-release.v1.schema.json"
   push:
     branches: [main]
     tags: ["v*"]
@@ -186,20 +188,18 @@ jobs:
       - name: Build standalone desktop application
         run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name Kaskad-Workbench --paths src desktop/kaskad_desktop.py
 
-      - name: Prepare portable desktop archive
+      - name: Prepare IVHS v1 application package
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path package | Out-Null
-          Copy-Item dist/Kaskad-Workbench.exe package/
-          Copy-Item README.md package/
-          Copy-Item LICENSE package/
-          Compress-Archive -Path package/* -DestinationPath Kaskad-Workbench-windows-x64.zip -Force
+          New-Item -ItemType Directory -Force -Path dist/release-assets | Out-Null
+          python scripts/ivhs_release.py package --source-dir package --output-dir dist/release-assets --product-id kaskad-workbench --name "Kaskad Workbench" --version "$env:GITHUB_REF_NAME" --platform windows-x64 --repository Ivan-VHS/Kaskad --source-ref "$env:GITHUB_REF" --commit "$env:GITHUB_SHA" --entrypoint Kaskad-Workbench.exe
+          if ($LASTEXITCODE -ne 0) { throw "IVHS application packaging failed." }
 
       - name: Upload desktop distribution
         uses: actions/upload-artifact@v4
         with:
-          name: kaskad-workbench-windows-x64
-          path: Kaskad-Workbench-windows-x64.zip
+          name: ivhs-kaskad-workbench-windows-x64
+          path: dist/release-assets/ivhs-kaskad-workbench-windows-x64.zip
           if-no-files-found: error
           retention-days: 90
 
@@ -220,8 +220,16 @@ jobs:
       - name: Download verified desktop application
         uses: actions/download-artifact@v4
         with:
-          name: kaskad-workbench-windows-x64
+          name: ivhs-kaskad-workbench-windows-x64
           path: release-assets
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Create IVHS release index and checksums
+        shell: bash
+        run: python scripts/ivhs_release.py finalize --asset-dir release-assets --repository Ivan-VHS/Kaskad --version "$GITHUB_REF_NAME" --commit "$GITHUB_SHA"
 
       - name: Publish versioned release
         env:
