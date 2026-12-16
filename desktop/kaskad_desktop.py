@@ -145,6 +145,8 @@ class KaskadWorkbench(tk.Tk):
         self.result_text = tk.StringVar(value="Enter two canonical K3 integers and calculate.")
         self.status_text = tk.StringVar(value="Ready · exact finite operations · local session")
         self.history: list[dict[str, object]] = []
+        self.history_records: dict[str, dict[str, object]] = {}
+        self._history_counter = 0
         self.last_result: dict[str, object] | None = None
 
         self._build_menu()
@@ -480,27 +482,28 @@ class KaskadWorkbench(tk.Tk):
         self._write_text(self.details, value)
 
     def _add_history(self, record: dict[str, object]) -> None:
+        self._history_counter += 1
+        item_id = str(self._history_counter)
         self.history.append(record)
-        if len(self.history) > MAX_HISTORY_ITEMS:
-            self.history = self.history[-MAX_HISTORY_ITEMS:]
+        self.history_records[item_id] = record
         self.history_tree.insert(
             "", 0,
-            iid=str(len(self.history) - 1),
+            iid=item_id,
             text=f"{record['left']}  ·  {record['right']}",
             values=(record["operation"], record["result_word"]),
         )
         children = self.history_tree.get_children()
         for item in children[MAX_HISTORY_ITEMS:]:
             self.history_tree.delete(item)
+            self.history_records.pop(item, None)
+        self.history = list(self.history_records.values())
 
     def _open_history_item(self, _event: object = None) -> None:
         selection = self.history_tree.selection()
         if not selection:
             return
-        try:
-            index = int(selection[0])
-            record = self.history[index]
-        except (ValueError, IndexError):
+        record = self.history_records.get(selection[0])
+        if record is None:
             return
         self._write_text(self.history_details, str(record["details"]))
 
@@ -544,6 +547,7 @@ class KaskadWorkbench(tk.Tk):
 
     def clear_history(self) -> None:
         self.history.clear()
+        self.history_records.clear()
         for item in self.history_tree.get_children():
             self.history_tree.delete(item)
         self._write_text(self.history_details, "Session history cleared.")
