@@ -270,7 +270,7 @@ jobs:
 
   build-desktop-macos:
     name: Build Kaskad Workbench for macOS arm64
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 30
     permissions:
       contents: read
