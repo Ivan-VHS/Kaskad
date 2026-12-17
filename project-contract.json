@@ -116,6 +116,7 @@
   ],
   "architecture_layers": [
     "logic_and_axiomatic_foundations",
+    "typed_structural_invariants_and_transformations",
     "canonical_k3_mathematical_core",
     "directed_plague_verdict_and_negative_trend_model",
     "fundamental_mathematical_structures",
