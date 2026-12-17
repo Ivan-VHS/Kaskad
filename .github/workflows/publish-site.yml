@@ -25,10 +25,17 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Prepare site and resolve documentation links
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp -a site/. _site/
+          find _site -type f -name '*.html' -print0 | xargs -0 -r sed -i 's#../docs/#https://github.com/Ivan-VHS/Kaskad/blob/main/docs/#g'
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
 
   deploy:
     environment:
