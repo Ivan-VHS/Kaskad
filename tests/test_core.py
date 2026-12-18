@@ -240,7 +240,7 @@ class K3InterfaceTests(unittest.TestCase):
             low_groups(1, -1)
 
     def test_versioned_serialization_round_trip(self):
-        for value in [0, 1, -1, 1_000, -1_005, 50_000_001, 10**100]:
+        for value in [0, 1, -1, 1_000, -1_005, 50_000_001, 10**100, 1000**256 + 123, -(1000**256 + 123)]:
             payload = serialize_k3(value)
             self.assertEqual(deserialize_k3(payload), value)
             self.assertEqual(serialize_k3(deserialize_k3(payload)), payload)
