@@ -20,6 +20,10 @@ The UI is a three-zone composition: a source Library, a central read-only Workbe
 
 The application is built as `kaskad_research_workbench` on Windows. Its UI is native Win32/GDI with the system RichEdit control when available and a standard Edit control fallback. No WebView, JavaScript, browser runtime, remote service or telemetry is introduced.
 
+## Folder Command Deck
+
+The folder-level Capability Index, Context Workbench and Live State / Schema / Execution Log contract is documented in [native/research_workbench/COMMAND_DECK.md](../native/research_workbench/COMMAND_DECK.md). It follows the implemented three-zone Win32 surface and adds no capabilities beyond the current C11 registries.
+
 ## Supported operations
 
 - Open a curated source from the Library when the repository root is discoverable.
