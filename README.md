@@ -118,6 +118,8 @@ A passing software test is not a mathematical proof. A draft proof is not indepe
 
 ## Research navigation
 
+- [CASCADE-H color harmony theory](docs/COLOR_HARMONY_THEORY_V1.md) — Reaper implementation of 53 color models, four geometric pillars, palette geometry and evidence limits.
+
 - [Documentation index](docs/README.md) — mathematical topics, research evidence and implementation references.
 - [Documentation control](docs/DOCUMENTATION_CONTROL.md)
 - [Unified documentation standard](docs/UNIFIED_DOCUMENTATION_STANDARD.md) — mathematical notation, proof status and provenance gates.
