@@ -3,6 +3,7 @@ from itertools import product
 import math
 import unittest
 
+from kaskad_k3 import core, syntax
 from kaskad_k3 import (
     K3SyntaxError,
     add,
@@ -28,6 +29,20 @@ from kaskad_k3 import (
 
 
 class K3SyntaxTests(unittest.TestCase):
+    def test_syntax_module_reexports_the_canonical_core(self):
+        for name in (
+            "K3SyntaxError",
+            "evaluate_coefficients",
+            "format_k3",
+            "normalize",
+            "parse_k3",
+            "parse_k3_pad",
+            "parse_k3_raw",
+            "to_groups",
+        ):
+            with self.subTest(name=name):
+                self.assertIs(getattr(syntax, name), getattr(core, name))
+
     def test_canonical_examples(self):
         examples = {
             "0": 0,
