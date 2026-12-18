@@ -40,17 +40,17 @@ enum {
 #define KW_SEARCH_OUTPUT_CAP 16384u
 #define KW_CATALOG_OUTPUT_CAP 32768u
 
-static const COLORREF COLOR_BACKGROUND = RGB(12, 16, 14);
-static const COLORREF COLOR_HEADER = RGB(20, 27, 23);
-static const COLORREF COLOR_PANEL = RGB(22, 29, 25);
-static const COLORREF COLOR_WORK = RGB(15, 21, 18);
-static const COLORREF COLOR_INPUT = RGB(10, 15, 12);
-static const COLORREF COLOR_TEXT = RGB(231, 237, 229);
-static const COLORREF COLOR_MUTED = RGB(158, 172, 160);
-static const COLORREF COLOR_JADE = RGB(164, 205, 164);
-static const COLORREF COLOR_GOLD = RGB(216, 173, 88);
-static const COLORREF COLOR_SELECTED = RGB(35, 54, 43);
-static const COLORREF COLOR_BUTTON = RGB(34, 45, 38);
+static const COLORREF KW_COLOR_BACKGROUND = RGB(5, 5, 5);
+static const COLORREF COLOR_HEADER = RGB(20, 20, 20);
+static const COLORREF COLOR_PANEL = RGB(31, 31, 31);
+static const COLORREF COLOR_WORK = RGB(10, 10, 10);
+static const COLORREF COLOR_INPUT = RGB(20, 20, 20);
+static const COLORREF COLOR_TEXT = RGB(255, 255, 255);
+static const COLORREF COLOR_MUTED = RGB(166, 166, 166);
+static const COLORREF COLOR_ACCENT = RGB(255, 230, 0);
+static const COLORREF COLOR_GOLD = RGB(255, 230, 0);
+static const COLORREF COLOR_SELECTED = RGB(51, 42, 0);
+static const COLORREF COLOR_BUTTON = RGB(31, 31, 31);
 
 static HWND g_window;
 static HWND g_source_list;
@@ -105,6 +105,24 @@ static int wide_to_utf8(const wchar_t *source, char *destination, int capacity)
     }
     return WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, source, -1,
                                destination, capacity, NULL, NULL);
+}
+
+static void copy_wide_text(wchar_t *target, const wchar_t *source, size_t max_count)
+{
+    size_t index = 0u;
+
+    if (target == NULL || max_count == 0u) {
+        return;
+    }
+    if (source == NULL) {
+        target[0] = L'\0';
+        return;
+    }
+    while (index < max_count && source[index] != L'\0') {
+        target[index] = source[index];
+        ++index;
+    }
+    target[index] = L'\0';
 }
 
 static int append_text(char *destination, size_t capacity, size_t *used,
@@ -234,7 +252,7 @@ static void discover_repository_root(void)
     }
     for (depth = 0u; depth < 12u; ++depth) {
         if (directory_has_repository(executable)) {
-            (void)wcsncpy(g_repository_root, executable,
+            (void)copy_wide_text(g_repository_root, executable,
                           (sizeof(g_repository_root) / sizeof(g_repository_root[0])) - 1u);
             g_repository_root[(sizeof(g_repository_root) / sizeof(g_repository_root[0])) - 1u] = L'\0';
             return;
@@ -250,7 +268,7 @@ static void discover_repository_root(void)
         (size_t)length < sizeof(executable) / sizeof(executable[0])) {
         for (depth = 0u; depth < 12u; ++depth) {
             if (directory_has_repository(executable)) {
-                (void)wcsncpy(g_repository_root, executable,
+                (void)copy_wide_text(g_repository_root, executable,
                               (sizeof(g_repository_root) / sizeof(g_repository_root[0])) - 1u);
                 g_repository_root[(sizeof(g_repository_root) / sizeof(g_repository_root[0])) - 1u] = L'\0';
                 return;
@@ -284,7 +302,7 @@ static void update_path_state(const wchar_t *path)
         g_path_is_searchable = 0;
         return;
     }
-    (void)wcsncpy(g_current_path, path,
+    (void)copy_wide_text(g_current_path, path,
                   (sizeof(g_current_path) / sizeof(g_current_path[0])) - 1u);
     g_current_path[(sizeof(g_current_path) / sizeof(g_current_path[0])) - 1u] = L'\0';
     g_path_is_searchable = wide_to_utf8(g_current_path, g_current_path_utf8,
@@ -569,7 +587,7 @@ static void open_external_source(void)
     ZeroMemory(&dialog, sizeof(dialog));
     ZeroMemory(path, sizeof(path));
     if (g_current_path[0] != L'\0') {
-        (void)wcsncpy(path, g_current_path,
+        (void)copy_wide_text(path, g_current_path,
                       (sizeof(path) / sizeof(path[0])) - 1u);
     }
     dialog.lStructSize = sizeof(dialog);
@@ -889,7 +907,7 @@ static void draw_button(const DRAWITEMSTRUCT *item)
         text_color = COLOR_MUTED;
     } else if (item->CtlID == ID_FIND) {
         brush = g_selected_brush;
-        text_color = COLOR_JADE;
+        text_color = COLOR_ACCENT;
     } else {
         brush = g_button_brush;
         text_color = COLOR_TEXT;
@@ -925,7 +943,7 @@ static void draw_source_row(const DRAWITEMSTRUCT *item)
                        (WPARAM)item->itemID, (LPARAM)title);
     if ((item->itemState & ODS_SELECTED) != 0u) {
         brush = g_selected_brush;
-        color = COLOR_JADE;
+        color = COLOR_ACCENT;
     } else {
         brush = g_panel_brush;
         color = COLOR_TEXT;
@@ -1126,13 +1144,13 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
         SetBkMode(dc, OPAQUE);
         if (control == g_status || control == g_path_label) {
             SetTextColor(dc, COLOR_MUTED);
-            SetBkColor(dc, COLOR_BACKGROUND);
+            SetBkColor(dc, KW_COLOR_BACKGROUND);
             return (LRESULT)g_background_brush;
         }
         if (control == g_library_label || control == g_workbench_label ||
             control == g_inspector_label || control == g_results_label) {
-            SetTextColor(dc, COLOR_JADE);
-            SetBkColor(dc, COLOR_BACKGROUND);
+            SetTextColor(dc, COLOR_ACCENT);
+            SetBkColor(dc, KW_COLOR_BACKGROUND);
             return (LRESULT)g_background_brush;
         }
         SetTextColor(dc, COLOR_TEXT);
@@ -1148,7 +1166,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
             return (LRESULT)g_work_brush;
         }
         if (control == g_search) {
-            SetTextColor(dc, COLOR_JADE);
+            SetTextColor(dc, COLOR_ACCENT);
             SetBkColor(dc, COLOR_INPUT);
             return (LRESULT)g_input_brush;
         }
@@ -1200,24 +1218,8 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
         return 0;
     }
     case WM_DESTROY:
-        if (g_accelerators != NULL) {
-            DestroyAcceleratorTable(g_accelerators);
-            g_accelerators = NULL;
-        }
-        if (g_rich_edit_module != NULL) {
-            FreeLibrary(g_rich_edit_module);
-            g_rich_edit_module = NULL;
-        }
-        if (g_ui_font != NULL) DeleteObject(g_ui_font);
-        if (g_heading_font != NULL) DeleteObject(g_heading_font);
-        if (g_mono_font != NULL) DeleteObject(g_mono_font);
-        if (g_background_brush != NULL) DeleteObject(g_background_brush);
-        if (g_header_brush != NULL) DeleteObject(g_header_brush);
-        if (g_panel_brush != NULL) DeleteObject(g_panel_brush);
-        if (g_work_brush != NULL) DeleteObject(g_work_brush);
-        if (g_input_brush != NULL) DeleteObject(g_input_brush);
-        if (g_selected_brush != NULL) DeleteObject(g_selected_brush);
-        if (g_button_brush != NULL) DeleteObject(g_button_brush);
+        // Tear down the HWND tree here, but release process-wide GDI and
+        // RichEdit resources after the message loop has fully returned.
         PostQuitMessage(0);
         return 0;
     default:
@@ -1255,7 +1257,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous,
         return 2;
     }
 
-    g_background_brush = CreateSolidBrush(COLOR_BACKGROUND);
+    g_background_brush = CreateSolidBrush(KW_COLOR_BACKGROUND);
     g_header_brush = CreateSolidBrush(COLOR_HEADER);
     g_panel_brush = CreateSolidBrush(COLOR_PANEL);
     g_work_brush = CreateSolidBrush(COLOR_WORK);
@@ -1340,5 +1342,19 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous,
         DestroyAcceleratorTable(g_accelerators);
         g_accelerators = NULL;
     }
+    if (g_rich_edit_module != NULL) {
+        FreeLibrary(g_rich_edit_module);
+        g_rich_edit_module = NULL;
+    }
+    if (g_ui_font != NULL) DeleteObject(g_ui_font);
+    if (g_heading_font != NULL) DeleteObject(g_heading_font);
+    if (g_mono_font != NULL) DeleteObject(g_mono_font);
+    if (g_background_brush != NULL) DeleteObject(g_background_brush);
+    if (g_header_brush != NULL) DeleteObject(g_header_brush);
+    if (g_panel_brush != NULL) DeleteObject(g_panel_brush);
+    if (g_work_brush != NULL) DeleteObject(g_work_brush);
+    if (g_input_brush != NULL) DeleteObject(g_input_brush);
+    if (g_selected_brush != NULL) DeleteObject(g_selected_brush);
+    if (g_button_brush != NULL) DeleteObject(g_button_brush);
     return message_result == -1 ? 2 : (int)message.wParam;
 }
