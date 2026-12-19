@@ -28,3 +28,7 @@ Every claim is labelled definition, conjecture, proved, refuted, conditional, fi
 ## Completion gates
 
 Arithmetic needs exact boundary and round-trip tests; claims need dependency/status records; computation needs reproducible bounds; publication must trace to reviewed sources.
+
+## Application access and writable research
+
+Kaskad Workbench is a **read/write research application**. Users MUST be able to create research workspaces, drafts, conjectures, claim records, computation jobs, experiment receipts, annotations and publication exports. Canonical mathematical definitions, proof provenance and reviewed source records retain explicit revision/authority controls; user-owned drafts and proposed changes provide the writable surface without silently rewriting accepted results. Finite computation evidence remains distinct from proof.
