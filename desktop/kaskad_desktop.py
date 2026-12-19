@@ -58,7 +58,7 @@ def _save_ui_preferences(preferences: dict[str, object]) -> bool:
         ) as stream:
             temporary = Path(stream.name)
             json.dump(preferences, stream, ensure_ascii=False, indent=2, sort_keys=True)
-            stream.write("\\n")
+            stream.write("\n")
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(temporary, path)
@@ -156,13 +156,14 @@ class KaskadWorkbench(tk.Tk):
         self._font_size = font_size
         self._ui_preferences = {"version": _UI_PREFERENCES_VERSION, "theme": theme, "font_size": font_size}
         self._apply_ivhs_theme()
-        if not _save_ui_preferences(self._ui_preferences):
+        saved = _save_ui_preferences(self._ui_preferences)
+        if not saved:
             messagebox.showwarning(
                 "Preferences are temporary",
                 "The settings are active for this session, but could not be saved to disk.",
                 parent=self,
             )
-        self.status_text.set("Preferences saved locally" if _save_ui_preferences(self._ui_preferences) else "Preferences active for this session")
+        self.status_text.set("Preferences saved locally" if saved else "Preferences active for this session")
 
     def copy_result(self) -> None:
         text = self.result_text.get().strip()
