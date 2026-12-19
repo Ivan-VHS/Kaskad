@@ -118,6 +118,8 @@ class KaskadWorkbench(tk.Tk):
         style.configure(".", background=palette["surface"], foreground=palette["text"])
         style.configure("TFrame", background=palette["surface"])
         style.configure("TLabel", background=palette["surface"], foreground=palette["text"])
+        style.configure("Muted.TLabel", background=palette["surface"], foreground=palette["muted"])
+        style.configure("Accent.TLabel", background=palette["surface"], foreground=palette["accent"], font=("Segoe UI Semibold", 11))
         style.configure("TLabelFrame", background=palette["surface"], foreground=palette["accent"], bordercolor=palette["border"])
         style.configure("TLabelFrame.Label", background=palette["surface"], foreground=palette["accent"])
         style.configure("TButton", background=palette["raised"], foreground=palette["text"], bordercolor=palette["border"], padding=(12, 8))
@@ -204,7 +206,6 @@ class KaskadWorkbench(tk.Tk):
         view_menu.add_command(label="Settings", command=lambda: self.notebook.select(self.settings_page))
         menu_bar.add_cascade(label="Navigate", menu=view_menu)
         self.configure(menu=menu_bar)
-        self.bind_all("<Control-c>", lambda _event: self.copy_result())
 
         page = ttk.Frame(self, padding=18)
         page.pack(fill="both", expand=True)
