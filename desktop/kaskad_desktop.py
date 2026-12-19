@@ -66,7 +66,14 @@ class KaskadWorkbench(tk.Tk):
         page = ttk.Frame(self, padding=22)
         page.pack(fill="both", expand=True)
         ttk.Label(page, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(anchor="w")
-        ttk.Label(page, text="K3 · EXACT FINITE ARITHMETIC", font=("Segoe UI", 9)).pack(anchor="w", pady=(0, 18))
+        ttk.Label(page, text="K3 · EXACT FINITE ARITHMETIC", font=("Segoe UI", 9)).pack(anchor="w", pady=(0, 10))
+        self.visual = tk.Canvas(
+            page, height=84, background="#101010", highlightthickness=1,
+            highlightbackground="#4A4A4A", borderwidth=0,
+        )
+        self.visual.pack(fill="x", pady=(0, 16))
+        self.visual.bind("<Configure>", self._draw_k3_lattice)
+        self.after_idle(self._draw_k3_lattice)
         form = ttk.LabelFrame(page, text="Operands", padding=14)
         form.pack(fill="x")
         ttk.Label(form, text="Left K3 value").grid(row=0, column=0, sticky="w")
@@ -95,6 +102,33 @@ class KaskadWorkbench(tk.Tk):
             text="Exact integer operations only. A passing calculation or software test is not a proof of a mathematical conjecture.",
             wraplength=900,
         ).pack(anchor="w", pady=(12, 0))
+
+    def _draw_k3_lattice(self, _event: object | None = None) -> None:
+        canvas = self.visual
+        canvas.delete("all")
+        width = max(canvas.winfo_width(), 520)
+        height = max(canvas.winfo_height(), 70)
+        center_x = width * 0.72
+        center_y = height * 0.60
+        points = []
+        for row in range(4):
+            for column in range(row + 1):
+                x = center_x + (column - row / 2) * 34
+                y = center_y - row * 16
+                points.append((x, y))
+        for index, (x, y) in enumerate(points):
+            for other_x, other_y in points[index + 1:]:
+                if abs(other_y - y) <= 17 and abs(other_x - x) <= 35:
+                    canvas.create_line(x, y, other_x, other_y, fill="#454545", width=1)
+        for index, (x, y) in enumerate(points):
+            radius = 4 if index == 0 else 3
+            canvas.create_oval(x - radius, y - radius, x + radius, y + radius,
+                               fill="#FFE600" if index == 0 else "#777777", outline="")
+        canvas.create_text(18, 18, anchor="w", fill="#FFE600",
+                           font=("Segoe UI", 8, "bold"), text="K3 / POSITIONAL STRUCTURE")
+        canvas.create_text(18, 43, anchor="w", fill="#D4D4D4",
+                           font=("Cascadia Mono", 8), text="EXACT INTEGER SPACE  ·  CANONICAL GROUPS")
+        canvas.create_line(18, height - 10, width - 18, height - 10, fill="#343434")
 
     def _show_details(self, text: str) -> None:
         self.details.configure(state="normal")
