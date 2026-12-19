@@ -100,12 +100,34 @@ class KaskadWorkbench(tk.Tk):
         style.configure("TNotebook.Tab", background=palette["raised"], foreground=palette["secondary"], padding=(12, 7))
         style.map("TNotebook.Tab", background=[("selected", palette["active"])], foreground=[("selected", palette["accent"])])
 
+        style.configure("Hero.TFrame", background=palette["surface"], borderwidth=1, bordercolor=palette["border"], relief="solid", padding=(18, 14))
+        style.configure("Card.TFrame", background=palette["raised"], borderwidth=1, bordercolor=palette["border"], relief="solid", padding=(14, 12))
+        style.configure("Toolbar.TFrame", background=palette["raised"], borderwidth=1, bordercolor=palette["border"], relief="raised", padding=(10, 8))
+        style.configure("HeroTitle.TLabel", background=palette["surface"], foreground=palette["text"], font=("Segoe UI Semibold", 22))
+        style.configure("Eyebrow.TLabel", background=palette["surface"], foreground=palette["accent"], font=("Cascadia Mono", 9, "bold"))
+        style.configure("Section.TLabel", background=palette["surface"], foreground=palette["accent"], font=("Segoe UI Semibold", 11), padding=(2, 4))
+        style.configure("Muted.TLabel", background=palette["surface"], foreground=palette["muted"], font=("Segoe UI", 9))
+        style.configure("Status.TLabel", background=palette["raised"], foreground=palette["secondary"], font=("Cascadia Mono", 9), padding=(8, 5))
+        style.configure("Result.TLabel", background=palette["raised"], foreground=palette["accent"], font=("Cascadia Mono", 14, "bold"), padding=(10, 8))
+        style.configure("TButton", padding=(14, 9), relief="raised", focusthickness=2, focuscolor=palette["accent"], font=("Segoe UI Semibold", 10))
+        style.map("TButton", relief=[("pressed", "sunken"), ("!pressed", "raised")])
+        style.configure("TEntry", padding=(10, 8), borderwidth=1, relief="sunken")
+        style.configure("TCombobox", padding=(9, 7), borderwidth=1, relief="sunken")
+        style.configure("TLabelFrame", borderwidth=1, relief="solid", padding=(14, 12))
+        style.configure("Treeview", rowheight=34, borderwidth=0, font=("Segoe UI", 10))
+        style.configure("Treeview.Heading", padding=(10, 8), font=("Segoe UI Semibold", 9))
+        style.configure("TNotebook.Tab", padding=(16, 10), font=("Segoe UI Semibold", 9))
+        style.configure("Vertical.TScrollbar", background=palette["raised"], troughcolor=palette["page"], bordercolor=palette["border"])
+
+
     def _build(self) -> None:
         page = ttk.Frame(self, padding=22)
         page.pack(fill="both", expand=True)
-        ttk.Label(page, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(anchor="w")
-        ttk.Label(page, text="K3 · EXACT FINITE ARITHMETIC", font=("Segoe UI", 9)).pack(anchor="w", pady=(0, 18))
-        form = ttk.LabelFrame(page, text="Operands", padding=14)
+        hero = ttk.Frame(page, style="Hero.TFrame")
+        hero.pack(fill="x", pady=(0, 16))
+        ttk.Label(hero, text="KASKAD", style="HeroTitle.TLabel").pack(anchor="w")
+        ttk.Label(hero, text="K3  /  EXACT FINITE ARITHMETIC  /  RESEARCH WORKBENCH", style="Eyebrow.TLabel").pack(anchor="w", pady=(6, 0))
+        form = ttk.LabelFrame(page, text="OPERANDS  ·  INPUT", padding=16)
         form.pack(fill="x")
         ttk.Label(form, text="Left K3 value").grid(row=0, column=0, sticky="w")
         ttk.Entry(form, textvariable=self.left_value, width=42).grid(row=1, column=0, sticky="ew", padx=(0, 14), pady=(4, 10))
@@ -122,16 +144,16 @@ class KaskadWorkbench(tk.Tk):
         )
         choices.pack(side="left", padx=10)
         ttk.Button(controls, text="Calculate exactly", command=self.calculate, style="Accent.TButton").pack(side="left")
-        output = ttk.LabelFrame(page, text="Result", padding=16)
+        output = ttk.LabelFrame(page, text="RESULT  ·  EXACT REPRESENTATION", padding=16)
         output.pack(fill="both", expand=True, pady=(16, 0))
-        ttk.Label(output, textvariable=self.result_text, font=("Cascadia Mono", 12), wraplength=880).pack(anchor="w")
+        ttk.Label(output, textvariable=self.result_text, style="Result.TLabel", wraplength=880).pack(anchor="w", fill="x")
         self.details = tk.Text(output, height=12, wrap="word", font=("Cascadia Mono", 10), state="disabled")
         self.details.pack(fill="both", expand=True, pady=(12, 0))
         self.details.configure(background="#0A0A0A", foreground="#FFFFFF", insertbackground="#FFE600", selectbackground="#CCA000", selectforeground="#0A0A0A", relief="flat", highlightthickness=1, highlightbackground="#4A4A4A", highlightcolor="#F7FF00")
         ttk.Label(
             page,
-            text="Exact integer operations only. A passing calculation or software test is not a proof of a mathematical conjecture.",
-            wraplength=900,
+            text="EXACT INTEGER OPERATIONS ONLY  ·  COMPUTATIONAL RESULTS DO NOT REPLACE MATHEMATICAL PROOFS.",
+            style="Muted.TLabel", wraplength=900,
         ).pack(anchor="w", pady=(12, 0))
 
     def _show_details(self, text: str) -> None:
