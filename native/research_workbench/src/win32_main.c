@@ -521,6 +521,7 @@ static void open_source_file(const wchar_t *path, const kw_source *source)
                   (sizeof(g_original_source_path) / sizeof(g_original_source_path[0])) - 1u);
     g_original_source_path[(sizeof(g_original_source_path) / sizeof(g_original_source_path[0])) - 1u] = L'\0';
     g_document_dirty = 0;
+    SendMessageW(g_document, EM_SETMODIFY, FALSE, 0);
     SetWindowTextW(g_search, L"");
     g_document_is_file = 1;
     SetWindowTextW(g_path_label, path);
@@ -630,6 +631,9 @@ static void save_draft_file(void)
 {
     OPENFILENAMEW dialog;
     wchar_t destination[KW_PATH_WIDE_CAP];
+    wchar_t temporary_path[KW_PATH_WIDE_CAP];
+    wchar_t directory[KW_PATH_WIDE_CAP];
+    wchar_t *last_separator;
     wchar_t error_text[512];
     wchar_t *wide_content = NULL;
     char *utf8_content = NULL;
@@ -713,12 +717,37 @@ static void save_draft_file(void)
         return;
     }
 
-    output = CreateFileW(destination, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS,
+    (void)wcsncpy(directory, destination,
+                  (sizeof(directory) / sizeof(directory[0])) - 1u);
+    directory[(sizeof(directory) / sizeof(directory[0])) - 1u] = L'\\0';
+    last_separator = wcsrchr(directory, L'\\\\');
+    if (last_separator == NULL) {
+        last_separator = wcsrchr(directory, L'/');
+    }
+    if (last_separator == NULL) {
+        set_status(L"Draft path must include a parent directory.");
+        free(utf8_content);
+        return;
+    }
+    if (last_separator == directory + 2 && directory[1] == L':') {
+        last_separator[1] = L'\\0';
+    } else {
+        *last_separator = L'\\0';
+    }
+    if (GetTempFileNameW(directory, L"KDR", 0u, temporary_path) == 0u) {
+        (void)swprintf(error_text, sizeof(error_text) / sizeof(error_text[0]),
+            L"Could not create a temporary draft file (Windows error %lu).", GetLastError());
+        set_status(error_text);
+        free(utf8_content);
+        return;
+    }
+    output = CreateFileW(temporary_path, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS,
                          FILE_ATTRIBUTE_NORMAL, NULL);
     if (output == INVALID_HANDLE_VALUE) {
         (void)swprintf(error_text, sizeof(error_text) / sizeof(error_text[0]),
-            L"Could not create the draft (Windows error %lu).", GetLastError());
+            L"Could not open the temporary draft file (Windows error %lu).", GetLastError());
         set_status(error_text);
+        (void)DeleteFileW(temporary_path);
         free(utf8_content);
         return;
     }
@@ -742,19 +771,31 @@ static void save_draft_file(void)
         set_status(error_text);
         goto save_cleanup;
     }
+    CloseHandle(output);
+    output = INVALID_HANDLE_VALUE;
+    if (!MoveFileExW(temporary_path, destination,
+                     MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
+        (void)swprintf(error_text, sizeof(error_text) / sizeof(error_text[0]),
+            L"Atomic draft publication failed (Windows error %lu).", GetLastError());
+        set_status(error_text);
+        goto save_cleanup;
+    }
     success = 1;
 
 save_cleanup:
-    CloseHandle(output);
+    if (output != INVALID_HANDLE_VALUE) {
+        CloseHandle(output);
+    }
     free(utf8_content);
     if (!success) {
-        (void)DeleteFileW(destination);
+        (void)DeleteFileW(temporary_path);
         return;
     }
 
     update_path_state(destination);
     g_document_is_file = 1;
     g_document_dirty = 0;
+    SendMessageW(g_document, EM_SETMODIFY, FALSE, 0);
     SetWindowTextW(g_path_label, destination);
     update_inspector_for_file(NULL, destination, byte_count);
     SetWindowTextW(g_results, L"Draft saved. Search now targets the saved draft; the opened source remains unchanged.");
