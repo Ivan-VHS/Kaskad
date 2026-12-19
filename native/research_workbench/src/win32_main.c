@@ -494,6 +494,7 @@ static void show_function_catalog(void)
     g_document_is_file = 0;
     g_document_dirty = 0;
     g_original_source_path[0] = L'\0';
+    SendMessageW(g_document, EM_SETMODIFY, FALSE, 0);
     update_path_state(NULL);
     SetWindowTextW(g_search, L"");
     EnableWindow(g_find_button, FALSE);
@@ -556,6 +557,9 @@ static void open_catalog_item(const kw_source *source)
     if (!make_repository_path(source->path, path,
                               sizeof(path) / sizeof(path[0]))) {
         g_document_is_file = 0;
+        g_document_dirty = 0;
+        g_original_source_path[0] = L'\0';
+        SendMessageW(g_document, EM_SETMODIFY, FALSE, 0);
         update_path_state(NULL);
         SetWindowTextW(g_search, L"");
         SetWindowTextW(g_document,
