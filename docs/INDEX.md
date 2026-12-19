@@ -375,3 +375,7 @@ flowchart TD
 - [Валидатор реестра](../scripts/validate-framework-mathematics.mjs), [тесты](../tests/framework-mathematics.test.mjs) и [workflow](../.github/workflows/framework-mathematics-validation.yml) — проверка словаря, зависимостей, типовых связей и границы с K3.
 
 **Граница аксиоматик:** KFW не входит в аксиоматику K3. Связи с K3 и другими дисциплинами допускаются только через явно заданные типизированные отображения с проверенными предпосылками.
+
+## Repository reorganization
+
+- [Repository-specific reorganization plan](REPOSITORY_REORGANIZATION_PLAN.md) — concrete migration priorities, canonical paths, safety boundaries and acceptance checks.
