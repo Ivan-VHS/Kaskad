@@ -93,7 +93,7 @@ The Python reference package and native utilities are independent implementation
 
 ### Native Windows research workbench
 
-The C11/Win32 desktop target provides a read-only three-zone research workspace over canonical local documents and the existing native function registry. It reuses the explicit-file C search action; it does not add a proof engine, recursively index the corpus, or replace the static research site.
+The C11/Win32 desktop target provides a three-zone research workspace over canonical local documents and the existing native function registry. The central editor is writable, and **SAVE DRAFT** persists an editable user-owned copy through a separate save dialog; the opened source is protected from overwrite. Native search operates on the saved source/draft selected in the workspace. This target does not add a proof engine, recursively index the corpus, or replace the static research site.
 
 ~~~powershell
 cmake -S . -B build/native -A x64
