@@ -720,7 +720,7 @@ static void save_draft_file(void)
     (void)wcsncpy(directory, destination,
                   (sizeof(directory) / sizeof(directory[0])) - 1u);
     directory[(sizeof(directory) / sizeof(directory[0])) - 1u] = L'\\0';
-    last_separator = wcsrchr(directory, L'\\\\');
+    last_separator = wcsrchr(directory, L'\\');
     if (last_separator == NULL) {
         last_separator = wcsrchr(directory, L'/');
     }
