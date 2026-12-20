@@ -14,8 +14,8 @@
 |---|---|---|---|---|---|---|
 | 1 | Establish scope, historical attribution, and source trail | Kaskad architecture and primary/secondary sources | Exact wording is not falsely attributed; Aquinas is cited for the classical logical-possibility response | Popular summaries blur origin and response; state uncertainty | High | Verified |
 | 2 | Define formal profile and argument boundaries | Stage 1 | Scope, temporal persistence, logic, self-limitation, and time-indexed inference are explicit | Preserve action/result and essential/contingent distinctions | High | Verified |
-| 3 | Implement the Reaper consistency inspector | Stage 2 | Valid profile decisions are deterministic; malformed inputs are denied | Model mistaken for a theorem prover; label it analysis only | High | Verified |
-| 4 | Add positive, negative, and boundary regression tests | Stage 3 | Essential, contingent, unrestricted, nonclassical, inference-gap, and invalid-input cases are covered | Tests prove code behavior only | High | Verified |
+| 3 | Implement the Reaper consistency inspector | Stage 2 | Valid profile decisions are deterministic; malformed inputs are denied | Model mistaken for a theorem prover; label it analysis only | High | In progress |
+| 4 | Add positive, negative, and boundary regression tests | Stage 3 | Essential, contingent, unrestricted, nonclassical, inference-gap, and invalid-input cases are covered | Tests prove code behavior only | High | In progress |
 | 5 | Integrate module into the pinned Reaper CI workflow | Stage 4 | PR/push path filters include source and tests; workflow runs parser and test commands | Remote Actions result remains pending until observed | High | In progress |
 | 6 | Add a versioned machine-readable study record and schema | Stages 2–5 | Schema rejects missing premises, unsupported profiles, and false proof-status promotion | Avoid duplicating canonical prose | Medium | Predicted |
 | 7 | Add a read-only desktop research view | Stage 6 and product/UX contract | UI renders the same canonical model and shows assumptions beside each result | UI may imply excess certainty; use explanatory labels | Medium | Predicted |
