@@ -78,10 +78,11 @@ The model therefore does not declare one philosophical school victorious. It rep
 
 ## 6. Executable model
 
-The Reaper module accepts a four-part profile:
+The Reaper module accepts a four-part profile and three separate task/capability facts:
 
 ~~~text
 [power_scope, temporal_persistence, logic_profile, self_limitation]
+[task_is_logically_possible, can_create_candidate, can_lift_candidate]
 ~~~
 
 Example profiles:
@@ -93,13 +94,16 @@ Example profiles:
 ["logically-possible", "essential", "nonclassical", false]
 ~~~
 
-The result is a decision label, not a truth value for the existence of God and not a formal proof. Relevant outcomes include:
+The first vector declares the philosophical profile. The second keeps task coherence, creation, and later lifting as separate inputs. The result is a decision label, not a truth value for the existence of God and not a formal proof. Relevant outcomes include:
 
 | Output | Meaning |
 |---|---|
-| problematic-stone-excluded-as-impossible-task | The target description is excluded under the essential/classical profile. |
-| contradicts-essential-omnipotence-premise | The supplied capability states conflict with essential omnipotence. |
+| problematic-stone-excluded-as-impossible-task | The task is excluded because the selected classical profile marks it logically impossible. |
+| contradicts-essential-omnipotence-premise | The agent creates the candidate but cannot lift it, conflicting with essential omnipotence. |
+| essential-capacity-failure-at-creation | A declared possible task cannot be created despite essential omnipotence. |
+| candidate-does-not-satisfy-unliftable-description | The created candidate can be lifted, so it does not meet the paradox's description. |
 | contingent-omnipotence-ends-after-creation | A contingent agent loses the relevant later capacity after the action. |
+| capacity-loss-not-explained-by-profile | Later inability is supplied without an admitted self-limitation premise. |
 | conditional-future-limitation-only | A future conditional does not by itself establish a current limitation. |
 | requires-explicit-nonclassical-semantics | A nonclassical profile needs its own declared semantics. |
 | unrestricted-task-domain-underdefined | "Every description" is not a sufficiently specified classical task domain. |
