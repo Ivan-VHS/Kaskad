@@ -287,7 +287,10 @@
     "docs/K3_25_EXTENDED_MODELS_114_STAGE_PLAN.v1.json",
     "docs/K3_25_EXTENDED_MODELS_114_STAGE_STATUS.v1.json",
     "schemas/k3-25-extended-models-114-stage.v1.schema.json",
-    "schemas/k3-25-extended-models-114-stage-status.v1.schema.json"
+    "schemas/k3-25-extended-models-114-stage-status.v1.schema.json",
+    "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.md",
+    "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.v1.json",
+    "schemas/knowledge-transition.v1.schema.json"
   ],
   "implementation_state": {
     "status": "architecture_specified_runtime_not_yet_implemented",
@@ -436,5 +439,18 @@
     "automated_checks_do_not_establish_mathematical_truth": true,
     "external_recognition_requires_verifiable_external_evidence": true,
     "status_changes_require_auditable_evidence": true
+  },
+  "knowledge_transition_model": {
+    "id": "KASKAD-KTM-1",
+    "version": "1.0.0",
+    "title": "Математическая модель переходов исследовательского знания Kaskad",
+    "normative_scope": "research_methodology",
+    "base_theory": "K3",
+    "base_theory_version": "0.5.0",
+    "stage_count": 20,
+    "status": "normative_methodological_model_not_a_mathematical_axiom_system",
+    "specification": "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.md",
+    "machine_readable": "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.v1.json",
+    "schema": "schemas/knowledge-transition.v1.schema.json"
   }
 }
