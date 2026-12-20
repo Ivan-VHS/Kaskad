@@ -20,7 +20,7 @@
       "id": "KSK-01",
       "name": "Foundation Book",
       "responsibility": "Canonical notation, assumptions, mathematical objects and dependency order for K3.",
-      "maturity": "implemented",
+      "maturity": "partial",
       "evidence_paths": [
         "docs/VYUNENKO_THEORY.md",
         "docs/K3_CANONICAL_SYNTAX.md",
@@ -68,7 +68,7 @@
       "id": "KSK-05",
       "name": "Counterexample Atlas",
       "responsibility": "Minimal counterexamples, failed approaches and explicit boundaries of mathematical claims.",
-      "maturity": "implemented",
+      "maturity": "partial",
       "evidence_paths": [
         "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md",
         "docs/K3_CLAIM_REGISTRY.json"
