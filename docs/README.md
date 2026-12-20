@@ -27,6 +27,7 @@ Start with the [root README](../README.md) for the project purpose, K3 foundatio
 - [Scientific mathematical documentation standard](SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) — notation, assumptions, proof completeness, citations and review requirements.
 
 ## Research architecture
+- [Legacy ecosystem adoption](LEGACY_ECOSYSTEM_ADOPTION_V1.md) — recovered K3 research lineage, evidence hierarchy and cross-repository ownership.
 
 - [K3-BTA-01 · Bipolar trajectory alignment](07-applied-models/K3_BIPOLAR_TRAJECTORY_ALIGNMENT_AND_SIGNALIZING_ANALYSIS.md) — two-anchor equalization, localized Gaussian projection, symmetry diagnostics, discrete stability and variational formulation.
 - [Red Barrel Set Theory](RED_BARREL_SET_THEORY.md) — an independent geometric and dynamical model with 100 numbered formulas; it does not modify K3 axioms or positional semantics.
