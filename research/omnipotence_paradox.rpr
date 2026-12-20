@@ -30,18 +30,18 @@ export craft kaskad_omni_profile_valid(profile) {
     yield true
 }
 
-export craft kaskad_omni_profile_label(profile) {
-    when not kaskad_omni_profile_valid(profile) { yield "invalid-profile" }
-    yield profile[0] + "/" + profile[1] + "/" + profile[2]
-}
-
-# can_create_problematic_stone means the agent can create a stone that,
-# after creation, it cannot lift. It does not mean creating any large stone.
-# can_lift_after_creation is indexed to the state after creation.
-export craft kaskad_omni_paradox_decision(profile, can_create_problematic_stone, can_lift_after_creation) {
+# Inputs keep three different propositions apart:
+# task_is_logically_possible: the requested state of affairs is coherent
+# under the selected semantics;
+# can_create_candidate: the agent can create the candidate stone;
+# can_lift_candidate: after creation, the agent can lift that same stone.
+#
+# A "problematic stone" is not silently assumed to be logically possible.
+export craft kaskad_omni_paradox_decision(profile, task_is_logically_possible, can_create_candidate, can_lift_candidate) {
     when not kaskad_omni_profile_valid(profile) { yield "deny-invalid-profile" }
-    when kind(can_create_problematic_stone) != "boolean" or
-         kind(can_lift_after_creation) != "boolean" {
+    when kind(task_is_logically_possible) != "boolean" or
+         kind(can_create_candidate) != "boolean" or
+         kind(can_lift_candidate) != "boolean" {
         yield "deny-invalid-capability-state"
     }
 
@@ -53,32 +53,34 @@ export craft kaskad_omni_paradox_decision(profile, can_create_problematic_stone,
         yield "unrestricted-task-domain-underdefined"
     }
 
+    when not task_is_logically_possible {
+        yield "problematic-stone-excluded-as-impossible-task"
+    }
+
     when profile[1] == "essential" {
         when profile[3] == true {
             yield "profile-conflict-essential-vs-self-limitation"
         }
-        when can_create_problematic_stone and not can_lift_after_creation {
+        when not can_create_candidate {
+            yield "essential-capacity-failure-at-creation"
+        }
+        when not can_lift_candidate {
             yield "contradicts-essential-omnipotence-premise"
         }
-        when not can_create_problematic_stone and not can_lift_after_creation {
-            yield "problematic-stone-excluded-as-impossible-task"
-        }
-        when can_create_problematic_stone and can_lift_after_creation {
-            yield "no-paradox-under-declared-capabilities"
-        }
-        yield "sequence-premises-do-not-describe-one-complete-case"
+        yield "candidate-does-not-satisfy-unliftable-description"
     }
 
     when profile[1] == "contingent" {
-        when can_create_problematic_stone and not can_lift_after_creation and profile[3] {
+        when not can_create_candidate {
+            yield "creation-capacity-unavailable"
+        }
+        when not can_lift_candidate and profile[3] {
             yield "contingent-omnipotence-ends-after-creation"
         }
-        when can_create_problematic_stone and not can_lift_after_creation and not profile[3] {
+        when not can_lift_candidate and not profile[3] {
             yield "capacity-loss-not-explained-by-profile"
         }
-        when can_create_problematic_stone and can_lift_after_creation {
-            yield "no-paradox-under-declared-capabilities"
-        }
+        yield "candidate-does-not-satisfy-unliftable-description"
     }
 
     yield "insufficient-premises"
