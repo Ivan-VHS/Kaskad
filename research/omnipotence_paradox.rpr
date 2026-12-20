@@ -1,0 +1,110 @@
+# Kaskad — Omnipotence Paradox rule model
+# This is a bounded consistency inspector, not a theorem prover.
+# It keeps the declared philosophical profile visible in every decision.
+
+export make KASKAD_OMNI_PARADOX_MODEL := "kaskad.omnipotence-paradox.v1"
+
+# Profile:
+# [power_scope, temporal_persistence, logic_profile, self_limitation]
+# power_scope: "logically-possible" | "unrestricted-descriptions"
+# temporal_persistence: "essential" | "contingent"
+# logic_profile: "classical" | "nonclassical"
+# self_limitation: boolean
+export craft kaskad_omni_profile_valid(profile) {
+    when kind(profile) != "list" or size(profile) != 4 { yield false }
+    when kind(profile[0]) != "text" or
+         kind(profile[1]) != "text" or
+         kind(profile[2]) != "text" or
+         kind(profile[3]) != "boolean" {
+        yield false
+    }
+    when not contains(["logically-possible", "unrestricted-descriptions"], profile[0]) {
+        yield false
+    }
+    when not contains(["essential", "contingent"], profile[1]) {
+        yield false
+    }
+    when not contains(["classical", "nonclassical"], profile[2]) {
+        yield false
+    }
+    yield true
+}
+
+export craft kaskad_omni_profile_label(profile) {
+    when not kaskad_omni_profile_valid(profile) { yield "invalid-profile" }
+    yield profile[0] + "/" + profile[1] + "/" + profile[2]
+}
+
+# can_create_problematic_stone means the agent can create a stone that,
+# after creation, it cannot lift. It does not mean creating any large stone.
+# can_lift_after_creation is indexed to the state after creation.
+export craft kaskad_omni_paradox_decision(profile, can_create_problematic_stone, can_lift_after_creation) {
+    when not kaskad_omni_profile_valid(profile) { yield "deny-invalid-profile" }
+    when kind(can_create_problematic_stone) != "boolean" or
+         kind(can_lift_after_creation) != "boolean" {
+        yield "deny-invalid-capability-state"
+    }
+
+    when profile[2] == "nonclassical" {
+        yield "requires-explicit-nonclassical-semantics"
+    }
+
+    when profile[0] == "unrestricted-descriptions" {
+        yield "unrestricted-task-domain-underdefined"
+    }
+
+    when profile[1] == "essential" {
+        when profile[3] == true {
+            yield "profile-conflict-essential-vs-self-limitation"
+        }
+        when can_create_problematic_stone and not can_lift_after_creation {
+            yield "contradicts-essential-omnipotence-premise"
+        }
+        when not can_create_problematic_stone and not can_lift_after_creation {
+            yield "problematic-stone-excluded-as-impossible-task"
+        }
+        when can_create_problematic_stone and can_lift_after_creation {
+            yield "no-paradox-under-declared-capabilities"
+        }
+        yield "sequence-premises-do-not-describe-one-complete-case"
+    }
+
+    when profile[1] == "contingent" {
+        when can_create_problematic_stone and not can_lift_after_creation and profile[3] {
+            yield "contingent-omnipotence-ends-after-creation"
+        }
+        when can_create_problematic_stone and not can_lift_after_creation and not profile[3] {
+            yield "capacity-loss-not-explained-by-profile"
+        }
+        when can_create_problematic_stone and can_lift_after_creation {
+            yield "no-paradox-under-declared-capabilities"
+        }
+    }
+
+    yield "insufficient-premises"
+}
+
+# A conditional future limitation is not automatically an actual/current one.
+export craft kaskad_omni_inference_gap(can_create_stone, cannot_lift_after_creation, currently_lacks_lifting_power) {
+    when kind(can_create_stone) != "boolean" or
+         kind(cannot_lift_after_creation) != "boolean" or
+         kind(currently_lacks_lifting_power) != "boolean" {
+        yield "deny-invalid-inference-input"
+    }
+    when can_create_stone and cannot_lift_after_creation and not currently_lacks_lifting_power {
+        yield "conditional-future-limitation-only"
+    }
+    when can_create_stone and cannot_lift_after_creation and currently_lacks_lifting_power {
+        yield "actual-limitation-asserted-separately"
+    }
+    yield "no-limitation-inference"
+}
+
+# A research-model result can never promote a claim to a theorem.
+export craft kaskad_omni_evidence_status() {
+    yield "application-model-not-theorem"
+}
+
+export craft kaskad_omni_claim_promotion_allowed() {
+    yield false
+}
