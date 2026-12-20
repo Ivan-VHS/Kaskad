@@ -5,6 +5,8 @@ on:
     paths:
       - "research/experience_shell.rpr"
       - "tests/research_experience_shell.rpr"
+      - "research/omnipotence_paradox.rpr"
+      - "tests/omnipotence_paradox_tests.rpr"
       - ".github/workflows/reaper-research-shell.yml"
   push:
     branches: [main, "feat/**"]
@@ -39,6 +41,16 @@ jobs:
           python -m reaper --check tests/research_experience_shell.rpr
           python -m reaper tests/research_experience_shell.rpr | tee research-shell.txt
           grep -qx "KASKAD_RESEARCH_EXPERIENCE_SHELL:PASS" research-shell.txt
+
+      - name: Validate omnipotence paradox model
+        env:
+          PYTHONPATH: ${{ github.workspace }}/_deps/Reaper
+        run: |
+          set -euo pipefail
+          python -m reaper --check research/omnipotence_paradox.rpr
+          python -m reaper --check tests/omnipotence_paradox_tests.rpr
+          python -m reaper tests/omnipotence_paradox_tests.rpr | tee omnipotence-paradox.txt
+          grep -qx "KASKAD_OMNIPOTENCE_PARADOX_V1:PASS" omnipotence-paradox.txt
 
       - name: Validate tenant-scoped research workspace policy
         env:
