@@ -18,7 +18,7 @@ jobs:
     name: Render the Kaskad research site
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.ref || github.ref }}
       - uses: actions/setup-node@v4

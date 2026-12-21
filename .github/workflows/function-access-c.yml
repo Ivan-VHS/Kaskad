@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Configure full native project
         run: cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release
       - name: Build native C11 and C++17 targets
@@ -49,8 +49,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
-      - name: Configure x64 native project
+        uses: actions/checkout@v7
+      - name: Configure full native project
         run: cmake -S . -B build/native -A x64
       - name: Build C11 libraries and Win32 Studio
         run: cmake --build build/native --config Release --parallel 2
