@@ -22,3 +22,7 @@ trim_trailing_whitespace = false
 [*.{tex,bib,cff}]
 indent_style = space
 indent_size = 2
+
+[*.rpr]
+indent_style = space
+indent_size = 4
