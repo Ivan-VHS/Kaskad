@@ -1,4 +1,8 @@
+> **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
+
 # Глава II. Уравнения каскадного баланса, нормализация и инварианты системы K3
+
+> **Cascade Edition 1.0.0**
 
 **Теория:** Теория Вьюненко  
 **Система:** K3  
