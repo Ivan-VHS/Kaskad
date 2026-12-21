@@ -1,7 +1,10 @@
 # Kaskad — mathematical research corpus and K3 positional system
 
-**Ivan-VHS** is the portfolio publisher. This repository intentionally uses a text-only identity; see the [Ivan-VHS Portfolio Brand Standard v1](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_BRAND_STANDARD_V1.md).
-Kaskad is a versioned mathematical research corpus centered on V'yunenko Theory and the finite K3 positional system. It connects formal definitions, assumptions, claims, proof material, counterexamples and reproducible computational evidence so that each mathematical statement can be read with its scope and epistemic status.
+<p align="center">
+  <img src="assets/ivan-vhs-brand.svg" alt="Ivan-VHS — Kaskad" width="800">
+</p>
+
+> **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
 
 ## Research corpus
 
@@ -103,4 +106,17 @@ A passing software test is not a mathematical proof. A proof draft is not automa
 
 ## Contributing and license
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), the [scientific mathematical documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) and [attribution policy](docs/ATTRIBUTION_AND_RIGHTS.md) before changing primary mathematical material. Kaskad is distributed under [Apache-2.0](LICENSE). Preserve author attribution, citations and third-party notices.
+## Shared visual system
+
+This repository follows the [IVHS Triad 22 color system](design-system/IVHS_COLOR_SYSTEM_V1.md). Validate the canonical 22-color token contract with `python design-system/validate_palette.py`.
+
+
+## New contributor resources
+
+- [Getting started](GETTING_STARTED.md) — build, run, and verify the first supported workflow.
+- [FAQ](FAQ.md) — answers to common beginner questions and project boundaries.
+
+
+## Ivan-VHS brand standard
+
+Kaskad follows the shared Ivan-VHS portfolio identity. The canonical project lockup is [`assets/ivan-vhs-brand.svg`](assets/ivan-vhs-brand.svg); research notation, claims, evidence and mathematical content remain repository-specific.
