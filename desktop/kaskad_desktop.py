@@ -1,6 +1,8 @@
 """Kaskad desktop workbench for exact finite K3 operations."""
 from __future__ import annotations
 
+import ctypes
+import os
 import sys
 from pathlib import Path
 import tkinter as tk
@@ -9,32 +11,93 @@ from tkinter import messagebox, ttk
 _SOURCE_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_SOURCE_ROOT / "src"))
 
+from triad_theme import THEME_LABELS, THEME_OPTIONS, apply_theme, load_theme  # noqa: E402
+
 from kaskad_k3 import (  # noqa: E402
     add, compare, format_k3, k3_depth, multiply, parse_k3,
     subtract, to_groups, valuation_1000,
 )
 
 
+def _fit_window_16_9(window: tk.Tk) -> None:
+    """Center a 16:9 workspace inside the monitor work area, not behind the taskbar."""
+    window.update_idletasks()
+    left = top = 0
+    screen_width = max(640, int(window.winfo_screenwidth()))
+    screen_height = max(480, int(window.winfo_screenheight()))
+    work_width, work_height = screen_width, screen_height
+
+    if os.name == "nt":
+        class _Rect(ctypes.Structure):
+            _fields_ = [
+                ("left", ctypes.c_long), ("top", ctypes.c_long),
+                ("right", ctypes.c_long), ("bottom", ctypes.c_long),
+            ]
+
+        rect = _Rect()
+        try:
+            get_work_area = ctypes.windll.user32.SystemParametersInfoW
+            if get_work_area(0x0030, 0, ctypes.byref(rect), 0):
+                left, top = int(rect.left), int(rect.top)
+                work_width = max(640, int(rect.right - rect.left))
+                work_height = max(480, int(rect.bottom - rect.top))
+        except (AttributeError, OSError, TypeError):
+            pass
+
+    max_width = min(int(work_width * 0.94), 2560)
+    max_height = min(int(work_height * 0.92), 1440)
+    # Choose whole 16:9 units so the initial geometry has no rounding drift.
+    units = max(40, min(max_width // 16, max_height // 9))
+    width, height = 16 * units, 9 * units
+    x = left + max(0, (work_width - width) // 2)
+    y = top + max(0, (work_height - height) // 2)
+    window.geometry(f"{width}x{height}+{x}+{y}")
+
+
+def _set_windows_dpi_awareness() -> None:
+    """Use per-monitor-v2 DPI awareness before Tk creates native windows."""
+    if os.name != "nt":
+        return
+    try:
+        setter = getattr(ctypes.windll.user32, "SetProcessDpiAwarenessContext", None)
+        if setter is not None and setter(ctypes.c_void_p(-4)):
+            return
+        shcore = getattr(ctypes, "windll", None)
+        if shcore is not None:
+            try:
+                shcore.shcore.SetProcessDpiAwareness(2)
+                return
+            except (AttributeError, OSError):
+                pass
+        ctypes.windll.user32.SetProcessDPIAware()
+    except (AttributeError, OSError):
+        return
+
+
 class KaskadWorkbench(tk.Tk):
     def __init__(self) -> None:
+        _set_windows_dpi_awareness()
         super().__init__()
         self.title("Kaskad · K3 Research Workbench")
-        self.geometry("980x680")
         self.minsize(760, 520)
+        _fit_window_16_9(self)
         self._apply_ivhs_theme()
         self.left_value = tk.StringVar(value="1k1")
         self.right_value = tk.StringVar(value="999")
         self.operation = tk.StringVar(value="add")
         self.result_text = tk.StringVar(value="Enter two canonical K3 integers and calculate.")
+        self._theme_mode = load_theme("Kaskad", "triad-3-pine-saffron")
         self._build()
+        self.bind("<Control-Return>", lambda _event: self.calculate())
+        self.bind("<Control-l>", lambda _event: self.clear_inputs())
 
     def _apply_ivhs_theme(self) -> None:
         palette = {
-            "page": "#050505", "surface": "#141414", "raised": "#1F1F1F",
-            "active": "#2E2E2E", "ink": "#0A0A0A", "text": "#FFFFFF",
-            "secondary": "#F5EED6", "muted": "#D4D4D4", "border": "#4A4A4A",
+            "page": "#FCFBF7", "surface": "#FFFFFF", "raised": "#F2F2F0",
+            "active": "#FFF9B0", "ink": "#0A0A0A", "text": "#0A0A0A",
+            "secondary": "#2E2E2E", "muted": "#4A4A4A", "border": "#D4D4D4",
             "accent": "#FFE600", "hover": "#E09F00", "warning": "#FFC400",
-            "selection": "#2E2E2E",
+            "selection": "#FFF9B0",
         }
         self.configure(background=palette["page"])
         self.option_add("*Font", ("Segoe UI", 10))
@@ -46,61 +109,115 @@ class KaskadWorkbench(tk.Tk):
         style.configure(".", background=palette["surface"], foreground=palette["text"])
         style.configure("TFrame", background=palette["surface"])
         style.configure("TLabel", background=palette["surface"], foreground=palette["text"])
-        style.configure("TLabelFrame", background=palette["surface"], foreground=palette["accent"], bordercolor=palette["border"])
-        style.configure("TLabelFrame.Label", background=palette["surface"], foreground=palette["accent"])
-        style.configure("TButton", background=palette["raised"], foreground=palette["text"], bordercolor=palette["border"], padding=(12, 8))
-        style.map("TButton", background=[("disabled", palette["active"]), ("pressed", palette["hover"]), ("active", palette["active"])], foreground=[("disabled", palette["muted"]), ("active", palette["accent"])])
+        style.configure("TLabelFrame", background=palette["surface"], foreground=palette["ink"], bordercolor=palette["border"])
+        style.configure("TLabelFrame.Label", background=palette["surface"], foreground=palette["ink"])
+        style.configure("TButton", background=palette["raised"], foreground=palette["ink"], bordercolor=palette["border"], padding=(14, 15), focusthickness=3, focuscolor=palette["ink"])
+        style.map("TButton", background=[("disabled", palette["active"]), ("pressed", palette["hover"]), ("active", palette["active"])], foreground=[("disabled", palette["muted"]), ("active", palette["ink"])])
         style.configure("Accent.TButton", background=palette["accent"], foreground=palette["ink"], bordercolor=palette["accent"], font=("Segoe UI Semibold", 10))
         style.map("Accent.TButton", background=[("pressed", palette["hover"]), ("active", palette["hover"])], foreground=[("disabled", palette["muted"])])
-        style.configure("TEntry", fieldbackground=palette["raised"], foreground=palette["text"], insertcolor=palette["accent"], bordercolor=palette["border"])
-        style.configure("TCombobox", fieldbackground=palette["raised"], background=palette["raised"], foreground=palette["text"], arrowcolor=palette["accent"])
-        style.map("TCombobox", fieldbackground=[("readonly", palette["raised"])], foreground=[("readonly", palette["text"])])
-        style.configure("Treeview", background=palette["surface"], fieldbackground=palette["surface"], foreground=palette["text"], bordercolor=palette["border"], rowheight=28)
+        style.configure("TEntry", fieldbackground=palette["surface"], foreground=palette["text"], insertcolor=palette["accent"], bordercolor=palette["border"])
+        style.configure("TCombobox", fieldbackground=palette["surface"], background=palette["surface"], foreground=palette["text"], arrowcolor=palette["ink"], padding=(10, 12))
+        style.map("TCombobox", fieldbackground=[("readonly", palette["surface"])], foreground=[("readonly", palette["text"])])
+        style.configure("Treeview", background=palette["surface"], fieldbackground=palette["surface"], foreground=palette["text"], bordercolor=palette["border"], rowheight=40)
         style.configure("Treeview.Heading", background=palette["raised"], foreground=palette["secondary"], relief="flat")
-        style.map("Treeview", background=[("selected", palette["selection"])], foreground=[("selected", palette["accent"])])
+        style.map("Treeview", background=[("selected", palette["selection"])], foreground=[("selected", palette["ink"])])
         style.configure("TNotebook", background=palette["page"], bordercolor=palette["border"])
-        style.configure("TNotebook.Tab", background=palette["raised"], foreground=palette["secondary"], padding=(12, 7))
-        style.map("TNotebook.Tab", background=[("selected", palette["active"])], foreground=[("selected", palette["accent"])])
+        style.configure("TNotebook.Tab", background=palette["raised"], foreground=palette["secondary"], padding=(12, 13))
+        style.map("TNotebook.Tab", background=[("selected", palette["active"])], foreground=[("selected", palette["ink"])])
 
     def _build(self) -> None:
         page = ttk.Frame(self, padding=22)
         page.pack(fill="both", expand=True)
-        ttk.Label(page, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(anchor="w")
+        header = ttk.Frame(page)
+        header.pack(fill="x")
+        ttk.Label(header, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(side="left")
+        self.theme_choice = ttk.Combobox(header, state="readonly", width=28, values=THEME_LABELS)
+        selected_label = next((label for label, key in THEME_OPTIONS.items()
+                               if key == self._theme_mode), THEME_LABELS[2])
+        self.theme_choice.set(selected_label)
+        self.theme_choice.pack(side="right")
+        self.theme_choice.bind("<<ComboboxSelected>>", self._select_theme)
         ttk.Label(page, text="K3 · EXACT FINITE ARITHMETIC", font=("Segoe UI", 9)).pack(anchor="w", pady=(0, 18))
         form = ttk.LabelFrame(page, text="Operands", padding=14)
         form.pack(fill="x")
         ttk.Label(form, text="Left K3 value").grid(row=0, column=0, sticky="w")
-        ttk.Entry(form, textvariable=self.left_value, width=42).grid(row=1, column=0, sticky="ew", padx=(0, 14), pady=(4, 10))
+        self.left_entry = ttk.Entry(form, textvariable=self.left_value, width=42, takefocus=True)
+        self.left_entry.grid(row=1, column=0, sticky="ew", padx=(0, 14), pady=(4, 10))
         ttk.Label(form, text="Right K3 value").grid(row=0, column=1, sticky="w")
-        ttk.Entry(form, textvariable=self.right_value, width=42).grid(row=1, column=1, sticky="ew", pady=(4, 10))
+        self.right_entry = ttk.Entry(form, textvariable=self.right_value, width=42, takefocus=True)
+        self.right_entry.grid(row=1, column=1, sticky="ew", pady=(4, 10))
         form.columnconfigure(0, weight=1)
         form.columnconfigure(1, weight=1)
         controls = ttk.Frame(form)
         controls.grid(row=2, column=0, columnspan=2, sticky="ew")
         ttk.Label(controls, text="Operation").pack(side="left")
-        choices = ttk.Combobox(
+        self.operation_choice = ttk.Combobox(
             controls, textvariable=self.operation, state="readonly", width=16,
-            values=("add", "subtract", "multiply", "compare"),
+            values=("add", "subtract", "multiply", "compare"), takefocus=True,
         )
         choices.pack(side="left", padx=10)
-        ttk.Button(controls, text="Calculate exactly", command=self.calculate, style="Accent.TButton").pack(side="left")
+        ttk.Button(controls, text="Calculate exactly  ↵", command=self.calculate, style="Accent.TButton").pack(side="left")
+        ttk.Button(controls, text="Copy output", command=self.copy_result).pack(side="left", padx=(8, 0))
         output = ttk.LabelFrame(page, text="Result", padding=16)
         output.pack(fill="both", expand=True, pady=(16, 0))
         ttk.Label(output, textvariable=self.result_text, font=("Cascadia Mono", 12), wraplength=880).pack(anchor="w")
         self.details = tk.Text(output, height=12, wrap="word", font=("Cascadia Mono", 10), state="disabled")
         self.details.pack(fill="both", expand=True, pady=(12, 0))
-        self.details.configure(background="#0A0A0A", foreground="#FFFFFF", insertbackground="#FFE600", selectbackground="#CCA000", selectforeground="#0A0A0A", relief="flat", highlightthickness=1, highlightbackground="#4A4A4A", highlightcolor="#F7FF00")
+        self.details.configure(background="#0C0B09", foreground="#F3EDE4", insertbackground="#E8BE76", selectbackground="#403326", selectforeground="#F3EDE4", relief="flat", highlightthickness=1, highlightbackground="#5A4937", highlightcolor="#E8BE76")
         ttk.Label(
             page,
             text="Exact integer operations only. A passing calculation or software test is not a proof of a mathematical conjecture.",
             wraplength=900,
         ).pack(anchor="w", pady=(12, 0))
 
+        self.bind_all("<F5>", lambda event: self._run_shortcut(event, self.calculate), add="+")
+        self.bind_all("<Control-Return>", lambda event: self._run_shortcut(event, self.calculate), add="+")
+        self.bind_all("<Control-l>", lambda event: self._run_shortcut(event, self._focus_left), add="+")
+        self.bind_all("<Control-Shift-L>", lambda event: self._run_shortcut(event, self._focus_right), add="+")
+        self.left_entry.focus_set()
+
+    def _run_shortcut(self, event: tk.Event, action: object) -> str | None:
+        """Dispatch shortcuts only for this workbench, not another Tk dialog."""
+        try:
+            if event.widget.winfo_toplevel() is not self:
+                return None
+        except tk.TclError:
+            return None
+        if callable(action):
+            action()
+        return "break"
+
+    def _focus_left(self) -> None:
+        self.left_entry.focus_set()
+        self.left_entry.selection_range(0, "end")
+
+    def _focus_right(self) -> None:
+        self.right_entry.focus_set()
+        self.right_entry.selection_range(0, "end")
+
     def _show_details(self, text: str) -> None:
         self.details.configure(state="normal")
         self.details.delete("1.0", "end")
         self.details.insert("1.0", text)
         self.details.configure(state="disabled")
+
+    def copy_result(self) -> None:
+        """Copy the current summary and full exact-result detail."""
+        detail = self.details.get("1.0", "end-1c").strip()
+        summary = self.result_text.get().strip()
+        payload = summary if not detail else f"{summary}\n\n{detail}"
+        if not payload:
+            return
+        self.clipboard_clear()
+        self.clipboard_append(payload)
+        self.update_idletasks()
+
+    def clear_inputs(self) -> None:
+        """Reset operands and clear the previous result without changing data."""
+        self.left_value.set("")
+        self.right_value.set("")
+        self.result_text.set("Enter two canonical K3 integers and calculate.")
+        self._show_details("")
 
     def calculate(self) -> None:
         left_word = self.left_value.get().strip()
