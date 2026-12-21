@@ -6,6 +6,8 @@ records remain in the repository's canonical data store.
 """
 from __future__ import annotations
 
+import ctypes
+import os
 import sys
 from pathlib import Path
 import tkinter as tk
@@ -132,6 +134,7 @@ class KaskadWorkbench(tk.Tk):
     """Exact K3 calculator and read-only session inspector."""
 
     def __init__(self) -> None:
+        _set_windows_dpi_awareness()
         super().__init__()
         self.title("Kaskad · K3 Research Workbench")
         self.geometry("1180x820")
@@ -355,9 +358,9 @@ class KaskadWorkbench(tk.Tk):
         controls = ttk.Frame(operands)
         controls.grid(row=2, column=0, columnspan=2, sticky="ew")
         ttk.Label(controls, text="Operation").pack(side="left")
-        choices = ttk.Combobox(
+        self.operation_choice = ttk.Combobox(
             controls, textvariable=self.operation, state="readonly", width=16,
-            values=("add", "subtract", "multiply", "compare"),
+            values=("add", "subtract", "multiply", "compare"), takefocus=True,
         )
         choices.pack(side="left", padx=10)
         ttk.Button(
