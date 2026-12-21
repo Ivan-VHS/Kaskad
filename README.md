@@ -152,7 +152,15 @@ The Python reference package and native utilities are independent implementation
 
 ### Native research workbench
 
-The earlier C11/Win32 Workbench remains a focused read-only document viewer and function registry browser. Kaskad Studio is the broader multi-repository research and development environment. See [Kaskad Studio — Native Desktop v1](docs/KASKAD_STUDIO_NATIVE_V1.md) for the integration matrix, build profiles and boundaries.
+The C11/Win32 desktop target provides a three-zone research workspace over canonical local documents and the existing native function registry. The central editor is writable, and **SAVE DRAFT** persists an editable user-owned copy through a separate save dialog; the opened source is protected from overwrite. Native search operates on the saved source/draft selected in the workspace. This target does not add a proof engine, recursively index the corpus, or replace the static research site.
+
+~~~powershell
+cmake -S . -B build/native -A x64
+cmake --build build/native --config Release --target kaskad_research_workbench
+ctest --test-dir build/native/native/research_workbench -C Release --output-on-failure
+~~~
+
+See [Native Research Workbench](docs/KASKAD_NATIVE_WORKBENCH.md) for its supported operations and boundaries. The executable is emitted under `build/native/native/research_workbench/Release/` with Visual Studio generators.
 
 ## How to read research evidence
 
