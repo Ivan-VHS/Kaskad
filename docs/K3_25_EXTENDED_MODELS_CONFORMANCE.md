@@ -2,7 +2,7 @@
 
 # K3-ETM-25 · Conformance Suite
 
-> **Cascade Edition 1.0.0**
+> **Cascade Edition 1.0.0** — редакция научного документа; отметка не изменяет доказательный статус утверждений.
 
 **Status:** `fixtures_defined_domain_execution_pending`. Fixtures specify finite expected outcomes and boundaries. They do not assert that every case is run by CI or that universal claims are proved.
 

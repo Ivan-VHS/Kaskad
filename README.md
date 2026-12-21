@@ -201,6 +201,15 @@ A passing software test is not a mathematical proof. A draft proof is not indepe
 - [Implementation traceability](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md)
 - [Scientific documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)
 - [Book index](book/README.md)
+## Language editions and research governance
+
+- [English edition](README.en.md)
+- [Українська редакція](README.uk.md)
+- [中文版本](README.zh-CN.md)
+- [Scientific documentation standard — Cascade Edition 1.0.0](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)
+- [Kaskad Institute Charter](docs/KASKAD_INSTITUTE_CHARTER.md)
+- [KTM-1 research knowledge-transition model](docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.md)
+
 
 Preserve author attribution, source citations and third-party notices. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [ATTRIBUTION_AND_RIGHTS.md](docs/ATTRIBUTION_AND_RIGHTS.md) before changing primary research material. Kaskad is distributed under [Apache-2.0](LICENSE).
 

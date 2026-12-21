@@ -444,9 +444,14 @@
   "knowledge_transition_model": {
     "id": "KASKAD-KTM-1",
     "version": "1.0.0",
-    "document": "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.md",
-    "machine_contract": "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.v1.json",
-    "schema": "schemas/knowledge-transition.v1.schema.json",
-    "status": "normative_methodological_model_not_a_mathematical_axiom_system"
+    "title": "Математическая модель переходов исследовательского знания Kaskad",
+    "normative_scope": "research_methodology",
+    "base_theory": "K3",
+    "base_theory_version": "0.5.0",
+    "stage_count": 20,
+    "status": "normative_methodological_model_not_a_mathematical_axiom_system",
+    "specification": "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.md",
+    "machine_readable": "docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.v1.json",
+    "schema": "schemas/knowledge-transition.v1.schema.json"
   }
 }
