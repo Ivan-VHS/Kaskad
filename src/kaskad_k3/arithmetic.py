@@ -122,6 +122,22 @@ def is_unit_mod_radix(value: int) -> bool:
     number = _require_int(value, "value")
     return gcd(number, RADIX) == 1
 
+
+def modular_inverse_radix_power(value: int, depth: int) -> int:
+    """Return value's canonical inverse modulo 1000**depth.
+
+    Because the K3 radix is composite, an inverse exists exactly when
+    gcd(value, 1000) == 1. Depth is capped to bound big-integer work.
+    """
+    number = _require_int(value, "value")
+    positions = _require_int(depth, "depth")
+    if not 1 <= positions <= 1024:
+        raise ValueError("depth must be between 1 and 1024")
+    if gcd(number, RADIX) != 1:
+        raise ValueError("value is not invertible modulo a power of 1000")
+    return pow(number, -1, RADIX**positions)
+
+
 __all__ = [
     "add",
     "subtract",
@@ -136,4 +152,5 @@ __all__ = [
     "equal",
     "shift_coefficients",
     "is_unit_mod_radix",
+    "modular_inverse_radix_power",
 ]
