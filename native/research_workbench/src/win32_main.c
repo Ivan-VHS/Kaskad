@@ -40,17 +40,18 @@ enum {
 #define KW_SEARCH_OUTPUT_CAP 16384u
 #define KW_CATALOG_OUTPUT_CAP 32768u
 
-static const COLORREF COLOR_BACKGROUND = RGB(12, 16, 14);
-static const COLORREF COLOR_HEADER = RGB(20, 27, 23);
-static const COLORREF COLOR_PANEL = RGB(22, 29, 25);
-static const COLORREF COLOR_WORK = RGB(15, 21, 18);
-static const COLORREF COLOR_INPUT = RGB(10, 15, 12);
-static const COLORREF COLOR_TEXT = RGB(231, 237, 229);
-static const COLORREF COLOR_MUTED = RGB(158, 172, 160);
-static const COLORREF COLOR_JADE = RGB(164, 205, 164);
-static const COLORREF COLOR_GOLD = RGB(216, 173, 88);
-static const COLORREF COLOR_SELECTED = RGB(35, 54, 43);
-static const COLORREF COLOR_BUTTON = RGB(34, 45, 38);
+/* Triad 03 · Pine shadow / birch silk / wild saffron. */
+static const COLORREF COLOR_BACKGROUND = RGB(17, 34, 27);
+static const COLORREF COLOR_HEADER = RGB(23, 42, 34);
+static const COLORREF COLOR_PANEL = RGB(40, 55, 48);
+static const COLORREF COLOR_WORK = RGB(31, 45, 39);
+static const COLORREF COLOR_INPUT = RGB(19, 37, 31);
+static const COLORREF COLOR_TEXT = RGB(255, 255, 255);
+static const COLORREF COLOR_MUTED = RGB(184, 189, 187);
+static const COLORREF COLOR_JADE = RGB(242, 169, 0);
+static const COLORREF COLOR_GOLD = RGB(242, 169, 0);
+static const COLORREF COLOR_SELECTED = RGB(73, 68, 20);
+static const COLORREF COLOR_BUTTON = RGB(40, 55, 48);
 
 static HWND g_window;
 static HWND g_source_list;
