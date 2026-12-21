@@ -28,6 +28,8 @@ from .core import (
     valuation_1000,
 )
 
+from .arithmetic import modular_inverse_radix_power
+
 from .terminal import (
     TerminalIntegralError,
     render_terminal_integral,
@@ -75,4 +77,5 @@ __all__ = [
     "right_zero_word",
     "build_review_frontier",
     "build_proof_frontier",
+    "modular_inverse_radix_power",
 ]
