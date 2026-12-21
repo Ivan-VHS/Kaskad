@@ -11,12 +11,7 @@ from tkinter import messagebox, ttk
 _SOURCE_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_SOURCE_ROOT / "src"))
 
-from triad_theme import THEME_LABELS, THEME_OPTIONS, apply_theme, load_theme  # noqa: E402
-
-from kaskad_k3 import (  # noqa: E402
-    add, compare, format_k3, k3_depth, multiply, parse_k3,
-    subtract, to_groups, valuation_1000,
-)
+from kaskad_k3.workbench import WorkbenchInputError, calculate as calculate_workbench  # noqa: E402
 
 
 def _fit_window_16_9(window: tk.Tk) -> None:
@@ -220,57 +215,18 @@ class KaskadWorkbench(tk.Tk):
         self._show_details("")
 
     def calculate(self) -> None:
-        left_word = self.left_value.get().strip()
-        right_word = self.right_value.get().strip()
-        if len(left_word) > 120 or len(right_word) > 120:
-            messagebox.showerror("Input limit", "Each operand is limited to 120 characters in the desktop workbench.")
-            return
         try:
-            left = parse_k3(left_word)
-            right = parse_k3(right_word)
-            operation = self.operation.get()
-            if operation == "add":
-                result = add(left_word, right_word)
-                summary = f"{left_word} + {right_word} = {result}"
-                value = parse_k3(result)
-            elif operation == "subtract":
-                result = subtract(left_word, right_word)
-                summary = f"{left_word} - {right_word} = {result}"
-                value = parse_k3(result)
-            elif operation == "multiply":
-                result = multiply(left_word, right_word)
-                summary = f"{left_word} × {right_word} = {result}"
-                value = parse_k3(result)
-            else:
-                relation = compare(left_word, right_word)
-                symbol = "<" if relation < 0 else ">" if relation > 0 else "="
-                summary = f"{left_word} {symbol} {right_word}"
-                value = left
-                result = summary
-            groups = to_groups(value)
-            trailing_zero_groups = valuation_1000(value)
-            if operation == "compare":
-                details = (
-                    f"Left integer:  {left}\n"
-                    f"Right integer: {right}\n"
-                    f"Comparison: {result}\n"
-                )
-            else:
-                details = (
-                    f"Left integer:  {left}\n"
-                    f"Right integer: {right}\n"
-                    f"Result word:   {result}\n"
-                    f"Result integer:{value}\n"
-                    f"Canonical groups (least-significant first): {groups}\n"
-                    f"Representation depth: {k3_depth(value)}\n"
-                    f"Trailing zero groups: {trailing_zero_groups}\n"
-                    f"Round-trip: {parse_k3(format_k3(value)) == value}"
-                )
-        except (TypeError, ValueError, ArithmeticError) as exc:
+            result = calculate_workbench(
+                self.left_value.get(),
+                self.right_value.get(),
+                self.operation.get(),
+            )
+        except WorkbenchInputError as exc:
             messagebox.showerror("Invalid K3 operation", str(exc))
             return
-        self.result_text.set(summary)
-        self._show_details(details)
+        self.result_text.set(result["summary"])
+        self._show_details(result["details"])
+
 
 
 if __name__ == "__main__":
