@@ -275,87 +275,24 @@ class KaskadWorkbench(tk.Tk):
     def _build(self) -> None:
         page = ttk.Frame(self, padding=18)
         page.pack(fill="both", expand=True)
-
-        header = ttk.Frame(page)
-        header.pack(fill="x")
-        brand = ttk.Frame(header)
-        brand.pack(side="left")
-        ttk.Label(brand, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(anchor="w")
-        ttk.Label(
-            brand, text="K3 POSITIONAL RESEARCH  /  EXACT FINITE OPERATIONS",
-            font=("Segoe UI", 9),
-        ).pack(anchor="w", pady=(1, 0))
-        ttk.Label(
-            header, text="B = 1000  ·  LOCAL WORKBENCH",
-            font=("Segoe UI Semibold", 9), foreground=PALETTE["accent"],
-        ).pack(side="right", anchor="center")
-
-        stat_row = ttk.Frame(page)
-        stat_row.pack(fill="x", pady=(16, 12))
-        self._metric(stat_row, "RADIX", "1000", 0)
-        self._metric(stat_row, "GROUPS", "0–999", 1)
-        self._metric(stat_row, "ARITHMETIC", "EXACT", 2)
-        self._metric(stat_row, "HISTORY", "SESSION", 3)
-
-        self.notebook = ttk.Notebook(page)
-        self.notebook.pack(fill="both", expand=True)
-
-        self.calculator_page = ttk.Frame(self.notebook, padding=14)
-        self.notation_page = ttk.Frame(self.notebook, padding=14)
-        self.history_page = ttk.Frame(self.notebook, padding=14)
-        self.notebook.add(self.calculator_page, text="K3 Calculator")
-        self.notebook.add(self.notation_page, text="Notation & structure")
-        self.notebook.add(self.history_page, text="Session history")
-
-        self._build_calculator()
-        self._build_notation()
-        self._build_history()
-
-        footer = ttk.Frame(page)
-        footer.pack(fill="x", pady=(10, 0))
-        ttk.Label(
-            footer,
-            text="Exact finite arithmetic only · a calculation is not a proof of a general claim.",
-            wraplength=760,
-        ).pack(side="left")
-        ttk.Label(footer, textvariable=self.status_text, foreground=PALETTE["muted"]).pack(side="right")
-
-    def _metric(self, parent: ttk.Frame, label: str, value: str, column: int) -> None:
-        card = tk.Frame(
-            parent, background=PALETTE["raised"], highlightthickness=1,
-            highlightbackground=PALETTE["border"],
+        ttk.Label(page, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(anchor="w")
+        ttk.Label(page, text="K3 · EXACT FINITE ARITHMETIC", font=("Segoe UI", 9)).pack(anchor="w", pady=(0, 10))
+        self.visual = tk.Canvas(
+            page, height=84, background="#101010", highlightthickness=1,
+            highlightbackground="#4A4A4A", borderwidth=0,
         )
-        card.grid(row=0, column=column, sticky="ew", padx=(0 if column == 0 else 8, 0))
-        parent.columnconfigure(column, weight=1)
-        tk.Label(
-            card, text=label, background=PALETTE["raised"],
-            foreground=PALETTE["muted"], font=("Segoe UI", 8, "bold"),
-        ).pack(anchor="w", padx=12, pady=(8, 1))
-        tk.Label(
-            card, text=value, background=PALETTE["raised"],
-            foreground=PALETTE["text"], font=("Segoe UI Semibold", 14),
-        ).pack(anchor="w", padx=12, pady=(0, 9))
-
-    def _build_calculator(self) -> None:
-        columns = ttk.Panedwindow(self.calculator_page, orient="horizontal")
-        columns.pack(fill="both", expand=True)
-        left = ttk.Frame(columns, padding=(0, 0, 12, 0))
-        right = ttk.Frame(columns, padding=(12, 0, 0, 0))
-        columns.add(left, weight=3)
-        columns.add(right, weight=4)
-
-        operands = ttk.LabelFrame(left, text="Operands", padding=14)
-        operands.pack(fill="x")
-        ttk.Label(operands, text="Left K3 value").grid(row=0, column=0, sticky="w")
-        self.left_entry = ttk.Entry(operands, textvariable=self.left_value)
-        self.left_entry.grid(row=1, column=0, sticky="ew", padx=(0, 10), pady=(4, 10))
-        ttk.Label(operands, text="Right K3 value").grid(row=0, column=1, sticky="w")
-        self.right_entry = ttk.Entry(operands, textvariable=self.right_value)
-        self.right_entry.grid(row=1, column=1, sticky="ew", pady=(4, 10))
-        operands.columnconfigure(0, weight=1)
-        operands.columnconfigure(1, weight=1)
-
-        controls = ttk.Frame(operands)
+        self.visual.pack(fill="x", pady=(0, 16))
+        self.visual.bind("<Configure>", self._draw_k3_lattice)
+        self.after_idle(self._draw_k3_lattice)
+        form = ttk.LabelFrame(page, text="Operands", padding=14)
+        form.pack(fill="x")
+        ttk.Label(form, text="Left K3 value").grid(row=0, column=0, sticky="w")
+        ttk.Entry(form, textvariable=self.left_value, width=42).grid(row=1, column=0, sticky="ew", padx=(0, 14), pady=(4, 10))
+        ttk.Label(form, text="Right K3 value").grid(row=0, column=1, sticky="w")
+        ttk.Entry(form, textvariable=self.right_value, width=42).grid(row=1, column=1, sticky="ew", pady=(4, 10))
+        form.columnconfigure(0, weight=1)
+        form.columnconfigure(1, weight=1)
+        controls = ttk.Frame(form)
         controls.grid(row=2, column=0, columnspan=2, sticky="ew")
         ttk.Label(controls, text="Operation").pack(side="left")
         self.operation_choice = ttk.Combobox(
@@ -436,85 +373,38 @@ class KaskadWorkbench(tk.Tk):
             wraplength=950, foreground=PALETTE["muted"],
         ).pack(anchor="w", pady=(12, 0))
 
-    def _build_history(self) -> None:
-        body = ttk.Frame(self.history_page)
-        body.pack(fill="both", expand=True)
-        header = ttk.Frame(body)
-        header.pack(fill="x", pady=(0, 8))
-        ttk.Label(header, text="Recent calculations", font=("Segoe UI Semibold", 13)).pack(side="left")
-        ttk.Label(header, text="Session only · not saved to the research ledger").pack(side="left", padx=10)
-        ttk.Button(header, text="Clear history", command=self.clear_history).pack(side="right")
-        columns = ttk.Panedwindow(body, orient="vertical")
-        columns.pack(fill="both", expand=True)
-        table_frame = ttk.Frame(columns)
-        detail_frame = ttk.Frame(columns)
-        columns.add(table_frame, weight=3)
-        columns.add(detail_frame, weight=2)
-        self.history_tree = ttk.Treeview(
-            table_frame, columns=("operation", "result"),
-            show="tree headings", selectmode="browse",
-        )
-        self.history_tree.heading("#0", text="Calculation")
-        self.history_tree.heading("operation", text="Operation")
-        self.history_tree.heading("result", text="Result")
-        self.history_tree.column("#0", width=350, stretch=True)
-        self.history_tree.column("operation", width=110, stretch=False)
-        self.history_tree.column("result", width=220, stretch=True)
-        self.history_tree.pack(fill="both", expand=True)
-        self.history_tree.bind("<<TreeviewSelect>>", self._open_history_item)
-        ttk.Label(detail_frame, text="Selected calculation", foreground=PALETTE["accent"]).pack(anchor="w")
-        self.history_details = ScrolledText(
-            detail_frame, height=8, wrap="word", font=("Cascadia Mono", 9), state="disabled",
-        )
-        self.history_details.pack(fill="both", expand=True, pady=(5, 0))
-        self.history_details.configure(
-            background=PALETTE["page"], foreground=PALETTE["text"],
-            insertbackground=PALETTE["accent"], selectbackground="#CCA000",
-            selectforeground=PALETTE["ink"], relief="flat",
-            highlightthickness=1, highlightbackground=PALETTE["border"],
-            highlightcolor=PALETTE["accent"],
-        )
+    def _draw_k3_lattice(self, _event: object | None = None) -> None:
+        canvas = self.visual
+        canvas.delete("all")
+        width = max(canvas.winfo_width(), 520)
+        height = max(canvas.winfo_height(), 70)
+        center_x = width * 0.72
+        center_y = height * 0.60
+        points = []
+        for row in range(4):
+            for column in range(row + 1):
+                x = center_x + (column - row / 2) * 34
+                y = center_y - row * 16
+                points.append((x, y))
+        for index, (x, y) in enumerate(points):
+            for other_x, other_y in points[index + 1:]:
+                if abs(other_y - y) <= 17 and abs(other_x - x) <= 35:
+                    canvas.create_line(x, y, other_x, other_y, fill="#454545", width=1)
+        for index, (x, y) in enumerate(points):
+            radius = 4 if index == 0 else 3
+            canvas.create_oval(x - radius, y - radius, x + radius, y + radius,
+                               fill="#FFE600" if index == 0 else "#777777", outline="")
+        canvas.create_text(18, 18, anchor="w", fill="#FFE600",
+                           font=("Segoe UI", 8, "bold"), text="K3 / POSITIONAL STRUCTURE")
+        canvas.create_text(18, 43, anchor="w", fill="#D4D4D4",
+                           font=("Cascadia Mono", 8), text="EXACT INTEGER SPACE  ·  CANONICAL GROUPS")
+        canvas.create_line(18, height - 10, width - 18, height - 10, fill="#343434")
 
-    def _write_text(self, widget: tk.Text, value: str) -> None:
-        widget.configure(state="normal")
-        widget.delete("1.0", "end")
-        widget.insert("1.0", value)
-        widget.configure(state="disabled")
-
-    def _show_details(self, value: str) -> None:
-        self._write_text(self.details, value)
-
-    def _add_history(self, record: dict[str, object]) -> None:
-        self._history_counter += 1
-        item_id = str(self._history_counter)
-        self.history.append(record)
-        self.history_records[item_id] = record
-        self.history_tree.insert(
-            "", 0,
-            iid=item_id,
-            text=f"{record['left']}  ·  {record['right']}",
-            values=(record["operation"], record["result_word"]),
-        )
-        children = self.history_tree.get_children()
-        for item in children[MAX_HISTORY_ITEMS:]:
-            self.history_tree.delete(item)
-            self.history_records.pop(item, None)
-        self.history = list(self.history_records.values())
-
-    def _open_history_item(self, _event: object = None) -> None:
-        selection = self.history_tree.selection()
-        if not selection:
-            return
-        record = self.history_records.get(selection[0])
-        if record is None:
-            return
-        self._write_text(self.history_details, str(record["details"]))
-
-    def run_example(self, left: str, right: str, operation: str) -> None:
-        self.left_value.set(left)
-        self.right_value.set(right)
-        self.operation.set(operation)
-        self.calculate()
+    def _show_details(self, text: str) -> None:
+        self.details.configure(state="normal")
+        self.details.delete("1.0", "end")
+        self.details.insert("1.0", text)
+        self.details.configure(state="disabled")
 
     def calculate(self) -> None:
         try:
