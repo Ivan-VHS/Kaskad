@@ -36,7 +36,7 @@ Chirva is a graph-structure reference engine, not a general workflow scheduler, 
 Run:
 
 ```sh
-PYTHONPATH=src python -m unittest tests.test_chirva -v
+PYTHONPATH=src python -m unittest discover -s tests -p test_chirva.py -v
 ```
 
 The full Kaskad CI workflow also discovers the tests through `unittest discover -s tests`.
