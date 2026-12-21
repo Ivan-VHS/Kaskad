@@ -84,5 +84,8 @@
     "timestamp",
     "outputs",
     "verification_status"
-  ]
+  ],
+  "documentation_standard": {
+    "edition": "Cascade Edition 1.0.0"
+  }
 }
