@@ -17,6 +17,8 @@ from tkinter.scrolledtext import ScrolledText
 
 _SOURCE_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_SOURCE_ROOT / "src"))
+sys.path.insert(0, str(_SOURCE_ROOT / "design-system"))
+from concept_tk import apply_concept_tk
 
 from kaskad_k3 import (  # noqa: E402
     add,
@@ -162,25 +164,7 @@ class KaskadWorkbench(tk.Tk):
         style.configure("TNotebook", background=palette["page"], bordercolor=palette["border"])
         style.configure("TNotebook.Tab", background=palette["raised"], foreground=palette["secondary"], padding=(12, 7))
         style.map("TNotebook.Tab", background=[("selected", palette["active"])], foreground=[("selected", palette["accent"])])
-        # Premium instrument-panel details: calm hierarchy, tactile inputs and
-        # consistent states without changing the read-only/domain workflows.
-        style.configure("Panel.TFrame", background=palette["surface"], borderwidth=1, relief="solid")
-        style.configure("Card.TFrame", background=palette["raised"], borderwidth=1, relief="raised")
-        style.configure("Title.TLabel", background=palette["surface"], foreground=palette["text"], font=("Segoe UI Semibold", 20))
-        style.configure("Section.TLabel", background=palette["surface"], foreground=palette["text"], font=("Segoe UI Semibold", 11), padding=(2, 5))
-        style.configure("Muted.TLabel", background=palette["surface"], foreground=palette["muted"], font=("Segoe UI", 9))
-        style.configure("Status.TLabel", background=palette["raised"], foreground=palette["secondary"], font=("Cascadia Mono", 9), padding=(8, 5))
-        style.configure("TCombobox", fieldbackground=palette["raised"], background=palette["raised"], foreground=palette["text"], arrowcolor=palette["accent"], bordercolor=palette["border"], padding=(10, 7), relief="sunken")
-        style.map("TCombobox", fieldbackground=[("readonly", palette["raised"]), ("disabled", palette["active"])], foreground=[("readonly", palette["text"]), ("disabled", palette["muted"])], bordercolor=[("focus", palette["accent"])])
-        style.configure("TSpinbox", fieldbackground=palette["raised"], background=palette["raised"], foreground=palette["text"], arrowcolor=palette["accent"], bordercolor=palette["border"], padding=(9, 6), relief="sunken")
-        style.map("TSpinbox", fieldbackground=[("focus", palette["raised"]), ("disabled", palette["active"])], foreground=[("disabled", palette["muted"])], bordercolor=[("focus", palette["accent"])])
-        for control in ("TCheckbutton", "TRadiobutton"):
-            style.configure(control, background=palette["surface"], foreground=palette["text"], padding=(5, 5), focuscolor=palette["accent"], font=("Segoe UI", 9))
-            style.map(control, background=[("active", palette["active"]), ("!active", palette["surface"])], foreground=[("disabled", palette["muted"]), ("active", palette["text"])])
-        style.configure("TScale", background=palette["surface"], troughcolor=palette["active"], sliderlength=20, bordercolor=palette["border"])
-        style.configure("Horizontal.TProgressbar", background=palette["accent"], troughcolor=palette["active"], thickness=10)
-        style.configure("Vertical.TScrollbar", background=palette["raised"], troughcolor=palette["page"], bordercolor=palette["border"], arrowcolor=palette["muted"], width=12)
-        style.configure("Horizontal.TScrollbar", background=palette["raised"], troughcolor=palette["page"], bordercolor=palette["border"], arrowcolor=palette["muted"], width=12)
+        apply_concept_tk(self, style, "voxel")
 
     def _build(self) -> None:
         palette = self._ui_palette
