@@ -2661,7 +2661,7 @@
 
 ### KS-SIR-220 — строка источника 259
 
-**Исходная строка:** «Voice of roots and rivers risen, spirits whisper reason, winter bleeding into season, faith and treason even,»
+**Исходная строка:** «Voice of roots and rivers risen, spirits softly reason, winter bleeding into season, faith and treason even,»
 
 **Формальная специализация:** M03, M04, M13.
 
