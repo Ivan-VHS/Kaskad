@@ -1,11 +1,30 @@
 # Kaskad
 
+> **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
+
+**Главный центр приложения:** [Control Center](control-center/) · [Карта системы](CONTROL_CENTER.md).
+
+
+![Kaskad unified UI/UX hero](docs/uiux/hero.svg)
+
+**Unified UI/UX 2026:** shared components, accessibility and motion contract; [50-pattern product UX specification](docs/UTKA_UNIFIED_UI_UX_2026.md) (design inventory, not an implementation-status claim).
+
+
 **A mathematical research repository for the K3 positional system and its formal, computational and explanatory records.**
 
 Kaskad keeps mathematical definitions, claims, proof obligations, computational experiments and reader-facing publications in one traceable repository. Its Python package provides an exact reference implementation for finite K3 operations; native C tools and the static research website are separate implementation surfaces.
 
 [![CI](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml)
+
+## Desktop application
+
+[**Download Kaskad Workbench — Windows x64**](https://github.com/Ivan-VHS/Kaskad/releases)
+
+Kaskad Workbench provides exact finite K3 parsing, arithmetic, comparison and positional inspection. Version tags (v*) run the package tests, build the standalone desktop executable and attach Kaskad-Workbench-windows-x64.zip alongside the Python distributions. Its outputs are calculations, not proofs of conjectures.
+
+Run from source after installing the package with `python desktop/kaskad_desktop.py`.
+
 
 ## Research structure
 
@@ -72,6 +91,18 @@ ctest --test-dir build --output-on-failure
 
 The Python reference package and native utilities are independent implementations. A successful native build does not establish the truth of a mathematical claim.
 
+### Native Windows research workbench
+
+The C11/Win32 desktop target provides a read-only three-zone research workspace over canonical local documents and the existing native function registry. It reuses the explicit-file C search action; it does not add a proof engine, recursively index the corpus, or replace the static research site.
+
+~~~powershell
+cmake -S . -B build/native -A x64
+cmake --build build/native --config Release --target kaskad_research_workbench
+ctest --test-dir build/native/native/research_workbench -C Release --output-on-failure
+~~~
+
+See [Native Research Workbench](docs/KASKAD_NATIVE_WORKBENCH.md) for its supported operations and boundaries. The executable is emitted under `build/native/native/research_workbench/Release/` with Visual Studio generators.
+
 ## How to read research evidence
 
 | Record | Meaning |
@@ -87,6 +118,10 @@ A passing software test is not a mathematical proof. A draft proof is not indepe
 
 ## Research navigation
 
+- [Documentation index](docs/README.md) — mathematical topics, research evidence and implementation references.
+- [Documentation control](docs/DOCUMENTATION_CONTROL.md)
+- [Unified documentation standard](docs/UNIFIED_DOCUMENTATION_STANDARD.md) — mathematical notation, proof status and provenance gates.
+- [Compression and integrity standard](docs/DOCUMENTATION_COMPRESSION_STANDARD.md) — lossless documentation maintenance without removing proof obligations.
 - [Research index](docs/INDEX.md)
 - [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
 - [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md)

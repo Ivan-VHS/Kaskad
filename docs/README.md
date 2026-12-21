@@ -1,5 +1,12 @@
 # Kaskad — mathematical documentation
 
+## Documentation governance
+
+- [Unified documentation standard](UNIFIED_DOCUMENTATION_STANDARD.md) — shared terminology, evidence and consolidation policy, adapted for research.
+- [Documentation control](DOCUMENTATION_CONTROL.md) — proof, notation and provenance gates.
+- [Compression and integrity](DOCUMENTATION_COMPRESSION_STANDARD.md) — lossless editing without removing proof obligations.
+
+
 ## Executable implementation
 
 - [Executable research ledger v1](EXECUTABLE_RESEARCH_LEDGER_V1.md) — provenance-linked hypotheses/evidence, contradiction tracking, manual review state and audit hash chain.
@@ -53,3 +60,8 @@ For each formula, state the formula and then read it in words. Define every symb
 ## Прикладная модель HC-CRG
 
 - [HC-CRG: доступность инфраструктурного сервиса v1](07-applied-models/HC_CRG_RESILIENCE_MODEL_V1.md) — формальное определение резервирования инфраструктуры, конечный арифметический пример и эпистемические ограничения.
+
+## Documentation quality
+
+- [Documentation compression and integrity standard](DOCUMENTATION_COMPRESSION_STANDARD.md) — Preserves commands, contracts, limits, warnings, diagnostics, rollback steps and evidence while removing repetition; required for documentation edits.
+- [Documentation control](DOCUMENTATION_CONTROL.md) — repository-specific publication and evidence gates.
