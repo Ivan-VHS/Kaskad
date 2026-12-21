@@ -151,3 +151,29 @@ The ecosystem roadmap (DAK, Pytyliki, Kaskad, OPlague/Oplag, Reaper and Ventu/Ve
 ### Required completion note
 
 Report: outcome and design choice; changed files/repositories; exact checks and results; contract/integration effects; Git/PR/CI/release state; remaining risks or external blockers. Keep it concise, factual and evidence-linked.
+
+## ADP domain ownership and boundary enforcement (mandatory)
+
+Treat `docs/REPOSITORY_BOUNDARIES_ADP_V1.md` as this repository's local ownership manifest and the [Adaptive Distillation and Domain Ownership Standard v1](https://github.com/Ivan-VHS/Reaper/blob/main/docs/ADAPTIVE_DISTILLATION_AND_DOMAIN_OWNERSHIP_V1.md) as the cross-project authority.
+
+- This repository owns only the domain and artifacts listed under **Owns** in its local boundary document.
+- Route every non-trivial task to exactly one primary repository. Add a secondary repository only for a named, versioned producer/consumer contract.
+- The default relationship between repositories is `none`; no all-to-all graph is implied.
+- Do not copy peer source trees, create shadow schemas/runtimes, mutate peer databases, or introduce an undocumented runtime dependency.
+- Do not add generic mirrored directories or retain duplicate domain modules merely because a neighboring repository has them.
+- When a feature belongs to another owner, route the task to that repository; implement only a thin local adapter when the contract explicitly permits it.
+- Update the local boundary document when an owned interface changes. Ownership transfers require the canonical policy/registry and affected contracts to change in the same reviewed operation.
+- Do not claim a planned or specified-only relationship is implemented. Record source revision, version and verification evidence for every accepted cross-repository artifact.
+
+## ADP domain ownership and boundary enforcement (mandatory)
+
+Treat `docs/REPOSITORY_BOUNDARIES_ADP_V1.md` as this repository's local ownership manifest and the [Adaptive Distillation and Domain Ownership Standard v1](https://github.com/Ivan-VHS/Reaper/blob/adp/domain-boundaries-20261213/docs/ADAPTIVE_DISTILLATION_AND_DOMAIN_OWNERSHIP_V1.md) as the cross-project authority.
+
+- This repository owns only the artifacts listed under **Owns** in its local boundary document.
+- Route every non-trivial task to exactly one primary repository. Add a secondary repository only for a named, versioned producer/consumer contract.
+- The default relationship between repositories is `none`; no all-to-all dependency graph is implied.
+- Do not copy peer source trees, create shadow schemas/runtimes, mutate peer databases or introduce undocumented runtime dependencies.
+- Do not create generic mirrored directories or retain duplicate domain modules merely because a neighbor has them.
+- When a feature belongs to another owner, route it there; implement only a thin local adapter when the contract explicitly permits it.
+- Ownership transfers require the canonical policy/registry, producer-consumer contracts and affected local boundary documents to change together in a reviewed operation.
+- Never claim a planned/specification-only edge is implemented. Record source revision, interface version and verification evidence for accepted cross-repository artifacts.
