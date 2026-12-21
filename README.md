@@ -215,3 +215,7 @@ This repository uses the shared [COMMERCIAL 66 palette](design-system/COMMERCIAL
 ## Ecosystem boundary
 
 See [ECOSYSTEM_BOUNDARIES.md](ECOSYSTEM_BOUNDARIES.md) for this repository's domain ownership, permitted integrations, and cross-project change gates.
+
+## Chirva Framework
+
+[Chirva v1](docs/CHIRVA_FRAMEWORK_V1.md) and its `kaskad_chirva` package provide deterministic, bounded layered-structure generation, graph validation and structural metrics. It is separate from the canonical K3 arithmetic package.
