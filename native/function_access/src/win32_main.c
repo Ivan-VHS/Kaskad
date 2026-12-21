@@ -217,6 +217,11 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
     switch (message) {
     case WM_CREATE: {
         HFONT font = (HFONT)GetStockObject(DEFAULT_GUI_FONT);
+        load_theme_state();
+        rebuild_theme_brushes();
+        g_theme_button = CreateWindowExW(0, L"BUTTON", L"Theme 01 / 09",
+            WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON,
+            0, 0, 10, 10, window, (HMENU)(INT_PTR)ID_THEME, GetModuleHandleW(NULL), NULL);
         g_search = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"",
             WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL,
             0, 0, 10, 10, window, (HMENU)(INT_PTR)ID_SEARCH,
@@ -276,7 +281,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
     }
     case WM_SIZE:
         if (g_search != NULL && g_results != NULL && g_details != NULL &&
-            g_request != NULL && g_run != NULL) layout_controls(window);
+            g_request != NULL && g_run != NULL && g_theme_button != NULL) layout_controls(window);
         return 0;
     case WM_COMMAND:
         if (LOWORD(wparam) == ID_SEARCH && HIWORD(wparam) == EN_CHANGE) {
@@ -319,7 +324,35 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
             return 0;
         }
         break;
+    case WM_ERASEBKGND: {
+        RECT area;
+        GetClientRect(window, &area);
+        if (g_page_brush != NULL) FillRect((HDC)wparam, &area, g_page_brush);
+        return 1;
+    }
+    case WM_CTLCOLORSTATIC: {
+        HDC dc = (HDC)wparam;
+        SetTextColor(dc, active_theme()->text);
+        SetBkMode(dc, TRANSPARENT);
+        return (LRESULT)(g_page_brush != NULL ? g_page_brush : GetStockObject(WHITE_BRUSH));
+    }
+    case WM_CTLCOLOREDIT:
+    case WM_CTLCOLORLISTBOX: {
+        HDC dc = (HDC)wparam;
+        SetTextColor(dc, active_theme()->text);
+        SetBkColor(dc, active_theme()->surface);
+        return (LRESULT)(g_surface_brush != NULL ? g_surface_brush : GetStockObject(WHITE_BRUSH));
+    }
+    case WM_CTLCOLORBTN: {
+        HDC dc = (HDC)wparam;
+        SetTextColor(dc, active_theme()->on_accent);
+        SetBkColor(dc, active_theme()->accent);
+        return (LRESULT)(g_accent_brush != NULL ? g_accent_brush : GetStockObject(BLACK_BRUSH));
+    }
     case WM_DESTROY:
+        if (g_page_brush != NULL) DeleteObject(g_page_brush);
+        if (g_surface_brush != NULL) DeleteObject(g_surface_brush);
+        if (g_accent_brush != NULL) DeleteObject(g_accent_brush);
         PostQuitMessage(0);
         return 0;
     default:

@@ -1,5 +1,7 @@
 # Kaskad Native Research Workbench
 
+> **Relationship to Kaskad Studio:** this document describes the earlier, narrow read-only Native Research Workbench. The integrated full-repository desktop environment is now **Kaskad Studio**, documented in [KASKAD_STUDIO_NATIVE.md](KASKAD_STUDIO_NATIVE.md). Studio adds source editing, repository-wide search, Git, native build/test and explicit Reaper/Pytyliki peer adapters. The earlier Workbench remains a separate read-only utility.
+
 **Status:** native Win32/C11 read-only research workbench; it is not Kaskad Studio or a proof assistant.
 
 ## Purpose

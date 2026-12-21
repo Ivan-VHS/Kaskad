@@ -1,6 +1,8 @@
 """Kaskad desktop workbench for exact finite K3 operations."""
 from __future__ import annotations
 
+import ctypes
+import os
 import sys
 from pathlib import Path
 import tkinter as tk
@@ -9,24 +11,84 @@ from tkinter import messagebox, ttk
 _SOURCE_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_SOURCE_ROOT / "src"))
 
+from triad_theme import THEME_LABELS, THEME_OPTIONS, apply_theme, load_theme  # noqa: E402
+
 from kaskad_k3 import (  # noqa: E402
     add, compare, format_k3, k3_depth, multiply, parse_k3,
     subtract, to_groups, valuation_1000,
 )
 
 
+def _fit_window_16_9(window: tk.Tk) -> None:
+    """Center a 16:9 workspace inside the monitor work area, not behind the taskbar."""
+    window.update_idletasks()
+    left = top = 0
+    screen_width = max(640, int(window.winfo_screenwidth()))
+    screen_height = max(480, int(window.winfo_screenheight()))
+    work_width, work_height = screen_width, screen_height
+
+    if os.name == "nt":
+        class _Rect(ctypes.Structure):
+            _fields_ = [
+                ("left", ctypes.c_long), ("top", ctypes.c_long),
+                ("right", ctypes.c_long), ("bottom", ctypes.c_long),
+            ]
+
+        rect = _Rect()
+        try:
+            get_work_area = ctypes.windll.user32.SystemParametersInfoW
+            if get_work_area(0x0030, 0, ctypes.byref(rect), 0):
+                left, top = int(rect.left), int(rect.top)
+                work_width = max(640, int(rect.right - rect.left))
+                work_height = max(480, int(rect.bottom - rect.top))
+        except (AttributeError, OSError, TypeError):
+            pass
+
+    max_width = min(int(work_width * 0.94), 2560)
+    max_height = min(int(work_height * 0.92), 1440)
+    # Choose whole 16:9 units so the initial geometry has no rounding drift.
+    units = max(40, min(max_width // 16, max_height // 9))
+    width, height = 16 * units, 9 * units
+    x = left + max(0, (work_width - width) // 2)
+    y = top + max(0, (work_height - height) // 2)
+    window.geometry(f"{width}x{height}+{x}+{y}")
+
+
+def _set_windows_dpi_awareness() -> None:
+    """Use per-monitor-v2 DPI awareness before Tk creates native windows."""
+    if os.name != "nt":
+        return
+    try:
+        setter = getattr(ctypes.windll.user32, "SetProcessDpiAwarenessContext", None)
+        if setter is not None and setter(ctypes.c_void_p(-4)):
+            return
+        shcore = getattr(ctypes, "windll", None)
+        if shcore is not None:
+            try:
+                shcore.shcore.SetProcessDpiAwareness(2)
+                return
+            except (AttributeError, OSError):
+                pass
+        ctypes.windll.user32.SetProcessDPIAware()
+    except (AttributeError, OSError):
+        return
+
+
 class KaskadWorkbench(tk.Tk):
     def __init__(self) -> None:
+        _set_windows_dpi_awareness()
         super().__init__()
         self.title("Kaskad · K3 Research Workbench")
-        self.geometry("980x680")
         self.minsize(760, 520)
+        _fit_window_16_9(self)
         self._apply_ivhs_theme()
         self.left_value = tk.StringVar(value="1k1")
         self.right_value = tk.StringVar(value="999")
         self.operation = tk.StringVar(value="add")
         self.result_text = tk.StringVar(value="Enter two canonical K3 integers and calculate.")
+        self._theme_mode = load_theme("Kaskad", "triad-3-pine-saffron")
         self._build()
+        apply_theme(self, "Kaskad", self._theme_mode)
 
     def _apply_ivhs_theme(self) -> None:
         palette = {
@@ -65,7 +127,15 @@ class KaskadWorkbench(tk.Tk):
     def _build(self) -> None:
         page = ttk.Frame(self, padding=22)
         page.pack(fill="both", expand=True)
-        ttk.Label(page, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(anchor="w")
+        header = ttk.Frame(page)
+        header.pack(fill="x")
+        ttk.Label(header, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(side="left")
+        self.theme_choice = ttk.Combobox(header, state="readonly", width=28, values=THEME_LABELS)
+        selected_label = next((label for label, key in THEME_OPTIONS.items()
+                               if key == self._theme_mode), THEME_LABELS[2])
+        self.theme_choice.set(selected_label)
+        self.theme_choice.pack(side="right")
+        self.theme_choice.bind("<<ComboboxSelected>>", self._select_theme)
         ttk.Label(page, text="K3 · EXACT FINITE ARITHMETIC", font=("Segoe UI", 9)).pack(anchor="w", pady=(0, 18))
         form = ttk.LabelFrame(page, text="Operands", padding=14)
         form.pack(fill="x")
