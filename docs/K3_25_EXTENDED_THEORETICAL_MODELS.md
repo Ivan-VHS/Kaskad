@@ -1,3 +1,5 @@
+> **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
+
 # K3: 25 расширенных теоретических моделей
 
 **Каталог:** `K3-ETM-25` · **Редакция:** 0.2.0 · **Статус:** исследовательские спецификации

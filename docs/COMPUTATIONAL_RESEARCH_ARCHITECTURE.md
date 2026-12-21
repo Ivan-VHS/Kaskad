@@ -1,3 +1,5 @@
+> **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
+
 # Вычислительная и численная архитектура Kaskad
 
 **Назначение:** спецификация будущей вычислительной платформы  
