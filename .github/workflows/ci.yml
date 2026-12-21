@@ -11,13 +11,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: kaskad-ci-${{ github.workflow }}-${{ github.ref }}
+  group: kaskad-ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   test:
     name: Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
