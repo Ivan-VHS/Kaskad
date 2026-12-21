@@ -1,9 +1,14 @@
 # Kaskad — mathematical documentation
 
+## Scientific-computing platform
+
+- [Kaskad Scientific Studio architecture v1](KASKAD_SCIENTIFIC_STUDIO_ARCHITECTURE_V1.md) — integrated scientific-computing product architecture, desktop workspace, numerical/data/visualization layers, reproducibility and performance gates.
+- [Kaskad Studio platform layer](../platform/README.md) — product surfaces, module inventory and current implementation boundaries.
+- [Capability manifest](../platform/manifest.v1.json) — canonical status of existing, added-unverified, specified and planned capabilities.
+
 ## Executable implementation
 
 - [Executable research ledger v1](EXECUTABLE_RESEARCH_LEDGER_V1.md) — provenance-linked hypotheses/evidence, contradiction tracking, manual review state and audit hash chain.
-
 
 Kaskad is a mathematical research corpus, not a software shell or application UI. Its visuals are mathematical maps and research-atlas artwork, not screenshots of an app. The [mathematical atlas](../assets/kaskad-jade-atlas.svg) is an orientation graphic; formal meaning remains in the primary theory documents.
 
@@ -18,6 +23,8 @@ Start with the [root README](../README.md) for the project purpose, K3 foundatio
 - [K3 counterexamples and boundaries](K3_COUNTEREXAMPLES_AND_BOUNDARIES.md) — limitations, counterexamples and open conditions.
 - [Formal epistemic and proof framework](FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) — distinguishes definitions, postulates, proofs, conjectures, reviews and computation.
 - [Scientific mathematical documentation standard](SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) — notation, assumptions, proof completeness, citations and review requirements.
+
+- [Repository-wide documentation and semantics standard](https://github.com/Ivan-VHS/DAK/blob/main/docs/UNIFIED_DOCUMENTATION_STANDARD.md) — maturity, evidence, semantic compaction and publication rules.
 
 ## Research architecture
 
@@ -58,3 +65,11 @@ For each formula, state the formula and then read it in words. Define every symb
 
 - [Documentation compression and integrity standard](DOCUMENTATION_COMPRESSION_STANDARD.md) — Preserves commands, contracts, limits, warnings, diagnostics, rollback steps and evidence while removing repetition; required for documentation edits.
 - [Documentation control](DOCUMENTATION_CONTROL.md) — repository-specific publication and evidence gates.
+
+## CASCADE-H — color harmony
+
+- [CASCADE-H mathematical theory v1](COLOR_HARMONY_THEORY_V1.md) — four geometric pillars, 53 computational models, coordinate definitions, objective terms, theorem obligations and numerical limits.
+- [Reaper implementation](../research/color_harmony.rpr) and [Reaper conformance tests](../tests/color_harmony_tests.rpr) — sRGB-to-OKLab conversion, palette geometry, cyclic schemes, energy models and bounded optimization primitives.
+- [Model manifest](../research/color_harmony/manifest.v1.json), [claim register](../research/color_harmony/claims.v1.json), [manifest schema](../schemas/color-harmony-manifest.v1.schema.json) and [claim schema](../schemas/color-harmony-claims.v1.schema.json) — stable model IDs and conditional theorem/evidence status.
+
+CASCADE-H is an applied research model independent of K3 positional axioms. A passing software test does not prove an aesthetic claim or promote a mathematical statement.
