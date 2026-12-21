@@ -1,16 +1,13 @@
 cmake_minimum_required(VERSION 3.16)
-project(KaskadNativeAccess LANGUAGES C)
-
-# Keep the native desktop executable independent of a separately installed
-# Visual C++ dynamic runtime. All repository native libraries are static.
-if(MSVC)
-    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
-endif()
+cmake_policy(SET CMP0091 NEW)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+project(KaskadNativeAccess LANGUAGES C CXX)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
-
-include(CTest)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 add_subdirectory(native/research_search)
 add_subdirectory(native/function_access)
 add_subdirectory(native/research_workbench)
