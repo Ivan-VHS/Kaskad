@@ -1,8 +1,10 @@
 # Kaskad — mathematical documentation
 
-## Shared ecosystem architecture
+## Scientific-computing platform
 
-- [Ivan-VHS ecosystem architecture v1](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_ECOSYSTEM_ARCHITECTURE_V1.md) — shared ownership, module boundaries, versioned contracts, compatibility and CI rules across the eight repositories.
+- [Kaskad Scientific Studio architecture v1](KASKAD_SCIENTIFIC_STUDIO_ARCHITECTURE_V1.md) — integrated scientific-computing product architecture, desktop workspace, numerical/data/visualization layers, reproducibility and performance gates.
+- [Kaskad Studio platform layer](../platform/README.md) — product surfaces, module inventory and current implementation boundaries.
+- [Capability manifest](../platform/manifest.v1.json) — canonical status of existing, added-unverified, specified and planned capabilities.
 
 ## Executable implementation
 
