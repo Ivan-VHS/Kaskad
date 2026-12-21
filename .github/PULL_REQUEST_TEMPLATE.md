@@ -1,37 +1,46 @@
-## Mathematical scope and exact sources
+## Kaskad scientific change dossier
 
-- **Canonical document / claim ID:**
-- **Affected theory / research track:**
-- **Exact source revision or stable reference:**
-- **Does this change alter a definition, axiom, theorem statement, proof, conjecture or epistemic status?** If yes, explain precisely.
+**Branch family:** `research/<claim-id>` / `proof/<theorem-id>` / `vectors/<domain>` / `crosswalk/<source>` / `publication/<surface>`
 
-## Mathematical correctness
+**Change class:** definition / axiom / notation / claim / proof / theorem / counterexample / conjecture / computation / reference vector / crosswalk / publication  
+**Epistemic class:** formal proof / exhaustive finite check / computational observation / numerical approximation / editorial only
 
-- [ ] Domains, quantifiers, assumptions and notation are explicit.
-- [ ] Proof obligations are complete and dependencies are linked.
-- [ ] Counterexamples and known limits are considered.
-- [ ] Independent review status is not claimed without a recorded independent reviewer.
-- [ ] Classical crosswalk and attribution are updated where relevant.
+### 1. Research question and scope
+State the exact mathematical statement or research-corpus improvement. Identify the canonical document and its scope.
 
-## Computational and implementation evidence
+### 2. Claim and dependency impact
+- Affected claim/definition/theorem IDs:
+- Prerequisite and dependent claim IDs:
+- Registry and dependency-graph updates:
+- Does any theorem, proof, axiom, definition or epistemic status change? Explain.
+- Crosswalks and citations affected:
 
-- [ ] Formula/specification is updated before the implementation claim changes.
-- [ ] Exact reference vectors, algorithm version, inputs and precision are recorded.
-- [ ] Finite checks are not described as universal proofs.
-- [ ] Python/MJS legacy tools are not expanded with new required behavior.
-- [ ] Any Reaper/Pytyliki replacement preserves IDs, outputs, links and provenance.
+### 3. Mathematical statement
+Provide definitions, assumptions, notation, domains, quantifiers and formula reading in words. Do not rely on an undocumented symbol or implicit convention.
 
-## Repository and documentation integrity
+### 4. Proof and counterexample obligations
+- [ ] Every proof obligation is explicit and complete.
+- [ ] Lemmas and external results are cited and correctly scoped.
+- [ ] Counterexamples and boundary cases are considered.
+- [ ] A conjecture remains open unless a complete proof is independently reviewed.
+- [ ] Computation is not presented as proof.
 
-- [ ] Canonical numbered docs/01–docs/08 taxonomy is preserved.
-- [ ] No duplicate copy of a canonical theory document is introduced.
-- [ ] Schemas, claim registry, reference vectors and indexes are synchronized.
-- [ ] All affected links and generated book/site outputs are checked.
+### 5. Computational reproducibility (when applicable)
+| Item | Specification |
+|---|---|
+| Exact arithmetic/domain | |
+| Algorithm and version | |
+| Input/reference vectors | |
+| Bounds and termination | |
+| Precision/rounding/error | |
+| Dataset/source revision and digest | |
+| Reproduction command and output | |
 
-## Verification
+### 6. Editorial and attribution integrity
+- [ ] Canonical research text remains separate from generated presentation.
+- [ ] Citation keys, authorship, licences and provenance are preserved.
+- [ ] Book/site output links to the canonical source.
+- [ ] No unverified recognition, novelty or equivalence claim is introduced.
 
-List exact commands, exact commit SHA, CI runs and results. Mark checks that were not run as pending. Distinguish proof review, finite exhaustive checking, numerical observation and software tests.
-
-## Status and release note
-
-State which mathematical, computational and implementation statuses changed. A PR merge, passing CI or generated document does not promote a conjecture to a theorem.
+### 7. Independent review and status
+Reviewer evidence, unresolved objections, exact CI checks and limitations. Software CI validates structure and calculations; it does not certify a theorem.
