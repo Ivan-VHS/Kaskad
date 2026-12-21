@@ -1,3 +1,5 @@
+> **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
+
 # Формальная, аксиоматическая и доказательная инфраструктура Kaskad
 
 > **Cascade Edition 1.0.0** — редакция научного документа; отметка не изменяет доказательный статус утверждений.

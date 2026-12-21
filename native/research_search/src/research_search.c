@@ -137,7 +137,7 @@ kaskad_search_result kaskad_search_file(
     (void)fclose(file);
     summary->total_hits = found;
     summary->stored_hits = hits != NULL ? (found < capacity ? found : capacity) : 0u;
-    if (found > capacity) {
+    if (hits != NULL && found > capacity) {
         set_error(error, error_capacity, "Result buffer is too small; full match count is in summary.");
         return KASKAD_SEARCH_BUFFER_TOO_SMALL;
     }
