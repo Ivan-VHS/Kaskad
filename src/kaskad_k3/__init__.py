@@ -18,6 +18,8 @@ from .frameworks import (
     compose_framework,
 )
 
+from .batch import K3BatchError, MAX_BATCH_OPERATIONS, evaluate_batch
+
 __version__ = "0.2.0"
 
 __all__ = [
@@ -32,3 +34,17 @@ __all__ = [
     "Binding", "Frame", "FrameworkCompositionError", "FrameworkPlan",
     "Port", "Work", "compose_framework",
 ]
+
+from .computation_pipeline import (
+    ComputationPlan,
+    ComputationPlanError,
+    ComputationTask,
+    InputArtifact,
+    PlanValidation,
+    ResourceBudget,
+    TaskResult,
+    result_chain_payload,
+    sha256_json,
+    validate_plan,
+    validate_result_chain,
+)
