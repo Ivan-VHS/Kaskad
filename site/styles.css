@@ -1177,3 +1177,83 @@ a:focus-visible, summary:focus-visible {
   .section-heading h2, .closing-content h2 { font-size: clamp(48px, 3.4vw, 84px); }
   .kaskad-subgrid { gap: 24px; }
 }
+
+
+
+/* Editorial material refinement — Kaskad research portal.
+   Scientific content, notation, claims and source links remain untouched. */
+@layer utilities {
+  .site-header{
+    background:linear-gradient(180deg,rgba(8,13,12,.92),rgba(8,13,12,.54));
+    border-bottom-color:color-mix(in srgb,var(--jade) 22%,transparent);
+    box-shadow:0 12px 34px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.045);
+    backdrop-filter:blur(22px) saturate(118%);
+  }
+  .brand-symbol{
+    filter:drop-shadow(0 5px 14px color-mix(in srgb,var(--jade) 18%,transparent));
+  }
+  .desktop-nav a{
+    padding:9px 11px;border:1px solid transparent;border-radius:7px;
+    transition:color .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease);
+  }
+  .desktop-nav a:hover{
+    border-color:color-mix(in srgb,var(--jade) 26%,transparent);
+    background:color-mix(in srgb,var(--jade) 7%,transparent);
+  }
+  .hero{isolation:isolate}
+  .hero-backdrop{
+    filter:saturate(.92);
+    background:
+      radial-gradient(ellipse at 78% 44%,color-mix(in srgb,var(--jade) 8%,transparent),transparent 34rem),
+      radial-gradient(ellipse at 55% 72%,color-mix(in srgb,var(--gold) 5%,transparent),transparent 27rem);
+  }
+  .hero-figure{
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:14px;
+    background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.012)),rgba(10,12,12,.42);
+    box-shadow:0 26px 66px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.1);
+  }
+  .button{
+    border-radius:8px;
+    transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease);
+  }
+  .button:hover{transform:translateY(-2px)}
+  .button-primary{
+    box-shadow:0 10px 26px color-mix(in srgb,var(--jade) 13%,transparent),inset 0 1px rgba(255,255,255,.25);
+  }
+  .button-quiet,.button-outline{
+    background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+    box-shadow:inset 0 1px rgba(255,255,255,.06);
+  }
+  .material-glass,.surface,.paper-panel{
+    border:1px solid rgba(255,255,255,.13);
+    background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.012) 54%,rgba(0,0,0,.12));
+    box-shadow:0 18px 42px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.075);
+    backdrop-filter:blur(14px) saturate(115%);
+  }
+  .principle,.k3-specimen,.k3-example,.evidence-block,.library-card{
+    border:1px solid rgba(255,255,255,.11);
+    background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.01) 62%),var(--surface);
+    box-shadow:0 14px 32px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.065);
+    transition:transform .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease);
+  }
+  .principle:hover,.k3-specimen:hover,.k3-example:hover,.library-card:hover{
+    transform:translateY(-3px);
+    border-color:color-mix(in srgb,var(--jade) 35%,rgba(255,255,255,.12));
+    box-shadow:0 22px 44px rgba(0,0,0,.23),inset 0 1px rgba(255,255,255,.09);
+  }
+  .theory-row{
+    border-bottom-color:color-mix(in srgb,var(--jade) 13%,var(--line));
+    transition:background .18s var(--ease),padding .18s var(--ease);
+  }
+  .theory-row:hover{background:rgba(255,255,255,.025)}
+  .metrics-strip{
+    border-top:1px solid rgba(255,255,255,.1);
+    border-bottom:1px solid rgba(255,255,255,.1);
+    background:linear-gradient(90deg,rgba(255,255,255,.035),transparent 50%,rgba(255,255,255,.025));
+  }
+  .status-dot{box-shadow:0 0 0 3px rgba(255,255,255,.04)}
+  .library-link:focus-visible,.inline-link:focus-visible,.button:focus-visible{
+    outline:2px solid var(--gold);outline-offset:4px;
+  }
+}
