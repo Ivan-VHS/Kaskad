@@ -17,7 +17,28 @@ Kaskad keeps mathematical definitions, claims, proof obligations, computational 
 [![CI](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml)
 
-## Desktop application
+## Desktop applications
+
+### Kaskad Studio — native repository environment
+
+Kaskad Studio is the native Windows x64 desktop workspace for the complete local Kaskad checkout: repository navigation and editing, multi-file C11 search, native function registry, Git workflow, CMake/CTest, and explicit Reaper/Pytyliki peer tools.
+
+The Windows CI workflow builds kaskad_studio.exe, packages it as Kaskad-Studio-windows-x64.zip, and retains the artifact for 30 days:
+
+[**Open Kaskad Studio Windows x64 build artifacts**](https://github.com/Ivan-VHS/Kaskad/actions/workflows/kaskad-studio-native.yml)
+
+Build from source:
+
+~~~powershell
+cmake -S . -B build/native -A x64
+cmake --build build/native --config Release --parallel 2
+ctest --test-dir build/native -C Release --output-on-failure
+cmake --install build/native --config Release --prefix dist/kaskad-studio
+~~~
+
+The installed executable is dist/kaskad-studio/kaskad_studio.exe. See [Kaskad Studio native architecture](docs/KASKAD_STUDIO_NATIVE.md) for the implemented features, peer-service contracts and limits.
+
+### Kaskad Workbench — finite K3 calculator
 
 **Kaskad Studio — native Windows x64 desktop**
 
@@ -136,12 +157,6 @@ A passing software test is not a mathematical proof. A draft proof is not indepe
 
 Preserve author attribution, source citations and third-party notices. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [ATTRIBUTION_AND_RIGHTS.md](docs/ATTRIBUTION_AND_RIGHTS.md) before changing primary research material. Kaskad is distributed under [Apache-2.0](LICENSE).
 
-## Shared visual system
+## Sovereign repository operations
 
-This repository follows the [IVHS Triad 22 color system](design-system/IVHS_COLOR_SYSTEM_V1.md). Validate the canonical 22-color token contract with `python design-system/validate_palette.py`.
-
-
-## New contributor resources
-
-- [Getting started](GETTING_STARTED.md) — build, run, and verify the first supported workflow.
-- [FAQ](FAQ.md) — answers to common beginner questions and project boundaries.
+See [Sovereign repository operations](.ivhs/README.md) for origin auditing, verified offline Git bundles, guarded internal mirroring, and Forgejo migration procedures.
