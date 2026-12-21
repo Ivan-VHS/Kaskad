@@ -1,8 +1,7 @@
 name: Update Behind Pull Request Branches
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+  push:
     branches: [main]
   push:
     branches: [main]
@@ -17,8 +16,8 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: update-behind-pr-branches-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: false
+  group: update-behind-pr-branches-${{ github.repository }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   update:
@@ -89,7 +88,7 @@ jobs:
               if update_output="$(gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$number/update-branch" \
                 -f "expected_head_sha=$current_sha" 2>&1)"; then
                 echo "UPDATED PR #$number: branch update accepted by GitHub."
-                echo "GitHub's branch update emits the pull_request synchronize event; CI runs against the updated head using the trusted base-branch workflow definitions."
+                head_branch="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$number" --jq '.head.ref')"
                 return 0
               else
                 local update_status=$?
