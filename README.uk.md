@@ -91,3 +91,8 @@ Python reference package і native utilities — незалежні реаліз
 - [Scientific documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)
 
 Зберігайте авторство, посилання на джерела й notices сторонніх компонентів. Див. [CONTRIBUTING.md](CONTRIBUTING.md) і [ATTRIBUTION_AND_RIGHTS.md](docs/ATTRIBUTION_AND_RIGHTS.md). Ліцензія: [Apache-2.0](LICENSE).
+
+## Матеріали для нових учасників
+
+- [Початок роботи](GETTING_STARTED.uk.md)
+- [Поширені запитання](FAQ.uk.md)
