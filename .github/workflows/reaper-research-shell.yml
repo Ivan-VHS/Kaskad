@@ -5,12 +5,20 @@ on:
     paths:
       - "research/experience_shell.rpr"
       - "tests/research_experience_shell.rpr"
+      - "research/color_harmony.rpr"
+      - "tests/color_harmony_tests.rpr"
+      - "docs/COLOR_HARMONY_THEORY_V1.md"
+      - "research/color_harmony/**"
       - ".github/workflows/reaper-research-shell.yml"
   push:
     branches: [main, "feat/**"]
     paths:
       - "research/experience_shell.rpr"
       - "tests/research_experience_shell.rpr"
+      - "research/color_harmony.rpr"
+      - "tests/color_harmony_tests.rpr"
+      - "docs/COLOR_HARMONY_THEORY_V1.md"
+      - "research/color_harmony/**"
       - ".github/workflows/reaper-research-shell.yml"
   workflow_dispatch:
 
@@ -39,6 +47,11 @@ jobs:
           python -m reaper --check tests/research_experience_shell.rpr
           python -m reaper tests/research_experience_shell.rpr | tee research-shell.txt
           grep -qx "KASKAD_RESEARCH_EXPERIENCE_SHELL:PASS" research-shell.txt
+
+          python -m reaper --check research/color_harmony.rpr
+          python -m reaper --check tests/color_harmony_tests.rpr
+          python -m reaper tests/color_harmony_tests.rpr | tee color-harmony.txt
+          grep -qx "KASKAD_COLOR_HARMONY_V1:PASS" color-harmony.txt
 
       - name: Validate tenant-scoped research workspace policy
         env:

@@ -104,14 +104,14 @@ Treat every incoming user message that expresses a requirement, correction, defe
 
 ## Ivan-VHS portfolio identity (mandatory)
 
-Use **Ivan-VHS** as the exact visible parent-brand wordmark on first-party repository surfaces. Use the repository's `assets/ivan-vhs-brand.svg` lockup in authored public-facing portfolio surfaces and preserve the shared near-black `#090A0C`, signal-yellow `#FFD400`, warm-white `#F5F2E9`, and muted-grey `#A6A6A6` palette where the parent signature is shown.
+Use **Ivan-VHS** as the exact text-only parent-brand wordmark on first-party repository surfaces. Keep the identity textual: do not add SVG, raster logo/lockup, banner or decorative portfolio artwork. Product-specific UI palettes and functional interface icons remain governed by their owning design contracts.
 
 - Keep this product's own name, visual symbol, audience, license, scope and maturity claims primary. Ivan-VHS is the portfolio/publisher endorsement, never a product rename.
 - Use the exact spelling `Ivan-VHS` in authored UI, artwork, documentation and metadata intended for people.
 - Keep `Ivan-VHS` unchanged in GitHub owner names, repository URLs, clone URLs, source provenance and other machine identifiers that require the account namespace.
 - Do not add third-party logos, vendor marks, promotional attribution banners, assistant/provider names, or external product branding as this project's identity. Provider interoperability, wire-format, SDK, dependency, model and service references may remain only where technically necessary and must be described neutrally and accurately.
 - Do not alter third-party licenses, copyrights, upstream notices, trademarks, SDK ownership, provenance records, or copied/vendor assets.
-- For visual changes, read the central [Ivan-VHS Portfolio Brand Standard v1](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_BRAND_STANDARD_V1.md), verify local asset references, and retain product-specific design tokens. The README must show the local parent lockup near the project heading and link to the standard.
+- For visual changes, read the central [Ivan-VHS Portfolio Brand Standard v1](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_BRAND_STANDARD_V1.md) and retain product-specific design tokens. The README must show the exact text wordmark **Ivan-VHS** near the project heading and link to the standard; it must not embed a graphic lockup.
 
 ## Ivan-VHS Engineering Operating Profile (2026-12-04)
 
@@ -151,15 +151,3 @@ The ecosystem roadmap (DAK, Pytyliki, Kaskad, OPlague/Oplag, Reaper and Ventu/Ve
 ### Required completion note
 
 Report: outcome and design choice; changed files/repositories; exact checks and results; contract/integration effects; Git/PR/CI/release state; remaining risks or external blockers. Keep it concise, factual and evidence-linked.
-
-
-## Continuity Doctrine — mandatory
-
-Before changing code, data, documentation, automation, CI or release behavior, read [Continuity Doctrine v1](docs/CONTINUITY_DOCTRINE_V1.md).
-
-- Treat its ten laws and all 100 controls (C001–C100) as normative repository rules.
-- Each control must have a stack-native executable tool, validator, test, CI gate, runtime guard or equivalent verifiable mechanism, with owner and evidence. No empty controls, waivers or inapplicable status.
-- Preserve existing repository-specific architecture, ownership, security, product and AutoForge rules. The doctrine supplements them; it does not authorize cross-repository ownership changes or generic rewrites.
-- Do not use names, characters, factions, places, slogans, symbols, distinctive iconography or copied text from another fictional setting. Keep all terminology original and neutral.
-- Do not claim implementation or production readiness from a policy, roadmap, mock, manifest, catalog or unrun check. Report exact evidence and remaining gaps.
-- For every change, preserve contracts, use bounded resources, test failure paths, keep rollback possible and update the evidence ledger.
