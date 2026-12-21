@@ -1,3 +1,5 @@
+> **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
+
 # K3-RF — Режим преломления лучей и векторов
 
 ## Нормативное прикладное математическое расширение Теории Вьюненко
