@@ -1,11 +1,10 @@
-"""Compatibility exports for canonical K3 syntax operations.
+"""Compatibility facade for canonical K3 representation operations.
 
-The implementation is owned by :mod:`kaskad_k3.core`. Keeping this module
-as a thin facade preserves existing imports without maintaining a second
-copy of parsing, formatting and coefficient-normalization logic.
+The implementation lives in :mod:`kaskad_k3.syntax`. This module keeps the
+historic subpackage import path without introducing a second implementation.
 """
 
-from .core import (
+from ..syntax import (
     GROUP_MAX,
     GROUP_MIN,
     RADIX,
