@@ -10,6 +10,8 @@ from tkinter import messagebox, ttk
 
 _SOURCE_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_SOURCE_ROOT / "src"))
+sys.path.insert(0, str(_SOURCE_ROOT / "design-system"))
+from concept_tk import apply_concept_tk
 
 from kaskad_k3 import (  # noqa: E402
     add, compare, format_k3, k3_depth, multiply, parse_k3,
@@ -99,6 +101,7 @@ class KaskadWorkbench(tk.Tk):
         style.configure("TNotebook", background=palette["page"], bordercolor=palette["border"])
         style.configure("TNotebook.Tab", background=palette["raised"], foreground=palette["secondary"], padding=(12, 7))
         style.map("TNotebook.Tab", background=[("selected", palette["active"])], foreground=[("selected", palette["accent"])])
+        apply_concept_tk(self, style, "voxel")
 
     def _build(self) -> None:
         page = ttk.Frame(self, padding=22)
