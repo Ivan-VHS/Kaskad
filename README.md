@@ -98,6 +98,8 @@ A passing software test is not a mathematical proof. A proof draft is not automa
 - [Full research index](docs/INDEX.md)
 - [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
 - [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md)
+- [K3 composite radix arithmetic](docs/K3_COMPOSITE_RADIX_ARITHMETIC.md)
+- [K3 scientific consolidation](docs/K3_SCIENTIFIC_CONSOLIDATION.md)
 - [K3 claim registry](docs/K3_CLAIM_REGISTRY.json)
 - [Formal epistemic and proof framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
 - [Counterexamples and boundaries](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)
