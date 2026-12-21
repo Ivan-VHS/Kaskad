@@ -29,7 +29,8 @@ enum {
     ID_LIBRARY_LABEL = 1011,
     ID_WORKBENCH_LABEL = 1012,
     ID_INSPECTOR_LABEL = 1013,
-    ID_RESULTS_LABEL = 1014
+    ID_RESULTS_LABEL = 1014,
+    ID_SAVE_DRAFT = 1015
 };
 
 #define KW_WINDOW_CLASS L"KaskadNativeResearchWorkbench"
@@ -40,17 +41,17 @@ enum {
 #define KW_SEARCH_OUTPUT_CAP 16384u
 #define KW_CATALOG_OUTPUT_CAP 32768u
 
-static const COLORREF COLOR_BACKGROUND = RGB(12, 16, 14);
-static const COLORREF COLOR_HEADER = RGB(20, 27, 23);
-static const COLORREF COLOR_PANEL = RGB(22, 29, 25);
-static const COLORREF COLOR_WORK = RGB(15, 21, 18);
-static const COLORREF COLOR_INPUT = RGB(10, 15, 12);
-static const COLORREF COLOR_TEXT = RGB(231, 237, 229);
-static const COLORREF COLOR_MUTED = RGB(158, 172, 160);
-static const COLORREF COLOR_JADE = RGB(164, 205, 164);
-static const COLORREF COLOR_GOLD = RGB(216, 173, 88);
-static const COLORREF COLOR_SELECTED = RGB(35, 54, 43);
-static const COLORREF COLOR_BUTTON = RGB(34, 45, 38);
+static const COLORREF KW_COLOR_BACKGROUND = RGB(5, 5, 5);
+static const COLORREF COLOR_HEADER = RGB(20, 20, 20);
+static const COLORREF COLOR_PANEL = RGB(31, 31, 31);
+static const COLORREF COLOR_WORK = RGB(10, 10, 10);
+static const COLORREF COLOR_INPUT = RGB(20, 20, 20);
+static const COLORREF COLOR_TEXT = RGB(255, 255, 255);
+static const COLORREF COLOR_MUTED = RGB(166, 166, 166);
+static const COLORREF COLOR_ACCENT = RGB(255, 230, 0);
+static const COLORREF COLOR_GOLD = RGB(255, 230, 0);
+static const COLORREF COLOR_SELECTED = RGB(51, 42, 0);
+static const COLORREF COLOR_BUTTON = RGB(31, 31, 31);
 
 static HWND g_window;
 static HWND g_source_list;
@@ -62,6 +63,7 @@ static HWND g_search;
 static HWND g_open_button;
 static HWND g_find_button;
 static HWND g_clear_button;
+static HWND g_save_button;
 static HWND g_status;
 static HWND g_library_label;
 static HWND g_workbench_label;
@@ -83,8 +85,10 @@ static HACCEL g_accelerators;
 
 static wchar_t g_repository_root[KW_PATH_WIDE_CAP];
 static wchar_t g_current_path[KW_PATH_WIDE_CAP];
+static wchar_t g_original_source_path[KW_PATH_WIDE_CAP];
 static char g_current_path_utf8[KW_PATH_UTF8_CAP];
 static int g_document_is_file;
+static int g_document_dirty;
 static int g_path_is_searchable;
 static int g_layout_left_edge;
 static int g_layout_right_edge;
@@ -105,6 +109,24 @@ static int wide_to_utf8(const wchar_t *source, char *destination, int capacity)
     }
     return WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, source, -1,
                                destination, capacity, NULL, NULL);
+}
+
+static void copy_wide_text(wchar_t *target, const wchar_t *source, size_t max_count)
+{
+    size_t index = 0u;
+
+    if (target == NULL || max_count == 0u) {
+        return;
+    }
+    if (source == NULL) {
+        target[0] = L'\0';
+        return;
+    }
+    while (index < max_count && source[index] != L'\0') {
+        target[index] = source[index];
+        ++index;
+    }
+    target[index] = L'\0';
 }
 
 static int append_text(char *destination, size_t capacity, size_t *used,
@@ -234,7 +256,7 @@ static void discover_repository_root(void)
     }
     for (depth = 0u; depth < 12u; ++depth) {
         if (directory_has_repository(executable)) {
-            (void)wcsncpy(g_repository_root, executable,
+            (void)copy_wide_text(g_repository_root, executable,
                           (sizeof(g_repository_root) / sizeof(g_repository_root[0])) - 1u);
             g_repository_root[(sizeof(g_repository_root) / sizeof(g_repository_root[0])) - 1u] = L'\0';
             return;
@@ -250,7 +272,7 @@ static void discover_repository_root(void)
         (size_t)length < sizeof(executable) / sizeof(executable[0])) {
         for (depth = 0u; depth < 12u; ++depth) {
             if (directory_has_repository(executable)) {
-                (void)wcsncpy(g_repository_root, executable,
+                (void)copy_wide_text(g_repository_root, executable,
                               (sizeof(g_repository_root) / sizeof(g_repository_root[0])) - 1u);
                 g_repository_root[(sizeof(g_repository_root) / sizeof(g_repository_root[0])) - 1u] = L'\0';
                 return;
@@ -284,7 +306,7 @@ static void update_path_state(const wchar_t *path)
         g_path_is_searchable = 0;
         return;
     }
-    (void)wcsncpy(g_current_path, path,
+    (void)copy_wide_text(g_current_path, path,
                   (sizeof(g_current_path) / sizeof(g_current_path[0])) - 1u);
     g_current_path[(sizeof(g_current_path) / sizeof(g_current_path[0])) - 1u] = L'\0';
     g_path_is_searchable = wide_to_utf8(g_current_path, g_current_path_utf8,
@@ -309,6 +331,8 @@ static int is_valid_utf8(const char *text, size_t byte_count)
 static void clear_active_document(const wchar_t *message)
 {
     g_document_is_file = 0;
+    g_document_dirty = 0;
+    g_original_source_path[0] = L'\0';
     update_path_state(NULL);
     SetWindowTextW(g_document, message != NULL ? message : L"");
     SetWindowTextW(g_path_label, L"NO SOURCE LOADED");
@@ -344,7 +368,7 @@ static int read_utf8_file(const wchar_t *path, char **content,
     if (!GetFileSizeEx(file, &file_size) || file_size.QuadPart < 0 ||
         (unsigned long long)file_size.QuadPart > (unsigned long long)KW_MAX_FILE_BYTES) {
         (void)swprintf(error, error_capacity,
-                       L"Source exceeds the 4 MiB read-only viewer limit or its size is unavailable.");
+                       L"Source exceeds the 4 MiB text limit or its size is unavailable.");
         CloseHandle(file);
         return 0;
     }
@@ -427,7 +451,7 @@ static void update_inspector_for_file(const kw_source *source,
         source != NULL ? source->area : "Local file",
         utf8_path[0] != '\0' ? utf8_path : "Path exceeds search-path limit");
     (void)append_text(report, sizeof(report), &used,
-        "\nREAD MODE\nRead-only text view\nUTF-8 decoding: strict\nMaximum source size: 4 MiB\n");
+        "\nWORKSPACE MODE\nEditable working copy\nCanonical source is never overwritten by Save Draft\nUTF-8 decoding: strict\nMaximum source size: 4 MiB\n");
     (void)append_text(report, sizeof(report), &used,
         "\nNATIVE ACTIONS\nC registry entries: %zu\nConnected C actions: %zu\n",
         count, connected);
@@ -486,6 +510,9 @@ static void show_function_catalog(void)
         L"A software action result is not a mathematical proof.");
 
     g_document_is_file = 0;
+    g_document_dirty = 0;
+    g_original_source_path[0] = L'\0';
+    SendMessageW(g_document, EM_SETMODIFY, FALSE, 0);
     update_path_state(NULL);
     SetWindowTextW(g_search, L"");
     EnableWindow(g_find_button, FALSE);
@@ -509,6 +536,11 @@ static void open_source_file(const wchar_t *path, const kw_source *source)
     free(content);
 
     update_path_state(path);
+    (void)wcsncpy(g_original_source_path, path,
+                  (sizeof(g_original_source_path) / sizeof(g_original_source_path[0])) - 1u);
+    g_original_source_path[(sizeof(g_original_source_path) / sizeof(g_original_source_path[0])) - 1u] = L'\0';
+    g_document_dirty = 0;
+    SendMessageW(g_document, EM_SETMODIFY, FALSE, 0);
     SetWindowTextW(g_search, L"");
     g_document_is_file = 1;
     SetWindowTextW(g_path_label, path);
@@ -520,7 +552,7 @@ static void open_source_file(const wchar_t *path, const kw_source *source)
     if (!g_path_is_searchable) {
         set_status(L"Source opened. Search is disabled because its UTF-8 path exceeds the native API bound.");
     } else {
-        set_status(L"Source opened read-only. Search is local and limited to the selected file.");
+        set_status(L"Editable working copy opened. The original is unchanged; use SAVE DRAFT to save your work.");
     }
 }
 
@@ -543,6 +575,9 @@ static void open_catalog_item(const kw_source *source)
     if (!make_repository_path(source->path, path,
                               sizeof(path) / sizeof(path[0]))) {
         g_document_is_file = 0;
+        g_document_dirty = 0;
+        g_original_source_path[0] = L'\0';
+        SendMessageW(g_document, EM_SETMODIFY, FALSE, 0);
         update_path_state(NULL);
         SetWindowTextW(g_search, L"");
         SetWindowTextW(g_document,
@@ -569,7 +604,7 @@ static void open_external_source(void)
     ZeroMemory(&dialog, sizeof(dialog));
     ZeroMemory(path, sizeof(path));
     if (g_current_path[0] != L'\0') {
-        (void)wcsncpy(path, g_current_path,
+        (void)copy_wide_text(path, g_current_path,
                       (sizeof(path) / sizeof(path[0])) - 1u);
     }
     dialog.lStructSize = sizeof(dialog);
@@ -577,13 +612,217 @@ static void open_external_source(void)
     dialog.lpstrFilter = filter;
     dialog.lpstrFile = path;
     dialog.nMaxFile = (DWORD)(sizeof(path) / sizeof(path[0]));
-    dialog.lpstrTitle = L"Open Kaskad research source (read-only)";
+    dialog.lpstrTitle = L"Open Kaskad research source as an editable working copy";
     dialog.Flags = OFN_EXPLORER | OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST |
                    OFN_NOCHANGEDIR | OFN_HIDEREADONLY;
     if (GetOpenFileNameW(&dialog)) {
         open_source_file(path, NULL);
         SendMessageW(g_source_list, LB_SETCURSEL, (WPARAM)-1, 0);
     }
+}
+
+static int normalize_full_path(const wchar_t *source, wchar_t *destination,
+                               size_t capacity)
+{
+    DWORD length;
+    if (source == NULL || destination == NULL || capacity == 0u ||
+        capacity > (size_t)MAXDWORD) {
+        return 0;
+    }
+    length = GetFullPathNameW(source, (DWORD)capacity, destination, NULL);
+    return length > 0u && (size_t)length < capacity;
+}
+
+static int path_matches(const wchar_t *left, const wchar_t *right)
+{
+    wchar_t normalized_left[KW_PATH_WIDE_CAP];
+    wchar_t normalized_right[KW_PATH_WIDE_CAP];
+    if (left == NULL || right == NULL || left[0] == L'\0' || right[0] == L'\0') {
+        return 0;
+    }
+    if (!normalize_full_path(left, normalized_left,
+                             sizeof(normalized_left) / sizeof(normalized_left[0])) ||
+        !normalize_full_path(right, normalized_right,
+                             sizeof(normalized_right) / sizeof(normalized_right[0]))) {
+        return _wcsicmp(left, right) == 0;
+    }
+    return _wcsicmp(normalized_left, normalized_right) == 0;
+}
+
+static void save_draft_file(void)
+{
+    OPENFILENAMEW dialog;
+    wchar_t destination[KW_PATH_WIDE_CAP];
+    wchar_t temporary_path[KW_PATH_WIDE_CAP];
+    wchar_t directory[KW_PATH_WIDE_CAP];
+    wchar_t *last_separator;
+    wchar_t error_text[512];
+    wchar_t *wide_content = NULL;
+    char *utf8_content = NULL;
+    int character_count;
+    int required_bytes;
+    size_t byte_count;
+    size_t total_written = 0u;
+    HANDLE output = INVALID_HANDLE_VALUE;
+    int success = 0;
+
+    if (g_document == NULL) {
+        set_status(L"The editable workspace is not available.");
+        return;
+    }
+    character_count = GetWindowTextLengthW(g_document);
+    if (character_count < 0 || (unsigned int)character_count > KW_MAX_FILE_BYTES) {
+        set_status(L"Draft exceeds the 4 MiB text limit.");
+        return;
+    }
+    wide_content = (wchar_t *)malloc(((size_t)character_count + 1u) * sizeof(*wide_content));
+    if (wide_content == NULL) {
+        set_status(L"Not enough memory to prepare the draft.");
+        return;
+    }
+    if (GetWindowTextW(g_document, wide_content, character_count + 1) <= 0 &&
+        character_count != 0) {
+        set_status(L"Could not read the edited workspace text.");
+        free(wide_content);
+        return;
+    }
+    required_bytes = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS,
+        wide_content, -1, NULL, 0, NULL, NULL);
+    if (required_bytes <= 0) {
+        set_status(L"Draft contains text that cannot be encoded as UTF-8.");
+        free(wide_content);
+        return;
+    }
+    byte_count = (size_t)required_bytes - 1u;
+    if (byte_count > KW_MAX_FILE_BYTES) {
+        set_status(L"Draft exceeds the 4 MiB UTF-8 output limit.");
+        free(wide_content);
+        return;
+    }
+    utf8_content = (char *)malloc((size_t)required_bytes);
+    if (utf8_content == NULL ||
+        WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS,
+            wide_content, -1, utf8_content, required_bytes, NULL, NULL) <= 0) {
+        set_status(L"Could not encode the draft as UTF-8.");
+        free(utf8_content);
+        free(wide_content);
+        return;
+    }
+    free(wide_content);
+    wide_content = NULL;
+
+    ZeroMemory(&dialog, sizeof(dialog));
+    ZeroMemory(destination, sizeof(destination));
+    (void)wcscpy(destination, L"Kaskad-research-draft.md");
+    dialog.lStructSize = sizeof(dialog);
+    dialog.hwndOwner = g_window;
+    dialog.lpstrFilter = L"Markdown drafts\0*.md\0Text drafts\0*.txt\0All files\0*.*\0\0";
+    dialog.lpstrFile = destination;
+    dialog.nMaxFile = (DWORD)(sizeof(destination) / sizeof(destination[0]));
+    dialog.lpstrDefExt = L"md";
+    dialog.lpstrTitle = L"Save Kaskad research draft (canonical sources are protected)";
+    dialog.Flags = OFN_EXPLORER | OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST |
+                   OFN_NOCHANGEDIR | OFN_HIDEREADONLY;
+    if (!GetSaveFileNameW(&dialog)) {
+        const DWORD dialog_error = CommDlgExtendedError();
+        set_status(dialog_error == 0u ? L"Draft save cancelled." :
+                   L"The Save Draft dialog could not be opened.");
+        free(utf8_content);
+        return;
+    }
+    if (path_matches(destination, g_original_source_path)) {
+        MessageBoxW(g_window,
+            L"The opened source is protected. Save the editable copy to a separate draft file.",
+            L"Kaskad source protection", MB_ICONWARNING | MB_OK);
+        set_status(L"Save blocked: canonical/input source files are never overwritten by Save Draft.");
+        free(utf8_content);
+        return;
+    }
+
+    (void)wcsncpy(directory, destination,
+                  (sizeof(directory) / sizeof(directory[0])) - 1u);
+    directory[(sizeof(directory) / sizeof(directory[0])) - 1u] = L'\\0';
+    last_separator = wcsrchr(directory, L'\\');
+    if (last_separator == NULL) {
+        last_separator = wcsrchr(directory, L'/');
+    }
+    if (last_separator == NULL) {
+        set_status(L"Draft path must include a parent directory.");
+        free(utf8_content);
+        return;
+    }
+    if (last_separator == directory + 2 && directory[1] == L':') {
+        last_separator[1] = L'\\0';
+    } else {
+        *last_separator = L'\\0';
+    }
+    if (GetTempFileNameW(directory, L"KDR", 0u, temporary_path) == 0u) {
+        (void)swprintf(error_text, sizeof(error_text) / sizeof(error_text[0]),
+            L"Could not create a temporary draft file (Windows error %lu).", GetLastError());
+        set_status(error_text);
+        free(utf8_content);
+        return;
+    }
+    output = CreateFileW(temporary_path, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS,
+                         FILE_ATTRIBUTE_NORMAL, NULL);
+    if (output == INVALID_HANDLE_VALUE) {
+        (void)swprintf(error_text, sizeof(error_text) / sizeof(error_text[0]),
+            L"Could not open the temporary draft file (Windows error %lu).", GetLastError());
+        set_status(error_text);
+        (void)DeleteFileW(temporary_path);
+        free(utf8_content);
+        return;
+    }
+    while (total_written < byte_count) {
+        const size_t remaining = byte_count - total_written;
+        const DWORD request_bytes = remaining > (size_t)MAXDWORD
+            ? MAXDWORD : (DWORD)remaining;
+        DWORD written = 0u;
+        if (!WriteFile(output, utf8_content + total_written,
+                       request_bytes, &written, NULL) || written == 0u) {
+            (void)swprintf(error_text, sizeof(error_text) / sizeof(error_text[0]),
+                L"Draft write failed (Windows error %lu).", GetLastError());
+            set_status(error_text);
+            goto save_cleanup;
+        }
+        total_written += (size_t)written;
+    }
+    if (!FlushFileBuffers(output)) {
+        (void)swprintf(error_text, sizeof(error_text) / sizeof(error_text[0]),
+            L"Draft flush failed (Windows error %lu).", GetLastError());
+        set_status(error_text);
+        goto save_cleanup;
+    }
+    CloseHandle(output);
+    output = INVALID_HANDLE_VALUE;
+    if (!MoveFileExW(temporary_path, destination,
+                     MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
+        (void)swprintf(error_text, sizeof(error_text) / sizeof(error_text[0]),
+            L"Atomic draft publication failed (Windows error %lu).", GetLastError());
+        set_status(error_text);
+        goto save_cleanup;
+    }
+    success = 1;
+
+save_cleanup:
+    if (output != INVALID_HANDLE_VALUE) {
+        CloseHandle(output);
+    }
+    free(utf8_content);
+    if (!success) {
+        (void)DeleteFileW(temporary_path);
+        return;
+    }
+
+    update_path_state(destination);
+    g_document_is_file = 1;
+    g_document_dirty = 0;
+    SendMessageW(g_document, EM_SETMODIFY, FALSE, 0);
+    SetWindowTextW(g_path_label, destination);
+    update_inspector_for_file(NULL, destination, byte_count);
+    SetWindowTextW(g_results, L"Draft saved. Search now targets the saved draft; the opened source remains unchanged.");
+    EnableWindow(g_find_button, g_path_is_searchable && GetWindowTextLengthW(g_search) > 0 ? TRUE : FALSE);
+    set_status(L"Research draft saved successfully. Original source remains unchanged.");
 }
 
 static void search_current_source(void)
@@ -596,6 +835,10 @@ static void search_current_source(void)
     int converted;
     int written;
 
+    if (g_document_dirty) {
+        set_status(L"Save your draft before searching the edited text.");
+        return;
+    }
     if (!g_document_is_file || !g_path_is_searchable ||
         !fa_registry_action_available("document-search")) {
         set_status(L"No connected native search action is available for the current view.");
@@ -730,6 +973,7 @@ static void refresh_fonts_for_dpi(HWND window)
         apply_font(g_open_button, g_ui_font);
         apply_font(g_find_button, g_ui_font);
         apply_font(g_clear_button, g_ui_font);
+        apply_font(g_save_button, g_ui_font);
         apply_font(g_status, g_ui_font);
         if (old_ui != NULL) DeleteObject(old_ui);
     }
@@ -760,7 +1004,7 @@ static void layout_controls(HWND window)
     const int library_width = scale_for_dpi(window, 248);
     const int inspector_width = scale_for_dpi(window, 308);
     const int label_height = scale_for_dpi(window, 22);
-    const int control_height = scale_for_dpi(window, 34);
+    const int control_height = scale_for_dpi(window, 44);
     int width;
     int height;
     int library_right;
@@ -776,6 +1020,7 @@ static void layout_controls(HWND window)
     int open_width;
     int find_width;
     int clear_width;
+    int save_width;
     int search_width;
 
     if (window == NULL) {
@@ -823,26 +1068,30 @@ static void layout_controls(HWND window)
     MoveWindow(g_path_label, center_left, top + label_height + scale_for_dpi(window, 2),
                center_width, scale_for_dpi(window, 20), TRUE);
 
-    open_width = scale_for_dpi(window, 116);
-    find_width = scale_for_dpi(window, 112);
-    clear_width = scale_for_dpi(window, 76);
-    search_width = center_width - open_width - find_width - clear_width - gap * 3;
-    if (search_width < scale_for_dpi(window, 110)) {
-        open_width = scale_for_dpi(window, 98);
-        find_width = scale_for_dpi(window, 98);
-        clear_width = scale_for_dpi(window, 64);
-        search_width = center_width - open_width - find_width - clear_width - gap * 3;
+    open_width = scale_for_dpi(window, 84);
+    save_width = scale_for_dpi(window, 92);
+    find_width = scale_for_dpi(window, 92);
+    clear_width = scale_for_dpi(window, 60);
+    search_width = center_width - open_width - save_width - find_width - clear_width - gap * 4;
+    if (search_width < scale_for_dpi(window, 72)) {
+        open_width = scale_for_dpi(window, 76);
+        save_width = scale_for_dpi(window, 84);
+        find_width = scale_for_dpi(window, 84);
+        clear_width = scale_for_dpi(window, 54);
+        search_width = center_width - open_width - save_width - find_width - clear_width - gap * 4;
     }
-    if (search_width < scale_for_dpi(window, 80)) {
-        search_width = scale_for_dpi(window, 80);
+    if (search_width < scale_for_dpi(window, 56)) {
+        search_width = scale_for_dpi(window, 56);
     }
     MoveWindow(g_search, center_left, toolbar_y, search_width, control_height, TRUE);
     MoveWindow(g_open_button, center_left + search_width + gap, toolbar_y,
                open_width, control_height, TRUE);
-    MoveWindow(g_find_button, center_left + search_width + gap + open_width + gap,
+    MoveWindow(g_save_button, center_left + search_width + gap + open_width + gap,
+               toolbar_y, save_width, control_height, TRUE);
+    MoveWindow(g_find_button, center_left + search_width + gap + open_width + gap + save_width + gap,
                toolbar_y, find_width, control_height, TRUE);
     MoveWindow(g_clear_button,
-               center_left + search_width + gap + open_width + gap + find_width + gap,
+               center_left + search_width + gap + open_width + gap + save_width + gap + find_width + gap,
                toolbar_y, clear_width, control_height, TRUE);
 
     MoveWindow(g_document, center_left, document_y, center_width,
@@ -889,7 +1138,7 @@ static void draw_button(const DRAWITEMSTRUCT *item)
         text_color = COLOR_MUTED;
     } else if (item->CtlID == ID_FIND) {
         brush = g_selected_brush;
-        text_color = COLOR_JADE;
+        text_color = COLOR_ACCENT;
     } else {
         brush = g_button_brush;
         text_color = COLOR_TEXT;
@@ -925,7 +1174,7 @@ static void draw_source_row(const DRAWITEMSTRUCT *item)
                        (WPARAM)item->itemID, (LPARAM)title);
     if ((item->itemState & ODS_SELECTED) != 0u) {
         brush = g_selected_brush;
-        color = COLOR_JADE;
+        color = COLOR_ACCENT;
     } else {
         brush = g_panel_brush;
         color = COLOR_TEXT;
@@ -950,7 +1199,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
     case WM_CREATE: {
         g_window = window;
         DWORD document_style = WS_CHILD | WS_VISIBLE | WS_VSCROLL |
-            ES_MULTILINE | ES_AUTOVSCROLL | ES_READONLY | ES_NOHIDESEL;
+            ES_MULTILINE | ES_AUTOVSCROLL | ES_NOHIDESEL;
         const wchar_t *document_class = L"RICHEDIT50W";
 
         g_source_list = create_child(L"LISTBOX", L"",
@@ -986,13 +1235,16 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
         g_clear_button = create_child(L"BUTTON", L"CLEAR",
             WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW,
             0, ID_CLEAR);
+        g_save_button = create_child(L"BUTTON", L"SAVE DRAFT",
+            WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW,
+            0, ID_SAVE_DRAFT);
         g_status = create_child(L"STATIC", L"Starting Kaskad Workbench…",
             WS_CHILD | WS_VISIBLE | SS_LEFT | SS_NOPREFIX,
             0, ID_STATUS);
         g_library_label = create_child(L"STATIC", L"LIBRARY  /  CANONICAL SOURCES",
             WS_CHILD | WS_VISIBLE | SS_LEFT | SS_NOPREFIX,
             0, ID_LIBRARY_LABEL);
-        g_workbench_label = create_child(L"STATIC", L"WORKBENCH  /  READ-ONLY VIEW",
+        g_workbench_label = create_child(L"STATIC", L"WORKBENCH  /  EDITABLE COPY",
             WS_CHILD | WS_VISIBLE | SS_LEFT | SS_NOPREFIX,
             0, ID_WORKBENCH_LABEL);
         g_inspector_label = create_child(L"STATIC", L"INSPECTOR  /  PROVENANCE & BOUNDARY",
@@ -1004,14 +1256,15 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
 
         if (g_source_list == NULL || g_document == NULL || g_results == NULL ||
             g_inspector == NULL || g_path_label == NULL || g_search == NULL ||
-            g_open_button == NULL || g_find_button == NULL || g_clear_button == NULL ||
+            g_open_button == NULL || g_save_button == NULL || g_find_button == NULL || g_clear_button == NULL ||
             g_status == NULL || g_library_label == NULL || g_workbench_label == NULL ||
             g_inspector_label == NULL || g_results_label == NULL) {
             return -1;
         }
 
-        SendMessageW(g_source_list, LB_SETITEMHEIGHT, 0, (LPARAM)scale_for_dpi(window, 30));
+        SendMessageW(g_source_list, LB_SETITEMHEIGHT, 0, (LPARAM)scale_for_dpi(window, 42));
         SendMessageW(g_document, EM_SETLIMITTEXT, KW_MAX_FILE_BYTES, 0);
+        SendMessageW(g_document, EM_SETMODIFY, FALSE, 0);
         SendMessageW(g_results, EM_SETLIMITTEXT, KW_SEARCH_OUTPUT_CAP, 0);
         SendMessageW(g_inspector, EM_SETLIMITTEXT, 8192, 0);
         SendMessageW(g_search, EM_SETLIMITTEXT, 256, 0);
@@ -1026,6 +1279,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
         apply_font(g_open_button, g_ui_font);
         apply_font(g_find_button, g_ui_font);
         apply_font(g_clear_button, g_ui_font);
+        apply_font(g_save_button, g_ui_font);
         apply_font(g_status, g_ui_font);
         apply_font(g_library_label, g_heading_font);
         apply_font(g_workbench_label, g_heading_font);
@@ -1040,6 +1294,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
         layout_controls(window);
         SendMessageW(g_source_list, LB_SETCURSEL, 0, 0);
         open_catalog_item(kw_catalog_sources(NULL));
+        SetFocus(g_search);
         return 0;
     }
     case WM_SIZE:
@@ -1079,13 +1334,33 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
             }
             return 0;
         }
-        if (LOWORD(wparam) == ID_OPEN && HIWORD(wparam) == BN_CLICKED) {
+        if (LOWORD(wparam) == ID_FOCUS_SEARCH && HIWORD(wparam) == 1u) {
+            SetFocus(g_search);
+            SendMessageW(g_search, EM_SETSEL, 0, -1);
+            return 0;
+        }
+        if (LOWORD(wparam) == ID_OPEN &&
+            (HIWORD(wparam) == BN_CLICKED || HIWORD(wparam) == 1u)) {
             open_external_source();
             return 0;
         }
         if (LOWORD(wparam) == ID_FIND &&
             (HIWORD(wparam) == BN_CLICKED || HIWORD(wparam) == 1u)) {
             search_current_source();
+            return 0;
+        }
+        if (LOWORD(wparam) == ID_SAVE_DRAFT && HIWORD(wparam) == BN_CLICKED) {
+            save_draft_file();
+            return 0;
+        }
+        if (LOWORD(wparam) == ID_DOCUMENT && HIWORD(wparam) == EN_CHANGE) {
+            g_document_dirty = SendMessageW(g_document, EM_GETMODIFY, 0, 0) != 0;
+            EnableWindow(g_find_button,
+                g_document_is_file && g_path_is_searchable && !g_document_dirty &&
+                GetWindowTextLengthW(g_search) > 0 ? TRUE : FALSE);
+            if (g_document_dirty) {
+                set_status(L"Unsaved draft edits. Save Draft to write a separate user-owned file.");
+            }
             return 0;
         }
         if (LOWORD(wparam) == ID_CLEAR && HIWORD(wparam) == BN_CLICKED) {
@@ -1098,7 +1373,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
         if (LOWORD(wparam) == ID_SEARCH && HIWORD(wparam) == EN_CHANGE) {
             const int has_query = GetWindowTextLengthW(g_search) > 0;
             EnableWindow(g_find_button,
-                g_document_is_file && g_path_is_searchable && has_query ? TRUE : FALSE);
+                g_document_is_file && g_path_is_searchable && !g_document_dirty && has_query ? TRUE : FALSE);
             return 0;
         }
         break;
@@ -1126,13 +1401,13 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
         SetBkMode(dc, OPAQUE);
         if (control == g_status || control == g_path_label) {
             SetTextColor(dc, COLOR_MUTED);
-            SetBkColor(dc, COLOR_BACKGROUND);
+            SetBkColor(dc, KW_COLOR_BACKGROUND);
             return (LRESULT)g_background_brush;
         }
         if (control == g_library_label || control == g_workbench_label ||
             control == g_inspector_label || control == g_results_label) {
-            SetTextColor(dc, COLOR_JADE);
-            SetBkColor(dc, COLOR_BACKGROUND);
+            SetTextColor(dc, COLOR_ACCENT);
+            SetBkColor(dc, KW_COLOR_BACKGROUND);
             return (LRESULT)g_background_brush;
         }
         SetTextColor(dc, COLOR_TEXT);
@@ -1148,7 +1423,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
             return (LRESULT)g_work_brush;
         }
         if (control == g_search) {
-            SetTextColor(dc, COLOR_JADE);
+            SetTextColor(dc, COLOR_ACCENT);
             SetBkColor(dc, COLOR_INPUT);
             return (LRESULT)g_input_brush;
         }
@@ -1200,24 +1475,8 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
         return 0;
     }
     case WM_DESTROY:
-        if (g_accelerators != NULL) {
-            DestroyAcceleratorTable(g_accelerators);
-            g_accelerators = NULL;
-        }
-        if (g_rich_edit_module != NULL) {
-            FreeLibrary(g_rich_edit_module);
-            g_rich_edit_module = NULL;
-        }
-        if (g_ui_font != NULL) DeleteObject(g_ui_font);
-        if (g_heading_font != NULL) DeleteObject(g_heading_font);
-        if (g_mono_font != NULL) DeleteObject(g_mono_font);
-        if (g_background_brush != NULL) DeleteObject(g_background_brush);
-        if (g_header_brush != NULL) DeleteObject(g_header_brush);
-        if (g_panel_brush != NULL) DeleteObject(g_panel_brush);
-        if (g_work_brush != NULL) DeleteObject(g_work_brush);
-        if (g_input_brush != NULL) DeleteObject(g_input_brush);
-        if (g_selected_brush != NULL) DeleteObject(g_selected_brush);
-        if (g_button_brush != NULL) DeleteObject(g_button_brush);
+        // Tear down the HWND tree here, but release process-wide GDI and
+        // RichEdit resources after the message loop has fully returned.
         PostQuitMessage(0);
         return 0;
     default:
@@ -1255,7 +1514,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous,
         return 2;
     }
 
-    g_background_brush = CreateSolidBrush(COLOR_BACKGROUND);
+    g_background_brush = CreateSolidBrush(KW_COLOR_BACKGROUND);
     g_header_brush = CreateSolidBrush(COLOR_HEADER);
     g_panel_brush = CreateSolidBrush(COLOR_PANEL);
     g_work_brush = CreateSolidBrush(COLOR_WORK);
@@ -1320,11 +1579,20 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous,
         return 2;
     }
     {
-        ACCEL accelerator;
-        accelerator.fVirt = FVIRTKEY;
-        accelerator.key = VK_F5;
-        accelerator.cmd = ID_FIND;
-        g_accelerators = CreateAcceleratorTableW(&accelerator, 1);
+        ACCEL accelerators[4];
+        accelerators[0].fVirt = FVIRTKEY;
+        accelerators[0].key = VK_F5;
+        accelerators[0].cmd = ID_FIND;
+        accelerators[1].fVirt = FVIRTKEY | FCONTROL;
+        accelerators[1].key = (WORD)'F';
+        accelerators[1].cmd = ID_FOCUS_SEARCH;
+        accelerators[2].fVirt = FVIRTKEY;
+        accelerators[2].key = VK_ESCAPE;
+        accelerators[2].cmd = ID_CLEAR;
+        accelerators[3].fVirt = FVIRTKEY | FCONTROL;
+        accelerators[3].key = (WORD)'O';
+        accelerators[3].cmd = ID_OPEN;
+        g_accelerators = CreateAcceleratorTableW(accelerators, 4);
     }
     ShowWindow(g_window, show_command);
     UpdateWindow(g_window);
@@ -1340,5 +1608,19 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous,
         DestroyAcceleratorTable(g_accelerators);
         g_accelerators = NULL;
     }
+    if (g_rich_edit_module != NULL) {
+        FreeLibrary(g_rich_edit_module);
+        g_rich_edit_module = NULL;
+    }
+    if (g_ui_font != NULL) DeleteObject(g_ui_font);
+    if (g_heading_font != NULL) DeleteObject(g_heading_font);
+    if (g_mono_font != NULL) DeleteObject(g_mono_font);
+    if (g_background_brush != NULL) DeleteObject(g_background_brush);
+    if (g_header_brush != NULL) DeleteObject(g_header_brush);
+    if (g_panel_brush != NULL) DeleteObject(g_panel_brush);
+    if (g_work_brush != NULL) DeleteObject(g_work_brush);
+    if (g_input_brush != NULL) DeleteObject(g_input_brush);
+    if (g_selected_brush != NULL) DeleteObject(g_selected_brush);
+    if (g_button_brush != NULL) DeleteObject(g_button_brush);
     return message_result == -1 ? 2 : (int)message.wParam;
 }
