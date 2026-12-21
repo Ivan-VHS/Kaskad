@@ -16,7 +16,6 @@ on:
 # Updating a same-repository PR branch requires write access to contents
 # as well as pull requests. This workflow never checks out or executes PR code.
 permissions:
-  actions: write
   contents: write
   pull-requests: write
 
@@ -131,7 +130,6 @@ jobs:
                 -f "expected_head_sha=$current_sha" 2>&1)"; then
                 echo "UPDATED PR #$number: branch update accepted by GitHub."
                 head_branch="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$number" --jq '.head.ref')"
-                dispatch_required_workflows "$number" "$head_branch"
                 return 0
               else
                 local update_status=$?
