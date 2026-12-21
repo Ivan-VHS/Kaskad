@@ -17,6 +17,12 @@
       "title": "Системные приложения",
       "items": [
         {
+          "name": "Kaskad Research Desk",
+          "path": "mini-apps/index.html",
+          "detail": "Локальная оболочка с 7 мини-приложениями этого репозитория.",
+          "status": "host"
+        },
+        {
           "name": "Research Workbench",
           "path": "native/research_workbench/src",
           "detail": "Нативная исследовательская поверхность; entrypoint находится внутри исходного слоя.",
