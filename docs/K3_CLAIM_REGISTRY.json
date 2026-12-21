@@ -688,17 +688,8 @@
         "K3-DEF-003",
         "K3-DEF-004"
       ],
-      "evidence_status": "counterexample",
-      "independent_review": "not_recorded",
-      "witness": "Add(50k,K3-RAW(5k0)) and Add(K3-RAW(5k0),50k) are distinct ordered trees but both evaluate to 55000.",
-      "scope": {
-        "domain": "Ordered binary addition expressions over typed K3 operands",
-        "assumptions": [
-          "Both operands are evaluated as integers",
-          "Addition is ordinary integer addition"
-        ],
-        "boundary": "Numeric equality does not erase AST order or operation provenance."
-      }
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
     },
     {
       "id": "K3-PE-DEF-001",
@@ -1373,7 +1364,16 @@
       ],
       "evidence_status": "counterexample",
       "independent_review": "not_recorded",
-      "witness": "For every initial state, the solution of xdot=-y, ydot=x is (x(t),y(t))=(x0 cos t-y0 sin t, x0 sin t+y0 cos t), so x(t)^2+y(t)^2=x0^2+y0^2. The origin is Lyapunov-stable; every nonzero trajectory is periodic and does not converge to the origin."
+      "witness": "For every initial state, the solution of xdot=-y, ydot=x is (x(t),y(t))=(x0 cos t-y0 sin t, x0 sin t+y0 cos t), so x(t)^2+y(t)^2=x0^2+y0^2. The origin is Lyapunov-stable; every nonzero trajectory is periodic and does not converge to the origin.",
+      "scope": {
+        "domain": "The planar linear ordinary differential equation xdot=-y, ydot=x on R^2.",
+        "assumptions": [
+          "Time t is nonnegative.",
+          "The vector field is autonomous and has no damping term.",
+          "The initial state (x0,y0) is nonzero."
+        ],
+        "boundary": "This counterexample rejects the implication from Lyapunov stability to convergence to the origin; it does not rule out convergence for systems with additional dissipative terms."
+      }
     },
     {
       "id": "K3-MC5-HYP-001",
