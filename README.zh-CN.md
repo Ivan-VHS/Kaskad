@@ -1,5 +1,9 @@
 # Kaskad
 
+![Kaskad — Ivan-VHS portfolio hero](docs/uiux/hero.svg)
+
+**IVAN-VHS / IMPERIAL NOIR & GLASS.** 本项目采用统一的作品集视觉外壳，同时保留 Kaskad 的研究身份、数学记号与科学数据语义。[作品集品牌规范](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_BRAND_STANDARD_V1.md)。
+
 **围绕 K3 位置数制的数学研究仓库，包含形式化、计算和说明性记录。**
 
 Kaskad 将定义、命题、证明义务、计算实验和出版材料组织在可追溯的仓库中。Python 包是有限 K3 运算的精确参考实现；Native C 工具和静态研究网站属于独立实现层。
