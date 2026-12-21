@@ -2,26 +2,26 @@
 <title id="title">KASKAD — K3 MATHEMATICAL RESEARCH</title>
 <desc id="desc">Exact positional operations, formal claims and reproducible evidence. Part of the Ivan-VHS repository ecosystem.</desc>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050505"/><stop offset=".55" stop-color="#111315"/><stop offset="1" stop-color="#1F1F1F"/></linearGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B0D0C"/><stop offset=".55" stop-color="#151918"/><stop offset="1" stop-color="#252827"/></linearGradient>
   <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity=".055" stroke-width="1"/></pattern>
-  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6F9D8C" stop-opacity=".9"/><stop offset="1" stop-color="#6F9D8C" stop-opacity="0"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5E9C6A" stop-opacity=".9"/><stop offset="1" stop-color="#5E9C6A" stop-opacity="0"/></linearGradient>
 </defs>
 <rect width="1200" height="320" fill="url(#bg)"/>
 <rect width="1200" height="320" fill="url(#grid)"/>
-<path d="M0 0 H1200 V8 H0Z" fill="#6F9D8C"/>
-<path d="M0 312 H1200 V320 H0Z" fill="#6F9D8C"/>
-<path d="M0 0 L210 0 L0 210Z" fill="#6F9D8C" opacity=".055"/>
-<path d="M720 0 H770 L570 320 H520Z M790 0 H820 L620 320 H590Z" fill="#6F9D8C" opacity=".06"/>
-<rect x="42" y="40" width="7" height="240" fill="#6F9D8C"/>
-<text x="78" y="68" fill="#6F9D8C" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">KASKAD / JADE ATLAS</text>
+<path d="M0 0 H1200 V8 H0Z" fill="#5E9C6A"/>
+<path d="M0 312 H1200 V320 H0Z" fill="#5E9C6A"/>
+<path d="M0 0 L210 0 L0 210Z" fill="#5E9C6A" opacity=".055"/>
+<path d="M720 0 H770 L570 320 H520Z M790 0 H820 L620 320 H590Z" fill="#5E9C6A" opacity=".06"/>
+<rect x="42" y="40" width="7" height="240" fill="#5E9C6A"/>
+<text x="78" y="68" fill="#5E9C6A" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">KASKAD / JADE ATLAS</text>
 <text x="78" y="163" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="86" font-weight="900" letter-spacing="-2">KASKAD</text>
-<text x="82" y="207" fill="#6F9D8C" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" letter-spacing="1.8">K3 MATHEMATICAL RESEARCH</text>
-<text x="82" y="249" fill="#D4D4D4" font-family="Inter,Arial,sans-serif" font-size="18">Exact positional operations, formal claims and reproducible evidence</text>
+<text x="82" y="207" fill="#5E9C6A" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" letter-spacing="1.8">K3 MATHEMATICAL RESEARCH</text>
+<text x="82" y="249" fill="#E4E0D6" font-family="Inter,Arial,sans-serif" font-size="18">Exact positional operations, formal claims and reproducible evidence</text>
 <path d="M82 272 H760" stroke="url(#edge)" stroke-width="3"/>
-<text x="82" y="297" fill="#737373" font-family="IBM Plex Mono,Consolas,monospace" font-size="12" letter-spacing="2">UNIFIED UI/UX 2026 · 50 PRODUCT PATTERNS · ACCESSIBLE BY DESIGN</text>
-<rect x="865" y="35" width="290" height="250" rx="18" fill="#050505" stroke="#6F9D8C" stroke-opacity=".7" stroke-width="2"/>
+<text x="82" y="297" fill="#8F897E" font-family="IBM Plex Mono,Consolas,monospace" font-size="12" letter-spacing="2">UNIFIED UI/UX 2026 · 50 PRODUCT PATTERNS · ACCESSIBLE BY DESIGN</text>
+<rect x="865" y="35" width="290" height="250" rx="18" fill="#0B0D0C" stroke="#5E9C6A" stroke-opacity=".7" stroke-width="2"/>
 <rect x="880" y="50" width="260" height="220" rx="12" fill="url(#grid)" stroke="#FFFFFF" stroke-opacity=".12"/>
-<path d="M1030 65 L1142 165 L1030 265 L918 165Z" fill="none" stroke="#6F9D8C" stroke-width="5"/><path d="M1030 92 L1112 165 L1030 238 L948 165Z" fill="#6F9D8C" opacity=".15" stroke="#6F9D8C" stroke-width="3"/><path d="M1030 92 V238 M948 165 H1112 M990 125 L1070 205 M1070 125 L990 205" stroke="#6F9D8C" stroke-width="2"/><text x="1030" y="174" fill="#F6F5F2" font-size="34" font-weight="800" text-anchor="middle" font-family="Georgia,serif">K3</text>
-<circle cx="892" cy="63" r="3" fill="#6F9D8C"/><circle cx="907" cy="63" r="3" fill="#FFFFFF" opacity=".6"/><circle cx="922" cy="63" r="3" fill="#FFFFFF" opacity=".3"/>
-<text x="1140" y="295" fill="#737373" font-family="IBM Plex Mono,Consolas,monospace" font-size="11" text-anchor="end">IVHS / KASKAD</text>
+<path d="M1030 65 L1142 165 L1030 265 L918 165Z" fill="none" stroke="#5E9C6A" stroke-width="5"/><path d="M1030 92 L1112 165 L1030 238 L948 165Z" fill="#5E9C6A" opacity=".15" stroke="#5E9C6A" stroke-width="3"/><path d="M1030 92 V238 M948 165 H1112 M990 125 L1070 205 M1070 125 L990 205" stroke="#5E9C6A" stroke-width="2"/><text x="1030" y="174" fill="#F8F7F2" font-size="34" font-weight="800" text-anchor="middle" font-family="Georgia,serif">K3</text>
+<circle cx="892" cy="63" r="3" fill="#5E9C6A"/><circle cx="907" cy="63" r="3" fill="#FFFFFF" opacity=".6"/><circle cx="922" cy="63" r="3" fill="#FFFFFF" opacity=".3"/>
+<text x="1140" y="295" fill="#8F897E" font-family="IBM Plex Mono,Consolas,monospace" font-size="11" text-anchor="end">IVHS / KASKAD</text>
 </svg>

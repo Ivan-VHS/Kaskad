@@ -1,4 +1,9 @@
-"""Kaskad desktop workbench for exact finite K3 operations."""
+"""Kaskad desktop workbench for exact finite K3 operations.
+
+The interface exposes only operations provided by the canonical kaskad_k3
+package. Session history is intentionally volatile; research claims and proof
+records remain in the repository's canonical data store.
+"""
 from __future__ import annotations
 
 import json
@@ -8,13 +13,21 @@ import tempfile
 from pathlib import Path
 import tkinter as tk
 from tkinter import messagebox, ttk
+from tkinter.scrolledtext import ScrolledText
 
 _SOURCE_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_SOURCE_ROOT / "src"))
 
 from kaskad_k3 import (  # noqa: E402
-    add, compare, format_k3, k3_depth, multiply, parse_k3,
-    subtract, to_groups, valuation_1000,
+    add,
+    compare,
+    format_k3,
+    k3_depth,
+    multiply,
+    parse_k3,
+    subtract,
+    to_groups,
+    valuation_1000,
 )
 
 
@@ -75,7 +88,10 @@ def _save_ui_preferences(preferences: dict[str, object]) -> bool:
 
 
 class KaskadWorkbench(tk.Tk):
+    """Exact K3 calculator and read-only session inspector."""
+
     def __init__(self) -> None:
+        _set_windows_dpi_awareness()
         super().__init__()
         self.title("Kaskad · K3 Research Workbench")
         self.geometry("980x680")
@@ -84,11 +100,23 @@ class KaskadWorkbench(tk.Tk):
         self._theme_mode = str(self._ui_preferences["theme"])
         self._font_size = int(self._ui_preferences["font_size"])
         self._apply_ivhs_theme()
+
         self.left_value = tk.StringVar(value="1k1")
         self.right_value = tk.StringVar(value="999")
         self.operation = tk.StringVar(value="add")
         self.result_text = tk.StringVar(value="Enter two canonical K3 integers and calculate.")
+        self.status_text = tk.StringVar(value="Ready · exact finite operations · local session")
+        self.history: list[dict[str, object]] = []
+        self.history_records: dict[str, dict[str, object]] = {}
+        self._history_counter = 0
+        self.last_result: dict[str, object] | None = None
+
+        self._build_menu()
         self._build()
+        self.bind("<Control-Return>", self._calculate_shortcut)
+        self.bind("<Control-l>", self._clear_inputs_shortcut)
+        self.bind("<Control-Shift-c>", self._copy_shortcut)
+        self.bind("<Escape>", self._clear_selection_shortcut)
 
     def _apply_ivhs_theme(self) -> None:
         palettes = {
@@ -237,9 +265,9 @@ class KaskadWorkbench(tk.Tk):
         controls = ttk.Frame(form)
         controls.grid(row=2, column=0, columnspan=2, sticky="ew")
         ttk.Label(controls, text="Operation").pack(side="left")
-        choices = ttk.Combobox(
+        self.operation_choice = ttk.Combobox(
             controls, textvariable=self.operation, state="readonly", width=16,
-            values=("add", "subtract", "multiply", "compare"),
+            values=("add", "subtract", "multiply", "compare"), takefocus=True,
         )
         choices.pack(side="left", padx=10)
         ttk.Button(controls, text="Calculate exactly", command=self.calculate, style="Accent.TButton").pack(side="left")
@@ -308,54 +336,13 @@ class KaskadWorkbench(tk.Tk):
         self.details.configure(state="disabled")
 
     def calculate(self) -> None:
-        left_word = self.left_value.get().strip()
-        right_word = self.right_value.get().strip()
-        if len(left_word) > 120 or len(right_word) > 120:
-            messagebox.showerror("Input limit", "Each operand is limited to 120 characters in the desktop workbench.")
-            return
         try:
-            left = parse_k3(left_word)
-            right = parse_k3(right_word)
-            operation = self.operation.get()
-            if operation == "add":
-                result = add(left_word, right_word)
-                summary = f"{left_word} + {right_word} = {result}"
-                value = parse_k3(result)
-            elif operation == "subtract":
-                result = subtract(left_word, right_word)
-                summary = f"{left_word} - {right_word} = {result}"
-                value = parse_k3(result)
-            elif operation == "multiply":
-                result = multiply(left_word, right_word)
-                summary = f"{left_word} × {right_word} = {result}"
-                value = parse_k3(result)
-            else:
-                relation = compare(left_word, right_word)
-                symbol = "<" if relation < 0 else ">" if relation > 0 else "="
-                summary = f"{left_word} {symbol} {right_word}"
-                value = left
-                result = summary
-            groups = to_groups(value)
-            trailing_zero_groups = valuation_1000(value)
-            if operation == "compare":
-                details = (
-                    f"Left integer:  {left}\n"
-                    f"Right integer: {right}\n"
-                    f"Comparison: {result}\n"
-                )
-            else:
-                details = (
-                    f"Left integer:  {left}\n"
-                    f"Right integer: {right}\n"
-                    f"Result word:   {result}\n"
-                    f"Result integer:{value}\n"
-                    f"Canonical groups (least-significant first): {groups}\n"
-                    f"Representation depth: {k3_depth(value)}\n"
-                    f"Trailing zero groups: {trailing_zero_groups}\n"
-                    f"Round-trip: {parse_k3(format_k3(value)) == value}"
-                )
+            record = evaluate_k3_operation(
+                self.left_value.get(), self.right_value.get(), self.operation.get()
+            )
         except (TypeError, ValueError, ArithmeticError) as exc:
-            messagebox.showerror("Invalid K3 operation", str(exc))
+            messagebox.showerror("Invalid K3 operation", str(exc), parent=self)
+            self.status_text.set(f"Input rejected · {exc}")
             return
         self.result_text.set(summary)
         self._show_details(details)
