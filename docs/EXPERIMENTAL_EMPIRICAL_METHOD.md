@@ -1,4 +1,8 @@
+> **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
+
 # Экспериментальная, эмпирическая и статистическая методология Kaskad
+
+> **Cascade Edition 1.0.0**
 
 **Назначение:** единый лабораторный протокол математических и вычислительных исследований
 
