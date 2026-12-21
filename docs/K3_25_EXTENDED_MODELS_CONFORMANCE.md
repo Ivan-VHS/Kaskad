@@ -1,3 +1,5 @@
+> **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
+
 # K3-ETM-25 · Conformance Suite
 
 **Status:** `fixtures_defined_domain_execution_pending`. Fixtures specify finite expected outcomes and boundaries. They do not assert that every case is run by CI or that universal claims are proved.
