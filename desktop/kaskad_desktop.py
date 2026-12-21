@@ -274,7 +274,7 @@ class KaskadWorkbench(tk.Tk):
         output = ttk.LabelFrame(self.calculator_page, text="Result", padding=16)
         output.pack(fill="both", expand=True, pady=(14, 0))
         ttk.Label(output, textvariable=self.result_text, font=("Cascadia Mono", 12), wraplength=880).pack(anchor="w")
-        self.details = tk.Text(output, height=12, wrap="word", font=("Cascadia Mono", self._font_size), state="disabled")
+        self.details = ScrolledText(output, height=12, wrap="word", font=("Cascadia Mono", 10), state="disabled")
         self.details.pack(fill="both", expand=True, pady=(12, 0))
         self.details.configure(relief="flat", highlightthickness=1)
         ttk.Label(
