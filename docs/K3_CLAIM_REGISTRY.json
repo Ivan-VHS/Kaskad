@@ -688,17 +688,8 @@
         "K3-DEF-003",
         "K3-DEF-004"
       ],
-      "evidence_status": "counterexample",
-      "independent_review": "not_recorded",
-      "witness": "Add(50k,K3-RAW(5k0)) and Add(K3-RAW(5k0),50k) are distinct ordered trees but both evaluate to 55000.",
-      "scope": {
-        "domain": "Ordered binary addition expressions over typed K3 operands",
-        "assumptions": [
-          "Both operands are evaluated as integers",
-          "Addition is ordinary integer addition"
-        ],
-        "boundary": "Numeric equality does not erase AST order or operation provenance."
-      }
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
     },
     {
       "id": "K3-PE-DEF-001",
@@ -1373,7 +1364,16 @@
       ],
       "evidence_status": "counterexample",
       "independent_review": "not_recorded",
-      "witness": "For every initial state, the solution of xdot=-y, ydot=x is (x(t),y(t))=(x0 cos t-y0 sin t, x0 sin t+y0 cos t), so x(t)^2+y(t)^2=x0^2+y0^2. The origin is Lyapunov-stable; every nonzero trajectory is periodic and does not converge to the origin."
+      "witness": "For every initial state, the solution of xdot=-y, ydot=x is (x(t),y(t))=(x0 cos t-y0 sin t, x0 sin t+y0 cos t), so x(t)^2+y(t)^2=x0^2+y0^2. The origin is Lyapunov-stable; every nonzero trajectory is periodic and does not converge to the origin.",
+      "scope": {
+        "domain": "The planar autonomous linear system xdot=-y, ydot=x on R^2, with candidate equilibrium at the origin and forward time t>=0.",
+        "assumptions": [
+          "The initial state (x0,y0) is a finite point in R^2.",
+          "The state norm is the standard Euclidean norm.",
+          "The solution is the classical differentiable solution of the stated constant-coefficient ODE."
+        ],
+        "boundary": "This is a counterexample only to the implication that Lyapunov stability alone guarantees convergence to the origin. It does not imply instability; the origin is Lyapunov-stable and nonzero trajectories are periodic."
+      }
     },
     {
       "id": "K3-MC5-HYP-001",
