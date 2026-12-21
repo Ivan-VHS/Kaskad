@@ -1,3 +1,5 @@
+> **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
+
 # Математическая карта дисциплин и интерфейсов Kaskad
 
 > **Cascade Edition 1.0.0**

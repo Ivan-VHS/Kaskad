@@ -1,3 +1,5 @@
+> **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
+
 # Kaskad — исследовательская вычислительная основа Теории Вьюненко K3
 
 > **Cascade Edition 1.0.0**

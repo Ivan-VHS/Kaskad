@@ -1,3 +1,5 @@
+> **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
+
 # Канонический синтаксис каскадных записей K3
 
 > **Cascade Edition 1.0.0**
