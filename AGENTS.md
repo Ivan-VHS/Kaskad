@@ -151,3 +151,10 @@ The ecosystem roadmap (DAK, Pytyliki, Kaskad, OPlague/Oplag, Reaper and Ventu/Ve
 ### Required completion note
 
 Report: outcome and design choice; changed files/repositories; exact checks and results; contract/integration effects; Git/PR/CI/release state; remaining risks or external blockers. Keep it concise, factual and evidence-linked.
+
+
+## Reciprocal repository-language evolution v1 (mandatory)
+
+Apply [the local reciprocal-evolution profile](docs/RECIPROCAL_REPOSITORY_LANGUAGE_EVOLUTION_V1.md), the machine-readable policy at `.vhs/reciprocal-evolution.v1.json`, and the canonical [Reaper standard](https://github.com/Ivan-VHS/Reaper/blob/main/docs/RECIPROCAL_REPOSITORY_LANGUAGE_EVOLUTION_V1.md) for every non-trivial task.
+
+Assess both directions: repository capabilities that should enrich the owning language, and mature language capabilities that should enrich this repository. Distill by purpose, ownership, maturity, compatibility and evidence; never copy blindly or duplicate ownership. When a missing language capability blocks safe native implementation, evolve that language in the same task where feasible, add native positive/negative/boundary tests, then use it. Record concrete no-transfer reasons. Preserve local language maturity, APIs, ABI, formats, provenance, resource bounds and security boundaries. Never claim compilation, execution, parity or hardware support without fresh evidence.
