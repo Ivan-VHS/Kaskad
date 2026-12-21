@@ -1,9 +1,22 @@
 # Kaskad — mathematical documentation
 
+## Controlled architecture
+
+- [Controlled Implosion Standard v1](CONTROLLED_IMPLOSION_V1.md) — lossless research consolidation that preserves assumptions, proof obligations and counterexamples.
+
+## Documentation governance
+
+- [Unified documentation standard](UNIFIED_DOCUMENTATION_STANDARD.md) — shared terminology, evidence and consolidation policy, adapted for research.
+- [Documentation control](DOCUMENTATION_CONTROL.md) — proof, notation and provenance gates.
+- [Compression and integrity](DOCUMENTATION_COMPRESSION_STANDARD.md) — lossless editing without removing proof obligations.
+
+- [Kaskad Scientific Studio architecture v1](KASKAD_SCIENTIFIC_STUDIO_ARCHITECTURE_V1.md) — integrated scientific-computing product architecture, desktop workspace, numerical/data/visualization layers, reproducibility and performance gates.
+- [Kaskad Studio platform layer](../platform/README.md) — product surfaces, module inventory and current implementation boundaries.
+- [Capability manifest](../platform/manifest.v1.json) — canonical status of existing, added-unverified, specified and planned capabilities.
+
 ## Executable implementation
 
 - [Executable research ledger v1](EXECUTABLE_RESEARCH_LEDGER_V1.md) — provenance-linked hypotheses/evidence, contradiction tracking, manual review state and audit hash chain.
-
 
 Kaskad is a mathematical research corpus, not a software shell or application UI. Its visuals are mathematical maps and research-atlas artwork, not screenshots of an app. The [mathematical atlas](../assets/kaskad-jade-atlas.svg) is an orientation graphic; formal meaning remains in the primary theory documents.
 
@@ -19,7 +32,10 @@ Start with the [root README](../README.md) for the project purpose, K3 foundatio
 - [Formal epistemic and proof framework](FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) — distinguishes definitions, postulates, proofs, conjectures, reviews and computation.
 - [Scientific mathematical documentation standard](SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) — notation, assumptions, proof completeness, citations and review requirements.
 
+- [Repository-wide documentation and semantics standard](https://github.com/Ivan-VHS/DAK/blob/main/docs/UNIFIED_DOCUMENTATION_STANDARD.md) — maturity, evidence, semantic compaction and publication rules.
+
 ## Research architecture
+- [Legacy ecosystem adoption](LEGACY_ECOSYSTEM_ADOPTION_V1.md) — recovered K3 research lineage, evidence hierarchy and cross-repository ownership.
 
 - [K3-BTA-01 · Bipolar trajectory alignment](07-applied-models/K3_BIPOLAR_TRAJECTORY_ALIGNMENT_AND_SIGNALIZING_ANALYSIS.md) — two-anchor equalization, localized Gaussian projection, symmetry diagnostics, discrete stability and variational formulation.
 - [Red Barrel Set Theory](RED_BARREL_SET_THEORY.md) — an independent geometric and dynamical model with 100 numbered formulas; it does not modify K3 axioms or positional semantics.
@@ -31,6 +47,8 @@ Start with the [root README](../README.md) for the project purpose, K3 foundatio
 - [Attribution and rights](ATTRIBUTION_AND_RIGHTS.md) — authorship, citations and third-party material.
 
 ## Computation and implementation
+- [CASCADE-H chromatic harmony theory v1](CHROMATIC_HARMONY_THEORY_V1.md) — four geometric pillars, 53 mathematical models, five conditional theorems, and explicit perceptual/solver limitations.
+- [CASCADE-H model registry](CHROMATIC_HARMONY_MODELS_V1.json) — machine-readable M01–M53 identifiers and implementation mapping.
 
 - [Implementation traceability](08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md) — formula-to-source/test mapping.
 - [Computational evidence](08-computational-evidence/README.md) — reproducible inputs, finite checks and implementation status.
@@ -53,3 +71,12 @@ For each formula, state the formula and then read it in words. Define every symb
 ## Прикладная модель HC-CRG
 
 - [HC-CRG: доступность инфраструктурного сервиса v1](07-applied-models/HC_CRG_RESILIENCE_MODEL_V1.md) — формальное определение резервирования инфраструктуры, конечный арифметический пример и эпистемические ограничения.
+
+## Documentation quality
+
+- [Documentation compression and integrity standard](DOCUMENTATION_COMPRESSION_STANDARD.md) — Preserves commands, contracts, limits, warnings, diagnostics, rollback steps and evidence while removing repetition; required for documentation edits.
+- [Documentation control](DOCUMENTATION_CONTROL.md) — repository-specific publication and evidence gates.
+
+## Language identity additions
+
+- [K3 Research Tape v1](K3_RESEARCH_TAPE_V1.md) — proposed exact-mathematics claim, derivation, computation and evidence notation.
