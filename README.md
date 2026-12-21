@@ -1,6 +1,12 @@
 # Kaskad
 
-![Ivan-VHS](assets/ivan-vhs-brand.svg)
+## Language editions
+
+- [English](README.en.md)
+- [Українська](README.uk.md)
+- [中文](README.zh-CN.md)
+
+**Normative research governance:** [Cascade documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [Kaskad Institute Charter](docs/KASKAD_INSTITUTE_CHARTER.md) · [KTM-1 knowledge transition model](docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.md)
 
 > **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
 > **Competitive readiness:** [COMPETITIVE_READINESS.md](COMPETITIVE_READINESS.md)

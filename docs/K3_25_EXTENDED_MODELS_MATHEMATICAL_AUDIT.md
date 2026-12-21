@@ -2,6 +2,8 @@
 
 # K3-ETM-25 · математический аудит
 
+> **Cascade Edition 1.0.0**
+
 **Статус:** предварительный аудит сигнатур и конечных примеров; не независимая рецензия и не доказательство всех моделей.
 
 | Model | Finite/analytic result | Evidence class | Next open obligation |

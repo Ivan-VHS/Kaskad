@@ -1,6 +1,8 @@
 > **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
 
 # Классический математический аппарат Теории Вьюненко K3
+
+> **Cascade Edition 1.0.0**
 ## Терминологическая ревизия, точные соответствия и формальные модели
 
 **Репозиторий:** Kaskad  
