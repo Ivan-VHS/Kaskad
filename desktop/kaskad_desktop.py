@@ -88,15 +88,17 @@ class KaskadWorkbench(tk.Tk):
         self.result_text = tk.StringVar(value="Enter two canonical K3 integers and calculate.")
         self._theme_mode = load_theme("Kaskad", "triad-3-pine-saffron")
         self._build()
-        apply_theme(self, "Kaskad", self._theme_mode)
+        self.bind("<Control-Return>", lambda _event: self.calculate())
+        self.bind("<Control-l>", lambda _event: self.clear_inputs())
 
     def _apply_ivhs_theme(self) -> None:
         palette = {
-            "page": "#E5E3DC", "surface": "#F5F3ED", "raised": "#FFFFFF",
-            "active": "#DAD8D1", "ink": "#0A0A0A", "text": "#0A0A0A",
-            "secondary": "#303030", "muted": "#4A4A4A", "border": "#0A0A0A",
-            "accent": "#2452FF", "hover": "#183FD1", "warning": "#E52337",
-            "selection": "#DCE4FF",
+            "page": "#0C0B09", "surface": "#181511", "raised": "#25201A",
+            "active": "#403326", "ink": "#21180F", "text": "#F3EDE4",
+            "secondary": "#D8C9B6", "muted": "#B3A18D", "border": "#5A4937",
+            "accent": "#E8BE76", "hover": "#F1D39A", "warning": "#E8BE76",
+            "selection": "#403326", "success": "#8FC6A0", "danger": "#E8897D",
+            "info": "#86B9D5",
         }
         self.configure(background=palette["page"])
         self.option_add("*Font", ("Segoe UI", 10))
@@ -154,18 +156,15 @@ class KaskadWorkbench(tk.Tk):
             controls, textvariable=self.operation, state="readonly", width=16,
             values=("add", "subtract", "multiply", "compare"), takefocus=True,
         )
-        self.operation_choice.pack(side="left", padx=10)
-        self.calculate_button = ttk.Button(
-            controls, text="Calculate exactly · F5", command=self.calculate,
-            style="Accent.TButton", takefocus=True,
-        )
-        self.calculate_button.pack(side="left")
+        choices.pack(side="left", padx=10)
+        ttk.Button(controls, text="Calculate exactly  ↵", command=self.calculate, style="Accent.TButton").pack(side="left")
+        ttk.Button(controls, text="Copy output", command=self.copy_result).pack(side="left", padx=(8, 0))
         output = ttk.LabelFrame(page, text="Result", padding=16)
         output.pack(fill="both", expand=True, pady=(16, 0))
         ttk.Label(output, textvariable=self.result_text, font=("Cascadia Mono", 12), wraplength=880).pack(anchor="w")
         self.details = tk.Text(output, height=12, wrap="word", font=("Cascadia Mono", 10), state="disabled")
         self.details.pack(fill="both", expand=True, pady=(12, 0))
-        self.details.configure(background="#FFFFFF", foreground="#0A0A0A", insertbackground="#2452FF", selectbackground="#DCE4FF", selectforeground="#0A0A0A", relief="flat", highlightthickness=2, highlightbackground="#0A0A0A", highlightcolor="#2452FF")
+        self.details.configure(background="#0C0B09", foreground="#F3EDE4", insertbackground="#E8BE76", selectbackground="#403326", selectforeground="#F3EDE4", relief="flat", highlightthickness=1, highlightbackground="#5A4937", highlightcolor="#E8BE76")
         ttk.Label(
             page,
             text="Exact integer operations only. A passing calculation or software test is not a proof of a mathematical conjecture.",
@@ -202,6 +201,24 @@ class KaskadWorkbench(tk.Tk):
         self.details.delete("1.0", "end")
         self.details.insert("1.0", text)
         self.details.configure(state="disabled")
+
+    def copy_result(self) -> None:
+        """Copy the current summary and full exact-result detail."""
+        detail = self.details.get("1.0", "end-1c").strip()
+        summary = self.result_text.get().strip()
+        payload = summary if not detail else f"{summary}\n\n{detail}"
+        if not payload:
+            return
+        self.clipboard_clear()
+        self.clipboard_append(payload)
+        self.update_idletasks()
+
+    def clear_inputs(self) -> None:
+        """Reset operands and clear the previous result without changing data."""
+        self.left_value.set("")
+        self.right_value.set("")
+        self.result_text.set("Enter two canonical K3 integers and calculate.")
+        self._show_details("")
 
     def calculate(self) -> None:
         left_word = self.left_value.get().strip()
