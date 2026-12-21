@@ -67,13 +67,23 @@ class KaskadWorkbench(tk.Tk):
         self._build()
 
     def _apply_ivhs_theme(self) -> None:
+        """Apply the shared technical shell without flattening product semantics."""
         palette = {
-            "page": "#050505", "surface": "#141414", "raised": "#1F1F1F",
-            "active": "#2E2E2E", "ink": "#0A0A0A", "text": "#FFFFFF",
-            "secondary": "#F5EED6", "muted": "#D4D4D4", "border": "#4A4A4A",
-            "accent": "#FFE600", "hover": "#E09F00", "warning": "#FFC400",
-            "selection": "#2E2E2E",
+            "page": "#090B0E",
+            "surface": "#11151B",
+            "raised": "#171D25",
+            "active": "#222B36",
+            "ink": "#090B0E",
+            "text": "#F4F6F8",
+            "secondary": "#D6DCE2",
+            "muted": "#9BA6B2",
+            "border": "#2A3440",
+            "accent": "#FFE45C",
+            "hover": "#F1CE35",
+            "warning": "#F0BE64",
+            "selection": "#2A3440",
         }
+        self._palette = palette
         self.configure(background=palette["page"])
         self.option_add("*Font", ("Segoe UI", 10))
         style = ttk.Style(self)
@@ -81,59 +91,255 @@ class KaskadWorkbench(tk.Tk):
             style.theme_use("clam")
         except tk.TclError:
             pass
+
         style.configure(".", background=palette["surface"], foreground=palette["text"])
         style.configure("TFrame", background=palette["surface"])
         style.configure("TLabel", background=palette["surface"], foreground=palette["text"])
-        style.configure("TLabelFrame", background=palette["surface"], foreground=palette["accent"], bordercolor=palette["border"])
-        style.configure("TLabelFrame.Label", background=palette["surface"], foreground=palette["accent"])
-        style.configure("TButton", background=palette["raised"], foreground=palette["text"], bordercolor=palette["border"], padding=(12, 8))
-        style.map("TButton", background=[("disabled", palette["active"]), ("pressed", palette["hover"]), ("active", palette["active"])], foreground=[("disabled", palette["muted"]), ("active", palette["accent"])])
-        style.configure("Accent.TButton", background=palette["accent"], foreground=palette["ink"], bordercolor=palette["accent"], font=("Segoe UI Semibold", 10))
-        style.map("Accent.TButton", background=[("pressed", palette["hover"]), ("active", palette["hover"])], foreground=[("disabled", palette["muted"])])
-        style.configure("TEntry", fieldbackground=palette["raised"], foreground=palette["text"], insertcolor=palette["accent"], bordercolor=palette["border"])
-        style.configure("TCombobox", fieldbackground=palette["raised"], background=palette["raised"], foreground=palette["text"], arrowcolor=palette["accent"])
-        style.map("TCombobox", fieldbackground=[("readonly", palette["raised"])], foreground=[("readonly", palette["text"])])
-        style.configure("Treeview", background=palette["surface"], fieldbackground=palette["surface"], foreground=palette["text"], bordercolor=palette["border"], rowheight=28)
-        style.configure("Treeview.Heading", background=palette["raised"], foreground=palette["secondary"], relief="flat")
-        style.map("Treeview", background=[("selected", palette["selection"])], foreground=[("selected", palette["accent"])])
+        style.configure("Page.TFrame", background=palette["page"])
+        style.configure("Surface.TFrame", background=palette["surface"])
+        style.configure("Raised.TFrame", background=palette["raised"])
+        style.configure(
+            "Hero.TLabel",
+            background=palette["page"],
+            foreground=palette["text"],
+            font=("Segoe UI Semibold", 24),
+        )
+        style.configure(
+            "Eyebrow.TLabel",
+            background=palette["page"],
+            foreground=palette["accent"],
+            font=("Segoe UI", 9, "bold"),
+        )
+        style.configure(
+            "Section.TLabel",
+            background=palette["surface"],
+            foreground=palette["secondary"],
+            font=("Segoe UI Semibold", 10),
+        )
+        style.configure(
+            "Muted.TLabel",
+            background=palette["surface"],
+            foreground=palette["muted"],
+        )
+        style.configure(
+            "TButton",
+            background=palette["raised"],
+            foreground=palette["text"],
+            bordercolor=palette["border"],
+            padding=(14, 9),
+            focusthickness=2,
+            focuscolor=palette["accent"],
+        )
+        style.map(
+            "TButton",
+            background=[
+                ("disabled", palette["active"]),
+                ("pressed", palette["hover"]),
+                ("active", palette["active"]),
+            ],
+            foreground=[
+                ("disabled", palette["muted"]),
+                ("active", palette["text"]),
+            ],
+        )
+        style.configure(
+            "Accent.TButton",
+            background=palette["accent"],
+            foreground=palette["ink"],
+            bordercolor=palette["accent"],
+            font=("Segoe UI Semibold", 10),
+            padding=(16, 10),
+        )
+        style.map(
+            "Accent.TButton",
+            background=[("pressed", palette["hover"]), ("active", palette["hover"])],
+            foreground=[("disabled", palette["muted"])],
+        )
+        style.configure(
+            "TEntry",
+            fieldbackground=palette["raised"],
+            foreground=palette["text"],
+            insertcolor=palette["accent"],
+            bordercolor=palette["border"],
+            padding=(10, 8),
+        )
+        style.configure(
+            "TCombobox",
+            fieldbackground=palette["raised"],
+            background=palette["raised"],
+            foreground=palette["text"],
+            arrowcolor=palette["accent"],
+            padding=(8, 7),
+        )
+        style.map(
+            "TCombobox",
+            fieldbackground=[("readonly", palette["raised"])],
+            foreground=[("readonly", palette["text"])],
+        )
+        style.configure(
+            "Treeview",
+            background=palette["surface"],
+            fieldbackground=palette["surface"],
+            foreground=palette["text"],
+            bordercolor=palette["border"],
+            rowheight=34,
+            font=("Segoe UI", 10),
+        )
+        style.configure(
+            "Treeview.Heading",
+            background=palette["raised"],
+            foreground=palette["secondary"],
+            relief="flat",
+            font=("Segoe UI Semibold", 9),
+            padding=(8, 8),
+        )
+        style.map(
+            "Treeview",
+            background=[("selected", palette["selection"])],
+            foreground=[("selected", palette["accent"])],
+        )
         style.configure("TNotebook", background=palette["page"], bordercolor=palette["border"])
-        style.configure("TNotebook.Tab", background=palette["raised"], foreground=palette["secondary"], padding=(12, 7))
-        style.map("TNotebook.Tab", background=[("selected", palette["active"])], foreground=[("selected", palette["accent"])])
-
+        style.configure(
+            "TNotebook.Tab",
+            background=palette["raised"],
+            foreground=palette["secondary"],
+            padding=(14, 9),
+        )
+        style.map(
+            "TNotebook.Tab",
+            background=[("selected", palette["active"])],
+            foreground=[("selected", palette["accent"])],
+        )
     def _build(self) -> None:
-        page = ttk.Frame(self, padding=22)
+        palette = self._palette
+        page = tk.Frame(self, background=palette["page"], padx=24, pady=22)
         page.pack(fill="both", expand=True)
-        ttk.Label(page, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(anchor="w")
-        ttk.Label(page, text="K3 · EXACT FINITE ARITHMETIC", font=("Segoe UI", 9)).pack(anchor="w", pady=(0, 18))
-        form = ttk.LabelFrame(page, text="Operands", padding=14)
-        form.pack(fill="x")
-        ttk.Label(form, text="Left K3 value").grid(row=0, column=0, sticky="w")
-        ttk.Entry(form, textvariable=self.left_value, width=42).grid(row=1, column=0, sticky="ew", padx=(0, 14), pady=(4, 10))
-        ttk.Label(form, text="Right K3 value").grid(row=0, column=1, sticky="w")
-        ttk.Entry(form, textvariable=self.right_value, width=42).grid(row=1, column=1, sticky="ew", pady=(4, 10))
-        form.columnconfigure(0, weight=1)
-        form.columnconfigure(1, weight=1)
-        controls = ttk.Frame(form)
-        controls.grid(row=2, column=0, columnspan=2, sticky="ew")
-        ttk.Label(controls, text="Operation").pack(side="left")
+
+        header = tk.Frame(page, background=palette["page"])
+        header.pack(fill="x", pady=(0, 18))
+        mark = tk.Frame(header, background=palette["accent"], width=5, height=44)
+        mark.pack(side="left", fill="y", padx=(0, 12))
+        mark.pack_propagate(False)
+        title_stack = tk.Frame(header, background=palette["page"])
+        title_stack.pack(side="left")
+        ttk.Label(title_stack, text="KASKAD", style="Hero.TLabel").pack(anchor="w")
+        ttk.Label(
+            title_stack,
+            text="K3 RESEARCH  /  EXACT FINITE ARITHMETIC",
+            style="Eyebrow.TLabel",
+        ).pack(anchor="w", pady=(2, 0))
+        ttk.Label(
+            header,
+            text="CANONICAL INTEGER OPERATIONS",
+            style="Eyebrow.TLabel",
+        ).pack(side="right", anchor="center")
+
+        workspace = tk.Frame(page, background=palette["page"])
+        workspace.pack(fill="both", expand=True)
+        workspace.grid_columnconfigure(0, weight=2, minsize=300)
+        workspace.grid_columnconfigure(1, weight=3, minsize=360)
+        workspace.grid_rowconfigure(0, weight=1)
+
+        inputs = tk.Frame(
+            workspace,
+            background=palette["surface"],
+            highlightthickness=1,
+            highlightbackground=palette["border"],
+            padx=18,
+            pady=16,
+        )
+        inputs.grid(row=0, column=0, sticky="nsew", padx=(0, 12))
+        ttk.Label(inputs, text="CALCULATION INPUT", style="Section.TLabel").pack(anchor="w")
+        ttk.Label(
+            inputs,
+            text="Enter canonical K3 integer words. Each operand is limited to 120 characters.",
+            style="Muted.TLabel",
+            wraplength=340,
+        ).pack(anchor="w", pady=(6, 16))
+
+        ttk.Label(inputs, text="LEFT OPERAND", style="Eyebrow.TLabel").pack(anchor="w")
+        left_entry = ttk.Entry(inputs, textvariable=self.left_value)
+        left_entry.pack(fill="x", pady=(5, 14))
+        ttk.Label(inputs, text="RIGHT OPERAND", style="Eyebrow.TLabel").pack(anchor="w")
+        right_entry = ttk.Entry(inputs, textvariable=self.right_value)
+        right_entry.pack(fill="x", pady=(5, 14))
+
+        ttk.Label(inputs, text="OPERATION", style="Eyebrow.TLabel").pack(anchor="w")
         choices = ttk.Combobox(
-            controls, textvariable=self.operation, state="readonly", width=16,
+            inputs,
+            textvariable=self.operation,
+            state="readonly",
             values=("add", "subtract", "multiply", "compare"),
         )
-        choices.pack(side="left", padx=10)
-        ttk.Button(controls, text="Calculate exactly", command=self.calculate, style="Accent.TButton").pack(side="left")
-        output = ttk.LabelFrame(page, text="Result", padding=16)
-        output.pack(fill="both", expand=True, pady=(16, 0))
-        ttk.Label(output, textvariable=self.result_text, font=("Cascadia Mono", 12), wraplength=880).pack(anchor="w")
-        self.details = tk.Text(output, height=12, wrap="word", font=("Cascadia Mono", 10), state="disabled")
-        self.details.pack(fill="both", expand=True, pady=(12, 0))
-        self.details.configure(background="#0A0A0A", foreground="#FFFFFF", insertbackground="#FFE600", selectbackground="#CCA000", selectforeground="#0A0A0A", relief="flat", highlightthickness=1, highlightbackground="#4A4A4A", highlightcolor="#F7FF00")
+        choices.pack(fill="x", pady=(5, 16))
+        ttk.Button(
+            inputs,
+            text="Calculate exactly",
+            command=self.calculate,
+            style="Accent.TButton",
+        ).pack(fill="x")
+        ttk.Separator(inputs).pack(fill="x", pady=18)
+        ttk.Label(inputs, text="RESEARCH NOTE", style="Section.TLabel").pack(anchor="w")
         ttk.Label(
-            page,
-            text="Exact integer operations only. A passing calculation or software test is not a proof of a mathematical conjecture.",
-            wraplength=900,
-        ).pack(anchor="w", pady=(12, 0))
+            inputs,
+            text="Exact arithmetic and software tests validate this implementation path; they do not prove mathematical conjectures.",
+            style="Muted.TLabel",
+            wraplength=340,
+        ).pack(anchor="w", pady=(6, 0))
 
+        result = tk.Frame(
+            workspace,
+            background=palette["surface"],
+            highlightthickness=1,
+            highlightbackground=palette["border"],
+            padx=18,
+            pady=16,
+        )
+        result.grid(row=0, column=1, sticky="nsew")
+        result_header = tk.Frame(result, background=palette["surface"])
+        result_header.pack(fill="x", pady=(0, 12))
+        ttk.Label(result_header, text="RESULT INSPECTOR", style="Section.TLabel").pack(side="left")
+        ttk.Label(
+            result_header,
+            text="Exact result · representation metadata",
+            style="Muted.TLabel",
+        ).pack(side="right")
+        ttk.Label(
+            result,
+            textvariable=self.result_text,
+            font=("Cascadia Mono", 13),
+            wraplength=760,
+        ).pack(anchor="w", fill="x", pady=(2, 10))
+        self.details = tk.Text(
+            result,
+            height=14,
+            wrap="word",
+            font=("Cascadia Mono", 10),
+            state="disabled",
+            padx=12,
+            pady=12,
+            relief="flat",
+            borderwidth=0,
+            highlightthickness=1,
+            highlightbackground=palette["border"],
+            highlightcolor=palette["accent"],
+        )
+        self.details.pack(fill="both", expand=True)
+        self.details.configure(
+            background="#0B0E12",
+            foreground=palette["text"],
+            insertbackground=palette["accent"],
+            selectbackground="#61572B",
+            selectforeground="#FFFFFF",
+        )
+
+        footer = tk.Frame(page, background=palette["page"])
+        footer.pack(fill="x", pady=(12, 0))
+        ttk.Label(
+            footer,
+            text="KASKAD  ·  FINITE K3 MODEL  ·  NO CONJECTURE-PROOF CLAIM",
+            style="Eyebrow.TLabel",
+        ).pack(side="left")
     def _show_details(self, text: str) -> None:
         self.details.configure(state="normal")
         self.details.delete("1.0", "end")
