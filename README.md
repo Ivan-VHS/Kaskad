@@ -1,5 +1,7 @@
 # Kaskad
 
+![Ivan-VHS](assets/ivan-vhs-brand.svg)
+
 > **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
 > **Competitive readiness:** [COMPETITIVE_READINESS.md](COMPETITIVE_READINESS.md)
 
