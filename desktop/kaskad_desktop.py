@@ -6,9 +6,10 @@ records remain in the repository's canonical data store.
 """
 from __future__ import annotations
 
-import ctypes
+import json
 import os
 import sys
+import tempfile
 from pathlib import Path
 import tkinter as tk
 from tkinter import messagebox, ttk
@@ -30,104 +31,60 @@ from kaskad_k3 import (  # noqa: E402
 )
 
 
-PALETTE = {
-    "page": "#050505",
-    "surface": "#141414",
-    "raised": "#1F1F1F",
-    "active": "#2E2E2E",
-    "ink": "#0A0A0A",
-    "text": "#FFFFFF",
-    "secondary": "#F5EED6",
-    "muted": "#D4D4D4",
-    "border": "#4A4A4A",
-    "accent": "#FFE600",
-    "hover": "#E09F00",
-    "warning": "#FFC400",
-    "selection": "#2E2E2E",
-}
-
-MAX_OPERAND_LENGTH = 120
-MAX_HISTORY_ITEMS = 100
+_UI_PREFERENCES_VERSION = 1
 
 
-def evaluate_k3_operation(left_word: str, right_word: str, operation: str) -> dict[str, object]:
-    """Evaluate one bounded operation using the canonical K3 implementation."""
-    left_text = left_word.strip()
-    right_text = right_word.strip()
-    if not left_text or not right_text:
-        raise ValueError("Enter both K3 operands.")
-    if len(left_text) > MAX_OPERAND_LENGTH or len(right_text) > MAX_OPERAND_LENGTH:
-        raise ValueError(
-            f"Each operand is limited to {MAX_OPERAND_LENGTH} characters."
-        )
-
-    left = parse_k3(left_text)
-    right = parse_k3(right_text)
-
-    if operation == "add":
-        result_word = add(left_text, right_text)
-        summary = f"{left_text} + {right_text} = {result_word}"
-        result_value = parse_k3(result_word)
-    elif operation == "subtract":
-        result_word = subtract(left_text, right_text)
-        summary = f"{left_text} - {right_text} = {result_word}"
-        result_value = parse_k3(result_word)
-    elif operation == "multiply":
-        result_word = multiply(left_text, right_text)
-        summary = f"{left_text} × {right_text} = {result_word}"
-        result_value = parse_k3(result_word)
-    elif operation == "compare":
-        relation = compare(left_text, right_text)
-        symbol = "<" if relation < 0 else ">" if relation > 0 else "="
-        result_word = symbol
-        summary = f"{left_text} {symbol} {right_text}"
-        result_value = None
+def _ui_preferences_path() -> Path:
+    if os.name == "nt":
+        root = Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming"))
+    elif sys.platform == "darwin":
+        root = Path.home() / "Library" / "Application Support"
     else:
-        raise ValueError(f"Unsupported operation: {operation}")
+        root = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+    return root / "Ivan-VHS" / "Kaskad" / "ui-preferences.json"
 
-    left_groups = to_groups(left)
-    right_groups = to_groups(right)
-    lines = [
-        f"Left operand:   {left_text}",
-        f"Left integer:   {left}",
-        f"Left groups:    {left_groups}  (least-significant first)",
-        f"Left depth:     {k3_depth(left)}",
-        f"Left zero tail: {valuation_1000(left)}",
-        "",
-        f"Right operand:  {right_text}",
-        f"Right integer:  {right}",
-        f"Right groups:   {right_groups}  (least-significant first)",
-        f"Right depth:    {k3_depth(right)}",
-        f"Right zero tail:{valuation_1000(right)}",
-        "",
-        f"Operation:      {operation}",
-        f"Result:         {summary}",
-    ]
-    if result_value is not None:
-        canonical = format_k3(result_value)
-        round_trip = parse_k3(canonical) == result_value
-        lines.extend(
-            [
-                f"Result integer: {result_value}",
-                f"Result groups:  {to_groups(result_value)}",
-                f"Result depth:   {k3_depth(result_value)}",
-                f"Zero tail:      {valuation_1000(result_value)}",
-                f"Round-trip:     {'PASS' if round_trip else 'FAIL'}",
-            ]
-        )
-        if not round_trip:
-            raise ArithmeticError("The canonical K3 formatting round-trip failed.")
-    else:
-        lines.append("Comparison:     exact finite integer ordering")
 
-    return {
-        "left": left_text,
-        "right": right_text,
-        "operation": operation,
-        "summary": summary,
-        "details": "\n".join(lines),
-        "result_word": result_word,
-    }
+def _load_ui_preferences() -> dict[str, object]:
+    defaults: dict[str, object] = {"version": _UI_PREFERENCES_VERSION, "theme": "dark", "font_size": 10}
+    try:
+        data = json.loads(_ui_preferences_path().read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or data.get("version") != _UI_PREFERENCES_VERSION:
+            return defaults
+        if data.get("theme") in {"dark", "paper"}:
+            defaults["theme"] = data["theme"]
+        font_size = data.get("font_size")
+        if isinstance(font_size, int) and not isinstance(font_size, bool) and 9 <= font_size <= 16:
+            defaults["font_size"] = font_size
+    except (OSError, json.JSONDecodeError, TypeError, ValueError):
+        pass
+    return defaults
+
+
+def _save_ui_preferences(preferences: dict[str, object]) -> bool:
+    path = _ui_preferences_path()
+    temporary: Path | None = None
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", prefix=".kaskad-ui-", suffix=".tmp",
+            dir=path.parent, delete=False,
+        ) as stream:
+            temporary = Path(stream.name)
+            json.dump(preferences, stream, ensure_ascii=False, indent=2, sort_keys=True)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+        temporary = None
+        return True
+    except OSError:
+        return False
+    finally:
+        if temporary is not None:
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError:
+                pass
 
 
 class KaskadWorkbench(tk.Tk):
@@ -137,9 +94,11 @@ class KaskadWorkbench(tk.Tk):
         _set_windows_dpi_awareness()
         super().__init__()
         self.title("Kaskad · K3 Research Workbench")
-        self.geometry("1180x820")
-        self.minsize(880, 620)
-        self.configure(background=PALETTE["page"])
+        self.geometry("980x680")
+        self.minsize(760, 520)
+        self._ui_preferences = _load_ui_preferences()
+        self._theme_mode = str(self._ui_preferences["theme"])
+        self._font_size = int(self._ui_preferences["font_size"])
         self._apply_ivhs_theme()
 
         self.left_value = tk.StringVar(value="1k1")
@@ -160,131 +119,142 @@ class KaskadWorkbench(tk.Tk):
         self.bind("<Escape>", self._clear_selection_shortcut)
 
     def _apply_ivhs_theme(self) -> None:
-        self.option_add("*Font", ("Segoe UI", 10))
+        palettes = {
+            "dark": {
+                "page": "#080808", "surface": "#151515", "raised": "#222222",
+                "active": "#303030", "ink": "#111111", "text": "#F7F4EA",
+                "secondary": "#E7DFC9", "muted": "#B8B4A8", "border": "#45423B",
+                "accent": "#E7BE45", "hover": "#C99D2F", "warning": "#DCA64B",
+                "selection": "#3A3322",
+            },
+            "paper": {
+                "page": "#F2EEE4", "surface": "#FBF8F0", "raised": "#E8E1D4",
+                "active": "#DCD2C1", "ink": "#171612", "text": "#171612",
+                "secondary": "#4C473D", "muted": "#686257", "border": "#C8BFAF",
+                "accent": "#B88918", "hover": "#9A7113", "warning": "#9C5B16",
+                "selection": "#E9DDBD",
+            },
+        }
+        palette = palettes.get(self._theme_mode, palettes["dark"])
+        self.configure(background=palette["page"])
+        self.option_add("*Font", ("Segoe UI", self._font_size))
         style = ttk.Style(self)
         try:
             style.theme_use("clam")
         except tk.TclError:
             pass
-        style.configure(".", background=PALETTE["surface"], foreground=PALETTE["text"])
-        style.configure("TFrame", background=PALETTE["surface"])
-        style.configure("TLabel", background=PALETTE["surface"], foreground=PALETTE["text"])
-        style.configure(
-            "TLabelFrame", background=PALETTE["surface"],
-            foreground=PALETTE["accent"], bordercolor=PALETTE["border"],
-        )
-        style.configure(
-            "TLabelFrame.Label", background=PALETTE["surface"],
-            foreground=PALETTE["accent"],
-        )
-        style.configure(
-            "TButton", background=PALETTE["raised"], foreground=PALETTE["text"],
-            bordercolor=PALETTE["border"], padding=(12, 8),
-        )
-        style.map(
-            "TButton",
-            background=[
-                ("disabled", PALETTE["active"]),
-                ("pressed", PALETTE["hover"]),
-                ("active", PALETTE["active"]),
-            ],
-            foreground=[("disabled", PALETTE["muted"]), ("active", PALETTE["accent"])],
-        )
-        style.configure(
-            "Accent.TButton", background=PALETTE["accent"], foreground=PALETTE["ink"],
-            bordercolor=PALETTE["accent"], font=("Segoe UI Semibold", 10),
-            padding=(14, 9),
-        )
-        style.map(
-            "Accent.TButton",
-            background=[("pressed", PALETTE["hover"]), ("active", PALETTE["hover"])],
-        )
-        style.configure(
-            "TEntry", fieldbackground=PALETTE["raised"], foreground=PALETTE["text"],
-            insertcolor=PALETTE["accent"], bordercolor=PALETTE["border"], padding=7,
-        )
-        style.configure(
-            "TCombobox", fieldbackground=PALETTE["raised"],
-            background=PALETTE["raised"], foreground=PALETTE["text"],
-            arrowcolor=PALETTE["accent"], padding=6,
-        )
-        style.map(
-            "TCombobox",
-            fieldbackground=[("readonly", PALETTE["raised"])],
-            foreground=[("readonly", PALETTE["text"])],
-        )
-        style.configure(
-            "Treeview", background=PALETTE["surface"],
-            fieldbackground=PALETTE["surface"], foreground=PALETTE["text"],
-            bordercolor=PALETTE["border"], rowheight=30,
-        )
-        style.configure(
-            "Treeview.Heading", background=PALETTE["raised"],
-            foreground=PALETTE["secondary"], relief="flat",
-        )
-        style.map(
-            "Treeview",
-            background=[("selected", PALETTE["selection"])],
-            foreground=[("selected", PALETTE["accent"])],
-        )
-        style.configure(
-            "TNotebook", background=PALETTE["page"],
-            bordercolor=PALETTE["border"],
-        )
-        style.configure(
-            "TNotebook.Tab", background=PALETTE["raised"],
-            foreground=PALETTE["secondary"], padding=(14, 9),
-        )
-        style.map(
-            "TNotebook.Tab",
-            background=[("selected", PALETTE["active"])],
-            foreground=[("selected", PALETTE["accent"])],
-        )
+        style.configure(".", background=palette["surface"], foreground=palette["text"])
+        style.configure("TFrame", background=palette["surface"])
+        style.configure("TLabel", background=palette["surface"], foreground=palette["text"])
+        style.configure("TRadiobutton", background=palette["surface"], foreground=palette["text"])
+        style.map("TRadiobutton", background=[("active", palette["active"])], foreground=[("active", palette["accent"])])
+        style.configure("TSpinbox", fieldbackground=palette["raised"], foreground=palette["text"], arrowcolor=palette["accent"])
+        style.configure("Muted.TLabel", background=palette["surface"], foreground=palette["muted"])
+        style.configure("Accent.TLabel", background=palette["surface"], foreground=palette["accent"], font=("Segoe UI Semibold", 11))
+        style.configure("TLabelFrame", background=palette["surface"], foreground=palette["accent"], bordercolor=palette["border"])
+        style.configure("TLabelFrame.Label", background=palette["surface"], foreground=palette["accent"])
+        style.configure("TButton", background=palette["raised"], foreground=palette["text"], bordercolor=palette["border"], padding=(12, 8))
+        style.map("TButton", background=[("disabled", palette["active"]), ("pressed", palette["hover"]), ("active", palette["active"])], foreground=[("disabled", palette["muted"]), ("active", palette["accent"])])
+        style.configure("Accent.TButton", background=palette["accent"], foreground=palette["ink"], bordercolor=palette["accent"], font=("Segoe UI Semibold", 10))
+        style.map("Accent.TButton", background=[("pressed", palette["hover"]), ("active", palette["hover"])], foreground=[("disabled", palette["muted"])])
+        style.configure("TEntry", fieldbackground=palette["raised"], foreground=palette["text"], insertcolor=palette["accent"], bordercolor=palette["border"])
+        style.configure("TCombobox", fieldbackground=palette["raised"], background=palette["raised"], foreground=palette["text"], arrowcolor=palette["accent"])
+        style.map("TCombobox", fieldbackground=[("readonly", palette["raised"])], foreground=[("readonly", palette["text"])])
+        style.configure("Treeview", background=palette["surface"], fieldbackground=palette["surface"], foreground=palette["text"], bordercolor=palette["border"], rowheight=28)
+        style.configure("Treeview.Heading", background=palette["raised"], foreground=palette["secondary"], relief="flat")
+        style.map("Treeview", background=[("selected", palette["selection"])], foreground=[("selected", palette["accent"])])
+        style.configure("TNotebook", background=palette["page"], bordercolor=palette["border"])
+        style.configure("TNotebook.Tab", background=palette["raised"], foreground=palette["secondary"], padding=(12, 7))
+        style.map("TNotebook.Tab", background=[("selected", palette["active"])], foreground=[("selected", palette["accent"])])
+        self._palette = palette
+        if hasattr(self, "details"):
+            self.details.configure(
+                background=palette["page"], foreground=palette["text"],
+                insertbackground=palette["accent"], selectbackground=palette["selection"],
+                selectforeground=palette["text"], highlightbackground=palette["border"],
+                highlightcolor=palette["accent"], font=("Cascadia Mono", self._font_size),
+            )
 
-    def _build_menu(self) -> None:
-        menu = tk.Menu(self, tearoff=False)
-        file_menu = tk.Menu(menu, tearoff=False)
-        file_menu.add_command(label="Calculate exactly", command=self.calculate, accelerator="Ctrl+Enter")
-        file_menu.add_command(label="Copy result", command=self.copy_result, accelerator="Ctrl+Shift+C")
-        file_menu.add_separator()
-        file_menu.add_command(label="Clear inputs", command=self.clear_inputs, accelerator="Ctrl+L")
-        file_menu.add_command(label="Clear session history", command=self.clear_history)
-        file_menu.add_separator()
-        file_menu.add_command(label="Exit", command=self.destroy)
-        menu.add_cascade(label="File", menu=file_menu)
-
-        view_menu = tk.Menu(menu, tearoff=False)
-        view_menu.add_command(label="Calculator", command=lambda: self.notebook.select(self.calculator_page))
-        view_menu.add_command(label="Notation and structure", command=lambda: self.notebook.select(self.notation_page))
-        view_menu.add_command(label="Session history", command=lambda: self.notebook.select(self.history_page))
-        menu.add_cascade(label="View", menu=view_menu)
-
-        help_menu = tk.Menu(menu, tearoff=False)
-        help_menu.add_command(
-            label="About Kaskad",
-            command=lambda: messagebox.showinfo(
-                "Kaskad Workbench",
-                "Exact finite operations over the canonical K3 positional representation. "
-                "Session history is temporary and is not a research ledger or a proof record.",
+    def apply_preferences(self) -> None:
+        theme = self.theme_choice.get()
+        try:
+            font_size = int(self.font_size_choice.get())
+        except (tk.TclError, ValueError):
+            messagebox.showerror("Invalid font size", "Choose a whole-number font size from 9 to 16.", parent=self)
+            return
+        if theme not in {"dark", "paper"} or not 9 <= font_size <= 16:
+            messagebox.showerror("Invalid preferences", "Choose a theme and a font size from 9 to 16.", parent=self)
+            return
+        self._theme_mode = theme
+        self._font_size = font_size
+        self._ui_preferences = {"version": _UI_PREFERENCES_VERSION, "theme": theme, "font_size": font_size}
+        self._apply_ivhs_theme()
+        saved = _save_ui_preferences(self._ui_preferences)
+        if not saved:
+            messagebox.showwarning(
+                "Preferences are temporary",
+                "The settings are active for this session, but could not be saved to disk.",
                 parent=self,
-            ),
+            )
+        self.status_text.set("Preferences saved locally" if saved else "Preferences active for this session")
+
+    def copy_result(self) -> None:
+        text = self.result_text.get().strip()
+        details = self.details.get("1.0", "end-1c").strip() if hasattr(self, "details") else ""
+        if not text and not details:
+            return
+        self.clipboard_clear()
+        self.clipboard_append(text + ("\n\n" + details if details else ""))
+        self.status_text.set("Result copied to clipboard")
+
+    def _refresh_group_map(self, groups: object, trailing_zero_groups: int) -> None:
+        for item in self.group_tree.get_children():
+            self.group_tree.delete(item)
+        try:
+            values = list(groups)  # type: ignore[arg-type]
+        except TypeError:
+            values = [groups]
+        self.group_summary.set(
+            f"{len(values)} base-1000 group(s) · {trailing_zero_groups} trailing zero group(s) · least-significant first"
         )
-        menu.add_cascade(label="Help", menu=help_menu)
-        self.configure(menu=menu)
+        for index, group in enumerate(values):
+            self.group_tree.insert(
+                "", "end",
+                values=(index, str(group), f"1000^{index}"),
+            )
 
     def _build(self) -> None:
+        menu_bar = tk.Menu(self)
+        file_menu = tk.Menu(menu_bar, tearoff=False)
+        file_menu.add_command(label="Copy result", command=self.copy_result, accelerator="Ctrl+C")
+        file_menu.add_command(label="Clear operands", command=self.clear_operands)
+        file_menu.add_separator()
+        file_menu.add_command(label="Exit", command=self.destroy)
+        menu_bar.add_cascade(label="File", menu=file_menu)
+        view_menu = tk.Menu(menu_bar, tearoff=False)
+        view_menu.add_command(label="Calculator", command=lambda: self.notebook.select(self.calculator_page))
+        view_menu.add_command(label="Base-1000 groups", command=lambda: self.notebook.select(self.groups_page))
+        view_menu.add_command(label="Settings", command=lambda: self.notebook.select(self.settings_page))
+        menu_bar.add_cascade(label="Navigate", menu=view_menu)
+        self.configure(menu=menu_bar)
+
         page = ttk.Frame(self, padding=18)
         page.pack(fill="both", expand=True)
-        ttk.Label(page, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(anchor="w")
-        ttk.Label(page, text="K3 · EXACT FINITE ARITHMETIC", font=("Segoe UI", 9)).pack(anchor="w", pady=(0, 10))
-        self.visual = tk.Canvas(
-            page, height=84, background="#101010", highlightthickness=1,
-            highlightbackground="#4A4A4A", borderwidth=0,
-        )
-        self.visual.pack(fill="x", pady=(0, 16))
-        self.visual.bind("<Configure>", self._draw_k3_lattice)
-        self.after_idle(self._draw_k3_lattice)
-        form = ttk.LabelFrame(page, text="Operands", padding=14)
+        header = ttk.Frame(page)
+        header.pack(fill="x", pady=(0, 12))
+        ttk.Label(header, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(anchor="w")
+        ttk.Label(header, text="K3 · EXACT FINITE ARITHMETIC", font=("Segoe UI", 9)).pack(anchor="w", pady=(3, 0))
+        self.notebook = ttk.Notebook(page)
+        self.notebook.pack(fill="both", expand=True)
+        self.calculator_page = ttk.Frame(self.notebook, padding=16)
+        self.groups_page = ttk.Frame(self.notebook, padding=16)
+        self.settings_page = ttk.Frame(self.notebook, padding=16)
+        self.notebook.add(self.calculator_page, text="Calculator")
+        self.notebook.add(self.groups_page, text="Group map")
+        self.notebook.add(self.settings_page, text="Settings")
+        self.notebook.enable_traversal()
+
+        form = ttk.LabelFrame(self.calculator_page, text="Operands", padding=14)
         form.pack(fill="x")
         ttk.Label(form, text="Left K3 value").grid(row=0, column=0, sticky="w")
         ttk.Entry(form, textvariable=self.left_value, width=42).grid(row=1, column=0, sticky="ew", padx=(0, 14), pady=(4, 10))
@@ -300,106 +270,65 @@ class KaskadWorkbench(tk.Tk):
             values=("add", "subtract", "multiply", "compare"), takefocus=True,
         )
         choices.pack(side="left", padx=10)
-        ttk.Button(
-            controls, text="Calculate exactly", command=self.calculate,
-            style="Accent.TButton",
-        ).pack(side="right")
-        self.left_entry.bind("<Return>", self._calculate_shortcut)
-        self.right_entry.bind("<Return>", self._calculate_shortcut)
+        ttk.Button(controls, text="Calculate exactly", command=self.calculate, style="Accent.TButton").pack(side="left")
+        output = ttk.LabelFrame(self.calculator_page, text="Result", padding=16)
+        output.pack(fill="both", expand=True, pady=(14, 0))
+        ttk.Label(output, textvariable=self.result_text, font=("Cascadia Mono", 12), wraplength=880).pack(anchor="w")
+        self.details = tk.Text(output, height=12, wrap="word", font=("Cascadia Mono", self._font_size), state="disabled")
+        self.details.pack(fill="both", expand=True, pady=(12, 0))
+        self.details.configure(relief="flat", highlightthickness=1)
+        ttk.Label(
+            self.calculator_page,
+            text="Exact integer operations only. A passing calculation or software test is not a proof of a mathematical conjecture.",
+            wraplength=900,
+        ).pack(anchor="w", pady=(10, 0))
 
-        examples = ttk.LabelFrame(left, text="Verified operation examples", padding=12)
-        examples.pack(fill="x", pady=(12, 0))
-        for label, left_value, right_value, operation in (
-            ("Carry · 1k + 1", "1k", "1", "add"),
-            ("Boundary · 1k1 − 999", "1k1", "999", "subtract"),
-            ("Scale · 2k × 3", "2k", "3", "multiply"),
-            ("Order · 1k1 vs 999", "1k1", "999", "compare"),
+        ttk.Label(self.groups_page, text="BASE-1000 REPRESENTATION", font=("Segoe UI Semibold", 14)).pack(anchor="w")
+        ttk.Label(
+            self.groups_page,
+            text="The result is displayed using the actual canonical groups returned by Kaskad. Positions are listed least-significant first; the weight column names the base-1000 position.",
+            wraplength=880,
+        ).pack(anchor="w", pady=(5, 12))
+        self.group_summary = tk.StringVar(value="Run a calculation to inspect its canonical group structure.")
+        ttk.Label(self.groups_page, textvariable=self.group_summary, style="Muted.TLabel").pack(anchor="w", pady=(0, 8))
+        self.group_tree = ttk.Treeview(self.groups_page, columns=("position", "group", "weight"), show="headings", height=12)
+        for column, heading, width, anchor in (
+            ("position", "Position", 110, "center"),
+            ("group", "Canonical group", 420, "w"),
+            ("weight", "Place value", 180, "center"),
         ):
-            ttk.Button(
-                examples, text=label,
-                command=lambda a=left_value, b=right_value, op=operation: self.run_example(a, b, op),
-            ).pack(fill="x", pady=2)
+            self.group_tree.heading(column, text=heading)
+            self.group_tree.column(column, width=width, anchor=anchor, stretch=column == "group")
+        self.group_tree.pack(fill="both", expand=True)
 
-        result_card = ttk.LabelFrame(right, text="Exact result", padding=12)
-        result_card.pack(fill="both", expand=True)
-        self.result_label = ttk.Label(
-            result_card, textvariable=self.result_text,
-            font=("Cascadia Mono", 12, "bold"), wraplength=620,
-        )
-        self.result_label.pack(anchor="w", fill="x")
-        actions = ttk.Frame(result_card)
-        actions.pack(fill="x", pady=(10, 8))
-        ttk.Button(actions, text="Copy result", command=self.copy_result).pack(side="left")
-        ttk.Button(actions, text="Clear inputs", command=self.clear_inputs).pack(side="left", padx=8)
-        self.details = ScrolledText(
-            result_card, height=15, wrap="word",
-            font=("Cascadia Mono", 9), state="disabled",
-        )
-        self.details.pack(fill="both", expand=True)
-        self.details.configure(
-            background=PALETTE["page"], foreground=PALETTE["text"],
-            insertbackground=PALETTE["accent"], selectbackground="#CCA000",
-            selectforeground=PALETTE["ink"], relief="flat",
-            highlightthickness=1, highlightbackground=PALETTE["border"],
-            highlightcolor=PALETTE["accent"],
-        )
-        self._show_details(
-            "Input is parsed by the canonical K3 package.\n"
-            "Results show exact integer values, positional groups and formatting checks."
-        )
-
-    def _build_notation(self) -> None:
-        content = ttk.Frame(self.notation_page)
-        content.pack(fill="both", expand=True)
+        ttk.Label(self.settings_page, text="WORKSPACE PREFERENCES", font=("Segoe UI Semibold", 14)).pack(anchor="w")
         ttk.Label(
-            content, text="K3 POSITIONAL NOTATION",
-            font=("Segoe UI Semibold", 14), foreground=PALETTE["accent"],
-        ).pack(anchor="w", pady=(2, 12))
-        facts = (
-            ("Radix", "B = 1000 = 10³"),
-            ("Canonical coefficient", "Each positional group is an integer from 0 through 999."),
-            ("Group separator", "The letter k separates positional groups; it is not a multiplication sign."),
-            ("Value", "A finite K3 integer is the exact sum of each group times its corresponding power of 1000."),
-            ("Zero preservation", "Zero groups required by canonical positional representation are preserved."),
-            ("Computation boundary", "This workbench handles finite exact operations. A finite calculation does not prove a general theorem."),
-        )
-        for label, description in facts:
-            section = ttk.LabelFrame(content, text=label, padding=12)
-            section.pack(fill="x", pady=5)
-            ttk.Label(section, text=description, wraplength=940, justify="left").pack(anchor="w")
-        ttk.Label(
-            content,
-            text="For canonical definitions, claims, proof obligations and research records, use the Kaskad source documents. This view is a notation reference, not a proof ledger.",
-            wraplength=950, foreground=PALETTE["muted"],
-        ).pack(anchor="w", pady=(12, 0))
+            self.settings_page,
+            text="Choose a matte graphite or warm paper surface. This changes presentation only; exact K3 arithmetic and its input contract remain unchanged.",
+            wraplength=880,
+        ).pack(anchor="w", pady=(5, 14))
+        self.theme_choice = tk.StringVar(value=self._theme_mode)
+        ttk.Radiobutton(self.settings_page, text="Graphite · matte dark", variable=self.theme_choice, value="dark").pack(anchor="w", pady=3)
+        ttk.Radiobutton(self.settings_page, text="Paper · warm light", variable=self.theme_choice, value="paper").pack(anchor="w", pady=3)
+        font_row = ttk.Frame(self.settings_page)
+        font_row.pack(fill="x", pady=(12, 10))
+        ttk.Label(font_row, text="Monospace result size (9–16)").pack(side="left")
+        self.font_size_choice = tk.IntVar(value=self._font_size)
+        ttk.Spinbox(font_row, from_=9, to=16, textvariable=self.font_size_choice, width=6).pack(side="right")
+        ttk.Button(self.settings_page, text="Apply and save preferences", command=self.apply_preferences, style="Accent.TButton").pack(anchor="w", pady=(8, 0))
+        ttk.Label(self.settings_page, text="Preferences are stored locally in your user configuration directory.", style="Muted.TLabel").pack(anchor="w", pady=(12, 0))
 
-    def _draw_k3_lattice(self, _event: object | None = None) -> None:
-        canvas = self.visual
-        canvas.delete("all")
-        width = max(canvas.winfo_width(), 520)
-        height = max(canvas.winfo_height(), 70)
-        center_x = width * 0.72
-        center_y = height * 0.60
-        points = []
-        for row in range(4):
-            for column in range(row + 1):
-                x = center_x + (column - row / 2) * 34
-                y = center_y - row * 16
-                points.append((x, y))
-        for index, (x, y) in enumerate(points):
-            for other_x, other_y in points[index + 1:]:
-                if abs(other_y - y) <= 17 and abs(other_x - x) <= 35:
-                    canvas.create_line(x, y, other_x, other_y, fill="#454545", width=1)
-        for index, (x, y) in enumerate(points):
-            radius = 4 if index == 0 else 3
-            canvas.create_oval(x - radius, y - radius, x + radius, y + radius,
-                               fill="#FFE600" if index == 0 else "#777777", outline="")
-        canvas.create_text(18, 18, anchor="w", fill="#FFE600",
-                           font=("Segoe UI", 8, "bold"), text="K3 / POSITIONAL STRUCTURE")
-        canvas.create_text(18, 43, anchor="w", fill="#D4D4D4",
-                           font=("Cascadia Mono", 8), text="EXACT INTEGER SPACE  ·  CANONICAL GROUPS")
-        canvas.create_line(18, height - 10, width - 18, height - 10, fill="#343434")
+        self.status_text = tk.StringVar(value="Ready · exact finite arithmetic")
+        ttk.Label(page, textvariable=self.status_text, style="Muted.TLabel", anchor="w").pack(fill="x", pady=(9, 0))
+        self._apply_ivhs_theme()
 
+    def clear_operands(self) -> None:
+        self.left_value.set("")
+        self.right_value.set("")
+        self.result_text.set("Enter two canonical K3 integers and calculate.")
+        self._show_details("")
+        self._refresh_group_map([], 0)
+        self.status_text.set("Operands cleared")
     def _show_details(self, text: str) -> None:
         self.details.configure(state="normal")
         self.details.delete("1.0", "end")
@@ -415,55 +344,11 @@ class KaskadWorkbench(tk.Tk):
             messagebox.showerror("Invalid K3 operation", str(exc), parent=self)
             self.status_text.set(f"Input rejected · {exc}")
             return
-
-        self.last_result = record
-        self.result_text.set(str(record["summary"]))
-        self._show_details(str(record["details"]))
-        self._add_history(record)
-        self.status_text.set(
-            f"Calculated exactly · {len(self.history)} session records · no conjecture proof implied"
-        )
-
-    def copy_result(self) -> None:
-        if self.last_result is None:
-            self.status_text.set("No result to copy.")
-            return
-        self.clipboard_clear()
-        self.clipboard_append(str(self.last_result["summary"]))
-        self.status_text.set("Result copied to clipboard.")
-
-    def clear_inputs(self) -> None:
-        self.left_value.set("")
-        self.right_value.set("")
-        self.left_entry.focus_set()
-        self.status_text.set("Operands cleared.")
-
-    def clear_history(self) -> None:
-        self.history.clear()
-        self.history_records.clear()
-        for item in self.history_tree.get_children():
-            self.history_tree.delete(item)
-        self._write_text(self.history_details, "Session history cleared.")
-        self.status_text.set("Session history cleared · no research records were changed.")
-
-    def _calculate_shortcut(self, _event: tk.Event | None = None) -> str:
-        self.calculate()
-        return "break"
-
-    def _clear_inputs_shortcut(self, _event: tk.Event | None = None) -> str:
-        self.clear_inputs()
-        return "break"
-
-    def _copy_shortcut(self, _event: tk.Event | None = None) -> str:
-        self.copy_result()
-        return "break"
-
-    def _clear_selection_shortcut(self, _event: tk.Event | None = None) -> str:
-        try:
-            self.focus_set()
-        except tk.TclError:
-            pass
-        return "break"
+        self.result_text.set(summary)
+        self._show_details(details)
+        self._refresh_group_map(groups, trailing_zero_groups)
+        self.status_text.set("Calculation complete · exact result")
+        self.notebook.select(self.calculator_page)
 
 
 if __name__ == "__main__":
