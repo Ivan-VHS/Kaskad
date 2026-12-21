@@ -119,21 +119,13 @@ class KaskadWorkbench(tk.Tk):
         self.bind("<Escape>", self._clear_selection_shortcut)
 
     def _apply_ivhs_theme(self) -> None:
-        palettes = {
-            "dark": {
-                "page": "#080808", "surface": "#151515", "raised": "#222222",
-                "active": "#303030", "ink": "#111111", "text": "#F7F4EA",
-                "secondary": "#E7DFC9", "muted": "#B8B4A8", "border": "#45423B",
-                "accent": "#E7BE45", "hover": "#C99D2F", "warning": "#DCA64B",
-                "selection": "#3A3322",
-            },
-            "paper": {
-                "page": "#F2EEE4", "surface": "#FBF8F0", "raised": "#E8E1D4",
-                "active": "#DCD2C1", "ink": "#171612", "text": "#171612",
-                "secondary": "#4C473D", "muted": "#686257", "border": "#C8BFAF",
-                "accent": "#B88918", "hover": "#9A7113", "warning": "#9C5B16",
-                "selection": "#E9DDBD",
-            },
+        """Apply the product palette through raised plates and recessed work surfaces."""
+        palette = {
+            "page": "#050505", "surface": "#141414", "raised": "#1F1F1F",
+            "active": "#2E2E2E", "ink": "#0A0A0A", "text": "#FFFFFF",
+            "secondary": "#F5EED6", "muted": "#D4D4D4", "border": "#4A4A4A",
+            "accent": "#FFE600", "hover": "#E09F00", "warning": "#FFC400",
+            "selection": "#2E2E2E",
         }
         palette = palettes.get(self._theme_mode, palettes["dark"])
         self.configure(background=palette["page"])
@@ -143,118 +135,138 @@ class KaskadWorkbench(tk.Tk):
             style.theme_use("clam")
         except tk.TclError:
             pass
-        style.configure(".", background=palette["surface"], foreground=palette["text"])
-        style.configure("TFrame", background=palette["surface"])
-        style.configure("TLabel", background=palette["surface"], foreground=palette["text"])
-        style.configure("TRadiobutton", background=palette["surface"], foreground=palette["text"])
-        style.map("TRadiobutton", background=[("active", palette["active"])], foreground=[("active", palette["accent"])])
-        style.configure("TSpinbox", fieldbackground=palette["raised"], foreground=palette["text"], arrowcolor=palette["accent"])
-        style.configure("Muted.TLabel", background=palette["surface"], foreground=palette["muted"])
-        style.configure("Accent.TLabel", background=palette["surface"], foreground=palette["accent"], font=("Segoe UI Semibold", 11))
-        style.configure("TLabelFrame", background=palette["surface"], foreground=palette["accent"], bordercolor=palette["border"])
-        style.configure("TLabelFrame.Label", background=palette["surface"], foreground=palette["accent"])
-        style.configure("TButton", background=palette["raised"], foreground=palette["text"], bordercolor=palette["border"], padding=(12, 8))
-        style.map("TButton", background=[("disabled", palette["active"]), ("pressed", palette["hover"]), ("active", palette["active"])], foreground=[("disabled", palette["muted"]), ("active", palette["accent"])])
-        style.configure("Accent.TButton", background=palette["accent"], foreground=palette["ink"], bordercolor=palette["accent"], font=("Segoe UI Semibold", 10))
-        style.map("Accent.TButton", background=[("pressed", palette["hover"]), ("active", palette["hover"])], foreground=[("disabled", palette["muted"])])
-        style.configure("TEntry", fieldbackground=palette["raised"], foreground=palette["text"], insertcolor=palette["accent"], bordercolor=palette["border"])
-        style.configure("TCombobox", fieldbackground=palette["raised"], background=palette["raised"], foreground=palette["text"], arrowcolor=palette["accent"])
-        style.map("TCombobox", fieldbackground=[("readonly", palette["raised"])], foreground=[("readonly", palette["text"])])
-        style.configure("Treeview", background=palette["surface"], fieldbackground=palette["surface"], foreground=palette["text"], bordercolor=palette["border"], rowheight=28)
-        style.configure("Treeview.Heading", background=palette["raised"], foreground=palette["secondary"], relief="flat")
-        style.map("Treeview", background=[("selected", palette["selection"])], foreground=[("selected", palette["accent"])])
-        style.configure("TNotebook", background=palette["page"], bordercolor=palette["border"])
-        style.configure("TNotebook.Tab", background=palette["raised"], foreground=palette["secondary"], padding=(12, 7))
-        style.map("TNotebook.Tab", background=[("selected", palette["active"])], foreground=[("selected", palette["accent"])])
-        self._palette = palette
-        if hasattr(self, "details"):
-            self.details.configure(
-                background=palette["page"], foreground=palette["text"],
-                insertbackground=palette["accent"], selectbackground=palette["selection"],
-                selectforeground=palette["text"], highlightbackground=palette["border"],
-                highlightcolor=palette["accent"], font=("Cascadia Mono", self._font_size),
-            )
 
-    def apply_preferences(self) -> None:
-        theme = self.theme_choice.get()
-        try:
-            font_size = int(self.font_size_choice.get())
-        except (tk.TclError, ValueError):
-            messagebox.showerror("Invalid font size", "Choose a whole-number font size from 9 to 16.", parent=self)
-            return
-        if theme not in {"dark", "paper"} or not 9 <= font_size <= 16:
-            messagebox.showerror("Invalid preferences", "Choose a theme and a font size from 9 to 16.", parent=self)
-            return
-        self._theme_mode = theme
-        self._font_size = font_size
-        self._ui_preferences = {"version": _UI_PREFERENCES_VERSION, "theme": theme, "font_size": font_size}
-        self._apply_ivhs_theme()
-        saved = _save_ui_preferences(self._ui_preferences)
-        if not saved:
-            messagebox.showwarning(
-                "Preferences are temporary",
-                "The settings are active for this session, but could not be saved to disk.",
-                parent=self,
-            )
-        self.status_text.set("Preferences saved locally" if saved else "Preferences active for this session")
-
-    def copy_result(self) -> None:
-        text = self.result_text.get().strip()
-        details = self.details.get("1.0", "end-1c").strip() if hasattr(self, "details") else ""
-        if not text and not details:
-            return
-        self.clipboard_clear()
-        self.clipboard_append(text + ("\n\n" + details if details else ""))
-        self.status_text.set("Result copied to clipboard")
-
-    def _refresh_group_map(self, groups: object, trailing_zero_groups: int) -> None:
-        for item in self.group_tree.get_children():
-            self.group_tree.delete(item)
-        try:
-            values = list(groups)  # type: ignore[arg-type]
-        except TypeError:
-            values = [groups]
-        self.group_summary.set(
-            f"{len(values)} base-1000 group(s) · {trailing_zero_groups} trailing zero group(s) · least-significant first"
+        edge_light = "#646464"
+        edge_shadow = "#080808"
+        style.configure(".", background=palette["page"], foreground=palette["text"])
+        style.configure("TFrame", background=palette["page"])
+        style.configure("Page.TFrame", background=palette["page"])
+        style.configure(
+            "Workbench.TFrame", background=palette["surface"], borderwidth=2,
+            bordercolor=palette["border"], lightcolor=edge_light,
+            darkcolor=edge_shadow, relief="sunken",
         )
-        for index, group in enumerate(values):
-            self.group_tree.insert(
-                "", "end",
-                values=(index, str(group), f"1000^{index}"),
-            )
-
+        style.configure(
+            "Pane.TFrame", background=palette["surface"], borderwidth=1,
+            bordercolor=palette["border"], lightcolor=edge_light,
+            darkcolor=edge_shadow, relief="raised",
+        )
+        style.configure(
+            "Toolbar.TFrame", background=palette["raised"], borderwidth=1,
+            bordercolor=palette["border"], lightcolor=edge_light,
+            darkcolor=edge_shadow, relief="raised",
+        )
+        style.configure(
+            "Status.TFrame", background=palette["active"], borderwidth=1,
+            bordercolor=palette["border"], lightcolor=edge_light,
+            darkcolor=edge_shadow, relief="sunken",
+        )
+        style.configure("TLabel", background=palette["page"], foreground=palette["text"])
+        style.configure(
+            "Title.TLabel", background=palette["raised"], foreground=palette["text"],
+            font=("Segoe UI Semibold", 19), padding=(10, 7),
+        )
+        style.configure(
+            "Meta.TLabel", background=palette["raised"], foreground=palette["secondary"],
+            font=("Cascadia Mono", 9), padding=(6, 7),
+        )
+        style.configure(
+            "Muted.TLabel", background=palette["page"], foreground=palette["muted"],
+            font=("Segoe UI", 9),
+        )
+        style.configure(
+            "TLabelframe", background=palette["surface"], foreground=palette["text"],
+            bordercolor=palette["border"], lightcolor=edge_light,
+            darkcolor=edge_shadow, borderwidth=1, relief="raised", padding=10,
+        )
+        style.configure(
+            "TLabelframe.Label", background=palette["surface"],
+            foreground=palette["accent"], font=("Segoe UI Semibold", 9),
+        )
+        style.configure(
+            "TButton", background=palette["raised"], foreground=palette["text"],
+            bordercolor=palette["border"], lightcolor=edge_light, darkcolor=edge_shadow,
+            borderwidth=1, relief="raised", padding=(14, 11), focusthickness=2,
+        )
+        style.map(
+            "TButton",
+            background=[("disabled", palette["active"]), ("pressed", palette["active"]), ("active", palette["raised"])],
+            foreground=[("disabled", palette["muted"]), ("active", palette["accent"])],
+            relief=[("pressed", "sunken"), ("!pressed", "raised")],
+        )
+        style.configure(
+            "Accent.TButton", background=palette["accent"], foreground=palette["ink"],
+            bordercolor=palette["accent"], lightcolor="#FFF3A0", darkcolor="#8D7600",
+            borderwidth=1, relief="raised", padding=(16, 11),
+            font=("Segoe UI Semibold", 10),
+        )
+        style.map(
+            "Accent.TButton",
+            background=[("disabled", palette["active"]), ("pressed", palette["hover"]), ("active", palette["hover"])],
+            foreground=[("disabled", palette["muted"]), ("!disabled", palette["ink"])],
+            relief=[("pressed", "sunken"), ("!pressed", "raised")],
+        )
+        style.configure(
+            "TEntry", fieldbackground=palette["page"], foreground=palette["text"],
+            insertcolor=palette["accent"], bordercolor=palette["border"],
+            lightcolor=edge_shadow, darkcolor=edge_light, relief="sunken",
+            borderwidth=2, padding=(9, 7),
+        )
+        style.map("TEntry", bordercolor=[("focus", palette["accent"])])
+        style.configure(
+            "TCombobox", fieldbackground=palette["page"], background=palette["raised"],
+            foreground=palette["text"], arrowcolor=palette["accent"],
+            bordercolor=palette["border"], lightcolor=edge_shadow,
+            darkcolor=edge_light, relief="sunken", padding=(8, 6),
+        )
+        style.map(
+            "TCombobox",
+            fieldbackground=[("readonly", palette["page"])],
+            foreground=[("readonly", palette["text"])],
+            bordercolor=[("focus", palette["accent"])],
+        )
+        style.configure(
+            "Treeview", background=palette["surface"], fieldbackground=palette["surface"],
+            foreground=palette["text"], bordercolor=palette["border"],
+            rowheight=36, relief="sunken", borderwidth=1,
+        )
+        style.configure(
+            "Treeview.Heading", background=palette["raised"],
+            foreground=palette["secondary"], relief="raised",
+            borderwidth=1, padding=(9, 8),
+        )
+        style.map(
+            "Treeview",
+            background=[("selected", palette["selection"])],
+            foreground=[("selected", palette["accent"])],
+        )
+        style.configure(
+            "TNotebook", background=palette["page"], bordercolor=palette["border"],
+            borderwidth=1, tabmargins=(2, 3, 2, 0),
+        )
+        style.configure(
+            "TNotebook.Tab", background=palette["raised"],
+            foreground=palette["secondary"], padding=(14, 9),
+            borderwidth=1, relief="raised",
+        )
+        style.map(
+            "TNotebook.Tab",
+            background=[("selected", palette["active"]), ("active", palette["surface"])],
+            foreground=[("selected", palette["accent"]), ("active", palette["text"])],
+            relief=[("selected", "sunken"), ("!selected", "raised")],
+        )
+        style.configure("TSeparator", background=palette["border"])
+        style.configure(
+            "Horizontal.TProgressbar", background=palette["accent"],
+            troughcolor=palette["active"], bordercolor=palette["border"],
+            lightcolor=palette["accent"], darkcolor=palette["hover"],
+        )
     def _build(self) -> None:
-        menu_bar = tk.Menu(self)
-        file_menu = tk.Menu(menu_bar, tearoff=False)
-        file_menu.add_command(label="Copy result", command=self.copy_result, accelerator="Ctrl+C")
-        file_menu.add_command(label="Clear operands", command=self.clear_operands)
-        file_menu.add_separator()
-        file_menu.add_command(label="Exit", command=self.destroy)
-        menu_bar.add_cascade(label="File", menu=file_menu)
-        view_menu = tk.Menu(menu_bar, tearoff=False)
-        view_menu.add_command(label="Calculator", command=lambda: self.notebook.select(self.calculator_page))
-        view_menu.add_command(label="Base-1000 groups", command=lambda: self.notebook.select(self.groups_page))
-        view_menu.add_command(label="Settings", command=lambda: self.notebook.select(self.settings_page))
-        menu_bar.add_cascade(label="Navigate", menu=view_menu)
-        self.configure(menu=menu_bar)
-
-        page = ttk.Frame(self, padding=18)
+        page = ttk.Frame(self, padding=22, style="Workbench.TFrame")
         page.pack(fill="both", expand=True)
-        header = ttk.Frame(page)
-        header.pack(fill="x", pady=(0, 12))
-        ttk.Label(header, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(anchor="w")
-        ttk.Label(header, text="K3 · EXACT FINITE ARITHMETIC", font=("Segoe UI", 9)).pack(anchor="w", pady=(3, 0))
-        self.notebook = ttk.Notebook(page)
-        self.notebook.pack(fill="both", expand=True)
-        self.calculator_page = ttk.Frame(self.notebook, padding=16)
-        self.groups_page = ttk.Frame(self.notebook, padding=16)
-        self.settings_page = ttk.Frame(self.notebook, padding=16)
-        self.notebook.add(self.calculator_page, text="Calculator")
-        self.notebook.add(self.groups_page, text="Group map")
-        self.notebook.add(self.settings_page, text="Settings")
-        self.notebook.enable_traversal()
-
-        form = ttk.LabelFrame(self.calculator_page, text="Operands", padding=14)
+        ttk.Label(page, text="KASKAD", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(page, text="K3 · EXACT FINITE ARITHMETIC", style="Meta.TLabel").pack(anchor="w", pady=(0, 18))
+        form = ttk.LabelFrame(page, text="Operands", padding=14)
         form.pack(fill="x")
         ttk.Label(form, text="Left K3 value").grid(row=0, column=0, sticky="w")
         ttk.Entry(form, textvariable=self.left_value, width=42).grid(row=1, column=0, sticky="ew", padx=(0, 14), pady=(4, 10))
@@ -262,7 +274,7 @@ class KaskadWorkbench(tk.Tk):
         ttk.Entry(form, textvariable=self.right_value, width=42).grid(row=1, column=1, sticky="ew", pady=(4, 10))
         form.columnconfigure(0, weight=1)
         form.columnconfigure(1, weight=1)
-        controls = ttk.Frame(form)
+        controls = ttk.Frame(form, style="Toolbar.TFrame", padding=6)
         controls.grid(row=2, column=0, columnspan=2, sticky="ew")
         ttk.Label(controls, text="Operation").pack(side="left")
         self.operation_choice = ttk.Combobox(
@@ -271,12 +283,12 @@ class KaskadWorkbench(tk.Tk):
         )
         choices.pack(side="left", padx=10)
         ttk.Button(controls, text="Calculate exactly", command=self.calculate, style="Accent.TButton").pack(side="left")
-        output = ttk.LabelFrame(self.calculator_page, text="Result", padding=16)
-        output.pack(fill="both", expand=True, pady=(14, 0))
-        ttk.Label(output, textvariable=self.result_text, font=("Cascadia Mono", 12), wraplength=880).pack(anchor="w")
-        self.details = ScrolledText(output, height=12, wrap="word", font=("Cascadia Mono", 10), state="disabled")
+        output = ttk.LabelFrame(page, text="Result", padding=16)
+        output.pack(fill="both", expand=True, pady=(16, 0))
+        ttk.Label(output, textvariable=self.result_text, font=("Cascadia Mono", 12), wraplength=880, style="Meta.TLabel").pack(anchor="w")
+        self.details = tk.Text(output, height=12, wrap="word", font=("Cascadia Mono", 10), state="disabled")
         self.details.pack(fill="both", expand=True, pady=(12, 0))
-        self.details.configure(relief="flat", highlightthickness=1)
+        self.details.configure(background="#0A0A0A", foreground="#FFFFFF", insertbackground="#FFE600", selectbackground="#CCA000", selectforeground="#0A0A0A", relief="sunken", borderwidth=2, highlightthickness=1, highlightbackground="#4A4A4A", highlightcolor="#F7FF00")
         ttk.Label(
             self.calculator_page,
             text="Exact integer operations only. A passing calculation or software test is not a proof of a mathematical conjecture.",
