@@ -1156,3 +1156,24 @@ a:focus-visible, summary:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* UHD 4K / 16:9 desktop composition. Tablet and phone breakpoints remain authoritative. */
+@media screen and (min-width: 2560px) and (min-height: 1440px) and (min-aspect-ratio: 16/9) {
+  .page-shell { width: min(3200px, calc(100% - 160px)); }
+  .site-header { min-height: 96px; }
+  .hero {
+    grid-template-columns: minmax(600px, .9fr) minmax(760px, 1.1fr);
+    gap: clamp(60px, 4vw, 120px);
+    min-height: 100svh;
+    padding-block: 176px 120px;
+  }
+  .hero-copy { max-width: 1000px; }
+  .hero h1 { font-size: clamp(80px, 5.8vw, 144px); }
+  .hero-deck { font-size: clamp(28px, 2vw, 42px); }
+  .hero-summary { max-width: 760px; font-size: 17px; }
+  .hero-figure { padding: 34px clamp(32px, 3vw, 64px); }
+  .section { padding-block: clamp(100px, 7vh, 150px); }
+  .section-heading h2, .closing-content h2 { font-size: clamp(48px, 3.4vw, 84px); }
+  .kaskad-subgrid { gap: 24px; }
+}
