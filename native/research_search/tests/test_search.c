@@ -40,6 +40,11 @@ int main(void)
     assert(result == KASKAD_SEARCH_BUFFER_TOO_SMALL);
     assert(summary.total_hits == 3u && summary.stored_hits == 1u);
 
+    result = kaskad_search_file(fixture, "k3", NULL, 0u,
+                                &summary, error, sizeof(error));
+    assert(result == KASKAD_SEARCH_OK);
+    assert(summary.total_hits == 3u && summary.stored_hits == 0u);
+
     result = kaskad_search_file("", "x", hits, 4u,
                                 &summary, error, sizeof(error));
     assert(result == KASKAD_SEARCH_INVALID_ARGUMENT);

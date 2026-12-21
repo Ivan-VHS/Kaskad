@@ -1,4 +1,8 @@
+> **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
+
 # K3-ETM-114 · единый 114-этапный цикл
+
+> **Cascade Edition 1.0.0**
 
 Программа применяется отдельно к каждой из 25 моделей: **114 этапов × 25 моделей = 2 850 ячеек исполнения**.
 
