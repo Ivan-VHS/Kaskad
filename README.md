@@ -9,11 +9,11 @@ Kaskad keeps mathematical definitions, claims, proof obligations, computational 
 [![CI](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml)
 
-## Desktop applications
+## Workbench build and release
 
-### Kaskad Studio — native repository environment
+[**Kaskad release workflow**](.github/workflows/release.yml) · [GitHub Releases](https://github.com/Ivan-VHS/Kaskad/releases)
 
-Kaskad Studio is the native Windows x64 desktop workspace for the complete local Kaskad checkout: repository navigation and editing, multi-file C11 search, native function registry, Git workflow, CMake/CTest, and explicit Reaper/Pytyliki peer tools.
+Kaskad Workbench provides exact finite K3 parsing, arithmetic, comparison and positional inspection. The `v*` release workflow runs package tests, builds the standalone desktop application and publishes `Kaskad-Workbench-windows-x64.zip` alongside the Python distributions. As of 2026-12-09, the published Releases page contains only a source-only preview with no attached Workbench or Python distribution assets. Its outputs are calculations, not proofs of conjectures.
 
 The Windows CI workflow builds kaskad_studio.exe, packages it as Kaskad-Studio-windows-x64.zip, and retains the artifact for 30 days:
 
