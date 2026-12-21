@@ -26,3 +26,12 @@
 ## Правило доказательности
 
 Конечный тест подтверждает перечисленные случаи. Benchmark подтверждает измерение при заданной конфигурации. Символьная проверка подтверждает вычисленное тождество в заданной области. Ни один из этих результатов автоматически не заменяет доказательство теоремы для всей заявленной области.
+
+
+## Реализованный ограниченный вычислительный модуль K3
+
+- [K3 Computation Workbench v1](../K3_COMPUTATION_WORKBENCH_V1.md) — каталог исполняемых Reaper-операций, числовые границы, семантика отрицательных остатков, quota decision и CI-проверки.
+- Reaper kernel: [`vhs/k3_exact.rpr`](../../vhs/k3_exact.rpr); conformance tests: [`vhs/tests/k3_exact.rpr`](../../vhs/tests/k3_exact.rpr).
+- Workspace quota policy: [`research/tenant_workspace.rpr`](../../research/tenant_workspace.rpr); regression tests: [`tests/tenant_workspace_tests.rpr`](../../tests/tenant_workspace_tests.rpr).
+
+Это ограниченный вычислительный слой, а не полный численный рантайм. Его успешный результат не повышает эпистемический статус математического утверждения.

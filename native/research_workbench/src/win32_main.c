@@ -29,7 +29,8 @@ enum {
     ID_LIBRARY_LABEL = 1011,
     ID_WORKBENCH_LABEL = 1012,
     ID_INSPECTOR_LABEL = 1013,
-    ID_RESULTS_LABEL = 1014
+    ID_RESULTS_LABEL = 1014,
+    ID_FOCUS_SEARCH = 1015
 };
 
 #define KW_WINDOW_CLASS L"KaskadNativeResearchWorkbench"
@@ -40,17 +41,18 @@ enum {
 #define KW_SEARCH_OUTPUT_CAP 16384u
 #define KW_CATALOG_OUTPUT_CAP 32768u
 
-static const COLORREF COLOR_BACKGROUND = RGB(12, 16, 14);
-static const COLORREF COLOR_HEADER = RGB(20, 27, 23);
-static const COLORREF COLOR_PANEL = RGB(22, 29, 25);
-static const COLORREF COLOR_WORK = RGB(15, 21, 18);
-static const COLORREF COLOR_INPUT = RGB(10, 15, 12);
-static const COLORREF COLOR_TEXT = RGB(231, 237, 229);
-static const COLORREF COLOR_MUTED = RGB(158, 172, 160);
-static const COLORREF COLOR_JADE = RGB(164, 205, 164);
-static const COLORREF COLOR_GOLD = RGB(216, 173, 88);
-static const COLORREF COLOR_SELECTED = RGB(35, 54, 43);
-static const COLORREF COLOR_BUTTON = RGB(34, 45, 38);
+/* Triad 03 · Pine shadow / birch silk / wild saffron. */
+static const COLORREF COLOR_BACKGROUND = RGB(17, 34, 27);
+static const COLORREF COLOR_HEADER = RGB(23, 42, 34);
+static const COLORREF COLOR_PANEL = RGB(40, 55, 48);
+static const COLORREF COLOR_WORK = RGB(31, 45, 39);
+static const COLORREF COLOR_INPUT = RGB(19, 37, 31);
+static const COLORREF COLOR_TEXT = RGB(255, 255, 255);
+static const COLORREF COLOR_MUTED = RGB(184, 189, 187);
+static const COLORREF COLOR_JADE = RGB(242, 169, 0);
+static const COLORREF COLOR_GOLD = RGB(242, 169, 0);
+static const COLORREF COLOR_SELECTED = RGB(73, 68, 20);
+static const COLORREF COLOR_BUTTON = RGB(40, 55, 48);
 
 static HWND g_window;
 static HWND g_source_list;
@@ -760,7 +762,7 @@ static void layout_controls(HWND window)
     const int library_width = scale_for_dpi(window, 248);
     const int inspector_width = scale_for_dpi(window, 308);
     const int label_height = scale_for_dpi(window, 22);
-    const int control_height = scale_for_dpi(window, 34);
+    const int control_height = scale_for_dpi(window, 44);
     int width;
     int height;
     int library_right;
@@ -1010,7 +1012,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
             return -1;
         }
 
-        SendMessageW(g_source_list, LB_SETITEMHEIGHT, 0, (LPARAM)scale_for_dpi(window, 30));
+        SendMessageW(g_source_list, LB_SETITEMHEIGHT, 0, (LPARAM)scale_for_dpi(window, 42));
         SendMessageW(g_document, EM_SETLIMITTEXT, KW_MAX_FILE_BYTES, 0);
         SendMessageW(g_results, EM_SETLIMITTEXT, KW_SEARCH_OUTPUT_CAP, 0);
         SendMessageW(g_inspector, EM_SETLIMITTEXT, 8192, 0);
@@ -1040,6 +1042,7 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
         layout_controls(window);
         SendMessageW(g_source_list, LB_SETCURSEL, 0, 0);
         open_catalog_item(kw_catalog_sources(NULL));
+        SetFocus(g_search);
         return 0;
     }
     case WM_SIZE:
@@ -1079,7 +1082,13 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
             }
             return 0;
         }
-        if (LOWORD(wparam) == ID_OPEN && HIWORD(wparam) == BN_CLICKED) {
+        if (LOWORD(wparam) == ID_FOCUS_SEARCH && HIWORD(wparam) == 1u) {
+            SetFocus(g_search);
+            SendMessageW(g_search, EM_SETSEL, 0, -1);
+            return 0;
+        }
+        if (LOWORD(wparam) == ID_OPEN &&
+            (HIWORD(wparam) == BN_CLICKED || HIWORD(wparam) == 1u)) {
             open_external_source();
             return 0;
         }
@@ -1088,7 +1097,8 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
             search_current_source();
             return 0;
         }
-        if (LOWORD(wparam) == ID_CLEAR && HIWORD(wparam) == BN_CLICKED) {
+        if (LOWORD(wparam) == ID_CLEAR &&
+            (HIWORD(wparam) == BN_CLICKED || HIWORD(wparam) == 1u)) {
             SetWindowTextW(g_search, L"");
             SetWindowTextW(g_results,
                 L"Search output cleared. The selected source remains unchanged.");
@@ -1320,11 +1330,20 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous,
         return 2;
     }
     {
-        ACCEL accelerator;
-        accelerator.fVirt = FVIRTKEY;
-        accelerator.key = VK_F5;
-        accelerator.cmd = ID_FIND;
-        g_accelerators = CreateAcceleratorTableW(&accelerator, 1);
+        ACCEL accelerators[4];
+        accelerators[0].fVirt = FVIRTKEY;
+        accelerators[0].key = VK_F5;
+        accelerators[0].cmd = ID_FIND;
+        accelerators[1].fVirt = FVIRTKEY | FCONTROL;
+        accelerators[1].key = (WORD)'F';
+        accelerators[1].cmd = ID_FOCUS_SEARCH;
+        accelerators[2].fVirt = FVIRTKEY;
+        accelerators[2].key = VK_ESCAPE;
+        accelerators[2].cmd = ID_CLEAR;
+        accelerators[3].fVirt = FVIRTKEY | FCONTROL;
+        accelerators[3].key = (WORD)'O';
+        accelerators[3].cmd = ID_OPEN;
+        g_accelerators = CreateAcceleratorTableW(accelerators, 4);
     }
     ShowWindow(g_window, show_command);
     UpdateWindow(g_window);
