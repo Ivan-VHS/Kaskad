@@ -318,6 +318,8 @@ __all__ = [
     "multiply",
     "normalize",
     "parse_k3",
+    "parse_k3_pad",
+    "parse_k3_raw",
     "residue",
     "serialize_k3",
     "subtract",
@@ -326,22 +328,82 @@ __all__ = [
 ]
 
 
-# Public import facade for explicit non-canonical K3 input modes.
 def parse_k3_pad(word: str) -> int:
-    """Parse an explicitly selected K3-PAD import word."""
-    from .syntax import parse_k3_pad as parse_padded, K3SyntaxError as SyntaxError
+    """Parse an explicitly selected K3-PAD import word.
 
-    try:
-        return parse_padded(word)
-    except SyntaxError as exc:
-        raise K3SyntaxError(str(exc)) from exc
+    K3-PAD accepts one-to-three digit group tokens, including leading zeroes.
+    It retains the strict structural rules: no empty groups, a nonzero most
+    significant group, and an explicit terminal k for a zero low group.
+    The returned integer is exact; format_k3 returns its strict canonical word.
+    """
+    if not isinstance(word, str):
+        raise TypeError("word must be a string")
+    if not word:
+        raise K3SyntaxError("an empty string is not a K3-PAD word")
+
+    negative = word.startswith("-")
+    body = word[1:] if negative else word
+    if not body:
+        raise K3SyntaxError("a sign must be followed by a positive K3-PAD word")
+    if body == "0":
+        if negative:
+            raise K3SyntaxError("negative zero is not canonical; use 0")
+        return 0
+
+    has_implicit_zero = body.endswith("k")
+    explicit = body[:-1] if has_implicit_zero else body
+    parts = explicit.split("k")
+    if not parts or any(not part for part in parts):
+        raise K3SyntaxError("empty groups and repeated separators are forbidden")
+
+    groups_high_to_low: list[int] = []
+    for index, part in enumerate(parts):
+        if not re.fullmatch(r"[0-9]{1,3}", part):
+            raise K3SyntaxError(f"invalid padded group at position {index}: {part!r}")
+        group = int(part)
+        if index == 0 and group == 0:
+            raise K3SyntaxError("the most-significant group must be nonzero")
+        groups_high_to_low.append(group)
+
+    if not has_implicit_zero and groups_high_to_low[-1] == 0:
+        raise K3SyntaxError(
+            "a zero least-significant group must be represented by a terminal k"
+        )
+    if has_implicit_zero:
+        groups_high_to_low.append(0)
+
+    value = sum(
+        group * RADIX**index
+        for index, group in enumerate(reversed(groups_high_to_low))
+    )
+    return -value if negative else value
 
 
 def parse_k3_raw(word: str) -> tuple[int, ...]:
-    """Parse an explicitly selected K3-RAW high-to-low group sequence."""
-    from .syntax import parse_k3_raw as parse_raw, K3SyntaxError as SyntaxError
+    """Parse a typed K3-RAW operand into high-to-low explicit group values.
 
-    try:
-        return parse_raw(word)
-    except SyntaxError as exc:
-        raise K3SyntaxError(str(exc)) from exc
+    Unlike a canonical word or K3-PAD import, K3-RAW may retain an explicitly
+    written final zero group (for example, 5k0). It is a structural operand,
+    not a canonical textual number. A terminal separator is not accepted:
+    every raw group must be explicit.
+    """
+    if not isinstance(word, str):
+        raise TypeError("word must be a string")
+    if not word:
+        raise K3SyntaxError("an empty string is not a K3-RAW operand")
+    if word.startswith("-"):
+        raise K3SyntaxError("K3-RAW operands are nonnegative group sequences")
+
+    parts = word.split("k")
+    if any(not part for part in parts):
+        raise K3SyntaxError("K3-RAW requires nonempty explicit groups")
+
+    groups: list[int] = []
+    for index, part in enumerate(parts):
+        if not _GROUP_PATTERN.fullmatch(part):
+            raise K3SyntaxError(f"invalid raw group at position {index}: {part!r}")
+        group = int(part)
+        if index == 0 and group == 0 and len(parts) > 1:
+            raise K3SyntaxError("the most-significant raw group must be nonzero")
+        groups.append(group)
+    return tuple(groups)
