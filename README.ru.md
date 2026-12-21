@@ -1,5 +1,9 @@
 # Kaskad
 
+![Kaskad — Ivan-VHS portfolio hero](docs/uiux/hero.svg)
+
+**IVAN-VHS / IMPERIAL NOIR & GLASS.** Проект входит в инженерный портфель с общей визуальной оболочкой; исследовательская идентичность Kaskad, математическая нотация и семантика научных данных сохраняются. [Стандарт портфельного бренда](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_BRAND_STANDARD_V1.md).
+
 **Математическое исследование позиционной системы K3 с формальными, вычислительными и пояснительными материалами.**
 
 Kaskad объединяет определения, утверждения, обязательства доказательства, вычислительные эксперименты и публикации с отслеживаемым происхождением. Python-пакет служит точной reference-реализацией конечных операций K3. Native C-инструменты и статический исследовательский сайт являются отдельными поверхностями реализации.
@@ -96,3 +100,6 @@ Python reference package и native utilities — независимые реал
 
 - [Начало работы](GETTING_STARTED.ru.md)
 - [Частые вопросы](FAQ.ru.md)
+
+## Полнота инженерной организации репозитория
+Карта приёмки проекта по шкале 0→100: [профиль инженерной полноты](docs/REPOSITORY_ENGINEERING_COMPLETENESS_V1.md). Машинный контракт путей и workflow: [repository-completeness.v1.json](repository-completeness.v1.json). Проверка запускается командой `python tools/verify_repository_completeness.py`.

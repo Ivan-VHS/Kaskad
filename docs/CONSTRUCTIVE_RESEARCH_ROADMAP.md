@@ -1,4 +1,8 @@
+> **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
+
 # 50 конструктивных блоков развития Теории Вьюненко K3
+
+> **Cascade Edition 1.0.0**
 ## Исследовательская карта репозитория Kaskad
 
 **Авторская система:** K3  
