@@ -1,27 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
-<title id="title">KASKAD — K3 MATHEMATICAL RESEARCH</title>
-<desc id="desc">Exact positional operations, formal claims and reproducible evidence. Part of the Ivan-VHS repository ecosystem.</desc>
-<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050505"/><stop offset=".55" stop-color="#111315"/><stop offset="1" stop-color="#1F1F1F"/></linearGradient>
-  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity=".055" stroke-width="1"/></pattern>
-  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6F9D8C" stop-opacity=".9"/><stop offset="1" stop-color="#6F9D8C" stop-opacity="0"/></linearGradient>
-</defs>
-<rect width="1200" height="320" fill="url(#bg)"/>
-<rect width="1200" height="320" fill="url(#grid)"/>
-<path d="M0 0 H1200 V8 H0Z" fill="#6F9D8C"/>
-<path d="M0 312 H1200 V320 H0Z" fill="#6F9D8C"/>
-<path d="M0 0 L210 0 L0 210Z" fill="#6F9D8C" opacity=".055"/>
-<path d="M720 0 H770 L570 320 H520Z M790 0 H820 L620 320 H590Z" fill="#6F9D8C" opacity=".06"/>
-<rect x="42" y="40" width="7" height="240" fill="#6F9D8C"/>
-<text x="78" y="68" fill="#6F9D8C" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">KASKAD / JADE ATLAS</text>
-<text x="78" y="163" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="86" font-weight="900" letter-spacing="-2">KASKAD</text>
-<text x="82" y="207" fill="#6F9D8C" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" letter-spacing="1.8">K3 MATHEMATICAL RESEARCH</text>
-<text x="82" y="249" fill="#D4D4D4" font-family="Inter,Arial,sans-serif" font-size="18">Exact positional operations, formal claims and reproducible evidence</text>
-<path d="M82 272 H760" stroke="url(#edge)" stroke-width="3"/>
-<text x="82" y="297" fill="#737373" font-family="IBM Plex Mono,Consolas,monospace" font-size="12" letter-spacing="2">UNIFIED UI/UX 2026 · 50 PRODUCT PATTERNS · ACCESSIBLE BY DESIGN</text>
-<rect x="865" y="35" width="290" height="250" rx="18" fill="#050505" stroke="#6F9D8C" stroke-opacity=".7" stroke-width="2"/>
-<rect x="880" y="50" width="260" height="220" rx="12" fill="url(#grid)" stroke="#FFFFFF" stroke-opacity=".12"/>
-<path d="M1030 65 L1142 165 L1030 265 L918 165Z" fill="none" stroke="#6F9D8C" stroke-width="5"/><path d="M1030 92 L1112 165 L1030 238 L948 165Z" fill="#6F9D8C" opacity=".15" stroke="#6F9D8C" stroke-width="3"/><path d="M1030 92 V238 M948 165 H1112 M990 125 L1070 205 M1070 125 L990 205" stroke="#6F9D8C" stroke-width="2"/><text x="1030" y="174" fill="#F6F5F2" font-size="34" font-weight="800" text-anchor="middle" font-family="Georgia,serif">K3</text>
-<circle cx="892" cy="63" r="3" fill="#6F9D8C"/><circle cx="907" cy="63" r="3" fill="#FFFFFF" opacity=".6"/><circle cx="922" cy="63" r="3" fill="#FFFFFF" opacity=".3"/>
-<text x="1140" y="295" fill="#737373" font-family="IBM Plex Mono,Consolas,monospace" font-size="11" text-anchor="end">IVHS / KASKAD</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="t d">
+<title id="t">KASKAD — K3 PROOF ATLAS</title><desc id="d">An exact mathematical atlas of positional groups, proof pathways, crystalline geometry and reproducible computational evidence.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#050505"/><stop offset=".6" stop-color="#111315"/><stop offset="1" stop-color="#1F1F1F"/></linearGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#FFFFFF" stroke-opacity=".055"/></pattern></defs>
+<rect width="1200" height="320" fill="url(#bg)"/><rect width="1200" height="320" fill="url(#grid)"/><path d="M0 0H1200V6H0Z" fill="#6F9D8C"/>
+<text x="56" y="58" fill="#6F9D8C" font-family="IBM Plex Mono,monospace" font-size="13" letter-spacing="3">K3 PROOF ATLAS / EXACT RESEARCH</text>
+<text x="52" y="145" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="82" font-weight="900" letter-spacing="-4">KASKAD</text>
+<text x="58" y="187" fill="#6F9D8C" font-family="IBM Plex Mono,monospace" font-size="16" font-weight="700">POSITIONAL SYSTEM · BASE 1000</text>
+<text x="58" y="226" fill="#D4D4D4" font-family="Inter,Arial,sans-serif" font-size="15">Exact operations. Formal claims. Reproducible evidence.</text>
+<path d="M58 251H690" stroke="#4A4A4A" stroke-width="2"/><path d="M58 251H354" stroke="#6F9D8C" stroke-width="3"/>
+<text x="58" y="280" fill="#737373" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="2">DEFINITION / DERIVATION / COUNTEREXAMPLE / PROOF</text>
+<g transform="translate(755 28)">
+<rect width="400" height="264" fill="#050505" stroke="#4A4A4A" stroke-width="2"/>
+<path d="M200 28L340 132L200 236L60 132Z" fill="none" stroke="#6F9D8C" stroke-width="2"/>
+<path d="M200 48L316 132L200 216L84 132Z" fill="#6F9D8C" fill-opacity=".1" stroke="#6F9D8C" stroke-width="2"/>
+<path d="M200 68V196M104 132H296M133 84L267 180M267 84L133 180" stroke="#6F9D8C" stroke-opacity=".65"/>
+<rect x="153" y="105" width="94" height="54" fill="#1F1F1F" stroke="#6F9D8C" stroke-width="2"/><text x="200" y="139" text-anchor="middle" fill="#F6F5F2" font-family="Georgia,serif" font-size="25" font-weight="700">K3</text>
+<g fill="#FFFFFF" font-family="IBM Plex Mono,monospace" font-size="10"><text x="20" y="30">001</text><text x="350" y="30">017</text><text x="20" y="249">999</text><text x="350" y="249">1000</text></g>
+<g stroke="#6F9D8C" stroke-width="2"><path d="M18 132H60M340 132H382M200 8V28M200 236V256"/></g>
+<text x="18" y="277" fill="#737373" font-family="IBM Plex Mono,monospace" font-size="8">STRUCTURE → CLAIM → EVIDENCE</text>
+</g>
 </svg>
