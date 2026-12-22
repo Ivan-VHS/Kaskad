@@ -10,9 +10,12 @@
   "include_all_current_head_commit_statuses": true,
   "allow_fork_prs": false,
   "required_workflows": [
-    "Repository structure",
+    "K3 reference checks",
     "Independent Review Gate",
     "Scientific review gate",
+    "CodeQL Security Analysis",
+    "Secret history scan",
+    "Fast Feedback Quality Gate",
     "Orchestration Contract"
   ],
   "require_copilot_approval": true,
