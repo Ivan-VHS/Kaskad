@@ -3,10 +3,8 @@
 > Карта проектов: [единый каталог проектов Ivan-VHS](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_INDEX.md).
 
 <p align="center">
-  <img src="assets/ivan-vhs-brand.svg" alt="Ivan-VHS — Kaskad" width="800">
+  <img src="docs/uiux/hero.svg" alt="Kaskad mathematical research corpus and K3 positional system" width="800">
 </p>
-
-![Ivan-VHS brand identity](assets/ivan-vhs-brand.svg)
 
 > **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
 
