@@ -43,6 +43,84 @@
       ]
     },
     {
+      "id": "product-core",
+      "title": "Основные подсистемы главного приложения",
+      "items": [
+        {
+          "name": "Research Workbench",
+          "path": "desktop/kaskad_desktop.py",
+          "detail": "Главная рабочая среда: проекты, вычисления, claims и публикации. Следующий шаг: Сохранение research workspace и end-to-end workflow от вопроса до receipt.",
+          "status": "host"
+        },
+        {
+          "name": "K3 Exact Core",
+          "path": "src/kaskad_k3/core.py",
+          "detail": "Канонические значения K3 и точная арифметика. Следующий шаг: Удерживать exact arithmetic, range checks и round-trip conformance.",
+          "status": "primary"
+        },
+        {
+          "name": "K3 Calculator",
+          "path": "desktop/kaskad_desktop.py",
+          "detail": "Калькулятор и инспектор позиционных представлений. Следующий шаг: Отображать точность, диапазоны, основание и формальные ограничения каждого результата.",
+          "status": "primary"
+        },
+        {
+          "name": "Foundation Book and Notation",
+          "path": "book",
+          "detail": "Навигация по определениям, нотации и фундаментальным утверждениям. Следующий шаг: Связать каждый термин с versioned definition, source and claim references.",
+          "status": "docs"
+        },
+        {
+          "name": "Claim Ledger",
+          "path": "src/kaskad_k3/research_ledger.py",
+          "detail": "Реестр утверждений, зависимостей и состояний доказательности. Следующий шаг: Обеспечить статусы proved/refuted/conjecture/conditional/open и immutable history.",
+          "status": "partial"
+        },
+        {
+          "name": "Proof Desk and Frontier",
+          "path": "src/kaskad_k3/proof_frontier.py",
+          "detail": "Обязательства доказательства и frontier открытых задач. Следующий шаг: Связать proof obligations с dependency graph и проверяемыми доказательствами.",
+          "status": "partial"
+        },
+        {
+          "name": "Finite Experiment Lab",
+          "path": "native/research_search/src",
+          "detail": "Ограниченные вычислительные эксперименты. Следующий шаг: Зафиксировать bounds, arithmetic model, algorithm, seed и cancellation.",
+          "status": "partial"
+        },
+        {
+          "name": "Counterexample Atlas",
+          "path": "src/kaskad_k3",
+          "detail": "Каталог контрпримеров и опровержений. Следующий шаг: Хранить минимальные воспроизводимые входы и проверку против текущих определений.",
+          "status": "partial"
+        },
+        {
+          "name": "Research Search",
+          "path": "native/research_search/src/main.c",
+          "detail": "Поиск по корпусу и исследовательским материалам. Следующий шаг: Индексировать versioned metadata, ранжировать с указанием источников и обновлений.",
+          "status": "partial"
+        },
+        {
+          "name": "Computation and Proof Receipts",
+          "path": "src/kaskad_k3",
+          "detail": "Машиночитаемые записи вычислений и проверок. Следующий шаг: Записывать алгоритм, пределы, команду, hash вывода и verifier version.",
+          "status": "partial"
+        },
+        {
+          "name": "Publication Press",
+          "path": "site",
+          "detail": "Подготовка публикационных материалов из проверенных записей. Следующий шаг: Генерировать публикацию с трассировкой к claim/source/receipt.",
+          "status": "partial"
+        },
+        {
+          "name": "Reaper Binding and Function Access",
+          "path": ".architecture/reaper-backend-binding.v1.json",
+          "detail": "Ограниченная связка Reaper и native function access. Следующий шаг: Определить versioned ABI, permissions, cancellation и integration conformance.",
+          "status": "docs"
+        }
+      ]
+    },
+    {
       "id": "helpers",
       "title": "Вспомогательные приложения",
       "items": [
