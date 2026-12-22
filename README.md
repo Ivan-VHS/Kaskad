@@ -1,10 +1,10 @@
 # Kaskad — mathematical research corpus and K3 positional system
 
-<p align="center">
-  <img src="assets/ivan-vhs-brand.svg" alt="Ivan-VHS — Kaskad" width="800">
-</p>
+> Карта проектов: [единый каталог проектов Ivan-VHS](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_INDEX.md).
 
-![Ivan-VHS brand identity](assets/ivan-vhs-brand.svg)
+<p align="center">
+  <img src="docs/uiux/hero.svg" alt="Kaskad mathematical research corpus and K3 positional system" width="800">
+</p>
 
 > **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
 
@@ -128,4 +128,4 @@ This repository follows the [IVHS Triad 22 color system](design-system/IVHS_COLO
 
 ## Ivan-VHS brand standard
 
-Kaskad follows the shared Ivan-VHS portfolio identity. The canonical project lockup is [`assets/ivan-vhs-brand.svg`](assets/ivan-vhs-brand.svg); research notation, claims, evidence and mathematical content remain repository-specific.
+Kaskad follows the shared Ivan-VHS portfolio identity. The canonical project lockup is [`docs/uiux/hero.svg`](docs/uiux/hero.svg); research notation, claims, evidence and mathematical content remain repository-specific.

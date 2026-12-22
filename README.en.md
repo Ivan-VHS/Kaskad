@@ -1,5 +1,7 @@
 # Kaskad
 
+> Portfolio map: [Ivan-VHS project portfolio](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_INDEX.md).
+
 **Mathematical research on the K3 positional system, with formal, computational and explanatory records.**
 
 Kaskad keeps definitions, claims, proof obligations, computational experiments and publications traceable in one repository. The Python package is an exact reference implementation for finite K3 operations. Native C tools and the static research website are separate implementation surfaces.
