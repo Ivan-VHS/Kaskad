@@ -1,5 +1,7 @@
 # Kaskad — mathematical research corpus and K3 positional system
 
+> Карта проектов: [единый каталог проектов Ivan-VHS](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_INDEX.md).
+
 <p align="center">
   <img src="assets/ivan-vhs-brand.svg" alt="Ivan-VHS — Kaskad" width="800">
 </p>
