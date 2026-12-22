@@ -128,4 +128,4 @@ This repository follows the [IVHS Triad 22 color system](design-system/IVHS_COLO
 
 ## Ivan-VHS brand standard
 
-Kaskad follows the shared Ivan-VHS portfolio identity. The canonical project lockup is [`assets/ivan-vhs-brand.svg`](assets/ivan-vhs-brand.svg); research notation, claims, evidence and mathematical content remain repository-specific.
+Kaskad follows the shared Ivan-VHS portfolio identity. The canonical project lockup is [`docs/uiux/hero.svg`](docs/uiux/hero.svg); research notation, claims, evidence and mathematical content remain repository-specific.
