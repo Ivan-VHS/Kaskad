@@ -18,7 +18,22 @@ on:
       - "distribution/**"
   push:
     branches:
+      - main
       - "release/**"
+    paths:
+      - ".github/workflows/kaskad-full-release.yml"
+      - "README.md"
+      - "CONTRIBUTING.md"
+      - "LICENSE"
+      - "project-contract.json"
+      - "pyproject.toml"
+      - "src/**"
+      - "tests/**"
+      - "docs/**"
+      - "site/**"
+      - "assets/**"
+      - "book/**"
+      - "distribution/**"
     tags:
       - "kaskad-v*"
   workflow_dispatch:
