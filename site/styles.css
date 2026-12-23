@@ -1156,3 +1156,41 @@ a:focus-visible, summary:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+/* Mora noir/yellow atlas finish. Research data-status hues remain semantic. */
+:root {
+  color-scheme:dark;
+  --bg:#080808; --bg-deep:#050505; --surface:#141414; --surface-raised:#202020;
+  --line:rgba(255,255,255,.14); --line-strong:rgba(255,255,255,.28);
+  --text:#FFFFFF; --muted:#D0D0D0; --dim:#A6A6A6;
+  --jade:#FFD700; --jade-bright:#FFE45C; --jade-deep:#B18F00;
+  --violet:#555555; --gold:#FFD700; --earth:#303030;
+  --status-defined:#49C17A; --status-pending:#FFD700; --status-open:#B18F00;
+  --status-counterexample:#FF6B72; --status-computation:#6CA8FF;
+  --atlas-frame:rgba(255,215,0,.22); --atlas-metal:#A6A6A6;
+  --atlas-metal-edge:rgba(255,215,0,.2); --atlas-chrome-glint:rgba(255,255,255,.22);
+  --atlas-glass:rgba(20,20,20,.96); --atlas-command:#202020; --atlas-command-hover:#2B2200;
+  --atlas-focus:#FFD700; --atlas-shadow:0 20px 54px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.05);
+}
+html,body { color:#FFFFFF!important; background:#080808!important; }
+body {
+  background-image:radial-gradient(ellipse at 78% 5%,rgba(255,215,0,.08),transparent 38rem),
+    radial-gradient(ellipse at 7% 48%,rgba(255,255,255,.025),transparent 32rem)!important;
+}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline:2px solid #FFD700!important; outline-offset:3px; }
+:where(.site-header,.header,.topbar,.desktop-nav) { background:rgba(5,5,5,.9); border-color:#3A3A3A; backdrop-filter:blur(16px); }
+:where(.button,.header-link,.filter,.tab) { min-height:42px; border-radius:10px; }
+:where(.button-primary,.button.primary,.md-button) { color:#080808!important; background:#FFD700!important; border-color:#FFD700!important; font-weight:800; }
+:where(.button-primary:hover,.button.primary:hover,.md-button:hover) { background:#FFE45C!important; border-color:#FFE45C!important; }
+:where(.card,.panel,.principle,.example-card,.specimen-card,.atlas-card,.theory-card,.evidence-card,.library-card,.proof-card,.research-panel,.figure-panel) {
+  border-color:rgba(255,255,255,.16); border-radius:16px;
+  background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.012) 52%),#141414;
+  box-shadow:0 16px 38px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.04);
+}
+:where(input,select,textarea,.search-field) { color:#FFFFFF; background:#101010; border:1px solid #454545; border-radius:10px; }
+:where(table,.data-table) { border:1px solid #3A3A3A; border-radius:12px; overflow:hidden; }
+:where(thead th) { color:#FFD700; background:#1B1B1B; border-bottom:1px solid #494949; }
+:where(tbody tr:nth-child(even)) { background:rgba(255,255,255,.025); }
+:where(tbody tr:hover) { background:rgba(255,215,0,.055); }
+::selection { color:#080808; background:#FFD700; }
+@media(prefers-reduced-motion:reduce) { * { transition-duration:.01ms!important; animation-duration:.01ms!important; } }
