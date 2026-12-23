@@ -9,7 +9,7 @@ from tkinter import ttk
 from typing import Any
 
 THEME_OPTIONS = {
-    "01 · Вулкан / янтарь": "triad-1-volcanic-amber",
+    "01 · UTKA Noir / Signal Yellow": "triad-1-volcanic-amber",
     "02 · Фьорд / медь": "triad-2-fjord-copper",
     "03 · Хвоя / шафран": "triad-3-pine-saffron",
     "04 · Ледник / кобальт": "triad-4-alpine-cobalt",
@@ -23,7 +23,7 @@ THEME_LABELS = tuple(THEME_OPTIONS)
 DEFAULT_THEME = "triad-1-volcanic-amber"
 
 TRIADS = {
-    "triad-1-volcanic-amber": ("#0A0B0E", "#F4F5F7", "#FFB800"),
+    "triad-1-volcanic-amber": ("#08090B", "#F4F4F0", "#FFD600"),
     "triad-2-fjord-copper": ("#0D1B2A", "#E0E6ED", "#FF6B35"),
     "triad-3-pine-saffron": ("#11221B", "#F7F5EE", "#F2A900"),
     "triad-4-alpine-cobalt": ("#F8FAFC", "#0F172A", "#0066FF"),
