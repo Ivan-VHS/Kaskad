@@ -1,0 +1,117 @@
+{
+  "schema": "ivhs.module-boundaries.v1",
+  "version": 1,
+  "repository": "Ivan-VHS/Kaskad",
+  "status": "source-mapped; dependency-and-consumer-audit-required",
+  "architecture_style": "modular-monolith",
+  "composition_root": "Kaskad Workbench, CLI and publication surfaces compose the same canonical K3 domain services; presentation layers are projections, not sources of mathematical truth.",
+  "modules": [
+    {
+      "id": "foundations-and-definitions",
+      "paths": [
+        "docs/01-foundations/",
+        "docs/02-core-theory/",
+        "docs/K3_CANONICAL_FOUNDATIONS_AND_ALGEBRA.md",
+        "schemas/"
+      ],
+      "role": "Canonical notation, assumptions, definitions, mathematical objects and schema vocabulary.",
+      "depends_on": []
+    },
+    {
+      "id": "claim-ledger",
+      "paths": [
+        "docs/K3_CLAIM_REGISTRY.json",
+        "docs/K3_CLAIM_DEPENDENCY_GRAPH.v1.json",
+        "schemas/k3-claim-registry.v1.schema.json"
+      ],
+      "role": "Stable claim identities, exact statements, dependencies and epistemic status.",
+      "depends_on": [
+        "foundations-and-definitions"
+      ]
+    },
+    {
+      "id": "proof-desk",
+      "paths": [
+        "docs/03-proofs-and-theorems/",
+        "formal/"
+      ],
+      "role": "Proof obligations, derivations and machine-checkable proof artifacts; never upgrades a claim without evidence.",
+      "depends_on": [
+        "foundations-and-definitions",
+        "claim-ledger"
+      ]
+    },
+    {
+      "id": "finite-lab",
+      "paths": [
+        "src/kaskad_k3/",
+        "native/",
+        "tests/"
+      ],
+      "role": "Exact finite arithmetic, bounded enumeration, reference vectors and reproducible computational evidence.",
+      "depends_on": [
+        "foundations-and-definitions",
+        "claim-ledger"
+      ]
+    },
+    {
+      "id": "counterexample-atlas",
+      "paths": [
+        "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md"
+      ],
+      "role": "Minimal counterexamples, failed approaches and explicit boundaries of mathematical claims.",
+      "depends_on": [
+        "claim-ledger",
+        "finite-lab"
+      ]
+    },
+    {
+      "id": "review-frontier-and-publication",
+      "paths": [
+        "book/",
+        "docs/INDEX.md",
+        "docs/08-computational-evidence/",
+        "docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md"
+      ],
+      "role": "Independent review, open obligations and reader-facing publications projected from canonical source records.",
+      "depends_on": [
+        "claim-ledger",
+        "proof-desk",
+        "finite-lab",
+        "counterexample-atlas"
+      ]
+    },
+    {
+      "id": "presentation-adapters",
+      "paths": [
+        "desktop/",
+        "control-center/",
+        "site/",
+        "ui/"
+      ],
+      "role": "Workbench, CLI/site and control-center presentation adapters; no independent mathematical state or proof authority.",
+      "depends_on": [
+        "foundations-and-definitions",
+        "claim-ledger",
+        "proof-desk",
+        "finite-lab",
+        "review-frontier-and-publication"
+      ]
+    }
+  ],
+  "dependency_rules": [
+    "Definitions are canonical and all claims resolve to them.",
+    "Presentation and publication adapters depend inward on domain records; domain modules never depend on UI or site code.",
+    "Finite computation may support a claim but never substitutes for a general proof.",
+    "Keep exact arithmetic and floating-point exploration explicitly distinguished.",
+    "All module and research dependency graphs must be acyclic."
+  ],
+  "migration_gates": [
+    "map every source, target, record, test and consumer to exactly one module owner",
+    "verify every declared path exists on the baseline branch",
+    "trace all imports and callers before moving or retiring files",
+    "validate acyclic module dependencies",
+    "run exact-arithmetic, claim-graph, corpus and publication checks",
+    "preserve proof status, provenance and reproducibility receipts"
+  ]
+}
