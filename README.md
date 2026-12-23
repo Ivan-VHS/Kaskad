@@ -117,6 +117,8 @@ A passing software test is not a mathematical proof. A proof draft is not automa
 
 ## Shared visual system
 
+The deployed research website loads the portfolio-wide black / chalk / signal-yellow presentation adapter after its existing identity layer. See [Kaskad visual system 2027](docs/uiux/KASKAD_VISUAL_SYSTEM_2027.md) for the covered site surfaces and semantic boundaries.
+
 This repository follows the [IVHS Triad 22 color system](design-system/IVHS_COLOR_SYSTEM_V1.md). Validate the canonical 22-color token contract with `python design-system/validate_palette.py`.
 
 
