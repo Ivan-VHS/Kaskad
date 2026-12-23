@@ -1156,3 +1156,90 @@ a:focus-visible, summary:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Editorial concept correction — preserve the proof-first atlas and its warm material palette. */
+:root{
+  --type-body:16px;
+  --type-supporting:15px;
+  --type-label:13px;
+  --type-section:20px;
+  --editorial-content:1160px;
+}
+html{font-size:100%;scroll-padding-top:96px}
+body{font-size:16px;line-height:1.68}
+.site-header{min-height:82px}
+.desktop-nav a,.footer-links a,.header-link{font-size:13px}
+.brand-name{font-size:14px}
+.hero{gap:clamp(28px,4vw,72px)}
+.hero h1{max-width:820px;font-size:clamp(52px,7vw,112px);line-height:.97;letter-spacing:-.075em;text-wrap:balance}
+.hero-deck{max-width:650px;font-size:clamp(20px,2.1vw,28px);line-height:1.42;letter-spacing:-.045em}
+.hero-summary{max-width:560px;font-size:15px;line-height:1.8}
+.eyebrow,.hero-note,.figure-topline,.figure-bottom,.formula-label,.example-label,.example-detail,.section-kicker,.principle-index,.specimen-label,.specimen-facts div>span,.specimen-foot,.example-heading,.example-expansion small,.example-caveat,.atlas-number,.atlas-copy small,.theory-id,.theory-status,.evidence-code,.evidence-source,.library-number,.closing-label,.footer-motto,.footer-legal{font-size:12px;letter-spacing:.14em}
+.button{min-height:46px;font-size:13px;gap:15px}
+.intro-grid,.k3-layout,.map-heading,.theories-heading,.evidence-heading,.library-heading{gap:clamp(30px,6vw,96px)}
+.display-heading{font-size:clamp(38px,6vw,88px);line-height:1.02;letter-spacing:-.075em}
+.lead-copy{font-size:clamp(19px,2vw,25px);line-height:1.48;letter-spacing:-.035em}
+.intro-copy>p:last-child,.section-copy{font-size:15px;line-height:1.78}
+.principle h3{font-size:17px;line-height:1.35}
+.principle p{font-size:14px;line-height:1.75}
+.inline-link{min-height:44px;font-size:13px}
+.specimen-radix span{font-size:clamp(52px,6vw,78px)}
+.specimen-facts strong{font-size:18px}
+.specimen-foot,.example-caveat{font-size:13px;line-height:1.75;letter-spacing:.04em}
+.example-expansion small{font-size:12px}
+.example-expansion strong{font-size:14px}
+.atlas-stage{min-height:104px}
+.atlas-copy strong{font-size:15px}
+.atlas-copy small{font-size:12px;letter-spacing:.07em}
+.theory-text strong{font-size:15px}
+.theory-text small{font-size:13px;line-height:1.65}
+.theory-status{font-size:12px}
+.evidence-block h3{font-size:19px;line-height:1.25}
+.evidence-block p{font-size:14px;line-height:1.75}
+.evidence-block li,.evidence-block li b{font-size:13px;line-height:1.6}
+.metrics-strip span{font-size:12px}
+.library-link strong{font-size:16px}
+.library-link small{font-size:13px;line-height:1.65}
+.footer-motto,.footer-legal{font-size:11px;line-height:1.65}
+:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--atlas-focus,var(--gold));outline-offset:4px}
+@media(max-width:1100px){
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:132px}
+  .hero-copy{max-width:780px}
+  .hero-figure{width:min(100%,780px);justify-self:center}
+}
+@media(max-width:760px){
+  .site-header{min-height:72px}
+  .hero{padding:118px 20px 72px}
+  .hero h1{font-size:clamp(42px,10vw,66px);letter-spacing:-.065em}
+  .hero-deck{font-size:clamp(19px,5vw,24px)}
+  .hero-summary,.intro-copy>p:last-child,.section-copy{font-size:14px}
+  .section-pad{padding:72px 20px}
+  .display-heading{font-size:clamp(34px,8vw,54px)}
+  .lead-copy{font-size:19px}
+  .principle h3{font-size:16px}
+  .principle p{font-size:14px}
+  .atlas-stage{grid-template-columns:40px 54px minmax(0,1fr) 18px;min-height:92px;padding-right:5px}
+  .atlas-line{left:40px}
+  .atlas-glyph{width:40px;height:40px}
+  .atlas-copy strong,.theory-text strong{font-size:14px}
+  .atlas-copy small,.theory-text small{font-size:12px}
+  .theory-row{grid-template-columns:56px 34px minmax(0,1fr) 16px}
+  .evidence-block h3{font-size:17px}
+  .evidence-block p{font-size:13px}
+  .metrics-strip strong{font-size:clamp(30px,8vw,46px)}
+}
+@media(max-width:420px){
+  .hero h1{font-size:clamp(38px,11vw,48px)}
+  .display-heading{font-size:34px}
+  .hero-figure{padding:17px 14px}
+  .figure-topline,.figure-bottom{font-size:10px;letter-spacing:.08em}
+  .base-lockup strong{font-size:34px}
+  .theory-row{grid-template-columns:46px minmax(0,1fr) 16px}
+  .theory-symbol{display:none}
+  .metrics-strip{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .editorial-motion,.button,.header-link span,.atlas-arrow{transition:none!important;transform:none!important;translate:none!important}
+}
