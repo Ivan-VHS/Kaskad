@@ -284,6 +284,14 @@ class K3InterfaceTests(unittest.TestCase):
 
 
 
+class K3CodecBoundaryTests(unittest.TestCase):
+    def test_compatibility_codec_reexports_canonical_syntax(self) -> None:
+        from kaskad_k3.representation import codec
+
+        self.assertIs(codec.format_k3, syntax.format_k3)
+        self.assertIs(codec.parse_k3, syntax.parse_k3)
+
+
 class K3StreamingGroupTests(unittest.TestCase):
     def test_iterator_matches_materialized_groups_and_stays_lazy(self) -> None:
         groups = iter_low_groups(-1_002_003, 4)
