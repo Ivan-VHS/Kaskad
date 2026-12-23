@@ -3,21 +3,21 @@
 @layer legacy {
 :root {
   color-scheme: dark;
-  --bg: #0a100f;
-  --bg-deep: #080d0c;
-  --surface: #101a16;
-  --surface-raised: #15221b;
-  --line: rgba(180, 205, 177, .14);
-  --line-strong: rgba(180, 205, 177, .27);
-  --text: #eef2e9;
-  --muted: #a4b0a3;
-  --dim: #748276;
-  --jade: #b9d7a5;
-  --jade-bright: #d9edc4;
-  --jade-deep: #789a75;
-  --violet: #b1a9cf;
-  --gold: #d8ad58;
-  --earth: #5d4227;
+  --bg: #080808;
+  --bg-deep: #050505;
+  --surface: #141414;
+  --surface-raised: #202020;
+  --line: rgba(255, 255, 255, .14);
+  --line-strong: rgba(255, 255, 255, .28);
+  --text: #FFFFFF;
+  --muted: #D6D6D6;
+  --dim: #A6A6A6;
+  --jade: #FFD700;
+  --jade-bright: #FFE45C;
+  --jade-deep: #D6B400;
+  --violet: #4A4A4A;
+  --gold: #FFD700;
+  --earth: #303030;
   --gutter: clamp(22px, 6vw, 104px);
   --ease: cubic-bezier(.2, .72, .2, 1);
 }
@@ -1243,3 +1243,20 @@ body{font-size:16px;line-height:1.68}
   html{scroll-behavior:auto}
   .editorial-motion,.button,.header-link span,.atlas-arrow{transition:none!important;transform:none!important;translate:none!important}
 }
+
+/* Mora-inspired research workspace chrome. Mathematical diagrams keep their authored data colours. */
+:root { --kaskad-focus:#FFD700; --kaskad-panel-shadow:0 18px 44px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.045); }
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline:2px solid var(--kaskad-focus); outline-offset:3px; }
+.site-header { background:rgba(5,5,5,.9); border-bottom-color:rgba(255,215,0,.22); box-shadow:0 12px 32px rgba(0,0,0,.22); }
+.brand-symbol,.brand-name>span,.header-link span { color:var(--kaskad-focus); }
+.desktop-nav a:hover,.footer-links a:hover,.inline-link:hover { color:#FFE45C; }
+:where(.button,.header-link,.inline-link,.filter,.tab,.view-switch button) { border-radius:10px; }
+:where(.button-primary,.button.primary,.md-button) { color:#080808; background:#FFD700; border-color:#FFD700; box-shadow:0 8px 22px rgba(255,215,0,.13),inset 0 1px rgba(255,255,255,.38); }
+:where(.card,.panel,.principle,.example-card,.specimen-card,.atlas-card,.theory-card,.evidence-card,.library-card,.proof-card,.research-panel,.figure-panel) { border-color:var(--line-strong); border-radius:16px; box-shadow:var(--kaskad-panel-shadow); }
+:where(input,select,textarea,.search-field) { color:#FFFFFF; background:#101010; border:1px solid #454545; border-radius:10px; }
+:where(table,.data-table) { border-color:var(--line-strong); border-radius:12px; overflow:hidden; }
+:where(thead th) { color:#FFFFFF; background:#1B1B1B; border-bottom:1px solid #494949; }
+:where(tbody tr:nth-child(even)) { background:rgba(255,255,255,.025); }
+:where(tbody tr:hover) { background:rgba(255,215,0,.055); }
+::selection { color:#080808; background:#FFD700; }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition-duration:.01ms!important; animation-duration:.01ms!important; } }
