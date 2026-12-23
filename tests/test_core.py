@@ -282,8 +282,6 @@ class K3InterfaceTests(unittest.TestCase):
                     deserialize_k3(payload)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class K3StreamingGroupTests(unittest.TestCase):
@@ -300,3 +298,7 @@ class K3StreamingGroupTests(unittest.TestCase):
             tuple(iter_low_groups(123, -1))
         with self.assertRaises(TypeError):
             tuple(iter_low_groups(123, True))
+
+
+if __name__ == "__main__":
+    unittest.main()
