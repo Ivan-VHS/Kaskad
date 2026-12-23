@@ -1,0 +1,76 @@
+# Kaskad K3 radix arithmetic — exact bounded arithmetic primitives in Reaper.
+# The K3 radix is 1000 (composite); divisibility depth is not a p-adic valuation.
+
+export make KASKAD_K3_RADIX := 1000
+
+export craft kaskad_k3_abs(value) {
+    when value < 0 { yield 0 - value }
+    yield value
+}
+
+export craft kaskad_k3_valuation_1000(value) {
+    when kind(value) != "number" or value % 1 != 0 { yield nothing }
+    make number := kaskad_k3_abs(value)
+    when number == 0 { yield -1 }
+    vary depth := 0
+    loop while number % KASKAD_K3_RADIX == 0 {
+        change number := number / KASKAD_K3_RADIX
+        change depth := depth + 1
+    }
+    yield depth
+}
+
+export craft kaskad_k3_residue(value, depth) {
+    when kind(value) != "number" or value % 1 != 0 or
+         kind(depth) != "number" or depth % 1 != 0 or depth < 0 or depth > 1024 {
+        yield nothing
+    }
+    vary modulus := 1
+    loop while depth > 0 {
+        change modulus := modulus * KASKAD_K3_RADIX
+        change depth := depth - 1
+    }
+    yield value % modulus
+}
+
+export craft kaskad_k3_congruent(left, right, depth) {
+    make remainder := kaskad_k3_residue(left - right, depth)
+    when remainder == nothing { yield false }
+    yield remainder == 0
+}
+
+export craft kaskad_k3_is_unit_mod_radix(value) {
+    when kind(value) != "number" or value % 1 != 0 { yield false }
+    yield value % 2 != 0 and value % 5 != 0
+}
+
+export craft kaskad_k3_distance_fraction(left, right) {
+    when kind(left) != "number" or kind(right) != "number" or
+         left % 1 != 0 or right % 1 != 0 {
+        yield nothing
+    }
+    make difference := left - right
+    when difference == 0 { yield [0, 1] }
+    make depth := kaskad_k3_valuation_1000(difference)
+    vary denominator := 1
+    loop while depth > 0 {
+        change denominator := denominator * KASKAD_K3_RADIX
+        change depth := depth - 1
+    }
+    yield [1, denominator]
+}
+
+assert(kaskad_k3_valuation_1000(12000000) == 1,
+    "1000-adic divisibility depth of 12,000,000 is one")
+assert(kaskad_k3_residue(-1, 2) == 999999,
+    "negative values use Euclidean residue modulo 1000 squared")
+assert(kaskad_k3_congruent(1001, 1, 1),
+    "values differing by one radix unit are congruent at depth one")
+assert(kaskad_k3_is_unit_mod_radix(7) and not kaskad_k3_is_unit_mod_radix(10),
+    "units are exactly values coprime to 1000")
+assert(kaskad_k3_distance_fraction(1000, 0) == [1, 1000],
+    "distance is represented as an exact numerator/denominator pair")
+assert(kaskad_k3_distance_fraction(7, 7) == [0, 1],
+    "equal values have zero distance")
+
+emit "KASKAD_K3_RADIX_ARITHMETIC:PASS"
