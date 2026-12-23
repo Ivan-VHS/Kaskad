@@ -12,6 +12,7 @@ from kaskad_k3 import (
     divmod_radix,
     equal,
     low_groups,
+    iter_low_groups,
     congruent_mod_radix_power,
     distance_1000,
     evaluate_coefficients,
@@ -283,3 +284,19 @@ class K3InterfaceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class K3StreamingGroupTests(unittest.TestCase):
+    def test_iterator_matches_materialized_groups_and_stays_lazy(self) -> None:
+        groups = iter_low_groups(-1_002_003, 4)
+        self.assertIs(iter(groups), groups)
+        self.assertEqual(next(groups), 3)
+        self.assertEqual(tuple(groups), (2, 1, 0))
+        self.assertEqual(low_groups(-1_002_003, 4), (3, 2, 1, 0))
+
+    def test_iterator_handles_zero_depth_and_rejects_invalid_depth(self) -> None:
+        self.assertEqual(tuple(iter_low_groups(123, 0)), ())
+        with self.assertRaises(ValueError):
+            tuple(iter_low_groups(123, -1))
+        with self.assertRaises(TypeError):
+            tuple(iter_low_groups(123, True))
