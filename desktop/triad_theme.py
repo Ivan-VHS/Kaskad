@@ -18,9 +18,10 @@ THEME_OPTIONS = {
     "07 · Океан / биолюминесценция": "triad-7-ocean-bioluminescence",
     "08 · Инжир / нектар": "triad-8-fig-nectar",
     "09 · Базальт / мох": "triad-9-basalt-moss",
+    "10 · Графит / сигнальный жёлтый": "triad-10-graphite-signal",
 }
 THEME_LABELS = tuple(THEME_OPTIONS)
-DEFAULT_THEME = "triad-1-volcanic-amber"
+DEFAULT_THEME = "triad-10-graphite-signal"
 
 TRIADS = {
     "triad-1-volcanic-amber": ("#0A0B0E", "#F4F5F7", "#FFB800"),
@@ -32,6 +33,7 @@ TRIADS = {
     "triad-7-ocean-bioluminescence": ("#06121E", "#E6F4F1", "#00E5A8"),
     "triad-8-fig-nectar": ("#1B1026", "#F9F6F2", "#F5B700"),
     "triad-9-basalt-moss": ("#0C0F0D", "#F2F4F3", "#A3E635"),
+    "triad-10-graphite-signal": ("#080808", "#F7F7F3", "#FFE600"),
 }
 
 
