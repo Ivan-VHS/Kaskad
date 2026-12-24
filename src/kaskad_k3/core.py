@@ -173,14 +173,15 @@ __all__ = [
 
 
 def parse_k3_pad(word: str) -> int:
-    """Parse an explicitly selected K3-PAD import word."""
-    from .representation.codec import parse_k3_pad as parse_padded, K3SyntaxError as SyntaxError
+    """Parse an explicitly selected K3-PAD import word.
 
     K3-PAD accepts one-to-three digit group tokens, including leading zeroes.
     It retains the strict structural rules: no empty groups, a nonzero most
     significant group, and an explicit terminal k for a zero low group.
     The returned integer is exact; format_k3 returns its strict canonical word.
     """
+    from .representation.codec import parse_k3_pad as parse_padded, K3SyntaxError as SyntaxError
+
     if not isinstance(word, str):
         raise TypeError("word must be a string")
     if not word:
@@ -225,14 +226,15 @@ def parse_k3_pad(word: str) -> int:
 
 
 def parse_k3_raw(word: str) -> tuple[int, ...]:
-    """Parse an explicitly selected K3-RAW high-to-low group sequence."""
-    from .representation.codec import parse_k3_raw as parse_raw, K3SyntaxError as SyntaxError
+    """Parse an explicitly selected K3-RAW high-to-low group sequence.
 
     Unlike a canonical word or K3-PAD import, K3-RAW may retain an explicitly
     written final zero group (for example, 5k0). It is a structural operand,
     not a canonical textual number. A terminal separator is not accepted:
     every raw group must be explicit.
     """
+    from .representation.codec import parse_k3_raw as parse_raw, K3SyntaxError as SyntaxError
+
     if not isinstance(word, str):
         raise TypeError("word must be a string")
     if not word:
