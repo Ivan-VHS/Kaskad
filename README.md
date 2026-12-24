@@ -1,5 +1,18 @@
 # Kaskad — mathematical research corpus and K3 positional system
 
+## Repository map
+
+> One-screen navigation by functional area. Paths are unchanged; this map groups the existing tree.
+
+- **Core and native tools:** [src/](src/) · [native/](native/) · [native-k3/](native-k3/) · [platform/](platform/) · [formal/](formal/)
+- **Research and knowledge:** [book/](book/) · [research/](research/) · [schemas/](schemas/) · [examples/](examples/)
+- **Reader and app surfaces:** [desktop/](desktop/) · [mobile/](mobile/) · [ui/](ui/) · [control-center/](control-center/) · [mora/](mora/) · [design-system/](design-system/) · [site/](site/)
+- **Documentation:** [docs/](docs/) · [ARCHITECTURE.md](ARCHITECTURE.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Verification:** [tests/](tests/)
+- **Tooling and CI:** [.github/](.github/) · [scripts/](scripts/) · [tools/](tools/)
+- **Integrations:** [integrations/](integrations/) · [ecosystem/](ecosystem/) · [federation/](federation/) · [polyglot/](polyglot/) · [reaper/](reaper/) · [reaper_ecosystem/](reaper_ecosystem/)
+- **Governance and delivery:** [.architecture/](.architecture/) · [.vhs/](.vhs/) · [audit/](audit/) · [governance/](governance/) · [distribution/](distribution/)
+- **Root:** [CMakeLists.txt](CMakeLists.txt) · [pyproject.toml](pyproject.toml) · [README.md](README.md) · [LICENSE](LICENSE)
 > Карта проектов: [единый каталог проектов Ivan-VHS](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_INDEX.md).
 
 <p align="center">
