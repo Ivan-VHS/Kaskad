@@ -1,13 +1,15 @@
 # Kaskad — mathematical research corpus and K3 positional system
 
-> Карта проектов: [единый каталог проектов Ivan-VHS](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_INDEX.md).
+## Repository map
 
-<p align="center">
-  <img src="docs/uiux/hero.svg" alt="Kaskad mathematical research corpus and K3 positional system" width="800">
-</p>
+Compact navigation by function; all source paths remain unchanged.
 
-> **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
-
+- **Core:** [src/](src/) · [native/](native/) · [native-k3/](native-k3/) · [platform/](platform/) · [formal/](formal/)
+- **Research:** [book/](book/) · [research/](research/) · [schemas/](schemas/) · [examples/](examples/)
+- **Apps + web:** [desktop/](desktop/) · [mobile/](mobile/) · [ui/](ui/) · [control-center/](control-center/) · [mora/](mora/) · [site/](site/)
+- **Docs + QA:** [docs/](docs/) · [tests/](tests/) · [assets/](assets/) · [design-system/](design-system/)
+- **Tooling:** [.github/](.github/) · [scripts/](scripts/) · [tools/](tools/)
+- **Integration + governance:** [integrations/](integrations/) · [ecosystem/](ecosystem/) · [federation/](federation/) · [polyglot/](polyglot/) · [reaper/](reaper/) · [.architecture/](.architecture/) · [.vhs/](.vhs/)
 ## Research corpus
 
 Kaskad organizes mathematical work into connected, inspectable records:
