@@ -85,6 +85,8 @@ def install_snapshot(archive_path: str | Path, expected_sha256: str,
                 raise SnapshotInstallError("snapshot contains too many archive entries")
             for member in members:
                 relative = safe_archive_path(member.name)
+                if relative == ".kaskad-install-receipt.json":
+                    raise SnapshotInstallError("archive uses a reserved installer receipt path")
                 if relative in seen:
                     raise SnapshotInstallError(f"duplicate archive path: {relative}")
                 seen.add(relative)
