@@ -1,5 +1,5 @@
 ---
-applyTo: "**/*.asm,**/*.c,**/*.css,**/*.h,**/*.html,**/*.js,**/*.mjs,**/*.py,**/*.qss,**/*.rpr,**/*.s,**/*.sh,**/*.swift"
+applyTo: "**/*.asm,**/*.c,**/*.cpp,**/*.cs,**/*.css,**/*.h,**/*.hpp,**/*.html,**/*.js,**/*.mjs,**/*.py,**/*.qss,**/*.rpr,**/*.s,**/*.sh,**/*.swift"
 ---
 
 # Polyglot engineering instructions — 2026
@@ -20,6 +20,18 @@ These rules apply to every source file matched above. Read the root `AGENTS.md`,
 - Keep each language implementation aligned with the canonical domain contract. Do not create a second policy engine merely to mirror an existing one.
 
 ## Language-specific engineering rules
+
+### C++ interop (.cpp, .hpp)
+
+**Canonical owner:** Existing native bridge interfaces and cross-language verification.
+
+Keep native bridge code bounded and versioned. Preserve ABI layout, ownership, calling convention and integer-width semantics. Add compile-time and negative-boundary tests for public bridge changes; do not create a parallel mathematical policy runtime.
+
+### C# interop (.cs)
+
+**Canonical owner:** Existing managed/native contract adapters and examples.
+
+Keep managed code scoped to explicit, versioned contracts. Preserve exact integer and rational semantics at bridge boundaries and test malformed or out-of-range values. Do not represent an adapter or example as a second canonical K3 implementation.
 
 ### Python (.py)
 

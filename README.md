@@ -8,6 +8,14 @@
 
 > **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
 
+## Language editions and research governance
+
+- [English edition](README.en.md)
+- [Ukrainian edition](README.uk.md)
+- [Chinese edition](README.zh-CN.md)
+- [Normative Cascade scientific and mathematical documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)
+- [Kaskad Institute Charter](docs/KASKAD_INSTITUTE_CHARTER.md)
+
 ## Research corpus
 
 Kaskad organizes mathematical work into connected, inspectable records:

@@ -144,7 +144,11 @@ This section translates the owner's durable engineering preferences into reposit
 - Keep user data and existing repository changes safe; review the full diff and verify the resulting branch/PR/CI state before reporting.
 - A task is complete only when its stated acceptance criteria pass or the remaining blocker is precisely documented with evidence, impact and a concrete next step.
 
-### Ecosystem coherence
+### Mandatory continuity doctrine
+
+The repository must follow [`docs/CONTINUITY_DOCTRINE_V1.md`](docs/CONTINUITY_DOCTRINE_V1.md). Controls `C001–C100` are mandatory engineering requirements; status claims must be supported by the evidence ledger and executable verification.
+
+## Ecosystem coherence
 
 The ecosystem roadmap (DAK, Pytyliki, Kaskad, OPlague/Oplag, Reaper and Ventu/VentuSample) is a strategic direction, not proof that every proposed subsystem or product name is already implemented. Follow the checked-in federation, language profile, ADRs and repository-specific ownership as the current source of truth. Cross-repository changes require explicit versioned contracts, compatibility evidence and coordinated tests; do not force a migration merely to make repositories look uniform.
 
