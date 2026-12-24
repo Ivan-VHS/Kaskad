@@ -264,6 +264,7 @@ class KaskadWorkbench(tk.Tk):
             background=[("selected", palette["active"])],
             foreground=[("selected", palette["accent"])],
         )
+        apply_concept_tk(self, style, "chronos")
     def _build(self) -> None:
         palette = self._palette
         page = tk.Frame(self, background=palette["page"], padx=24, pady=22)
