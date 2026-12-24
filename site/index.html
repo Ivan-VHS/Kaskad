@@ -160,6 +160,37 @@ input,select,textarea{border-radius:12px;border-color:var(--ivhs-polish-edge)}
 @media(max-width:620px){.container{width:min(100% - 28px,1220px)}.nav-links{gap:12px}.hero{padding-top:clamp(48px,12vw,78px)}.feature-grid,.grid{grid-template-columns:1fr}.console,.arch-panel,.start-box,.note-panel{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
+
+/* Research editorial finish — retain Jade / Ruin / Obsidian semantics. */
+.brand-mark { border-radius: 10px; }
+.console, .start-copy, .clone-panel { border-radius: 20px; }
+.feature, .step { border-radius: 16px; }
+.feature, .step, .note-panel {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.065), 0 16px 34px rgba(0,0,0,.14);
+}
+.feature, .step { transition: border-color .18s ease, transform .18s ease, background .18s ease; }
+.feature:hover, .step:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb,var(--accent) 45%,var(--line));
+}
+.panel-foot { border: 1px solid color-mix(in srgb,var(--accent) 22%,transparent); }
+.clone-line { border-radius: 10px; }
+.copy { min-height: 38px; border-radius: 8px; }
+.site-header { background: color-mix(in srgb,var(--bg) 90%,transparent); }
+.nav-cta, .button { border-radius: 11px; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 4px;
+}
+@media (max-width: 640px) {
+  .hero { padding-top: 48px; }
+  .feature, .step { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature, .step, .nav-cta, .button { transition: none; }
+  .feature:hover, .step:hover, .nav-cta:hover, .button:hover { transform: none; }
+}
+
 </style>
 <link rel="stylesheet" href="../design-system/ivhs-concept-2027.css">
 </head>
