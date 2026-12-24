@@ -173,14 +173,15 @@ __all__ = [
 
 
 def parse_k3_pad(word: str) -> int:
-    """Parse an explicitly selected K3-PAD import word."""
-    from .representation.codec import parse_k3_pad as parse_padded, K3SyntaxError as SyntaxError
+    """Parse an explicitly selected K3-PAD import word.
 
     K3-PAD accepts one-to-three digit group tokens, including leading zeroes.
     It retains the strict structural rules: no empty groups, a nonzero most
     significant group, and an explicit terminal k for a zero low group.
     The returned integer is exact; format_k3 returns its strict canonical word.
     """
+    from .representation.codec import parse_k3_pad as parse_padded, K3SyntaxError as SyntaxError
+
     if not isinstance(word, str):
         raise TypeError("word must be a string")
     if not word:
