@@ -55,6 +55,19 @@ print(format_k3(1001))  # 1k1
 
 The implementation uses Python integers and exact rational arithmetic in the K3-TI finite-measure API. Continuous integrals and floating-point approximations are outside that exact reference API.
 
+## Install Kaskad Workbench packages
+
+Use the repository package installer for the Workbench and other independently installable entries:
+
+```sh
+python .ivhs-package-manager/installer.py
+python .ivhs-package-manager/installer.py list
+python .ivhs-package-manager/installer.py install kaskad-workbench --target ~/Applications/Kaskad
+python .ivhs-package-manager/installer.py verify --target ~/Applications/Kaskad
+```
+
+The user install root is `~/Applications/Kaskad`; the Workbench package is placed under `kaskad-workbench/`. Other package IDs are listed by the installer. See the [installer guide](.ivhs-package-manager/README.md) and [catalogue](.ivhs-package-manager/catalog.json).
+
 ## Open the research website
 
 **Requirements:** Python 3 for the local static server and a modern browser.
