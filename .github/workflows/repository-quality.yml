@@ -17,7 +17,6 @@ concurrency:
 
 jobs:
   changed-file-quality:
-    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     name: Changed-file lint and policy
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -63,6 +62,5 @@ jobs:
           VALIDATE_YAML: true
           VALIDATE_YAML_PRETTIER: true
           MARKDOWN_CONFIG_FILE: .markdown-lint.yml
-          LINTER_RULES_PATH: .
           YAML_CONFIG_FILE: .yamllint.yml
           ENABLE_COMMITLINT_STRICT_MODE: true

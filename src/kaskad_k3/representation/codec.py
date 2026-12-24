@@ -1,7 +1,8 @@
-"""Compatibility facade for canonical K3 representation operations.
+"""Compatibility exports for the canonical K3 syntax implementation.
 
-The implementation lives in :mod:`kaskad_k3.syntax`. This module keeps the
-historic subpackage import path without introducing a second implementation.
+The implementation is owned by :mod:`kaskad_k3.syntax`. Keeping this module
+as a thin facade preserves historical imports without maintaining a second
+copy of parsing, formatting and coefficient-normalization logic.
 """
 
 from ..syntax import (

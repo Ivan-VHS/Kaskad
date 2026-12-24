@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from fractions import Fraction
 from math import gcd, inf
 
@@ -106,19 +106,24 @@ def divmod_radix(value: int) -> tuple[int, int]:
     return divmod(number, RADIX)
 
 
-def low_groups(value: int, count: int) -> tuple[int, ...]:
-    """Return count least-significant magnitude groups, zero-padded."""
+def iter_low_groups(value: int, count: int) -> Iterator[int]:
+    """Yield least-significant radix-1000 groups without buffering them.
+
+    This keeps deep inspections lazy: consumers can stop early without
+    materializing the remaining groups in memory.
+    """
     number = abs(_require_int(value, "value"))
     length = _require_int(count, "count")
     if length < 0:
         raise ValueError("count must be nonnegative")
-    groups: list[int] = []
     for _ in range(length):
         number, group = divmod(number, RADIX)
-        groups.append(group)
-    return tuple(groups)
+        yield group
 
 
+def low_groups(value: int, count: int) -> tuple[int, ...]:
+    """Return count least-significant magnitude groups, zero-padded."""
+    return tuple(iter_low_groups(value, count))
 def equal(left: str, right: str) -> bool:
     """Return whether two canonical K3 words encode the same integer."""
     return compare(left, right) == 0
@@ -156,6 +161,7 @@ __all__ = [
     "divmod_radix",
     "equal",
     "low_groups",
+    "iter_low_groups",
     "congruent_mod_radix_power",
     "distance_1000",
     "evaluate_coefficients",
