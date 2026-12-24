@@ -2,25 +2,14 @@
 
 ## Repository map
 
-> One-screen navigation by functional area. Paths are unchanged; this map groups the existing tree.
+Compact navigation by function; all source paths remain unchanged.
 
-- **Core and native tools:** [src/](src/) · [native/](native/) · [native-k3/](native-k3/) · [platform/](platform/) · [formal/](formal/)
-- **Research and knowledge:** [book/](book/) · [research/](research/) · [schemas/](schemas/) · [examples/](examples/)
-- **Reader and app surfaces:** [desktop/](desktop/) · [mobile/](mobile/) · [ui/](ui/) · [control-center/](control-center/) · [mora/](mora/) · [design-system/](design-system/) · [site/](site/)
-- **Documentation:** [docs/](docs/) · [ARCHITECTURE.md](ARCHITECTURE.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
-- **Verification:** [tests/](tests/)
-- **Tooling and CI:** [.github/](.github/) · [scripts/](scripts/) · [tools/](tools/)
-- **Integrations:** [integrations/](integrations/) · [ecosystem/](ecosystem/) · [federation/](federation/) · [polyglot/](polyglot/) · [reaper/](reaper/) · [reaper_ecosystem/](reaper_ecosystem/)
-- **Governance and delivery:** [.architecture/](.architecture/) · [.vhs/](.vhs/) · [audit/](audit/) · [governance/](governance/) · [distribution/](distribution/)
-- **Root:** [CMakeLists.txt](CMakeLists.txt) · [pyproject.toml](pyproject.toml) · [README.md](README.md) · [LICENSE](LICENSE)
-> Карта проектов: [единый каталог проектов Ivan-VHS](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_INDEX.md).
-
-<p align="center">
-  <img src="docs/uiux/hero.svg" alt="Kaskad mathematical research corpus and K3 positional system" width="800">
-</p>
-
-> **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
-
+- **Core:** [src/](src/) · [native/](native/) · [native-k3/](native-k3/) · [platform/](platform/) · [formal/](formal/)
+- **Research:** [book/](book/) · [research/](research/) · [schemas/](schemas/) · [examples/](examples/)
+- **Apps + web:** [desktop/](desktop/) · [mobile/](mobile/) · [ui/](ui/) · [control-center/](control-center/) · [mora/](mora/) · [site/](site/)
+- **Docs + QA:** [docs/](docs/) · [tests/](tests/) · [assets/](assets/) · [design-system/](design-system/)
+- **Tooling:** [.github/](.github/) · [scripts/](scripts/) · [tools/](tools/)
+- **Integration + governance:** [integrations/](integrations/) · [ecosystem/](ecosystem/) · [federation/](federation/) · [polyglot/](polyglot/) · [reaper/](reaper/) · [.architecture/](.architecture/) · [.vhs/](.vhs/)
 ## Research corpus
 
 Kaskad organizes mathematical work into connected, inspectable records:
