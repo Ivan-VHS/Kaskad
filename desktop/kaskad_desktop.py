@@ -180,7 +180,7 @@ class KaskadWorkbench(tk.Tk):
             background=palette["raised"],
             foreground=palette["text"],
             bordercolor=palette["border"],
-            padding=(14, 9),
+            padding=(16, 11),
             focusthickness=2,
             focuscolor=palette["accent"],
         )
@@ -215,7 +215,7 @@ class KaskadWorkbench(tk.Tk):
             foreground=palette["text"],
             insertcolor=palette["accent"],
             bordercolor=palette["border"],
-            padding=(10, 8),
+            padding=(12, 10),
         )
         style.configure(
             "TCombobox",
@@ -236,7 +236,7 @@ class KaskadWorkbench(tk.Tk):
             fieldbackground=palette["surface"],
             foreground=palette["text"],
             bordercolor=palette["border"],
-            rowheight=34,
+            rowheight=38,
             font=("Segoe UI", 10),
         )
         style.configure(
@@ -264,6 +264,7 @@ class KaskadWorkbench(tk.Tk):
             background=[("selected", palette["active"])],
             foreground=[("selected", palette["accent"])],
         )
+        apply_concept_tk(self, style, "chronos")
     def _build(self) -> None:
         palette = self._palette
         page = tk.Frame(self, background=palette["page"], padx=24, pady=22)

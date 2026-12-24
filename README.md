@@ -1,15 +1,15 @@
 # Kaskad — mathematical research corpus and K3 positional system
 
-> Карта проектов: [единый каталог проектов Ivan-VHS](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_INDEX.md).
+## Repository map
 
-<p align="center">
-  <img src="assets/ivan-vhs-brand.svg" alt="Ivan-VHS — Kaskad" width="800">
-</p>
+Compact navigation by function; all source paths remain unchanged.
 
-![Ivan-VHS brand identity](assets/ivan-vhs-brand.svg)
-
-> **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
-
+- **Core:** [src/](src/) · [native/](native/) · [native-k3/](native-k3/) · [platform/](platform/) · [formal/](formal/)
+- **Research:** [book/](book/) · [research/](research/) · [schemas/](schemas/) · [examples/](examples/)
+- **Apps + web:** [desktop/](desktop/) · [mobile/](mobile/) · [ui/](ui/) · [control-center/](control-center/) · [mora/](mora/) · [site/](site/)
+- **Docs + QA:** [docs/](docs/) · [tests/](tests/) · [assets/](assets/) · [design-system/](design-system/)
+- **Tooling:** [.github/](.github/) · [scripts/](scripts/) · [tools/](tools/)
+- **Integration + governance:** [integrations/](integrations/) · [ecosystem/](ecosystem/) · [federation/](federation/) · [polyglot/](polyglot/) · [reaper/](reaper/) · [.architecture/](.architecture/) · [.vhs/](.vhs/)
 ## Research corpus
 
 Kaskad organizes mathematical work into connected, inspectable records:
@@ -54,6 +54,19 @@ print(format_k3(1001))  # 1k1
 ```
 
 The implementation uses Python integers and exact rational arithmetic in the K3-TI finite-measure API. Continuous integrals and floating-point approximations are outside that exact reference API.
+
+## Install Kaskad Workbench packages
+
+Use the repository package installer for the Workbench and other independently installable entries:
+
+```sh
+python .ivhs-package-manager/installer.py
+python .ivhs-package-manager/installer.py list
+python .ivhs-package-manager/installer.py install kaskad-workbench --target ~/Applications/Kaskad
+python .ivhs-package-manager/installer.py verify --target ~/Applications/Kaskad
+```
+
+The user install root is `~/Applications/Kaskad`; the Workbench package is placed under `kaskad-workbench/`. Other package IDs are listed by the installer. See the [installer guide](.ivhs-package-manager/README.md) and [catalogue](.ivhs-package-manager/catalog.json).
 
 ## Open the research website
 
@@ -130,7 +143,7 @@ This repository follows the [IVHS Triad 22 color system](design-system/IVHS_COLO
 
 ## Ivan-VHS brand standard
 
-Kaskad follows the shared Ivan-VHS portfolio identity. The canonical project lockup is [`assets/ivan-vhs-brand.svg`](assets/ivan-vhs-brand.svg); research notation, claims, evidence and mathematical content remain repository-specific.
+Kaskad follows the shared Ivan-VHS portfolio identity. The canonical project lockup is [`docs/uiux/hero.svg`](docs/uiux/hero.svg); research notation, claims, evidence and mathematical content remain repository-specific.
 
 
 ## Product core audit

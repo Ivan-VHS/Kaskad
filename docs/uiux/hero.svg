@@ -1,21 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="t d">
-<title id="t">KASKAD — K3 PROOF ATLAS</title><desc id="d">An exact mathematical atlas of positional groups, proof pathways, crystalline geometry and reproducible computational evidence.</desc>
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#050505"/><stop offset=".6" stop-color="#111315"/><stop offset="1" stop-color="#1F1F1F"/></linearGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#FFFFFF" stroke-opacity=".055"/></pattern></defs>
-<rect width="1200" height="320" fill="url(#bg)"/><rect width="1200" height="320" fill="url(#grid)"/><path d="M0 0H1200V6H0Z" fill="#6F9D8C"/>
-<text x="56" y="58" fill="#6F9D8C" font-family="IBM Plex Mono,monospace" font-size="13" letter-spacing="3">K3 PROOF ATLAS / EXACT RESEARCH</text>
-<text x="52" y="145" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="82" font-weight="900" letter-spacing="-4">KASKAD</text>
-<text x="58" y="187" fill="#6F9D8C" font-family="IBM Plex Mono,monospace" font-size="16" font-weight="700">POSITIONAL SYSTEM · BASE 1000</text>
-<text x="58" y="226" fill="#D4D4D4" font-family="Inter,Arial,sans-serif" font-size="15">Exact operations. Formal claims. Reproducible evidence.</text>
-<path d="M58 251H690" stroke="#4A4A4A" stroke-width="2"/><path d="M58 251H354" stroke="#6F9D8C" stroke-width="3"/>
-<text x="58" y="280" fill="#737373" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="2">DEFINITION / DERIVATION / COUNTEREXAMPLE / PROOF</text>
-<g transform="translate(755 28)">
-<rect width="400" height="264" fill="#050505" stroke="#4A4A4A" stroke-width="2"/>
-<path d="M200 28L340 132L200 236L60 132Z" fill="none" stroke="#6F9D8C" stroke-width="2"/>
-<path d="M200 48L316 132L200 216L84 132Z" fill="#6F9D8C" fill-opacity=".1" stroke="#6F9D8C" stroke-width="2"/>
-<path d="M200 68V196M104 132H296M133 84L267 180M267 84L133 180" stroke="#6F9D8C" stroke-opacity=".65"/>
-<rect x="153" y="105" width="94" height="54" fill="#1F1F1F" stroke="#6F9D8C" stroke-width="2"/><text x="200" y="139" text-anchor="middle" fill="#F6F5F2" font-family="Georgia,serif" font-size="25" font-weight="700">K3</text>
-<g fill="#FFFFFF" font-family="IBM Plex Mono,monospace" font-size="10"><text x="20" y="30">001</text><text x="350" y="30">017</text><text x="20" y="249">999</text><text x="350" y="249">1000</text></g>
-<g stroke="#6F9D8C" stroke-width="2"><path d="M18 132H60M340 132H382M200 8V28M200 236V256"/></g>
-<text x="18" y="277" fill="#737373" font-family="IBM Plex Mono,monospace" font-size="8">STRUCTURE → CLAIM → EVIDENCE</text>
-</g>
-</svg>
+<title id="t">KASKAD — K3 Proof Atlas</title><desc id="d">A precision mathematical crystal with nested geometric proofs and coordinate systems.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#050607"/><stop offset=".6" stop-color="#111516"/><stop offset="1" stop-color="#252D2C"/></linearGradient>
+ <linearGradient id="crystal" x2="1" y2="1"><stop stop-color="#D4E7DC"/><stop offset=".3" stop-color="#6F9D8C"/><stop offset=".7" stop-color="#284D42"/><stop offset="1" stop-color="#101C1B"/></linearGradient>
+ <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#A8CCB9"/><stop offset="1" stop-color="#456E61"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#DDE8E1" stroke-opacity=".06"/></pattern>
+</defs>
+<rect width="1200" height="320" fill="url(#bg)"/><rect width="1200" height="320" fill="url(#grid)"/><path d="M0 0H1200V5H0Z" fill="#6F9D8C"/>
+<text x="56" y="55" fill="#6F9D8C" font-family="monospace" font-size="12" letter-spacing="3">K3 PROOF ATLAS / EXACT RESEARCH</text>
+<text x="52" y="145" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="82" font-weight="900" letter-spacing="-4">KASKAD</text>
+<text x="58" y="188" fill="#8AB7A2" font-family="monospace" font-size="16" letter-spacing="2">POSITIONAL SYSTEM · BASE 1000</text>
+<text x="58" y="226" fill="#D4DAD6" font-family="Arial,sans-serif" font-size="15">Exact operations. Formal claims. Reproducible evidence.</text>
+<path d="M58 253H680" stroke="#4C5A56" stroke-width="2"/><path d="M58 253H356" stroke="#6F9D8C" stroke-width="4"/>
+<g transform="translate(745 12)">
+ <ellipse cx="205" cy="260" rx="192" ry="22" fill="#6F9D8C" opacity=".3" filter="url(#glow)"/>
+ <path d="M205 8L373 95L332 242L205 299L63 221L28 87Z" fill="url(#crystal)" stroke="#A8CCB9" stroke-width="2"/>
+ <path d="M205 8L205 299M28 87L332 242M373 95L63 221M205 8L63 221M205 8L332 242" fill="none" stroke="#D4E7DC" stroke-opacity=".8" stroke-width="2"/>
+ <path d="M205 8L295 102L205 170L111 102Z" fill="#B8D9C8" fill-opacity=".35" stroke="#D4E7DC" stroke-width="2"/>
+ <path d="M111 102L205 170V299L63 221Z" fill="#274C42" fill-opacity=".65" stroke="#A8CCB9"/>
+ <path d="M295 102L373 95L332 242L205 299V170Z" fill="#10201D" fill-opacity=".55" stroke="#A8CCB9"/>
+ <path d="M205 8V170M111 102L295 102M63 221L205 170L332 242" stroke="#E7F0EA" stroke-width="2"/>
+ <path d="M165 94L205 66L246 94L246 142L205 170L165 142Z" fill="#101C1B" stroke="#D4E7DC" stroke-width="2"/>
+ <text x="205" y="127" text-anchor="middle" fill="#E5F0E8" font-family="Georgia,serif" font-size="28" font-weight="bold">K3</text>
+ <g stroke="#6F9D8C" stroke-width="2" fill="none"><path d="M10 35H92L124 66M390 40H318L286 72M0 262H75L104 234M404 260H328L299 229"/></g>
+ <g fill="#D4E7DC"><circle cx="10" cy="35" r="4"/><circle cx="390" cy="40" r="4"/><circle cx="0" cy="262" r="4"/><circle cx="404" cy="260" r="4"/></g>
+ <text x="16" y="292" fill="#A8CCB9" font-family="monospace" font-size="9" letter-spacing="2">STRUCTURE → CLAIM → EVIDENCE</text>
+</g></svg>

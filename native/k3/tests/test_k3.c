@@ -252,21 +252,41 @@ static void test_radix_division_groups_and_units(void) {
 
 static void test_buffer_and_capacity_fail_closed(void) {
     k3_value value = parse_word("123");
-    char output[2];
+    char output[4] = {'X', 'X', 'X', 'X'};
     size_t required = 0U;
     k3_error error;
-    assert(k3_format(&value, output, sizeof output, &required, &error) == K3_BUFFER_TOO_SMALL);
+    assert(k3_format(&value, output, 2U, &required, &error) == K3_BUFFER_TOO_SMALL);
     assert(required == 4U);
+    assert(output[0] == 'X' && output[1] == 'X' && output[2] == 'X' && output[3] == 'X');
+    assert(k3_format(&value, output, sizeof output, &required, &error) == K3_OK);
+    assert(strcmp(output, "123") == 0 && required == 4U);
+
+    /* The public arithmetic API supports in-place output aliasing. */
+    k3_value alias = parse_word("999");
+    k3_value one = parse_word("1");
+    assert(k3_add(&alias, &one, &alias, &error) == K3_OK);
+    expect_word(&alias, "1k");
+    alias = parse_word("1k");
+    one = parse_word("1");
+    assert(k3_subtract(&alias, &one, &alias, &error) == K3_OK);
+    expect_word(&alias, "999");
+    alias = parse_word("1k");
+    one = parse_word("1k");
+    assert(k3_multiply(&alias, &one, &alias, &error) == K3_OK);
+    expect_word(&alias, "1k0k");
 
     k3_value full;
     k3_value_zero(&full);
     full.sign = 1;
     full.length = K3_MAX_GROUPS;
     for (size_t index = 0U; index < K3_MAX_GROUPS; ++index) full.groups[index] = 999U;
-    k3_value one = parse_word("1");
     k3_value result;
+    k3_value before;
+    memset(&result, 0xA5, sizeof result);
+    before = result;
     assert(k3_value_is_valid(&full));
     assert(k3_add(&full, &one, &result, &error) == K3_CAPACITY_EXCEEDED);
+    assert(memcmp(&result, &before, sizeof result) == 0);
 
     k3_value thousand = parse_word("1k");
     assert(k3_multiply(&full, &thousand, &result, &error) == K3_CAPACITY_EXCEEDED);
