@@ -1,5 +1,8 @@
 # Kaskad
 
+<!-- README_LANGUAGE_SWITCHER -->
+**Мови:** [English](README.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
+<!-- /README_LANGUAGE_SWITCHER -->
 > Мапа проєктів: [єдиний каталог проєктів Ivan-VHS](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_INDEX.md).
 
 ![Kaskad — Ivan-VHS portfolio hero](docs/uiux/hero.svg)
@@ -105,3 +108,75 @@ Python reference package і native utilities — незалежні реаліз
 
 ## Повнота інженерної організації репозиторію
 Карта приймання проєкту за шкалою 0→100: [профіль інженерної повноти](docs/REPOSITORY_ENGINEERING_COMPLETENESS_V1.md). Машинний контракт шляхів і workflow: [repository-completeness.v1.json](repository-completeness.v1.json). Перевірка запускається командою `python tools/verify_repository_completeness.py`.
+
+## Встановлення Kaskad Workbench
+
+Для Workbench та окремих компонентів використовується пакетний інсталятор репозиторію:
+
+```sh
+python .ivhs-package-manager/installer.py
+python .ivhs-package-manager/installer.py list
+python .ivhs-package-manager/installer.py install kaskad-workbench --target ~/Applications/Kaskad
+python .ivhs-package-manager/installer.py verify --target ~/Applications/Kaskad
+```
+
+Корінь користувацького встановлення — `~/Applications/Kaskad`; пакет Workbench розміщується в `kaskad-workbench/`. Інші ID наведено в каталозі інсталятора. Див. [інструкцію інсталятора](.ivhs-package-manager/README.md) і [каталог пакетів](.ivhs-package-manager/catalog.json).
+
+## Дослідницький сайт і native utilities
+
+Запуск статичного дослідницького сайту:
+
+```sh
+python -m http.server 8080 --directory site
+```
+
+Відкрий [http://127.0.0.1:8080](http://127.0.0.1:8080). Сайт є шаром представлення; канонічні визначення, твердження, дослідницькі документи та обчислювальні свідчення залишаються в репозиторії.
+
+![Поточний дослідницький сайт Kaskad](assets/screenshots/kaskad-live-site.png)
+
+Кореневий CMake-проєкт надає нативні інструменти дослідницького пошуку й доступу до функцій:
+
+```sh
+cmake -S . -B build
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+Python reference package K3 і native utilities — незалежні поверхні реалізації. Успішне збирання нативних інструментів саме по собі не підтверджує математичний статус доведення.
+
+## Типи свідчень та їх тлумачення
+
+| Тип запису | Що він встановлює |
+|---|---|
+| Визначення | Значення математичного об'єкта або терміна |
+| Постулат / припущення | Явно оголошена передумова аргументу |
+| Теорема з доведенням | Наслідок, виведений за заданих припущень |
+| Гіпотеза / conjecture | Відкрите твердження, що потребує доведення або контрприкладу |
+| Незалежний review | Оцінка конкретного аргументу або твердження |
+| Скінченний обчислювальний тест | Поведінка лише для фактично виконаних випадків |
+
+Успішний software test не є математичним доведенням. Чернетка доведення не означає автоматичного незалежного review. Скінченне обчислення може підтримати або поставити під сумнів твердження лише в межах власних вхідних даних і процедури. Статус кожного твердження потрібно перевіряти в його канонічному записі, а не виводити з короткого опису чи схеми.
+
+## Дослідницька документація та управління
+
+- [Повний дослідницький індекс](docs/INDEX.md)
+- [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
+- [Канонічний синтаксис K3](docs/K3_CANONICAL_SYNTAX.md)
+- [Арифметика складеної основи K3](docs/K3_COMPOSITE_RADIX_ARITHMETIC.md)
+- [Наукова консолідація K3](docs/K3_SCIENTIFIC_CONSOLIDATION.md)
+- [Реєстр тверджень K3](docs/K3_CLAIM_REGISTRY.json)
+- [Еталонні вектори K3](docs/K3_REFERENCE_VECTORS.json)
+- [Формальна епістемічна система та framework доведень](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
+- [Контрприклади й межі](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)
+- [Простежуваність реалізації](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md)
+- [Книги та поширення](book/README.md)
+
+## Візуальна система, внесок і статус
+
+Проєкт використовує [кольорову систему IVHS Triad 22](design-system/IVHS_COLOR_SYSTEM_V1.md). Канонічний контракт 22 кольорових token перевіряється командою `python design-system/validate_palette.py`.
+
+- [Початок роботи](GETTING_STARTED.md): збирання, запуск і перевірка першого підтримуваного workflow.
+- [FAQ](FAQ.md): типові запитання та межі проєкту.
+- [Аудит product core](PRODUCT_CORE_AUDIT_V1.json): відібрані модулі, спостережуваний стан реалізації, шляхи вихідного коду та productization gates.
+
+Аудит є контрактом відбору й інтеграції; його статуси не означають підтвердженої runtime- або release-готовності. Перед змінами прочитай [CONTRIBUTING.md](CONTRIBUTING.md). Ліцензія — [Apache-2.0](LICENSE).
