@@ -654,13 +654,6 @@ static void activate_category(int index)
     default:SetFocus(g_modules);status_text(L"Приложения и вычислительные модули.");break;
     }
 }
-static void choose_and_open(void)
-{
-    if(open_source_dialog()){
-        if(load_editor_file())status_text(L"Исходный файл открыт.");
-        else status_text(L"Не удалось прочитать UTF-8 исходник.");
-    }
-}
 static LRESULT CALLBACK app_proc(HWND window,UINT message,WPARAM wparam,LPARAM lparam)
 {
     switch(message){
