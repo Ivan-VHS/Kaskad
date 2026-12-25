@@ -13,6 +13,7 @@
 #include <math.h>
 
 #include "plot_engine.h"
+#include "kaskad_studio/k3_workspace.h"
 
 enum {
     ID_PROJECT=2001, ID_EDITOR=2002, ID_CONSOLE=2003, ID_DATA=2004,
@@ -21,6 +22,8 @@ enum {
     ID_HISTORY=2020, ID_RESULTS=2021, ID_HELP=2022, ID_DOC_ODE=2030, ID_DOC_REGRESSION=2031,
     ID_DOC_PDE=2032, ID_DOC_NEW=2033, ID_PLOT_TAB=2034, ID_CONSOLE_TAB=2035, ID_HISTORY_TAB=2036,
     ID_CAT_BASE=2100, ID_TOOL_BASE=2200, ID_WIN_MIN=2300, ID_WIN_MAX=2301, ID_WIN_CLOSE=2302,
+    ID_K3_LEFT=2400, ID_K3_OPERATION=2401, ID_K3_RIGHT=2402,
+    ID_K3_RUN=2403, ID_K3_OUTPUT=2404,
     WM_APP_RUN_DONE=WM_APP+31
 };
 #define APP_CLASS L"KaskadScientificStudio"
@@ -39,6 +42,7 @@ static HWND g_main,g_nav,g_editor,g_console,g_data,g_plot,g_status,g_modules,g_h
 static HWND g_open,g_save,g_run,g_csv,g_demo,g_clear,g_stop,g_new;
 static HWND g_categories[9],g_tools[13],g_doc_tabs[3],g_doc_new,g_plot_tab,g_console_tab,g_history_tab;
 static HWND g_win_min,g_win_max,g_win_close;
+static HWND g_k3_left,g_k3_operation,g_k3_right,g_k3_run,g_k3_output;
 static HFONT g_ui_font,g_heading_font,g_mono_font,g_small_font,g_title_font;
 static HBRUSH g_page_brush,g_panel_brush,g_work_brush,g_header_brush;
 static wchar_t g_source_path[32768];
@@ -488,11 +492,88 @@ static void draw_footer(HDC dc,int width,int height)
     draw_text(dc,L"CPU: 12%",make_rect(1100,y+1,1300,height-1),g_ui_font,C_MUTED,DT_CENTER|DT_VCENTER|DT_SINGLELINE);
     draw_text(dc,L"Проект: examples   ✓",make_rect(1320,y+1,width-18,height-1),g_heading_font,C_WHITE,DT_RIGHT|DT_VCENTER|DT_SINGLELINE);
 }
+static int read_ascii_k3_word(HWND control,char *output,size_t capacity)
+{
+    int length;
+    wchar_t *wide;
+    size_t index;
+    if(control==NULL||output==NULL||capacity<2u) return 0;
+    length=GetWindowTextLengthW(control);
+    if(length<=0||(size_t)length>=capacity) return 0;
+    wide=(wchar_t*)malloc(((size_t)length+1u)*sizeof(wchar_t));
+    if(wide==NULL) return 0;
+    if(GetWindowTextW(control,wide,length+1)<=0) { free(wide); return 0; }
+    for(index=0U;index<(size_t)length;++index) {
+        if(wide[index]>0x7Fu) { free(wide); return 0; }
+        output[index]=(char)wide[index];
+    }
+    output[length]='\0';
+    free(wide);
+    return 1;
+}
+
+static void run_k3_calculation(void)
+{
+    char left[17000],right[17000],result[17000];
+    wchar_t display[17000];
+    k3_error error;
+    k3_status status;
+    LRESULT selected;
+    k3_studio_operation operation;
+
+    if(!read_ascii_k3_word(g_k3_left,left,sizeof(left))||
+       !read_ascii_k3_word(g_k3_right,right,sizeof(right))) {
+        SetWindowTextW(g_k3_output,L"Enter canonical ASCII K3 words.");
+        status_text(L"K3 input must be non-empty ASCII words.");
+        return;
+    }
+
+    selected=SendMessageW(g_k3_operation,CB_GETCURSEL,0,0);
+    switch(selected) {
+        case 0: operation=K3_STUDIO_ADD; break;
+        case 1: operation=K3_STUDIO_SUBTRACT; break;
+        case 2: operation=K3_STUDIO_MULTIPLY; break;
+        case 3: operation=K3_STUDIO_COMPARE; break;
+        default:
+            SetWindowTextW(g_k3_output,L"Select an exact operation.");
+            return;
+    }
+
+    status=kaskad_studio_k3_calculate(left,right,operation,result,sizeof(result),&error);
+    if(status==K3_OK) {
+        if(MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,result,-1,
+            display,(int)(sizeof(display)/sizeof(display[0])))<=0) {
+            SetWindowTextW(g_k3_output,L"Result display failed.");
+            status_text(L"K3 result could not be displayed.");
+            return;
+        }
+        SetWindowTextW(g_k3_output,display);
+        status_text(L"Exact K3 computation completed. This result is not a proof.");
+        return;
+    }
+
+    {
+        wchar_t name[64]=L"unknown";
+        wchar_t detail[160]=L"Input rejected.";
+        (void)MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,k3_status_name(status),
+            -1,name,(int)(sizeof(name)/sizeof(name[0])));
+        if(error.message[0]!='\0') {
+            (void)MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,error.message,
+                -1,detail,(int)(sizeof(detail)/sizeof(detail[0])));
+        }
+        (void)swprintf(display,sizeof(display)/sizeof(display[0]),
+            L"K3 error [%ls]: %ls",name,detail);
+        SetWindowTextW(g_k3_output,display);
+        status_text(L"K3 rejected the input. No result was produced.");
+    }
+}
+
 static void layout_controls(HWND window)
 {
     RECT r;int w,h,content_h,left_w,center_w,right_w,upper_h,lower_y,lower_h;
     int project_h,workspace_h,lower_total,console_w,results_w,help_w;
     int i,x,cat_w,tool_x,tool_total=0;int tool_widths[13]={72,82,88,92,70,88,88,96,78,86,92,76,100};
+    const int pane_top=222;
     GetClientRect(window,&r);w=r.right;h=r.bottom;if(w<900||h<500)return;
     x=12;cat_w=(w-24-8*7)/9;
     for(i=0;i<9;i++){if(g_categories[i])MoveWindow(g_categories[i],x,56,cat_w,58,TRUE);x+=cat_w+7;}
@@ -504,20 +585,27 @@ static void layout_controls(HWND window)
         if(g_tools[i])MoveWindow(g_tools[i],tool_x,122,tw,52,TRUE);
         tool_x+=tw+5;
     }
-    content_h=h-36-182-8;
+
+    MoveWindow(g_k3_left,12,182,205,30,TRUE);
+    MoveWindow(g_k3_operation,224,182,132,150,TRUE);
+    MoveWindow(g_k3_right,363,182,205,30,TRUE);
+    MoveWindow(g_k3_run,575,182,116,30,TRUE);
+    MoveWindow(g_k3_output,698,182,w-710,30,TRUE);
+
+    content_h=h-36-pane_top-8;
     left_w=w*195/1000;if(left_w<280)left_w=280;
     right_w=w*395/1000;if(right_w<480)right_w=480;
     center_w=w-left_w-right_w-32-24;
     if(center_w<350){left_w=(w-56)*22/100;right_w=(w-56)*39/100;center_w=w-left_w-right_w-56;}
     upper_h=(content_h-8)*58/100;if(upper_h<300)upper_h=300;if(upper_h>content_h-170)upper_h=content_h-170;
-    lower_y=182+upper_h+8;lower_h=content_h-upper_h-8;
+    lower_y=pane_top+upper_h+8;lower_h=content_h-upper_h-8;
     project_h=content_h*31/100;workspace_h=(content_h-project_h)*38/100;
     lower_total=center_w+right_w;console_w=lower_total*41/100;results_w=lower_total*29/100;help_w=lower_total-console_w-results_w-16;
-    p_project=make_pane(12,182,left_w,project_h);
-    p_workspace=make_pane(12,182+project_h+8,left_w,workspace_h);
-    p_modules=make_pane(12,182+project_h+workspace_h+16,left_w,content_h-project_h-workspace_h-16);
-    p_editor=make_pane(12+left_w+8,182,center_w,upper_h);
-    p_plot=make_pane(12+left_w+16+center_w,182,right_w,upper_h);
+    p_project=make_pane(12,pane_top,left_w,project_h);
+    p_workspace=make_pane(12,pane_top+project_h+8,left_w,workspace_h);
+    p_modules=make_pane(12,pane_top+project_h+workspace_h+16,left_w,content_h-project_h-workspace_h-16);
+    p_editor=make_pane(12+left_w+8,pane_top,center_w,upper_h);
+    p_plot=make_pane(12+left_w+16+center_w,pane_top,right_w,upper_h);
     p_console=make_pane(12+left_w+8,lower_y,console_w,lower_h);
     p_results=make_pane(p_console.x+console_w+8,lower_y,results_w,lower_h);
     p_help=make_pane(p_results.x+results_w+8,lower_y,help_w,lower_h);
@@ -573,6 +661,20 @@ static void create_controls(HWND window)
     g_help=make_edit(window,ID_HELP,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
     g_plot=CreateWindowExW(0,PLOT_CLASS,L"",WS_CHILD|WS_VISIBLE|WS_CLIPSIBLINGS,0,0,100,100,window,(HMENU)(INT_PTR)ID_PLOT,GetModuleHandleW(NULL),NULL);
     g_csv=make_button(window,ID_CSV,L"↥ CSV");g_demo=make_button(window,ID_DEMO,L"▶ Demo");g_clear=make_button(window,ID_CLEAR,L"× Очистить");
+    g_k3_left=make_edit(window,ID_K3_LEFT,ES_AUTOHSCROLL);
+    g_k3_operation=CreateWindowW(L"COMBOBOX",L"",WS_CHILD|WS_VISIBLE|CBS_DROPDOWNLIST|WS_VSCROLL,
+        0,0,132,150,window,(HMENU)(INT_PTR)ID_K3_OPERATION,GetModuleHandleW(NULL),NULL);
+    g_k3_right=make_edit(window,ID_K3_RIGHT,ES_AUTOHSCROLL);
+    g_k3_run=make_button(window,ID_K3_RUN,L"Вычислить K3");
+    g_k3_output=make_edit(window,ID_K3_OUTPUT,ES_AUTOHSCROLL|ES_READONLY);
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Сложить (+)");
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Вычесть (−)");
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Умножить (×)");
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Сравнить");
+    (void)SendMessageW(g_k3_operation,CB_SETCURSEL,0,0);
+    SetWindowTextW(g_k3_left,L"1k");
+    SetWindowTextW(g_k3_right,L"1");
+    SetWindowTextW(g_k3_output,L"Exact radix-1000 output");
     SetWindowTextW(g_nav,L"▾  📁 examples\r\n    ▤  ode_system.rpr\r\n    ▤  regression.rpr\r\n    ▤  pde_heat.rpr\r\n    ▸  📁 data/\r\n    ▸  📁 results/\r\n");
     SetWindowTextW(g_data,L"Имя                 Размер       Тип\r\n──────────────────────────────\r\n▤  A                 1000×1000    sparse\r\n▤  x                 201×1        double\r\n▤  t                 201×1        double\r\n▤  y                 201×1        double\r\n▤  beta              2×1          double\r\n");
     SetWindowTextW(g_modules,L"☑  LinearAlgebra                      ✓\r\n☑  Sparse                             ✓\r\n☑  Statistics                         ✓\r\n☑  Optimization                       ✓\r\n☑  ODE                                ✓\r\n☑  PDE                                ✓\r\n☑  Symbolic                           ✓\r\n☑  Plot                               ✓\r\n");
@@ -586,6 +688,11 @@ static void create_controls(HWND window)
         for(i=0;i<8;i++)SendMessageW(edits[i],WM_SETFONT,(WPARAM)((i==3||i==4||i==5||i==6)?g_mono_font:g_ui_font),TRUE);
         for(i=0;i<9;i++)SendMessageW(g_categories[i],WM_SETFONT,(WPARAM)g_heading_font,TRUE);
         for(i=0;i<13;i++)SendMessageW(g_tools[i],WM_SETFONT,(WPARAM)g_heading_font,TRUE);
+        SendMessageW(g_k3_left,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
+        SendMessageW(g_k3_operation,WM_SETFONT,(WPARAM)g_ui_font,TRUE);
+        SendMessageW(g_k3_right,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
+        SendMessageW(g_k3_run,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
+        SendMessageW(g_k3_output,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
         SendMessageW(g_editor,EM_SETLIMITTEXT,(WPARAM)MAX_SOURCE,0);
     }
     ShowWindow(g_history,SW_HIDE);EnableWindow(g_stop,FALSE);
@@ -598,7 +705,7 @@ static void draw_command_button(const DRAWITEMSTRUCT *item)
     id=(int)item->CtlID;r=item->rcItem;focus=r;
     if(id>=ID_CAT_BASE&&id<ID_CAT_BASE+9){category=1;selected=(id-ID_CAT_BASE)==g_active_category;}
     if(id>=ID_TOOL_BASE&&id<ID_TOOL_BASE+13)toolbar=1;
-    if(id==ID_TOOL_BASE+3)run=1;
+    if(id==ID_TOOL_BASE+3||id==ID_K3_RUN)run=1;
     if(id==ID_DOC_ODE||id==ID_DOC_REGRESSION||id==ID_DOC_PDE){
         tab=1;selected=((id==ID_DOC_ODE&&g_active_doc==0)||(id==ID_DOC_REGRESSION&&g_active_doc==1)||(id==ID_DOC_PDE&&g_active_doc==2));
     }
@@ -690,6 +797,7 @@ static LRESULT CALLBACK app_proc(HWND window,UINT message,WPARAM wparam,LPARAM l
         case ID_CSV:if(!import_csv())status_text(L"CSV: ожидались два числовых столбца.");return 0;
         case ID_DEMO:load_demo_plot();return 0;
         case ID_CLEAR:console_text(L"Консоль очищена.\r\n");return 0;
+        case ID_K3_RUN:run_k3_calculation();return 0;
         case ID_DOC_ODE:set_document(0);return 0;
         case ID_DOC_REGRESSION:set_document(1);return 0;
         case ID_DOC_PDE:set_document(2);return 0;
