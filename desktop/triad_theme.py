@@ -18,6 +18,7 @@ THEME_OPTIONS = {
     "07 · Noir / soft gold": "triad-7-ocean-bioluminescence",
     "08 · Warm paper / brass": "triad-8-fig-nectar",
     "09 · Basalt / antique": "triad-9-basalt-moss",
+    "10 · Monolith / signal yellow": "triad-10-monolith-signal",
 }
 THEME_LABELS = tuple(THEME_OPTIONS)
 DEFAULT_THEME = "triad-1-volcanic-amber"
@@ -34,6 +35,7 @@ TRIADS = {
     "triad-7-ocean-bioluminescence": ("#050505", "#FFFFFF", "#FFE66E"),
     "triad-8-fig-nectar": ("#F6F5F2", "#080808", "#C5A14C"),
     "triad-9-basalt-moss": ("#080808", "#F5F5F2", "#A88931"),
+    "triad-10-monolith-signal": ("#080808", "#FFFFFF", "#FFD600"),
 }
 
 
