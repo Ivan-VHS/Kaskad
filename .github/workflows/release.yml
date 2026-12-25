@@ -191,25 +191,75 @@ jobs:
         run: python -m pip install --upgrade pyinstaller
 
       - name: Build standalone desktop application
-        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name Kaskad-Workbench --paths src desktop/kaskad_desktop.py
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name Kaskad-Workbench --paths src --paths design-system --add-data "docs;docs" desktop/kaskad_desktop.py
 
-      - name: Prepare IVHS v1 application package
+      - name: Prepare standalone application payload
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path dist/release-assets | Out-Null
-          python scripts/ivhs_release.py package --source-dir package --output-dir dist/release-assets --product-id kaskad-workbench --name "Kaskad Workbench" --version "$env:GITHUB_REF_NAME" --platform windows-x64 --repository Ivan-VHS/Kaskad --source-ref "$env:GITHUB_REF" --commit "$env:GITHUB_SHA" --entrypoint Kaskad-Workbench.exe
+          New-Item -ItemType Directory -Force -Path package, dist/release-assets | Out-Null
+          Copy-Item "dist/Kaskad-Workbench.exe" "package/Kaskad-Workbench.exe" -Force
+          Copy-Item "README.md" "package/README.md" -Force
+          Copy-Item "desktop/WORKBENCH_DESIGN.md" "package/WORKBENCH_DESIGN.md" -Force
+          Copy-Item "docs" "package/docs" -Recurse -Force
+
+      - name: Build IVHS v1 offline application package
+        shell: pwsh
+        run: |
+          python scripts/ivhs_release.py package --source-dir package --output-dir dist/release-assets --product-id kaskad-workbench --name "Kaskad Workbench" --version "0.3.0" --platform windows-x64 --repository Ivan-VHS/Kaskad --source-ref "$env:GITHUB_REF" --commit "$env:GITHUB_SHA" --entrypoint Kaskad-Workbench.exe
           if ($LASTEXITCODE -ne 0) { throw "IVHS application packaging failed." }
+
+      - name: Install Inno Setup compiler
+        shell: pwsh
+        run: choco install innosetup --yes --no-progress
+
+      - name: Compile Windows x64 setup installer
+        shell: pwsh
+        run: |
+          $compiler = (Get-Command ISCC.exe -ErrorAction Stop).Source
+          & $compiler /DAppVersion=0.3.0 "/DRepoRoot=$env:GITHUB_WORKSPACE" "packaging/windows/KaskadWorkbench.iss"
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed." }
+          $setup = "dist/installer/Kaskad-Workbench-0.3.0-Setup-x64.exe"
+          if (-not (Test-Path $setup)) { throw "The Windows setup executable was not produced." }
+          $hash = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  Kaskad-Workbench-0.3.0-Setup-x64.exe" | Set-Content "$setup.sha256" -Encoding ascii
+
+      - name: Smoke-test install, application launch and uninstall
+        shell: pwsh
+        run: |
+          $setup = (Resolve-Path "dist/installer/Kaskad-Workbench-0.3.0-Setup-x64.exe").Path
+          $installDir = Join-Path $env:RUNNER_TEMP "KaskadWorkbenchInstall"
+          $install = Start-Process -FilePath $setup -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/DIR=$installDir") -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Silent setup exited with code $($install.ExitCode)." }
+          $application = Join-Path $installDir "Kaskad-Workbench.exe"
+          if (-not (Test-Path $application)) { throw "Installed application executable is missing." }
+          $process = Start-Process -FilePath $application -PassThru
+          Start-Sleep -Seconds 5
+          $process.Refresh()
+          if ($process.HasExited) { throw "Kaskad Workbench exited during the GUI smoke test." }
+          Stop-Process -Id $process.Id -Force
+          $uninstaller = Join-Path $installDir "unins000.exe"
+          if (-not (Test-Path $uninstaller)) { throw "Uninstaller is missing." }
+          $remove = Start-Process -FilePath $uninstaller -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART") -Wait -PassThru
+          if ($remove.ExitCode -ne 0) { throw "Uninstaller exited with code $($remove.ExitCode)." }
 
       - name: Attest Windows desktop package
         uses: actions/attest@v4
         with:
-          subject-path: Kaskad-Workbench-windows-x64.zip
+          subject-path: dist/release-assets/ivhs-kaskad-workbench-windows-x64.zip
+
+      - name: Attest Windows x64 setup executable
+        uses: actions/attest@v4
+        with:
+          subject-path: dist/installer/Kaskad-Workbench-0.3.0-Setup-x64.exe
 
       - name: Upload desktop distribution
         uses: actions/upload-artifact@v7
         with:
           name: ivhs-kaskad-workbench-windows-x64
-          path: dist/release-assets/ivhs-kaskad-workbench-windows-x64.zip
+          path: |
+            dist/release-assets/ivhs-kaskad-workbench-windows-x64.zip
+            dist/installer/Kaskad-Workbench-0.3.0-Setup-x64.exe
+            dist/installer/Kaskad-Workbench-0.3.0-Setup-x64.exe.sha256
           if-no-files-found: error
           retention-days: 90
 
