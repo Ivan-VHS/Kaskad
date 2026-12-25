@@ -7,6 +7,7 @@ on:
       - "docs/**"
       - "theory/**"
       - "research/**"
+      - "audit/**"
   pull_request:
     branches:
       - main
@@ -27,3 +28,18 @@ jobs:
           node-version: 22
       - name: Validate mathematical repository contracts
         run: node scripts/validate-k3-contract.mjs
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test 114-stage execution ledger validator
+        run: python -m unittest discover -s tests -p "test_k3_114_stage_audit.py" -v
+      - name: Audit 114-stage execution ledger
+        run: python scripts/validate_k3_114_stage_plan.py --check --json-out /tmp/k3-114-stage-audit.json
+      - name: Upload K3 stage audit receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: k3-114-stage-audit
+          path: /tmp/k3-114-stage-audit.json
+          if-no-files-found: error
+          retention-days: 30
