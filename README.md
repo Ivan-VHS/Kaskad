@@ -68,6 +68,13 @@ python .ivhs-package-manager/installer.py verify --target ~/Applications/Kaskad
 
 The user install root is `~/Applications/Kaskad`; the Workbench package is placed under `kaskad-workbench/`. Other package IDs are listed by the installer. See the [installer guide](.ivhs-package-manager/README.md) and [catalogue](.ivhs-package-manager/catalog.json).
 
+
+### Native K3 desktop research Workbench
+
+The desktop Workbench source is [`desktop/kaskad_desktop.py`](desktop/kaskad_desktop.py). It provides an exact K3 calculator, a bounded 20 × 12 worksheet with a closed formula grammar and CSV exchange, finite matrix operations, 2D plots and a read-only research-document viewer. This is a K3-focused research surface, not full MATLAB or Excel compatibility. See the [Workbench design contract](desktop/WORKBENCH_DESIGN.md).
+
+The Windows x64 build is produced by the Release workflow. The standalone executable and per-user Setup installer are considered published only after the matching GitHub Actions build and release checks succeed; a branch commit alone is not a binary release.
+
 ## Open the research website
 
 **Requirements:** Python 3 for the local static server and a modern browser.
