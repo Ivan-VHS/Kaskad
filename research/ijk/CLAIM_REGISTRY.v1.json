@@ -1,0 +1,128 @@
+{
+  "schema": "kaskad.external-math-research-claims.v1",
+  "research_track": "ijk-interaction-power-constraint",
+  "version": "0.1.0",
+  "reference_date": "2026-12-25",
+  "scope": {
+    "coefficient_domain": "real scalars under the explicitly declared nonzero and domain assumptions",
+    "model": "I/i = pP - YT + OG; J = O + C*P^L; K-o = 0/H",
+    "evidence_boundary": "hand-derived conditional algebraic proofs and one exact arithmetic reference case; no external proof review and no empirical data",
+    "notation_status": "working normalization; [p]P, &YT, **, HTML entity L, and lowercase i require confirmation"
+  },
+  "claims": [
+    {
+      "id": "IJK-DEF-001",
+      "kind": "definition",
+      "statement": "Under the stated working parse, IJK-IPC is the triple of scalar relations I/i = pP - Y*T + O*G, J = O + C*P^L, and K-o = 0/H.",
+      "evidence": "Canonical specification docs/IJK_INTERACTION_POWER_CONSTRAINT_MODEL_V1.md, sections 1–2.",
+      "status": "defined",
+      "limitations": [
+        "The original typography admits alternative parses.",
+        "The variables have no assigned subject-domain semantics or units."
+      ]
+    },
+    {
+      "id": "IJK-THM-001",
+      "kind": "theorem",
+      "statement": "If i and p are nonzero, then P = (I/i + Y*T - O*G)/p; substituting this expression into J yields the coupled I-J relation, on the domain where P^L is defined.",
+      "evidence": "Direct algebraic rearrangement and substitution; canonical specification section 6.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "For arbitrary real L, the real-valued branch uses P > 0.",
+        "The result is a reformulation of the defining equations, not an independent empirical law."
+      ]
+    },
+    {
+      "id": "IJK-THM-002",
+      "kind": "theorem",
+      "statement": "For I = i*(p*P - Y*T + O*G), the derivatives satisfy dI/dP = i*p, d2I/(dY dT) = -i, and d2I/(dO dG) = i.",
+      "evidence": "Direct differentiation of the expanded polynomial; canonical specification section 3.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "The statements apply to the declared scalar model and fixed remaining variables."
+      ]
+    },
+    {
+      "id": "IJK-THM-003",
+      "kind": "theorem",
+      "statement": "For J = O + C*P^L on P > 0, dJ/dP = C*L*P^(L-1) and d2J/dP2 = C*L*(L-1)*P^(L-2).",
+      "evidence": "Power rule for real powers on the positive real domain; canonical specification section 4.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "The domain must be adjusted when L is restricted to integers or another power convention."
+      ]
+    },
+    {
+      "id": "IJK-THM-004",
+      "kind": "theorem",
+      "statement": "If H is nonzero, K-o = 0/H is equivalent to K=o; H has no effect on the reduced constraint.",
+      "evidence": "Zero divided by a nonzero field element is zero; canonical specification section 5.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "The expression is undefined for H=0.",
+        "No dynamic equilibrium or stability property follows."
+      ]
+    },
+    {
+      "id": "IJK-THM-005",
+      "kind": "theorem",
+      "statement": "When the I-block is expressed as I = alpha*P + beta*(Y*T) + gamma*(O*G), the IJK parameterization imposes beta + gamma = 0 and, if gamma is nonzero, p = alpha/gamma.",
+      "evidence": "Coefficient matching: alpha=i*p, beta=-i, gamma=i; canonical specification section 3.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "An empirical test requires independently variable design columns and a specified measurement model."
+      ]
+    },
+    {
+      "id": "IJK-EX-001",
+      "kind": "exact_example",
+      "statement": "For i=2, p=3, P=4, Y=1, T=2, O=5, G=7, C=2, L=2, H=3, o=9, the equations give I=90, J=37, K=9 and the inverse formula recovers P=4.",
+      "evidence": "Exact integer substitution displayed in canonical specification section 7.",
+      "status": "verified_exact_example",
+      "limitations": [
+        "One exact arithmetic point does not prove the universal statements and is not empirical evidence."
+      ]
+    },
+    {
+      "id": "IJK-LIT-001",
+      "kind": "literature_comparison",
+      "statement": "The product-interaction terms and shifted power-response form have standard analogues in regression and nonlinear modelling; novelty of the IJK composition is not established.",
+      "evidence": "Preliminary comparison with Penn State STAT 501 interaction models, University of Oslo nonlinear-fit guide, and NASA Cost Estimating Handbook Appendix C.",
+      "status": "preliminary_non_exhaustive",
+      "limitations": [
+        "This is not a systematic or exhaustive literature review.",
+        "No global priority or novelty claim is made."
+      ]
+    },
+    {
+      "id": "IJK-OPEN-001",
+      "kind": "open_problem",
+      "statement": "Resolve the intended semantics of [p]P, &YT, the exponent markup, and lowercase i from the source author.",
+      "evidence": "Ambiguities preserved in canonical specification section 1.",
+      "status": "open",
+      "limitations": [
+        "A different parse changes the mathematical model."
+      ]
+    },
+    {
+      "id": "IJK-OPEN-002",
+      "kind": "open_problem",
+      "statement": "Assign a concrete subject domain, operational definitions, units, and measurement procedures to all variables.",
+      "evidence": "No subject-domain interpretation or units were supplied with the seed expressions.",
+      "status": "open",
+      "limitations": [
+        "No physical or empirical interpretation is currently justified."
+      ]
+    },
+    {
+      "id": "IJK-OPEN-003",
+      "kind": "open_problem",
+      "statement": "Determine structural identifiability, design an experiment, estimate uncertainty, compare the model with baseline alternatives, and independently replicate the results.",
+      "evidence": "Validation protocol in canonical specification section 10.",
+      "status": "open",
+      "limitations": [
+        "No empirical dataset or experimental measurements are currently available."
+      ]
+    }
+  ]
+}
