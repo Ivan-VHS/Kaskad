@@ -1,0 +1,28 @@
+{
+  "schema": "ivhs.free-sdk-adoption.v1",
+  "repository": "Ivan-VHS/Kaskad",
+  "project_role": "Mathematical research corpus, exact arithmetic and K3 positional system",
+  "canonical_policy": "https://github.com/Ivan-VHS/Reaper/blob/main/applications/toolforge/free_sdk_registry.rpr",
+  "adoption_status": "inventory_only_unlinked",
+  "selected_dependencies": [],
+  "candidates": [
+    {
+      "id": "duckdb",
+      "purpose": "Optional analytical engine for querying large computational-evidence collections",
+      "status": "candidate_not_installed",
+      "gate": "exactness and reproducibility comparison against the current corpus implementation"
+    },
+    {
+      "id": "sqlite",
+      "purpose": "Optional embedded metadata index; not a replacement for exact K3 arithmetic",
+      "status": "candidate_not_installed",
+      "gate": "transaction, corruption-recovery, portability and corpus round-trip tests"
+    }
+  ],
+  "constraints": [
+    "Do not replace the canonical exact-integer K3 semantics with floating-point or approximate analytics.",
+    "Keep computational evidence reproducible and traceable to source records.",
+    "Database candidates may index evidence but cannot become the source of mathematical truth.",
+    "No dependency is linked or downloaded by this manifest."
+  ]
+}
