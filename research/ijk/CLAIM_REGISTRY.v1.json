@@ -159,12 +159,12 @@
     {
       "id": "IJK-ID-002",
       "kind": "identifiability_result",
-      "statement": "For a calibration curve J=O+A*x^L on x>0 with constant unknown O, A!=0 and L!=0, the parameters (O,A,L) are globally identifiable from the exact curve on any nonempty open interval. The local sensitivity matrix has full column rank at any three distinct positive x values.",
+      "statement": "For the J calibration design with O held constant but unknown, J=O+A*x^L on x>0 and A*L!=0, the parameters (O,A,L) are globally identifiable from the exact curve on any nonempty open interval. The local sensitivity matrix has full column rank at any three distinct positive x values.",
       "evidence": "Derivative-log-slope uniqueness proof and nonzero Wronskians W1=1, W2=L*exp(L*t), W3=A*L^2*exp(2*L*t), t=ln(x); canonical specification section 16.2.",
       "status": "proved_under_declared_assumptions",
       "limitations": [
-        "The result assumes O is constant over the calibration sweep.",
-        "Finite noisy observations only support local/practical identifiability and uncertainty assessment, not exact continuous-curve identification."
+        "O must be constant over the calibration sweep; this result does not apply when O_k varies freely between observations.",
+        "Finite noisy observations require practical-identifiability and uncertainty analysis."
       ]
     },
     {
@@ -195,6 +195,27 @@
       "status": "proved_under_declared_assumptions",
       "limitations": [
         "A statistical test requires full-rank design and a specified noise model."
+      ]
+    },
+    {
+      "id": "IJK-ID-004",
+      "kind": "identifiability_result",
+      "statement": "If O_k is independently measured for each observation and z_k=J_k-O_k=A*x_k^L, then (A,L) are locally identifiable from two distinct positive x values whenever A!=0; the 2-by-2 sensitivity determinant is A*x1^L*x2^L*ln(x2/x1), which is nonzero.",
+      "evidence": "Direct determinant of rows (x_k^L, A*x_k^L*ln(x_k)) in the parameter sensitivity matrix; canonical specification sections 16.2 and 18.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "O_k must be independently measured without unmodelled confounding.",
+        "This is a structural local-identifiability condition, not a guarantee of precise estimation under noise."
+      ]
+    },
+    {
+      "id": "IJK-OPEN-004",
+      "kind": "open_problem",
+      "statement": "Determine whether the intended applied design treats O as an independently measured per-observation input or as a constant unknown offset during calibration; specify the measurement protocol accordingly.",
+      "evidence": "The two cases have different parameter vectors and identifiability conditions in canonical specification sections 16.2 and 18.",
+      "status": "open",
+      "limitations": [
+        "The original equations alone do not specify the sampling or measurement design."
       ]
     }
   ]
