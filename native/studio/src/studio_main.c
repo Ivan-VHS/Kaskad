@@ -62,10 +62,6 @@ static RECT make_rect(int l,int t,int r,int b) {
 static pane_rect make_pane(int x,int y,int w,int h) {
     pane_rect q;q.x=x;q.y=y;q.w=w;q.h=h;return q;
 }
-static void status_text(const wchar_t *text)
-{
-    if(g_status) SetWindowTextW(g_status,text?text:L"");
-}
 static void console_text(const wchar_t *text)
 {
     if(g_console) SetWindowTextW(g_console,text?text:L"");
