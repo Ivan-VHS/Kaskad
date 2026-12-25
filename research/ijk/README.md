@@ -1,9 +1,9 @@
 # IJK research track
 
 **Model:** IJK Interaction–Power–Constraint (IJK-IPC)  
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Reference date:** 2026-12-25  
-**Status:** formal algebraic model candidate; empirical validation not performed.
+**Status:** static algebraic model candidate; conditional proofs and nondegenerate structural-identifiability results included; independent review and empirical validation not performed.
 
 ## Canonical document
 
@@ -11,7 +11,7 @@ Read [IJK — coupled interaction, power-response and constraint model](../../do
 
 ## Track contents
 
-- The canonical document records the normalized equations, assumptions, theorem proofs, exact reference example, dimensional obligations, preliminary literature comparison and an empirical validation protocol.
+- The canonical document records the normalized equations, formal input-output map, theorem proofs, exact O-elimination invariant, input Jacobian and rank strata, parameter identifiability, dimensionless scaling, exact reference example, literature context and a falsifiable statistical protocol.
 - [CLAIM_REGISTRY.v1.json](CLAIM_REGISTRY.v1.json) is the machine-readable register of definitions, proved conditional claims, the exact example and open research obligations.
 
 ## Canonical equations
@@ -36,4 +36,17 @@ The algebraic consequences are proved relative to the declared interpretation an
 4. Compare against baseline models on held-out data.
 5. Obtain independent mathematical review and empirical replication.
 
-No DOI, arXiv identifier, journal acceptance or external recognition is claimed.
+The current model is static, not dynamical. The K block reduces to K=o and H is unidentifiable in the current syntax. No DOI, arXiv identifier, journal acceptance or external recognition is claimed.
+
+
+## v0.2.0 mathematical strengthening
+
+- The model is typed as a static map \(F_\theta:\mathbb R_{>0}\times\mathbb R^4\to\mathbb R^2\), plus a separate scalar constraint.
+- The exact common-offset invariant \(I-iGJ=i(pP-YT-CGP^L)\) is proved.
+- The full input Jacobian and its rank-one singular set are stated and proved.
+- I-block identifiability is reduced to a full-rank design matrix and the single testable coefficient restriction \(\beta+\gamma=0\).
+- J-block parameters are shown globally identifiable from an exact open-interval curve in the nondegenerate case \(A L\ne0\), and locally identifiable from three distinct positive inputs.
+- Degenerate regimes \(A=0\), \(L=0\), and the structurally absent \(H\) are recorded.
+- The power law is normalized by a reference scale to avoid logarithms of dimensional quantities and to make the exponent fit dimensionally coherent.
+
+These are conditional mathematical results under the working parse. They do not constitute machine-checked proof, empirical support, or a novelty claim.
