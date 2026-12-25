@@ -71,3 +71,18 @@ ctest --test-dir build/native/native/research_workbench -C Release --output-on-f
 ```
 
 On non-Windows hosts, the portable catalog and native C-library tests remain buildable; no non-native GUI substitute is created.
+
+
+## Reaper claim graph scene boundary
+
+A separate Reaper semantic scene is authored in
+`ui/kaskad_claim_graph_scene_v1.rpr`; graph projections, search, status
+counts, neighbour navigation and inspector records are defined in
+`reaper/claim_graph_view.rpr`. The scene describes the requested 16:9
+composition and action/capability contracts.
+
+The repository's current Win32 Workbench has not been modified to render this
+scene. The Reaper Native UI Scene contract explicitly delegates pixel rendering,
+window-system access and device capabilities to a selected native host. A
+host binding and read-only adapter for the canonical JSON graph are still
+required before this semantic scene becomes a running desktop window.

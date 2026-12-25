@@ -34,3 +34,18 @@ The viewer accepts UTF-8 text up to 4 MiB, rejects binary and invalid UTF-8 inpu
 The composition follows the attached three-zone VHS-MATLAB reference structurally, adapted to Kaskad's Jade / Obsidian research identity and restrained gold accents. Frequent actions are labelled; the source list and controls are keyboard reachable; F5 invokes the current search; the window reflows when the inspector is hidden at constrained widths; reduced-motion is not needed for decorative continuous animation because the UI has no ambient animation. DPI awareness uses Per-Monitor V2 when available with a system-aware fallback.
 
 The static research website remains a separate publication and navigation surface. This desktop workbench is a read-only local research tool, not Kaskad Studio, an IDE, a proof assistant or a replacement for the canonical research documents.
+
+
+## Reaper claim graph scene contract
+
+The K3 claim-graph presentation is specified separately in
+`ui/kaskad_claim_graph_scene_v1.rpr`, with its Reaper-side data/view model in
+`reaper/claim_graph_view.rpr`. The scene describes a 16:9 workspace with
+navigation, graph canvas, search/filter controls, claim inspector and a
+bottom relations dock.
+
+This is a semantic scene contract, not a pixel renderer. The existing Win32
+Workbench does not yet load this Reaper scene or adapt the canonical JSON file
+into its bindings. A selected native host and a read-only JSON-to-view-model
+adapter are still required for a running graph window. No source, claim,
+proof or evidence status is changed by the scene.
