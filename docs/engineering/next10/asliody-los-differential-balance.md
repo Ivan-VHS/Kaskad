@@ -31,8 +31,9 @@
 - Repository and applicable standards inspected: `AGENTS.md`, `NEXT10_DEVELOPMENT_FORECAST.md`, `docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md`, `docs/KASKAD_FORMULA_DEEPENING_STANDARD_KFDS13.md`, and the formula-passport template/schema.
 - Main is protected; work proceeds on a dedicated branch.
 - The chosen semantics are conditional on the explicit scalar interpretation recorded in the theory document. The original string is preserved verbatim.
-- Delivered artifacts: the 17,195-character mathematical theory, JSON formula passport, JSON claim registry, and the research-index entry.
-- One-off verification: JSON parse and required-field/reference checks passed; exact rational reference vector passed. Full JSON-Schema validation is NOT RUN. Repository Actions at latest inspection: Integer multiplicity evidence validation and Realization audit are QUEUED, not passed.
+- Delivered artifacts: the complete ASLIO–DY / LOS rational theory, JSON formula passport, claim registry, four exact rational reference vectors, research-index entry and this task-local forecast.
+- One-off verification: all four rational vectors were recomputed exactly; each has equal left/right sides, zero residual and a nonzero source denominator. JSON parsing, passport-required-field checks and claim-reference resolution passed.
+- Full JSON-Schema validation was NOT RUN. On the current PR head, several repository Actions workflows report failure (including K3 contract validation, scientific review gate and structural invariants validation); the accessible job endpoint returns no job records or logs. The cause cannot be attributed to this research change from available evidence.
 
 ## Completion policy
 
