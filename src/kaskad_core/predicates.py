@@ -416,10 +416,14 @@ class CompiledPlan:
         return self.graph.graph_hash
 
     def to_dict(self) -> dict[str, Any]:
+        graph = self.graph.to_dict()
         return {
             "schema": "kaskad.predicate-plan.v1",
+            "graph_schema": graph["schema"],
             "graph_hash": self.graph_hash,
-            **self.graph.to_dict(),
+            "domains": graph["domains"],
+            "nodes": graph["nodes"],
+            "edges": graph["edges"],
             "components": [list(component) for component in self.components],
             "iteration_budgets": [
                 {"component": list(component), "max_iterations": budget}
