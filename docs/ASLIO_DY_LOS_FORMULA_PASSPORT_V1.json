@@ -217,9 +217,40 @@
   "computational_evidence": [
     {
       "kind": "reference_vector",
-      "scope": "One exact rational parameter tuple: A=2,S=3,L=1,I=4,O=5,D=1,Y=2,d=3.",
-      "procedure": "Evaluate all quantities with exact rational arithmetic and substitute J=59/115 into both sides.",
-      "result_reference": "Section 11 of docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md; both sides equal 115/7.",
+      "scope": "Four exact rational parameter tuples covering J>0, J<0, D=0 and the J=0 boundary.",
+      "procedure": "Evaluate all cases in docs/ASLIO_DY_LOS_REFERENCE_VECTORS_V1.json with exact rational arithmetic and compare both sides of the normalized equation.",
+      "result_reference": "docs/ASLIO_DY_LOS_REFERENCE_VECTORS_V1.json; every listed case has equal exact left/right sides and zero residual.",
+      "precision": "Exact rational arithmetic.",
+      "rounding_mode": "None.",
+      "error_bound": "0",
+      "input_reference": "docs/ASLIO_DY_LOS_REFERENCE_VECTORS_V1.json"
+    },
+    {
+      "kind": "reference_vector",
+      "scope": "Exact rational boundary/branch case ASLIODY-RV-002.",
+      "procedure": "Evaluate the parameter tuple and derived quantities using exact rational arithmetic.",
+      "input_reference": "docs/ASLIO_DY_LOS_REFERENCE_VECTORS_V1.json",
+      "result_reference": "ASLIODY-RV-002: exact left side equals exact right side; residual 0.",
+      "precision": "Exact rational arithmetic.",
+      "rounding_mode": "None.",
+      "error_bound": "0"
+    },
+    {
+      "kind": "reference_vector",
+      "scope": "Exact rational boundary/branch case ASLIODY-RV-003.",
+      "procedure": "Evaluate the parameter tuple and derived quantities using exact rational arithmetic.",
+      "input_reference": "docs/ASLIO_DY_LOS_REFERENCE_VECTORS_V1.json",
+      "result_reference": "ASLIODY-RV-003: exact left side equals exact right side; residual 0.",
+      "precision": "Exact rational arithmetic.",
+      "rounding_mode": "None.",
+      "error_bound": "0"
+    },
+    {
+      "kind": "reference_vector",
+      "scope": "Exact rational boundary/branch case ASLIODY-RV-004.",
+      "procedure": "Evaluate the parameter tuple and derived quantities using exact rational arithmetic.",
+      "input_reference": "docs/ASLIO_DY_LOS_REFERENCE_VECTORS_V1.json",
+      "result_reference": "ASLIODY-RV-004: exact left side equals exact right side; residual 0.",
       "precision": "Exact rational arithmetic.",
       "rounding_mode": "None.",
       "error_bound": "0"
@@ -227,7 +258,8 @@
   ],
   "sources": [
     "The source string supplied by the user in the conversation.",
-    "The field axioms and ordered-field properties of R."
+    "The field axioms and ordered-field properties of R.",
+    "docs/ASLIO_DY_LOS_REFERENCE_VECTORS_V1.json"
   ],
   "provenance": {
     "author": "Ivan-VHS research task; formalized with assistant support.",
