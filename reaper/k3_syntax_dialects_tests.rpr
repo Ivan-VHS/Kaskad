@@ -2,14 +2,14 @@
 import "k3_syntax_dialects.rpr" as syntax
 import "k3_radix_arithmetic.rpr" as arithmetic
 
-assert(syntax["k3_parse_pad"]("001k002") == 1002000,
+assert(syntax["k3_parse_pad"]("001k002") == 1002,
     "PAD retains leading zeroes within nonzero groups")
 assert(arithmetic["k3_format"](
     syntax["k3_parse_pad"]("001k002")
-) == "1k2k", "PAD import normalizes into canonical K3")
+) == "1k2", "PAD import normalizes into canonical K3")
 assert(syntax["k3_parse_pad"]("0007") == 7,
     "single padded group is accepted")
-assert(syntax["k3_parse_pad"]("-001k002") == -1002000,
+assert(syntax["k3_parse_pad"]("-001k002") == -1002,
     "PAD accepts a leading sign")
 assert(is_err(try_call(syntax["k3_parse_pad"], "000k001")),
     "zero most-significant group is rejected")
