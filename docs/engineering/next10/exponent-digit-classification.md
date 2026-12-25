@@ -16,15 +16,15 @@
 | # | Stage / outcome | Dependency and evidence gate | Risk / contingency | Confidence | Status |
 |---:|---|---|---|---|---|
 | 1 | Inspect Kaskad agreements, architecture, proof index, claim schema and CI | Read AGENTS.md, ARCHITECTURE.md, NEXT10_DEVELOPMENT_FORECAST.md, registry schema and claim workflow | If a local rule conflicts, repository rule controls | High | Verified |
-| 2 | Fix formula parsing and mathematical domains | State \(x=z^2+c^0\), \(z\in\mathbb Z\), \(c\in\mathbb Z\setminus\{0\}\), and \(D_b\) | Do not silently assign a value to \(0^0\) | High | Verified |
+| 2 | Fix formula parsing and mathematical domains | State \(x=z^2+c^0\), \(z\in\mathbb Z\), \(c\in\mathbb R\setminus\{0\}\), and \(D_b\); document the optional empty-product convention for \(0^0\) | Do not silently mix exponent conventions | High | Verified |
 | 3 | Prove the general-base classification theorem | Derive \(x\in D_b\\iff |z|\le\\lfloor\\sqrt{b-2}\\rfloor\) in the research note | Check necessity and sufficiency separately | High | Verified |
 | 4 | Derive the decimal specialization and exact value set | Set \(b=10\), enumerate the five allowed integer \(z\) values and calculate the results | Avoid claiming all decimal digits are attainable | High | Verified |
 | 5 | Formalize syntax/value distinction and counterexample boundaries | Separate the glyph x from \(\operatorname{val}(x)\); include \(z=3,c=1\) witness | Do not claim the letter glyph becomes a digit | High | Verified |
 | 6 | Register definitions, theorems and counterexample in the canonical claim registry | Stable IDs, source paths, dependencies, theorem scopes and evidence statuses | Do not mark the proof independently reviewed or machine-checked | High | Verified |
 | 7 | Update research navigation and formula cross-links | Main documentation index, proof index, root README and original cascade formulas | Avoid changing K3 axioms or radix | High | Verified |
-| 8 | Validate JSON structure, unique IDs, dependency references and acyclicity | Parse the updated registry and run equivalent graph invariants; repository CI remains authoritative | If graph validation fails, fix registry before PR | High | Verified |
-| 9 | Open PR and inspect relevant GitHub Actions checks | PR #527 is open; K3 claim graph and scientific review workflows are queued; Merge Conveyor had startup_failure with no job created | Report queued checks as pending and the startup failure as infrastructure/workflow evidence, not theorem failure | Medium | In progress |
-| 10 | Review full diff, compare branch with main and report exact outcome | Diff inspected: seven files, one commit at initial review; PR #527 open, branch mergeable, checks not complete | Do not merge until applicable checks and review requirements are resolved | High | In progress |
+| 8 | Validate JSON structure, unique IDs, dependency references and acyclicity | 146 unique claims, 176 dependency edges; schema-compatible claim fields, no dangling/self edges or cycles in the local structural pass | GitHub CI remains separate evidence and has not completed | High | Verified |
+| 9 | Open PR and inspect relevant GitHub Actions checks | PR #527 is open; 36 current-head workflows queued, 14 pending; Merge Conveyor startup_failure | Report unfinished checks as pending, not as mathematical failures or passes | Medium | In progress |
+| 10 | Review full diff, compare branch with main and report exact outcome | PR #527 is open and mergeable; latest compare and full source verification remain the final acceptance gates | Do not merge until applicable checks and review requirements are resolved | High | In progress |
 
 ## Expanded mathematical method set
 
@@ -51,11 +51,11 @@ The research note has been extended with:
 
 - Pull request: https://github.com/Ivan-VHS/Kaskad/pull/527
 - Initial implementation commit: 535d4cf073a8513f4f3b0f48c48fc3f920c6f73b
-- PR state at observation: open, mergeable, not merged.
-- K3 claim dependency graph: queued.
-- Scientific review gate: queued.
-- Merge Conveyor: startup_failure before a job was created.
-- CI is pending; no CI pass is claimed.
+- PR state at latest observation: open, mergeable, not merged; branch head `08cee0865cbd4534be72bb41185436bac8eb8c31`.
+- Canonical registry: 146 unique claims, 176 dependency edges; no missing dependencies, self-edges or cycles in the local structural pass.
+- Current-head GitHub Actions at latest observation: 36 queued, 14 pending, 0 success/failure conclusions.
+- Merge Conveyor: `startup_failure`; other current-head workflows have not yet completed. Earlier `action_required` runs were attached to superseded commits.
+- CI is pending; no CI pass is claimed. The branch is pushed to the PR, but GitHub Actions evidence is not yet available.
 
 
 ## Latest mathematical expansion
