@@ -4,6 +4,14 @@
 
 static const kw_source g_sources[] = {
     {
+        "claim-dependency-graph",
+        "K3 claim dependency graph",
+        "docs/K3_CLAIM_DEPENDENCY_GRAPH.v1.json",
+        "Graph / dependencies",
+        "Read-only view of explicit claim-registry dependencies. Edges are not proof judgements.",
+        KW_SOURCE_CLAIM_GRAPH
+    },
+    {
         "research-index",
         "Research index",
         "docs/INDEX.md",
@@ -63,9 +71,7 @@ static const kw_source g_sources[] = {
 
 const kw_source *kw_catalog_sources(size_t *count)
 {
-    if (count != NULL) {
-        *count = sizeof(g_sources) / sizeof(g_sources[0]);
-    }
+    if (count != NULL) *count = sizeof(g_sources) / sizeof(g_sources[0]);
     return g_sources;
 }
 
@@ -73,73 +79,47 @@ const kw_source *kw_catalog_find(const char *id)
 {
     size_t index;
     const size_t count = sizeof(g_sources) / sizeof(g_sources[0]);
-
-    if (id == NULL || id[0] == '\0') {
-        return NULL;
-    }
+    if (id == NULL || id[0] == '\0') return NULL;
     for (index = 0u; index < count; ++index) {
-        if (strcmp(g_sources[index].id, id) == 0) {
-            return &g_sources[index];
-        }
+        if (strcmp(g_sources[index].id, id) == 0) return &g_sources[index];
     }
     return NULL;
 }
 
-static int has_parent_segment(const char *path)
+static int valid_relative_path(const char *path)
 {
-    const char *cursor = path;
-
+    const char *cursor;
+    if (path == NULL || path[0] == '\0' || path[0] == '/' || path[0] == '\\') return 0;
+    cursor = path;
     while (*cursor != '\0') {
         const char *segment = cursor;
-        while (*cursor != '\0' && *cursor != '/' && *cursor != '\\') {
-            ++cursor;
-        }
-        if ((size_t)(cursor - segment) == 2u &&
-            segment[0] == '.' && segment[1] == '.') {
-            return 1;
-        }
-        if (*cursor != '\0') {
-            ++cursor;
-        }
+        while (*cursor != '\0' && *cursor != '/' && *cursor != '\\') ++cursor;
+        if ((size_t)(cursor - segment) == 2u && segment[0] == '.' && segment[1] == '.') return 0;
+        if (*cursor != '\0') ++cursor;
     }
-    return 0;
+    return 1;
 }
 
 int kw_catalog_validate(void)
 {
-    size_t left;
-    size_t right;
+    size_t left, right;
     const size_t count = sizeof(g_sources) / sizeof(g_sources[0]);
-
-    if (count == 0u) {
-        return 0;
-    }
-
+    if (count == 0u) return 0;
     for (left = 0u; left < count; ++left) {
         const kw_source *item = &g_sources[left];
         if (item->id == NULL || item->id[0] == '\0' ||
             item->title == NULL || item->title[0] == '\0' ||
             item->area == NULL || item->area[0] == '\0' ||
-            item->boundary == NULL || item->boundary[0] == '\0') {
-            return 0;
-        }
-        if (item->kind == KW_SOURCE_FILE) {
-            if (item->path == NULL || item->path[0] == '\0' ||
-                item->path[0] == '/' || item->path[0] == '\\' ||
-                has_parent_segment(item->path)) {
-                return 0;
-            }
+            item->boundary == NULL || item->boundary[0] == '\0') return 0;
+        if (item->kind == KW_SOURCE_FILE || item->kind == KW_SOURCE_CLAIM_GRAPH) {
+            if (!valid_relative_path(item->path)) return 0;
+            if (item->kind == KW_SOURCE_CLAIM_GRAPH &&
+                strcmp(item->path, "docs/K3_CLAIM_DEPENDENCY_GRAPH.v1.json") != 0) return 0;
         } else if (item->kind == KW_SOURCE_FUNCTION_CATALOG) {
-            if (item->path != NULL) {
-                return 0;
-            }
-        } else {
-            return 0;
-        }
+            if (item->path != NULL) return 0;
+        } else return 0;
         for (right = left + 1u; right < count; ++right) {
-            if (strcmp(item->id, g_sources[right].id) == 0) {
-                return 0;
-            }
+            if (strcmp(item->id, g_sources[right].id) == 0) return 0;
         }
     }
     return 1;
