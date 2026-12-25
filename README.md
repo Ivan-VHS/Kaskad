@@ -149,3 +149,8 @@ Kaskad follows the shared Ivan-VHS portfolio identity. The canonical project loc
 ## Product core audit
 
 The selected main-application modules, observed implementation status, source paths and productization gates are recorded in [PRODUCT_CORE_AUDIT_V1.json](product-core/PRODUCT_CORE_AUDIT_V1.json). The manifest is an audited selection and integration contract; its status labels do not claim runtime or release verification.
+
+
+## Desktop Workbench
+
+The native three-pane K3 Studio UI and its exact coefficient laboratory are documented in [Kaskad Workbench Studio UI v1](docs/uiux/KASKAD_WORKBENCH_STUDIO_V1.md).
