@@ -25,7 +25,7 @@ DEFAULT_THEME = "triad-1-volcanic-amber"
 # Stable legacy IDs retain saved preferences; every preset now stays within the
 # 2027 black / chalk / yellow-or-ochre palette.
 TRIADS = {
-    "triad-1-volcanic-amber": ("#050505", "#FFFFFF", "#FFD600"),
+    "triad-1-volcanic-amber": ("#050505", "#FFFFFF", "#FFE500"),
     "triad-2-fjord-copper": ("#101010", "#F5F5F2", "#E0B400"),
     "triad-3-pine-saffron": ("#0B0B0B", "#F0F0EE", "#CBA900"),
     "triad-4-alpine-cobalt": ("#F6F5F2", "#080808", "#D6A900"),
