@@ -152,7 +152,8 @@
     "invariants": [
       "The reduced expression depends on Y and d only through q=(Y*d)^2.",
       "P>0 and T>0 on the declared parameter domain.",
-      "The unique real solution satisfies A*D+J*O=T/P>0."
+      "The unique real solution satisfies A*D+J*O=T/P>0.",
+      "For fixed base parameters, the image of q -> J(q) on q>=0 is (-A*D/O, (T/P0-A*D)/O]."
     ],
     "codomain": "A unique real scalar J; a nonnegative solution exists iff T>=A*D*P."
   },
@@ -169,7 +170,8 @@
       "ASLIODY-LEM-001",
       "ASLIODY-LEM-002",
       "ASLIODY-THM-001",
-      "ASLIODY-THM-002"
+      "ASLIODY-THM-002",
+      "ASLIODY-THM-008"
     ],
     "notes": "Proofs are written in the canonical source document. They are hand-derived, not proof-assistant checked or independently reviewed."
   },
@@ -185,7 +187,8 @@
     "ASLIODY-THM-005",
     "ASLIODY-THM-006",
     "ASLIODY-THM-007",
-    "ASLIODY-CTR-001"
+    "ASLIODY-CTR-001",
+    "ASLIODY-THM-008"
   ],
   "dependencies": [
     "The ordered-field laws of R",
