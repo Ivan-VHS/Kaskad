@@ -63,6 +63,6 @@ assert(scene["claim_graph_scene_action_decision"]("copy-claim-id", ["clipboard.w
 assert(scene["claim_graph_scene_action_decision"]("delete-claim", ["ui.write"], true)[0] == "ERR", "unregistered mutation is denied")
 assert(scene["claim_graph_scene_theme"]()[2][1] == "#171D22", "sidebar token matches the Kaskad visual system")
 assert(scene["claim_graph_scene_geometry"]()[1] == ["aspect_ratio", "16:9"], "wide workspace geometry is declared")
-assert(scene["claim_graph_scene_geometry"]()[10] == ["interactive_target_min_px", 44], "minimum target size is explicit")
+assert(scene["claim_graph_scene_geometry"]()[9] == ["interactive_target_min_px", 44], "minimum target size is explicit")
 
 emit "KASKAD_CLAIM_GRAPH_MODEL_AND_SCENE_V1:PASS"
