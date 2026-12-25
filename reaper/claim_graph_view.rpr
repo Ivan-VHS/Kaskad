@@ -1,0 +1,47 @@
+# Kaskad claim dependency graph presentation contract, Reaper v1.
+# The view presents explicit registry references; it never verifies or promotes proofs.
+
+export make KASKAD_CLAIM_GRAPH_VIEW_SCHEMA := "kaskad.claim-graph-view.v1"
+export make KASKAD_CLAIM_GRAPH_MAX_NODES := 512
+export make KASKAD_CLAIM_GRAPH_MAX_EDGES := 1024
+
+# Canonical node projection: [id, kind, evidence_status, source, proof_reference].
+export craft claim_graph_view_node_valid(node) {
+    when kind(node) != "list" or size(node) != 5 { yield false }
+    each field in node {
+        when kind(field) != "text" or size(field) == 0 { yield false }
+    }
+    yield true
+}
+
+# Canonical edge projection: [from, to, relation].
+export craft claim_graph_view_edge_valid(edge, node_ids) {
+    when kind(edge) != "list" or size(edge) != 3 or kind(node_ids) != "list" { yield false }
+    when kind(edge[0]) != "text" or kind(edge[1]) != "text" or kind(edge[2]) != "text" { yield false }
+    when edge[2] != "registry_dependency_reference" { yield false }
+    when not contains(node_ids, edge[0]) or not contains(node_ids, edge[1]) { yield false }
+    yield true
+}
+
+export craft claim_graph_view_model_valid(nodes, edges) {
+    when kind(nodes) != "list" or kind(edges) != "list" { yield false }
+    when size(nodes) == 0 or size(nodes) > KASKAD_CLAIM_GRAPH_MAX_NODES or size(edges) > KASKAD_CLAIM_GRAPH_MAX_EDGES { yield false }
+    vary node_ids := []
+    each node in nodes {
+        when not claim_graph_view_node_valid(node) or contains(node_ids, node[0]) { yield false }
+        change node_ids := push(node_ids, node[0])
+    }
+    each edge in edges {
+        when not claim_graph_view_edge_valid(edge, node_ids) { yield false }
+    }
+    yield true
+}
+
+export craft claim_graph_view_relation_label(relation) {
+    when relation == "registry_dependency_reference" { yield "Registry dependency reference" }
+    yield "Unknown relation"
+}
+
+export craft claim_graph_view_proof_promotion_allowed() {
+    yield false
+}
