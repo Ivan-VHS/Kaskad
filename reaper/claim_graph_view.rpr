@@ -23,16 +23,30 @@ export craft claim_graph_view_edge_valid(edge, node_ids) {
     yield true
 }
 
-export craft claim_graph_view_model_valid(nodes, edges) {
-    when kind(nodes) != "list" or kind(edges) != "list" { yield false }
-    when size(nodes) == 0 or size(nodes) > KASKAD_CLAIM_GRAPH_MAX_NODES or size(edges) > KASKAD_CLAIM_GRAPH_MAX_EDGES { yield false }
+export craft claim_graph_view_topology_valid(nodes, edges, order) {
+    when kind(nodes) != "list" or kind(edges) != "list" or kind(order) != "list" { yield false }
+    when size(order) != size(nodes) { yield false }
     vary node_ids := []
     each node in nodes {
         when not claim_graph_view_node_valid(node) or contains(node_ids, node[0]) { yield false }
         change node_ids := push(node_ids, node[0])
     }
+    vary ordered_ids := []
+    each claim_id in order {
+        when kind(claim_id) != "text" or not contains(node_ids, claim_id) or contains(ordered_ids, claim_id) { yield false }
+        change ordered_ids := push(ordered_ids, claim_id)
+    }
     each edge in edges {
         when not claim_graph_view_edge_valid(edge, node_ids) { yield false }
+        vary from_rank := -1
+        vary to_rank := -1
+        vary rank := 0
+        each claim_id in order {
+            when claim_id == edge[0] { change from_rank := rank }
+            when claim_id == edge[1] { change to_rank := rank }
+            change rank := rank + 1
+        }
+        when from_rank < 0 or to_rank < 0 or from_rank >= to_rank { yield false }
     }
     yield true
 }
