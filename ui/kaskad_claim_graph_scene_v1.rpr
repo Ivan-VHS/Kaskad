@@ -102,3 +102,35 @@ export craft claim_graph_scene_action_decision(action_id, capabilities, confirme
 export craft claim_graph_scene_theme() {
     yield graph["claim_graph_view_theme_tokens"]()
 }
+
+export craft claim_graph_scene_geometry() {
+    yield [
+        "kaskad.claim-graph.geometry.v1",
+        ["aspect_ratio", "16:9"],
+        ["minimum_viewport", [1180, 760]],
+        ["topbar_height_px", 58],
+        ["navigation_width_px", 224],
+        ["inspector_width_px", 320],
+        ["bottom_dock_height_px", 184],
+        ["canvas_inset_px", 20],
+        ["spacing_unit_px", 4],
+        ["interactive_target_min_px", 44],
+        ["card_radius_px", 10],
+        ["focus_ring_width_px", 2],
+        ["selected_node_accent", "#FFE600"],
+        ["header_background", "#11161A"],
+        ["canvas_background", "#FAFBFC"],
+        ["inspector_background", "#FFFFFF"]
+    ]
+}
+
+export craft claim_graph_scene_manifest() {
+    yield [
+        "kaskad.claim-graph.manifest.v1",
+        claim_graph_scene(),
+        claim_graph_scene_geometry(),
+        claim_graph_scene_theme(),
+        graph["claim_graph_view_edge_legend"](),
+        graph["claim_graph_view_status_catalog"]()
+    ]
+}
