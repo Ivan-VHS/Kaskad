@@ -73,17 +73,16 @@ ctest --test-dir build/native/native/research_workbench -C Release --output-on-f
 On non-Windows hosts, the portable catalog and native C-library tests remain buildable; no non-native GUI substitute is created.
 
 
-## Claim Dependency Graph workspace
+## Reaper claim graph scene boundary
 
-The canonical `docs/K3_CLAIM_DEPENDENCY_GRAPH.v1.json` can be opened from the
-first Library entry in a dedicated native window. It presents the existing
-finite graph, its recorded dependency references, exact claim evidence
-statuses, source paths, proof-reference strings and the graph artifact's
-declared structural flags.
+A separate Reaper semantic scene is authored in
+`ui/kaskad_claim_graph_scene_v1.rpr`; graph projections, search, status
+counts, neighbour navigation and inspector records are defined in
+`reaper/claim_graph_view.rpr`. The scene describes the requested 16:9
+composition and action/capability contracts.
 
-The graph window is a read-only navigator, not a claim-graph service or proof
-assistant. It does not infer semantic edge roles beyond
-`registry_dependency_reference`, execute cascades, return SAT results, or
-change claim/proof statuses. The Reaper-side view-model contract is
-`reaper/claim_graph_view.rpr`; its fixture checks are in
-`tests/claim_graph_view_checks.rpr`.
+The repository's current Win32 Workbench has not been modified to render this
+scene. The Reaper Native UI Scene contract explicitly delegates pixel rendering,
+window-system access and device capabilities to a selected native host. A
+host binding and read-only adapter for the canonical JSON graph are still
+required before this semantic scene becomes a running desktop window.
