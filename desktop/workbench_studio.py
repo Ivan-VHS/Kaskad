@@ -16,7 +16,7 @@ from pathlib import Path
 from tkinter import messagebox, ttk
 import tkinter as tk
 
-_SOURCE_ROOT = Path(__file__).resolve().parents[1]
+_SOURCE_ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(_SOURCE_ROOT / "src"))
 sys.path.insert(0, str(_SOURCE_ROOT / "design-system"))
 
