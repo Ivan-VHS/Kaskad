@@ -49,7 +49,7 @@ static void test_modular_arithmetic_without_overflow(void)
     uint64_t result = 0U;
     const uint64_t maximum = UINT64_MAX;
     assert(kp_mod_add(maximum, maximum - 1U, 5U, &result) == KP_OK);
-    assert(result == 3U);
+    assert(result == 4U);
     assert(kp_mod_multiply(maximum, maximum - 2U, 7U, &result) == KP_OK);
     assert(result == maximum - 14U);
     assert(kp_mod_add(1U, 2U, 3U, &result) == KP_ARITHMETIC_ERROR);
