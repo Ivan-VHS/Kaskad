@@ -72,6 +72,8 @@ The user install root is `~/Applications/Kaskad`; the Workbench package is place
 ### K3 Workbench
 
 The K3 Studio includes Worksheet, Matrix Lab, Plot Studio and Research pages. Windows builds include an installer.
+
+Worksheet cells span A1–L20. Supported formulas are =A1+B1, =A1-B1, =A1*B1, =SUM(A1:B4) and =PRODUCT(A1:B4); circular references and unsupported expressions are rejected. Matrix inputs are limited to 8 × 8 (determinants 5 × 5), and plots accept 2–2,000 paired K3 integers. Finite calculations are not formal proofs.
 ## Open the research website
 
 **Requirements:** Python 3 for the local static server and a modern browser.
