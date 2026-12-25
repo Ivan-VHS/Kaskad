@@ -17,6 +17,9 @@ int main(void)
     assert(kw_catalog_validate());
     assert(sources != NULL);
     assert(count >= 6u);
+    assert(kw_catalog_find("claim-dependency-graph") != NULL);
+    assert(strcmp(kw_catalog_find("claim-dependency-graph")->path,
+                  "docs/K3_CLAIM_DEPENDENCY_GRAPH.v1.json") == 0);
     assert(kw_catalog_find("research-index") != NULL);
     assert(strcmp(kw_catalog_find("k3-syntax")->path,
                   "docs/K3_CANONICAL_SYNTAX.md") == 0);
