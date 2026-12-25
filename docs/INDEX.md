@@ -381,3 +381,8 @@ flowchart TD
 ## Repository reorganization
 
 - [Repository-specific reorganization plan](REPOSITORY_REORGANIZATION_PLAN.md) — concrete migration priorities, canonical paths, safety boundaries and acceptance checks.
+
+## XII. Самостоятельные исследовательские модели
+
+- [IJK — связанная модель взаимодействия, степенного отклика и ограничения](IJK_INTERACTION_POWER_CONSTRAINT_MODEL_V1.md) — формальная нормализация трёх исходных выражений, условные доказательства, точный контрольный пример, ограничения коэффициентов и протокол будущей эмпирической проверки. Новизна и эмпирическая поддержка не заявляются; реестр: [IJK claims](../research/ijk/CLAIM_REGISTRY.v1.json).
+
