@@ -50,3 +50,6 @@ The current model is static, not dynamical. The K block reduces to K=o and H is 
 - The power law is normalized by a reference scale to avoid logarithms of dimensional quantities and to make the exponent fit dimensionally coherent.
 
 These are conditional mathematical results under the working parse. They do not constitute machine-checked proof, empirical support, or a novelty claim.
+
+
+The J-block analysis distinguishes independently measured per-observation offsets from a constant unknown offset; their parameter sets and identifiability conditions differ. See the canonical specification §§16.2 and 18.
