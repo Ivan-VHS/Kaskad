@@ -36,25 +36,16 @@ The composition follows the attached three-zone VHS-MATLAB reference structurall
 The static research website remains a separate publication and navigation surface. This desktop workbench is a read-only local research tool, not Kaskad Studio, an IDE, a proof assistant or a replacement for the canonical research documents.
 
 
-## K3 Claim Dependency Graph
+## Reaper claim graph scene contract
 
-The first Library entry opens a separate native graph workspace for
-`docs/K3_CLAIM_DEPENDENCY_GRAPH.v1.json`. It provides:
+The K3 claim-graph presentation is specified separately in
+`ui/kaskad_claim_graph_scene_v1.rpr`, with its Reaper-side data/view model in
+`reaper/claim_graph_view.rpr`. The scene describes a 16:9 workspace with
+navigation, graph canvas, search/filter controls, claim inspector and a
+bottom relations dock.
 
-- bounded UTF-8 JSON decoding of the checked-in graph artifact;
-- searchable claim navigation by ID;
-- a click-through neighborhood showing direct registry dependencies and dependents;
-- an inspector with the exact kind, evidence status, source path, recorded proof reference,
-  direct-reference counts and topological position;
-- status-distribution, source-reference and structural-integrity views.
-
-The view preserves the graph's declared edge convention:
-`from` is a dependency and `to` is the dependent claim. The only current edge
-relation is `registry_dependency_reference`. The UI does not create a predicate
-execution engine, return SAT judgements, prove theorems, edit claim records or
-promote evidence statuses. Canonical source documents remain authoritative.
-
-The graph decoder is a presentation adapter with bounded input/token limits.
-The Reaper contract in `reaper/claim_graph_view.rpr` owns the view-model
-record/edge contract; `tests/claim_graph_view_checks.rpr` supplies regression
-fixtures for malformed records, duplicate IDs and unresolved endpoints.
+This is a semantic scene contract, not a pixel renderer. The existing Win32
+Workbench does not yet load this Reaper scene or adapt the canonical JSON file
+into its bindings. A selected native host and a read-only JSON-to-view-model
+adapter are still required for a running graph window. No source, claim,
+proof or evidence status is changed by the scene.
