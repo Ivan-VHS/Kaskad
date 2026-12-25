@@ -1,0 +1,76 @@
+{
+  "schema": "dind.camera-calibration.v1",
+  "version": 1,
+  "owner": "Ivan-VHS/Kaskad",
+  "consumer": "Ivan-VHS/DIND",
+  "status": "specified-optional-data-contract-no-live-calibration-provider",
+  "coordinate_convention": {
+    "camera_axes": "right-handed-explicitly-declared",
+    "world_axes": "explicitly-declared-per-project",
+    "translation_unit": "meters",
+    "rotation_unit": "radians"
+  },
+  "intrinsics": {
+    "required": [
+      "image_width_px",
+      "image_height_px",
+      "fx_px",
+      "fy_px",
+      "cx_px",
+      "cy_px",
+      "focal_length_mm",
+      "sensor_width_mm",
+      "sensor_height_mm"
+    ],
+    "optional": [
+      "skew_px",
+      "distortion_model",
+      "distortion_coefficients",
+      "pixel_aspect_ratio"
+    ],
+    "matrix": "K=[[fx,skew,cx],[0,fy,cy],[0,0,1]]",
+    "positive_values": [
+      "image_width_px",
+      "image_height_px",
+      "fx_px",
+      "fy_px",
+      "focal_length_mm",
+      "sensor_width_mm",
+      "sensor_height_mm"
+    ]
+  },
+  "extrinsics": {
+    "required": [
+      "rotation_3x3",
+      "translation_xyz"
+    ],
+    "convention": "camera-to-world or world-to-camera must be explicitly selected; no implicit inversion"
+  },
+  "evidence": {
+    "required": [
+      "calibration_method",
+      "source_record_id",
+      "source_revision",
+      "uncertainty_or_error_metric",
+      "units",
+      "review_status"
+    ],
+    "review_status": [
+      "authored",
+      "computed",
+      "independently-reviewed",
+      "unverified"
+    ]
+  },
+  "validation": {
+    "reject_non_finite_values": true,
+    "reject_singular_intrinsic_matrix": true,
+    "retain_source_precision": true,
+    "never_convert_unknown_units": true
+  },
+  "limitations": [
+    "camera calibration does not define artistic lens character",
+    "camera calibration does not certify physical correctness of lighting/materials",
+    "camera calibration alone does not prove pixel-level scene alignment"
+  ]
+}
