@@ -103,7 +103,7 @@ export craft k3_parse(word) {
     when has_implicit_zero {
         change total := total * K3_RADIX
     } otherwise {
-        make final_group := last(groups)
+        make final_group := groups[size(groups) - 1]
         assert(final_group != "0",
             "K3-SYN-E010: zero least-significant group must use terminal k")
     }
