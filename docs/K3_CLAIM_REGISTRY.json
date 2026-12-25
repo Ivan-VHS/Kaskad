@@ -2502,7 +2502,7 @@
     {
       "id": "K3-EXPDIG-DEF-002",
       "kind": "definition",
-      "statement": "For every nonzero integer c, the zero-exponent convention used by this classification is c^0=1; c=0 is excluded and 0^0 is not assigned a value.",
+      "statement": "For every nonzero real c, the zero-exponent convention used by this classification is c^0=1; c=0 is excluded and 0^0 is not assigned a value.",
       "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
       "proof_reference": "§2, exponent-zero domain convention",
       "dependencies": [],
@@ -2522,7 +2522,7 @@
     {
       "id": "K3-EXPDIG-THM-001",
       "kind": "theorem",
-      "statement": "For every integer b≥2, z∈Z, c∈Z\\{0}, and x=z²+c⁰, x∈D_b if and only if |z|≤floor(sqrt(b−2)); the attainable values are exactly 1+s² for integers 0≤s≤floor(sqrt(b−2)).",
+      "statement": "For every integer b≥2, z∈Z, c∈R\\{0}, and x=z²+c⁰, x∈D_b if and only if |z|≤floor(sqrt(b−2)); the attainable values are exactly 1+s² for integers 0≤s≤floor(sqrt(b−2)).",
       "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
       "proof_reference": "§4, Theorem 4.1 and Steps 1–6",
       "dependencies": [
@@ -2536,7 +2536,7 @@
         "assumptions": [
           "b is an integer with b≥2",
           "z is an integer",
-          "c is a nonzero integer",
+          "c is a nonzero real number",
           "c⁰=1 for c≠0",
           "D_b={0,1,…,b−1}"
         ],
@@ -2546,7 +2546,7 @@
     {
       "id": "K3-EXPDIG-THM-002",
       "kind": "theorem",
-      "statement": "For integers z,c with c≠0, the value x=z²+c⁰ is a decimal digit if and only if z∈{−2,−1,0,1,2}; the possible results are exactly 1, 2 and 5.",
+      "statement": "For integer z and nonzero real c, the value x=z²+c⁰ is a decimal digit if and only if z∈{−2,−1,0,1,2}; the possible results are exactly 1, 2 and 5.",
       "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
       "proof_reference": "§5, Theorem 5.1 and exact substitution table",
       "dependencies": [
@@ -2558,7 +2558,7 @@
         "domain": "Integer-valued expression x=z²+c⁰ in base 10",
         "assumptions": [
           "z is an integer",
-          "c is a nonzero integer",
+          "c is a nonzero real number",
           "D_10={0,1,2,3,4,5,6,7,8,9}"
         ],
         "boundary": "The result set excludes zero and does not claim that every decimal digit is attainable."
@@ -2567,7 +2567,7 @@
     {
       "id": "K3-EXPDIG-CTR-001",
       "kind": "counterexample",
-      "statement": "Without a bound on the integer z, the expression x=z²+c⁰ does not always evaluate to a decimal digit.",
+      "statement": "Without a bound on the integer z, the expression x=z²+c⁰ with nonzero real c does not always evaluate to a decimal digit.",
       "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
       "proof_reference": "§6, unbounded-z counterexample",
       "dependencies": [
@@ -2579,7 +2579,7 @@
       "scope": {
         "domain": "Integer-valued expression x=z²+c⁰ in base 10 without a bound on z",
         "assumptions": [
-          "z and c are integers",
+          "z is an integer and c is real",
           "c is nonzero",
           "D_10={0,1,2,3,4,5,6,7,8,9}"
         ],
