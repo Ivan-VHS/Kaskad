@@ -24,7 +24,7 @@
 | 7 | Update research navigation and formula cross-links | Main documentation index, proof index, root README and original cascade formulas | Avoid changing K3 axioms or radix | High | Verified |
 | 8 | Validate JSON structure, unique IDs, dependency references and acyclicity | 146 unique claims, 176 dependency edges; schema-compatible claim fields, no dangling/self edges or cycles in the local structural pass | GitHub CI remains separate evidence and has not completed | High | Verified |
 | 9 | Open PR and inspect relevant GitHub Actions checks | PR #527 is open; 36 current-head workflows queued, 14 pending; Merge Conveyor startup_failure | Report unfinished checks as pending, not as mathematical failures or passes | Medium | In progress |
-| 10 | Review full diff, compare branch with main and report exact outcome | PR #527 is open and mergeable; latest compare and full source verification remain the final acceptance gates | Do not merge until applicable checks and review requirements are resolved | High | In progress |
+| 10 | Review full diff, compare branch with main and report exact outcome | Inspected main delta: only `site/index.html`; it does not overlap the eight PR paths. The sync commit carries the latest main head as a second parent | Verify zero behind commits after update; do not merge until applicable checks/review resolve | High | In progress |
 
 ## Expanded mathematical method set
 
@@ -51,11 +51,11 @@ The research note has been extended with:
 
 - Pull request: https://github.com/Ivan-VHS/Kaskad/pull/527
 - Initial implementation commit: 535d4cf073a8513f4f3b0f48c48fc3f920c6f73b
-- PR state at latest observation: open, mergeable, not merged; branch head `08cee0865cbd4534be72bb41185436bac8eb8c31`.
+- PR #527 was open and mergeable at the last inspection. A subsequent repository main commit `860b205bf14c5eba88acc3731d80e665753646cf` changes only `site/index.html`; the branch sync includes it as a merge parent.
 - Canonical registry: 146 unique claims, 176 dependency edges; no missing dependencies, self-edges or cycles in the local structural pass.
-- Current-head GitHub Actions at latest observation: 36 queued, 14 pending, 0 success/failure conclusions.
-- Merge Conveyor: `startup_failure`; other current-head workflows have not yet completed. Earlier `action_required` runs were attached to superseded commits.
-- CI is pending; no CI pass is claimed. The branch is pushed to the PR, but GitHub Actions evidence is not yet available.
+- At the last pre-sync head `5c28e0deb0ececf86c7caefbc554c574f89c6bd6`, GitHub Actions showed 38 queued and 12 pending; no success or failure conclusion for a test workflow.
+- Merge Conveyor: `startup_failure`; it did not provide a test result. Earlier `action_required` runs were attached to superseded commits.
+- CI is pending; no CI pass is claimed. The latest main change is a non-overlapping site edit and is preserved in the branch sync.
 
 
 ## Latest mathematical expansion

@@ -2502,9 +2502,9 @@
     {
       "id": "K3-EXPDIG-DEF-002",
       "kind": "definition",
-      "statement": "For every nonzero real c, the zero-exponent convention used by this classification is c^0=1; c=0 is excluded and 0^0 is not assigned a value.",
+      "statement": "In the primary partial-exponent domain, c is restricted to nonzero real values and c^0=1; if a unital-monoid empty-product convention defines 0^0=1, the same classification extends to c=0 without changing its value set.",
       "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
-      "proof_reference": "§2, exponent-zero domain convention",
+      "proof_reference": "§2, exponent-zero domain convention and alternative empty-product convention",
       "dependencies": [],
       "evidence_status": "definition",
       "independent_review": "not_recorded"
