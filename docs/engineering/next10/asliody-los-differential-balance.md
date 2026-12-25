@@ -17,20 +17,22 @@
 |---:|---|---|---|---|---|---|
 | 1 | Freeze the literal source string and document notation ambiguities. | Required before any semantic rewrite. | Source string copied exactly; ambiguous tokens listed. | Another parse may be intended; preserve source and label chosen reading. | High | Verified |
 | 2 | Define a typed differential-field interpretation. | Needed to make addition, division and (d(\cdot)) meaningful. | Declare field, characteristic, derivation, variables and nonzero denominators. | If the intended operator differs, this is one explicit model, not the unique reading. | High | Ready |
-| 3 | Derive a canonical parenthesized equation. | Depends on stage 2. | Show every product and quotient with parentheses; preserve source order. | Parsing of the right quotient is ambiguous; record selected parse. | High | Ready |
-| 4 | Prove cancellation and factorization lemmas. | Core algebraic reduction. | Line-by-line exact derivation in a commutative field. | Any hidden commutativity assumption must be stated. | High | Ready |
-| 5 | Prove closure, existence and uniqueness for (J). | Follows from the reduced equation. | Solve explicitly for (J); prove the equivalence in both directions. | This is a closure law, not an independent empirical law. | High | Ready |
-| 6 | Analyze positive-domain dependence on (D). | Adds a falsifiable consequence rather than a restatement. | Prove strict monotonicity, range and inverse (D)-formula. | Positivity must be explicit; do not extend it to arbitrary signs. | High | Ready |
-| 7 | Enumerate boundaries and nearest failure cases. | Prevents overclaiming at zero denominators or invalid domains. | List excluded denominators and show a concrete nonzero-domain boundary. | No global statement at singularities. | High | Ready |
-| 8 | Produce KFDS-13 research document, formula passport and exact reference vector. | Canonical research artifacts for Kaskad. | 13 layers addressed; schema fields filled; exact rational example. | New artifacts must not claim empirical or global novelty. | High | Ready |
-| 9 | Validate artifacts and algebra. | Required before publication as a branch. | JSON parsing/schema validation; exact arithmetic recomputation; links and diff reviewed. | Mark any unavailable check NOT RUN. | High | Ready |
-| 10 | Commit a focused branch and open a reviewable PR. | Preserves protected main and enables independent review. | Commit SHA, PR URL, changed-file list and actual check results. | No merge/release without review and passing repository gates. | High | Ready |
+| 3 | Derive a canonical parenthesized equation. | Depends on stage 2. | Equation (1) displays every product and denominator explicitly. | Parsing remains conditional on the documented reading. | High | Verified |
+| 4 | Prove cancellation and denominator-normalization lemmas. | Core algebraic reduction. | Lemmas 4.1 and 4.2 prove every cancellation with nonzero factors identified. | No step is generalized beyond the declared domain. | High | Verified |
+| 5 | Prove existence and uniqueness for J. | Follows from the reduced linear equation. | Theorem 6.1 gives the unique real solution and proves its denominator is nonzero. | The result is conditional algebra, not an empirical law. | High | Verified |
+| 6 | Analyze dependence on q=(Yd)^2. | Exposes the exact admissible region and response to the coupled parameters. | Theorems 7.1 and 7.3 prove the threshold and strict derivative. | Monotonicity is only in q with other parameters fixed. | High | Verified |
+| 7 | Enumerate boundaries and a counterexample. | Prevents overclaiming at singularities and under sign constraints. | Section 10 records excluded denominators and an exact case with J=-7/22. | No extension through singular points is claimed. | High | Verified |
+| 8 | Produce KFDS-13 document, formula passport and claim registry. | Canonical research artifacts for Kaskad. | Three source artifacts were committed to the task branch and linked from docs/INDEX.md. | Formula passport records the chosen interpretation and its epistemic limits. | High | Verified |
+| 9 | Validate JSON structure, exact example and claim links. | Required before opening the review branch. | All three JSON files parse; passport references resolve; exact rational vector reproduces P=115/7 and J=59/115. Full repository JSON-Schema/CI validation remains NOT RUN. | Obtain schema/CI validation in PR; do not report it as passed prematurely. | High | Partially verified |
+| 10 | Open a focused reviewable PR and inspect CI/review status. | Preserves protected main and enables independent review. | PR URL, commits, changed-file list and actual workflow outcomes. | Do not merge without independent mathematical review and passing repository gates. | High | Ready |
 
 ## Execution record
 
 - Repository and applicable standards inspected: `AGENTS.md`, `NEXT10_DEVELOPMENT_FORECAST.md`, `docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md`, `docs/KASKAD_FORMULA_DEEPENING_STANDARD_KFDS13.md`, and the formula-passport template/schema.
 - Main is protected; work proceeds on a dedicated branch.
-- The chosen semantics are conditional on the explicit interpretation recorded in the theory document. The original string is preserved verbatim.
+- The chosen semantics are conditional on the explicit scalar interpretation recorded in the theory document. The original string is preserved verbatim.
+- Delivered artifacts: the 17,195-character mathematical theory, JSON formula passport, JSON claim registry, and the research-index entry.
+- One-off verification: JSON parse and required-field/reference checks passed; exact rational reference vector passed. Full JSON-Schema validation and repository CI are NOT RUN at this point.
 
 ## Completion policy
 
