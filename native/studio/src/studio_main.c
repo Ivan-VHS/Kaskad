@@ -25,9 +25,10 @@ enum {
 #define MAX_POINTS 100000u
 #define MAX_LOG (2u*1024u*1024u)
 
-static const COLORREF C_PAGE=RGB(5,5,5), C_HEADER=RGB(10,10,10);
+static const COLORREF C_PAGE=RGB(5,5,5), C_HEADER=RGB(16,16,16);
 static const COLORREF C_PANEL=RGB(20,20,20), C_RAISED=RGB(31,31,31);
-static const COLORREF C_TEXT=RGB(255,255,255), C_MUTED=RGB(175,175,175);
+static const COLORREF C_WORK=RGB(8,8,8);
+static const COLORREF C_TEXT=RGB(255,255,255), C_MUTED=RGB(195,195,195);
 static const COLORREF C_BORDER=RGB(74,74,74), C_YELLOW=RGB(255,230,0);
 static HWND g_main,g_nav,g_editor,g_console,g_data,g_plot,g_status;
 static HWND g_open,g_save,g_run,g_csv,g_demo,g_clear;
@@ -421,18 +422,47 @@ static void choose_and_open(void)
 }
 static void layout_controls(HWND window)
 {
-    RECT r; int w,h,left=194,bottom=198,gap=10,content_w,half;
-    GetClientRect(window,&r); w=r.right; h=r.bottom;
-    MoveWindow(g_open,12,8,76,30,TRUE); MoveWindow(g_save,94,8,76,30,TRUE);
-    MoveWindow(g_run,176,8,96,30,TRUE); MoveWindow(g_csv,278,8,112,30,TRUE);
-    MoveWindow(g_demo,396,8,110,30,TRUE); MoveWindow(g_clear,512,8,76,30,TRUE);
-    MoveWindow(g_status,602,8,(w>620?w-614:100),30,TRUE);
-    MoveWindow(g_nav,12,54,left,h-66,TRUE);
-    content_w=w-left-3*gap; half=(content_w-2*gap)/2;
-    MoveWindow(g_editor,left+gap,54,half,h-bottom-3*gap,TRUE);
-    MoveWindow(g_plot,left+2*gap+half,54,half,h-bottom-3*gap,TRUE);
-    MoveWindow(g_data,left+gap,h-bottom+gap,half,bottom-gap-14,TRUE);
-    MoveWindow(g_console,left+2*gap+half,h-bottom+gap,half,bottom-gap-14,TRUE);
+    RECT r;
+    int w,h,left=208,bottom=198,gap=10,margin=12;
+    int top=112,content_x,content_w,top_h,bottom_y,bottom_h;
+    int editor_w,plot_w,data_w,console_w;
+    int button_x=12,button_y=64,button_h=36,button_gap=8;
+
+    GetClientRect(window,&r);
+    w=r.right; h=r.bottom;
+
+    MoveWindow(g_open,button_x,button_y,88,button_h,TRUE); button_x+=96;
+    MoveWindow(g_save,button_x,button_y,96,button_h,TRUE); button_x+=104;
+    MoveWindow(g_run,button_x,button_y,112,button_h,TRUE); button_x+=120;
+    MoveWindow(g_csv,button_x,button_y,118,button_h,TRUE); button_x+=126;
+    MoveWindow(g_demo,button_x,button_y,124,button_h,TRUE); button_x+=132;
+    MoveWindow(g_clear,button_x,button_y,112,button_h,TRUE); button_x+=120;
+    MoveWindow(g_status,button_x,button_y,
+        (w>button_x+margin?w-button_x-margin:80),button_h,TRUE);
+
+    content_x=margin+left+gap;
+    content_w=w-content_x-margin;
+    if(content_w<360) content_w=360;
+    top_h=h-top-bottom-3*gap;
+    if(top_h<160) top_h=160;
+    bottom_y=top+top_h+gap;
+    bottom_h=h-bottom_y-margin;
+    if(bottom_h<100) bottom_h=100;
+
+    editor_w=(content_w-gap)*56/100;
+    if(editor_w<280) editor_w=280;
+    plot_w=content_w-gap-editor_w;
+    if(plot_w<220) { plot_w=220; editor_w=content_w-gap-plot_w; }
+    data_w=(content_w-gap)*38/100;
+    if(data_w<220) data_w=220;
+    console_w=content_w-gap-data_w;
+    if(console_w<220) { console_w=220; data_w=content_w-gap-console_w; }
+
+    MoveWindow(g_nav,margin,top,left,h-top-margin,TRUE);
+    MoveWindow(g_editor,content_x,top,editor_w,top_h,TRUE);
+    MoveWindow(g_plot,content_x+editor_w+gap,top,plot_w,top_h,TRUE);
+    MoveWindow(g_data,content_x,bottom_y,data_w,bottom_h,TRUE);
+    MoveWindow(g_console,content_x+data_w+gap,bottom_y,console_w,bottom_h,TRUE);
 }
 static HWND make_edit(HWND parent,int id,DWORD style)
 {
@@ -442,22 +472,57 @@ static HWND make_edit(HWND parent,int id,DWORD style)
 static void create_controls(HWND window)
 {
     HINSTANCE instance=GetModuleHandleW(NULL);
-    g_open=CreateWindowW(L"BUTTON",L"OPEN",WS_CHILD|WS_VISIBLE|BS_PUSHBUTTON,0,0,70,28,window,(HMENU)(INT_PTR)ID_OPEN,instance,NULL);
-    g_save=CreateWindowW(L"BUTTON",L"SAVE",WS_CHILD|WS_VISIBLE|BS_PUSHBUTTON,0,0,70,28,window,(HMENU)(INT_PTR)ID_SAVE,instance,NULL);
-    g_run=CreateWindowW(L"BUTTON",L"RUN F5",WS_CHILD|WS_VISIBLE|BS_DEFPUSHBUTTON,0,0,90,28,window,(HMENU)(INT_PTR)ID_RUN,instance,NULL);
-    g_csv=CreateWindowW(L"BUTTON",L"IMPORT CSV",WS_CHILD|WS_VISIBLE|BS_PUSHBUTTON,0,0,100,28,window,(HMENU)(INT_PTR)ID_CSV,instance,NULL);
-    g_demo=CreateWindowW(L"BUTTON",L"DEMO PLOT",WS_CHILD|WS_VISIBLE|BS_PUSHBUTTON,0,0,100,28,window,(HMENU)(INT_PTR)ID_DEMO,instance,NULL);
-    g_clear=CreateWindowW(L"BUTTON",L"CLEAR LOG",WS_CHILD|WS_VISIBLE|BS_PUSHBUTTON,0,0,80,28,window,(HMENU)(INT_PTR)ID_CLEAR,instance,NULL);
-    g_status=CreateWindowW(L"STATIC",L"KASKAD STUDIO / READY",WS_CHILD|WS_VISIBLE|SS_CENTERIMAGE,0,0,100,28,window,(HMENU)(INT_PTR)ID_STATUS,instance,NULL);
+    DWORD button_style=WS_CHILD|WS_VISIBLE|BS_OWNERDRAW;
+
+    g_open=CreateWindowW(L"BUTTON",L"Открыть",button_style,0,0,88,36,window,(HMENU)(INT_PTR)ID_OPEN,instance,NULL);
+    g_save=CreateWindowW(L"BUTTON",L"Сохранить",button_style,0,0,96,36,window,(HMENU)(INT_PTR)ID_SAVE,instance,NULL);
+    g_run=CreateWindowW(L"BUTTON",L"Запуск · F5",button_style,0,0,112,36,window,(HMENU)(INT_PTR)ID_RUN,instance,NULL);
+    g_csv=CreateWindowW(L"BUTTON",L"Импорт CSV",button_style,0,0,118,36,window,(HMENU)(INT_PTR)ID_CSV,instance,NULL);
+    g_demo=CreateWindowW(L"BUTTON",L"Демо-график",button_style,0,0,124,36,window,(HMENU)(INT_PTR)ID_DEMO,instance,NULL);
+    g_clear=CreateWindowW(L"BUTTON",L"Очистить лог",button_style,0,0,112,36,window,(HMENU)(INT_PTR)ID_CLEAR,instance,NULL);
+    g_status=CreateWindowW(L"STATIC",L"ГОТОВО · НАУЧНОЕ РАБОЧЕЕ ПРОСТРАНСТВО",
+        WS_CHILD|WS_VISIBLE|SS_CENTERIMAGE,0,0,100,36,window,(HMENU)(INT_PTR)ID_STATUS,instance,NULL);
+
     g_nav=make_edit(window,ID_PROJECT,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
     g_editor=make_edit(window,ID_EDITOR,ES_MULTILINE|ES_AUTOVSCROLL|ES_WANTRETURN|WS_VSCROLL|WS_HSCROLL);
     g_console=make_edit(window,ID_CONSOLE,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
     g_data=make_edit(window,ID_DATA,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
-    g_plot=CreateWindowExW(WS_EX_CLIENTEDGE,PLOT_CLASS,L"",WS_CHILD|WS_VISIBLE,0,0,100,100,window,(HMENU)(INT_PTR)ID_PLOT,instance,NULL);
-    SetWindowTextW(g_nav,L"KASKAD STUDIO\r\n\r\nPROJECT\r\n  K3 Research\r\n  Reaper Sources\r\n  Datasets\r\n  Experiments\r\n  Figures\r\n\r\nPLATFORM\r\n  Typed Arrays\r\n  Matrix Engine\r\n  Numerical Runtime\r\n  Plot Engine\r\n\r\nOpen a .rpr file to edit and run.");
-    SetWindowTextW(g_editor,L"# Kaskad Studio / Reaper\r\n# Open or create a .rpr source file.\r\n# Use typed arrays and matrix functions from Kaskad modules.\r\n\r\nmake values := [1, 2, 3, 4, 5]\r\nemit values :: sum\r\n");
-    SetWindowTextW(g_data,L"DATA EXPLORER\r\n\r\nImport a CSV file to preview the first two numeric columns and plot them.\r\n");
-    SetWindowTextW(g_console,L"COMMAND OUTPUT\r\n\r\nF5 / RUN executes the current .rpr source through the installed Reaper CLI.\r\n");
+    g_plot=CreateWindowExW(WS_EX_CLIENTEDGE,PLOT_CLASS,L"",WS_CHILD|WS_VISIBLE,
+        0,0,100,100,window,(HMENU)(INT_PTR)ID_PLOT,instance,NULL);
+
+    SetWindowTextW(g_nav,
+        L"KASKAD / MATH STUDIO\r\n\r\n"
+        L"ИССЛЕДОВАНИЕ\r\n"
+        L"  K3 Research\r\n"
+        L"  Reaper Sources\r\n"
+        L"  Datasets\r\n"
+        L"  Experiments\r\n"
+        L"  Figures\r\n\r\n"
+        L"МЕТОДЫ\r\n"
+        L"  Exact Arithmetic\r\n"
+        L"  Typed Arrays\r\n"
+        L"  Matrix Engine\r\n"
+        L"  Numerical Runtime\r\n"
+        L"  Plot Engine\r\n\r\n"
+        L"Откройте файл .rpr для редактирования и запуска.");
+
+    SetWindowTextW(g_editor,
+        L"# Kaskad Math Studio / Reaper\r\n"
+        L"# Exact scientific computing and reproducible plots.\r\n"
+        L"# Finite computation is evidence for a finite case, not a proof.\r\n\r\n"
+        L"make values := [1, 2, 3, 4, 5]\r\n"
+        L"emit values :: sum\r\n");
+
+    SetWindowTextW(g_data,
+        L"DATA EXPLORER\r\n\r\n"
+        L"Импортируйте CSV, чтобы просмотреть первые два числовых столбца.\r\n"
+        L"Построение графика использует проверенные конечные выборки.\r\n");
+
+    SetWindowTextW(g_console,
+        L"OUTPUT / REAPER CLI\r\n\r\n"
+        L"F5 / Запуск выполняет текущий .rpr через установленный Reaper CLI.\r\n"
+        L"Код завершения и вывод процесса отображаются здесь.\r\n");
+
     SendMessageW(g_editor,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
     SendMessageW(g_console,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
     SendMessageW(g_data,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
@@ -468,6 +533,59 @@ static void create_controls(HWND window)
     SendMessageW(g_csv,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
     SendMessageW(g_demo,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
     SendMessageW(g_clear,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
+    SendMessageW(g_status,WM_SETFONT,(WPARAM)g_ui_font,TRUE);
+}
+static void draw_toolbar_button(const DRAWITEMSTRUCT *item)
+{
+    HDC dc;
+    HBRUSH brush;
+    HPEN pen;
+    HGDIOBJ old_brush,old_pen,old_font;
+    RECT text_rect;
+    wchar_t label[128];
+    COLORREF fill,foreground;
+    BOOL primary,pressed,disabled;
+    int old_mode;
+
+    if(!item||!item->hDC) return;
+    dc=item->hDC;
+    primary=(item->CtlID==ID_RUN);
+    pressed=((item->itemState&ODS_SELECTED)!=0);
+    disabled=((item->itemState&ODS_DISABLED)!=0);
+    fill=primary?(pressed?RGB(224,198,0):C_YELLOW):(pressed?C_PANEL:C_RAISED);
+    foreground=primary?C_PAGE:C_TEXT;
+    if(disabled) { fill=C_PANEL; foreground=C_MUTED; }
+
+    brush=CreateSolidBrush(fill);
+    pen=CreatePen(PS_SOLID,1,primary?C_YELLOW:C_BORDER);
+    if(!brush||!pen) {
+        if(brush) DeleteObject(brush);
+        if(pen) DeleteObject(pen);
+        return;
+    }
+    old_brush=SelectObject(dc,brush);
+    old_pen=SelectObject(dc,pen);
+    old_font=SelectObject(dc,g_heading_font);
+    old_mode=SetBkMode(dc,TRANSPARENT);
+    SetTextColor(dc,foreground);
+    RoundRect(dc,item->rcItem.left,item->rcItem.top,item->rcItem.right,item->rcItem.bottom,8,8);
+
+    text_rect=item->rcItem;
+    InflateRect(&text_rect,-5,-3);
+    GetWindowTextW(item->hwndItem,label,(int)(sizeof(label)/sizeof(label[0])));
+    DrawTextW(dc,label,-1,&text_rect,DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_END_ELLIPSIS);
+    if((item->itemState&ODS_FOCUS)!=0) {
+        RECT focus=item->rcItem;
+        InflateRect(&focus,-4,-4);
+        DrawFocusRect(dc,&focus);
+    }
+
+    SetBkMode(dc,old_mode);
+    SelectObject(dc,old_font);
+    SelectObject(dc,old_pen);
+    SelectObject(dc,old_brush);
+    DeleteObject(pen);
+    DeleteObject(brush);
 }
 static LRESULT CALLBACK app_proc(HWND window,UINT message,WPARAM wparam,LPARAM lparam)
 {
@@ -505,6 +623,14 @@ static LRESULT CALLBACK app_proc(HWND window,UINT message,WPARAM wparam,LPARAM l
         }
         return 0;
     }
+    case WM_DRAWITEM: {
+        const DRAWITEMSTRUCT *item=(const DRAWITEMSTRUCT*)lparam;
+        if(item&&item->CtlType==ODT_BUTTON) {
+            draw_toolbar_button(item);
+            return TRUE;
+        }
+        break;
+    }
     case WM_CTLCOLORSTATIC: {
         HDC dc=(HDC)wparam; SetTextColor(dc,C_MUTED); SetBkColor(dc,C_HEADER); return (LRESULT)g_header_brush;
     }
@@ -515,18 +641,31 @@ static LRESULT CALLBACK app_proc(HWND window,UINT message,WPARAM wparam,LPARAM l
         SetBkColor(dc,C_PANEL); return (LRESULT)g_panel_brush;
     }
     case WM_PAINT: {
-        PAINTSTRUCT ps; HDC dc=BeginPaint(window,&ps); RECT r,header;
-        GetClientRect(window,&r); header=r; header.bottom=46;
-        FillRect(dc,&r,g_page_brush); FillRect(dc,&header,g_header_brush);
-        SetBkMode(dc,TRANSPARENT); SetTextColor(dc,C_YELLOW);
-        SelectObject(dc,g_heading_font); TextOutW(dc,12,13,L"KASKAD",6);
-        SetTextColor(dc,C_MUTED); SelectObject(dc,g_ui_font);
-        TextOutW(dc,98,15,L"SCIENTIFIC COMPUTING / REAPER NATIVE WORKSPACE",46);
-        MoveToEx(dc,12,45,NULL); LineTo(dc,r.right-12,45);
-        EndPaint(window,&ps); return 0;
+        PAINTSTRUCT ps;
+        HDC dc=BeginPaint(window,&ps);
+        RECT r,header,subtitle;
+        GetClientRect(window,&r);
+        header=r;
+        header.bottom=54;
+        FillRect(dc,&r,g_page_brush);
+        FillRect(dc,&header,g_header_brush);
+        SetBkMode(dc,TRANSPARENT);
+        SetTextColor(dc,C_YELLOW);
+        SelectObject(dc,g_heading_font);
+        TextOutW(dc,16,14,L"KASKAD",6);
+        SetTextColor(dc,C_TEXT);
+        TextOutW(dc,112,14,L"MATH STUDIO",11);
+        SetTextColor(dc,C_MUTED);
+        SelectObject(dc,g_ui_font);
+        subtitle.left=250; subtitle.top=8; subtitle.right=r.right-16; subtitle.bottom=42;
+        DrawTextW(dc,L"SCIENTIFIC COMPUTING / REAPER WORKSPACE",-1,&subtitle,DT_LEFT|DT_VCENTER|DT_SINGLELINE);
+        MoveToEx(dc,12,53,NULL);
+        LineTo(dc,r.right-12,53);
+        EndPaint(window,&ps);
+        return 0;
     }
     case WM_CLOSE:
-        if(g_run_active){MessageBoxW(window,L"Reaper is still running. Wait for its result before closing Studio.",L"Kaskad Studio",MB_ICONINFORMATION|MB_OK);return 0;}
+        if(g_run_active){MessageBoxW(window,L"Reaper is still running. Wait for its result before closing Kaskad Math Studio.",L"Kaskad Math Studio",MB_ICONINFORMATION|MB_OK);return 0;}
         DestroyWindow(window);return 0;
     case WM_DESTROY:
         free(g_x); free(g_y);
@@ -554,7 +693,7 @@ int WINAPI WinMain(HINSTANCE instance,HINSTANCE previous,LPSTR command_line,int 
     if(!RegisterClassW(&plot_class))return 2;
     ZeroMemory(&app_class,sizeof(app_class));app_class.lpfnWndProc=app_proc;app_class.hInstance=instance;app_class.hCursor=LoadCursorW(NULL,IDC_ARROW);app_class.hbrBackground=g_page_brush;app_class.lpszClassName=APP_CLASS;
     if(!RegisterClassW(&app_class))return 2;
-    g_main=CreateWindowExW(0,APP_CLASS,L"Kaskad Studio | Scientific Workbench",WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN,CW_USEDEFAULT,CW_USEDEFAULT,1500,960,NULL,NULL,instance,NULL);
+    g_main=CreateWindowExW(0,APP_CLASS,L"Kaskad Math Studio | Scientific Workbench",WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN,CW_USEDEFAULT,CW_USEDEFAULT,1500,960,NULL,NULL,instance,NULL);
     if(!g_main)return 2;
     {
         ACCEL accel[3]={{FVIRTKEY,VK_F5,ID_RUN},{FVIRTKEY|FCONTROL,'O',ID_OPEN},{FVIRTKEY|FCONTROL,'S',ID_SAVE}};
