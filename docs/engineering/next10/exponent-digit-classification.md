@@ -26,14 +26,26 @@
 | 9 | Open PR and inspect relevant GitHub Actions checks | PR #527 is open; K3 claim graph and scientific review workflows are queued; Merge Conveyor had startup_failure with no job created | Report queued checks as pending and the startup failure as infrastructure/workflow evidence, not theorem failure | Medium | In progress |
 | 10 | Review full diff, compare branch with main and report exact outcome | Diff inspected: seven files, one commit at initial review; PR #527 open, branch mergeable, checks not complete | Do not merge until applicable checks and review requirements are resolved | High | In progress |
 
+## Expanded mathematical method set
+
+Use only the relevant concepts from the owner's attached catalogue: set membership and iff logic; ordered integer/real arithmetic; modular number theory modulo 16; finite maps and images; sign-equivalence classes; cardinality; induction for the recurrence \(a_{s+1}=a_s+2s+1\); and exact counterexamples. Do not add unrelated analysis/topology/stochastics or claim nonexistent homomorphisms.
+
+The research note has been extended with:
+- an independent residue-class restriction for decimal outputs;
+- the K3 radix-1000 specialization and 32-value coefficient set;
+- the minimum-base theorem \(b_{\min}=z^2+2\);
+- an injectivity/cardinality proof and a sign-quotient bijection;
+- an explicit convention split for the \(0^0\) boundary.
+
 ## Acceptance criteria
 
 - The general-base theorem is stated with explicit assumptions and a complete two-way proof.
 - The decimal result is exactly \(z\\in\\{-2,-1,0,1,2\\}\), with output set \(\{1,2,5\}\).
 - The literal-letter versus numeric-value distinction is explicit.
-- The unbounded-\(z\) counterexample and \(c=0\) boundary are recorded.
+- The unbounded-\(z\) counterexample and both (0^0) conventions are recorded.
 - The canonical claim graph has no duplicate IDs, dangling dependencies, self-dependencies or cycles.
 - No claim is described as independently reviewed or machine-verified without evidence.
+- The K3 base-1000 specialization, residue lemma, minimum-base theorem and quotient-set bijection are registered with explicit scopes.
 
 ## Latest observation
 
@@ -44,3 +56,14 @@
 - Scientific review gate: queued.
 - Merge Conveyor: startup_failure before a job was created.
 - CI is pending; no CI pass is claimed.
+
+
+## Latest mathematical expansion
+
+- General theorem: unchanged and proved for \(z\in\mathbb Z\), \(c\in\mathbb R^\times\).
+- Decimal specialization: exact output set \(\{1,2,5\}\).
+- K3 specialization: 32 coefficient values, with maximum 962.
+- Number-theoretic cross-check: square residues modulo 16.
+- Algebraic boundary: the main statement excludes \(c=0\), but an empty-product convention defining \(0^0=1\) extends it without changing the conclusion.
+- Function/cardinality layer: injectivity on nonnegative indices and bijection from sign-equivalence classes to the output set.
+- These are analytic proofs in the document; independent review and machine-checked proof remain unrecorded.

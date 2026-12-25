@@ -2586,6 +2586,125 @@
         "boundary": "The witness refutes an unconditional digit claim; it does not refute the conditional theorem."
       },
       "witness": "Choose z=3 and c=1. Then x=3²+1⁰=9+1=10, and 10 is not in D_10."
+    },
+    {
+      "id": "K3-EXPDIG-DEF-004",
+      "kind": "definition",
+      "statement": "The evaluation map F:Z×R^×→Z is defined by F(z,c)=z²+c⁰=z²+1, and the sign-equivalence relation on integer arguments is z∼w exactly when w=z or w=−z.",
+      "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
+      "proof_reference": "§8.1 and §11.2, Definitions 11.1–11.2",
+      "dependencies": [
+        "K3-EXPDIG-DEF-002"
+      ],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-EXPDIG-LEM-001",
+      "kind": "theorem",
+      "statement": "For every integer z, the quadratic residue z² modulo 16 belongs to {0,1,4,9}; therefore z²+1 modulo 16 belongs to {1,2,5,10}.",
+      "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
+      "proof_reference": "§9, Lemma 9.1 and residue table",
+      "dependencies": [
+        "K3-EXPDIG-DEF-002"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Integer squares modulo 16",
+        "assumptions": [
+          "z is an integer",
+          "Congruence is ordinary integer congruence modulo 16"
+        ],
+        "boundary": "The residue restriction is a necessary condition; by itself it is not a complete characterization of integer squares."
+      }
+    },
+    {
+      "id": "K3-EXPDIG-LEM-002",
+      "kind": "theorem",
+      "statement": "The map f_b(s)=1+s² on s∈{0,…,floor(sqrt(b−2))} is strictly increasing and injective; its image therefore has exactly floor(sqrt(b−2))+1 elements.",
+      "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
+      "proof_reference": "§11, Lemma 11.1 and induction recurrence",
+      "dependencies": [
+        "K3-EXPDIG-DEF-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Finite initial segment of nonnegative integers for an integer base b≥2",
+        "assumptions": [
+          "b is an integer with b≥2",
+          "s is a nonnegative integer"
+        ],
+        "boundary": "Injectivity is asserted on nonnegative s; the original signed map is two-to-one away from z=0 because z and −z have the same square."
+      }
+    },
+    {
+      "id": "K3-EXPDIG-THM-003",
+      "kind": "theorem",
+      "statement": "In K3 base B=1000, the expression x=z²+c⁰ with integer z and nonzero real c is a valid positional coefficient exactly when |z|≤31; its attainable coefficient set is {1+s²:0≤s≤31}, containing exactly 32 values and having maximum 962.",
+      "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
+      "proof_reference": "§10, Theorem 10.1 and explicit coefficient set",
+      "dependencies": [
+        "K3-EXPDIG-THM-001",
+        "K3-EXPDIG-LEM-002"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "One K3 positional coefficient with radix 1000",
+        "assumptions": [
+          "K3 radix is B=1000",
+          "z is an integer",
+          "c is a nonzero real number",
+          "A valid coefficient is an integer in {0,…,999}"
+        ],
+        "boundary": "These are K3 coefficient values, not necessarily single decimal glyphs; the result does not change the K3 positional axioms."
+      }
+    },
+    {
+      "id": "K3-EXPDIG-THM-004",
+      "kind": "theorem",
+      "statement": "For fixed integer z and nonzero real c, the minimum integer base b≥2 in which x=z²+c⁰ is a digit is b_min=z²+2.",
+      "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
+      "proof_reference": "§12, Theorem 12.1",
+      "dependencies": [
+        "K3-EXPDIG-THM-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Integer bases b≥2 for a fixed integer z and nonzero real c",
+        "assumptions": [
+          "z is an integer",
+          "c is a nonzero real number",
+          "Digits of base b have values 0 through b−1"
+        ],
+        "boundary": "A digit value in a base greater than 10 may use a letter-like glyph; this theorem classifies its value, not the chosen glyph."
+      }
+    },
+    {
+      "id": "K3-EXPDIG-THM-005",
+      "kind": "theorem",
+      "statement": "The sign-equivalence classes of Z_b={z∈Z:|z|≤floor(sqrt(b−2))} are in bijection with the attainable value set {1+s²:0≤s≤floor(sqrt(b−2))} under [z]↦1+z².",
+      "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
+      "proof_reference": "§11, Theorem 11.2",
+      "dependencies": [
+        "K3-EXPDIG-DEF-004",
+        "K3-EXPDIG-LEM-002",
+        "K3-EXPDIG-THM-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "The finite signed integer argument set modulo the equivalence z∼−z",
+        "assumptions": [
+          "z and w are integers in Z_b",
+          "Equality is ordinary integer equality",
+          "The codomain is the image of f_b"
+        ],
+        "boundary": "The result is a set-theoretic bijection; no ring or group homomorphism is claimed."
+      }
     }
   ],
   "schema": "schemas/k3-claim-registry.v1.schema.json"
