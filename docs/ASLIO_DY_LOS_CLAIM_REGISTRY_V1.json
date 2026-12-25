@@ -80,7 +80,7 @@
     {
       "id": "ASLIODY-THM-006",
       "kind": "theorem",
-      "statement": "The inverse real-pair classification through Q in (20) is complete.",
+      "statement": "The inverse real-pair classification through Q in equation (21) is complete.",
       "status": "proved_in_text",
       "scope": "Assumptions (2) and the notation rules in Section 1.",
       "proof_reference": "ASLIODY-THM-006 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
@@ -100,6 +100,14 @@
       "status": "counterexample",
       "scope": "Assumptions (2) and the notation rules in Section 1.",
       "proof_reference": "ASLIODY-CTR-001 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
+    },
+    {
+      "id": "ASLIODY-THM-008",
+      "kind": "theorem",
+      "statement": "The exact image of q -> J(q) for q>=0 is the half-open interval stated in equation (20).",
+      "status": "proved_in_text",
+      "scope": "Assumptions (2), with A,S,L,I,O,D fixed and q ranging over [0,+infinity).",
+      "proof_reference": "ASLIODY-THM-008 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
     }
   ]
 }
