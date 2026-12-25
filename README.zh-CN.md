@@ -108,3 +108,75 @@ Python reference package 与 Native 工具是独立实现。构建成功并不�
 
 ## 仓库工程完整性
 项目 0→100 验收地图见[工程完整性配置](docs/REPOSITORY_ENGINEERING_COMPLETENESS_V1.md)。路径与工作流机器契约见[repository-completeness.v1.json](repository-completeness.v1.json)。运行 `python tools/verify_repository_completeness.py` 进行检查。
+
+## 安装 Kaskad Workbench
+
+使用仓库中的安装器安装 Workbench 或独立组件：
+
+```sh
+python .ivhs-package-manager/installer.py
+python .ivhs-package-manager/installer.py list
+python .ivhs-package-manager/installer.py install kaskad-workbench --target ~/Applications/Kaskad
+python .ivhs-package-manager/installer.py verify --target ~/Applications/Kaskad
+```
+
+用户安装根目录为 `~/Applications/Kaskad`，Workbench 位于 `kaskad-workbench/`。其他软件包 ID 以安装器目录为准。参见[安装器指南](.ivhs-package-manager/README.md)和[软件包目录](.ivhs-package-manager/catalog.json)。
+
+## 研究网站与原生工具
+
+启动静态研究网站：
+
+```sh
+python -m http.server 8080 --directory site
+```
+
+打开 [http://127.0.0.1:8080](http://127.0.0.1:8080)。网站只是展示层；规范定义、命题、研究文档和计算证据仍以仓库内容为准。
+
+![Kaskad 当前研究网站截图](assets/screenshots/kaskad-live-site.png)
+
+仓库根目录的 CMake 工程提供原生研究搜索和函数访问工具：
+
+```sh
+cmake -S . -B build
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+Python K3 参考包与 native utilities 是两个独立实现面。原生工具构建通过并不代表数学证明已经成立。
+
+## 证据类型与解释方式
+
+| 记录 | 能够说明什么 |
+|---|---|
+| 定义 | 数学对象或术语的含义 |
+| 公设 / 假设 | 论证明确采用的前提 |
+| 带证明的定理 | 在给定假设下推导出的结论 |
+| 假说 / 猜想 | 仍需证明或反例的开放命题 |
+| 独立审查 | 对某一具体论证或命题的评价 |
+| 有限计算测试 | 实际执行的输入和过程所覆盖的行为 |
+
+软件测试通过不是数学证明；证明草稿也不自动等于独立审查。有限计算只能支持或挑战其实际输入和程序覆盖的命题。请查看每个命题的规范记录，不要根据摘要或示意图推断其状态。
+
+## 研究资料与治理
+
+- [完整研究索引](docs/INDEX.md)
+- [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
+- [K3 规范语法](docs/K3_CANONICAL_SYNTAX.md)
+- [K3 复合进制算术](docs/K3_COMPOSITE_RADIX_ARITHMETIC.md)
+- [科学整合文档](docs/K3_SCIENTIFIC_CONSOLIDATION.md)
+- [K3 命题注册表](docs/K3_CLAIM_REGISTRY.json)
+- [K3 参考向量](docs/K3_REFERENCE_VECTORS.json)
+- [形式化认知与证明框架](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
+- [反例与适用边界](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)
+- [实现可追溯性](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md)
+- [书籍与发行](book/README.md)
+
+## 视觉系统、贡献与项目状态
+
+项目遵循 [IVHS Triad 22 色彩系统](design-system/IVHS_COLOR_SYSTEM_V1.md)。使用 `python design-system/validate_palette.py` 校验规范色彩 token。
+
+- [开始使用](GETTING_STARTED.md)：构建、运行和验证第一条受支持流程。
+- [常见问题](FAQ.md)：项目边界和常见问题。
+- [项目功能审计](PRODUCT_CORE_AUDIT_V1.json)：记录选定模块、观察到的实现状态、源码路径和产品化门槛。
+
+审计清单是可追踪的选择与集成契约；其中状态标签不代表功能已通过运行时或发布验证。阅读 [贡献说明](CONTRIBUTING.md) 并遵守 [Apache-2.0 许可证](LICENSE)。
