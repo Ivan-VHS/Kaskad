@@ -23,8 +23,8 @@
 | 6 | Register definitions, theorems and counterexample in the canonical claim registry | Stable IDs, source paths, dependencies, theorem scopes and evidence statuses | Do not mark the proof independently reviewed or machine-checked | High | Verified |
 | 7 | Update research navigation and formula cross-links | Main documentation index, proof index, root README and original cascade formulas | Avoid changing K3 axioms or radix | High | Verified |
 | 8 | Validate JSON structure, unique IDs, dependency references and acyclicity | Parse the updated registry and run equivalent graph invariants; repository CI remains authoritative | If graph validation fails, fix registry before PR | High | Verified |
-| 9 | Open PR and inspect relevant GitHub Actions checks | PR must include registry workflow; inspect run state and logs | Report pending or unavailable checks as not verified | Medium | Predicted |
-| 10 | Review full diff, compare branch with main and report exact outcome | Confirm changed paths, commit, PR, CI and any remaining limitations | Do not merge without requested review/approval | High | Predicted |
+| 9 | Open PR and inspect relevant GitHub Actions checks | PR #527 is open; K3 claim graph and scientific review workflows are queued; Merge Conveyor had startup_failure with no job created | Report queued checks as pending and the startup failure as infrastructure/workflow evidence, not theorem failure | Medium | In progress |
+| 10 | Review full diff, compare branch with main and report exact outcome | Diff inspected: seven files, one commit at initial review; PR #527 open, branch mergeable, checks not complete | Do not merge until applicable checks and review requirements are resolved | High | In progress |
 
 ## Acceptance criteria
 
@@ -34,3 +34,13 @@
 - The unbounded-\(z\) counterexample and \(c=0\) boundary are recorded.
 - The canonical claim graph has no duplicate IDs, dangling dependencies, self-dependencies or cycles.
 - No claim is described as independently reviewed or machine-verified without evidence.
+
+## Latest observation
+
+- Pull request: https://github.com/Ivan-VHS/Kaskad/pull/527
+- Initial implementation commit: 535d4cf073a8513f4f3b0f48c48fc3f920c6f73b
+- PR state at observation: open, mergeable, not merged.
+- K3 claim dependency graph: queued.
+- Scientific review gate: queued.
+- Merge Conveyor: startup_failure before a job was created.
+- CI is pending; no CI pass is claimed.
