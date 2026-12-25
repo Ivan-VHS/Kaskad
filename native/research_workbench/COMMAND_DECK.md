@@ -46,3 +46,21 @@ The application is read-only. No remote repository browsing, recursive corpus in
 ## Verification status
 
 The portable catalog validation, native search tests and function-access tests must be shown from their actual CTest results. The Windows native UI build is separate host evidence. A passing build or test never establishes mathematical truth.
+
+
+## K3 Claim Dependency Graph
+
+The first Library entry opens the canonical claim dependency graph as a
+separate native window. The graph panel shows the selected claim's direct
+incoming dependencies and outgoing dependents. Selecting a card or a Library
+ID changes the inspector.
+
+- **Graph:** direct neighborhood of one selected claim.
+- **Claims:** exact counts grouped by the stored `evidence_status`.
+- **Sources:** source paths and proof-reference text stored on claim records.
+- **Validation:** the four structural flags recorded in the graph artifact,
+  alongside the decoded graph version and bounds.
+
+The relationship label remains `registry_dependency_reference`; it is not
+silently reinterpreted as a proof dependency, execution edge or predicate
+guard. The view is read-only and does not decide theorem truth or proof status.
