@@ -273,3 +273,8 @@ The native Plot Engine has portable unit tests. The Reaper source is checked by 
 - [ ] Experiment exports are reproducible on a clean checkout.
 - [ ] All backend providers pass the same applicable conformance suite.
 - [ ] Published performance claims link to raw benchmark artifacts.
+
+
+## 10. Engine increment v2 — implementation boundary
+
+The Reaper source now also contains a canonical sparse CSR reference module and a descriptive-statistics module. CSR v1 validates sorted, unique, zero-free row storage and supports dense conversion, element lookup, density, sparse addition, scalar scaling and matrix-vector products. Statistics v1 implements Welford-style moments, sample/population variance, paired covariance and simple ordinary least-squares regression with residual diagnostics. Their committed smoke vectors run through the pinned Reaper compatibility workflow. These modules remain list-backed reference implementations; they do not imply native sparse kernels, optimized large-array storage, MATLAB parity or inference/optimization coverage. See [Engine Increment v2](KASKAD_SCIENTIFIC_STUDIO_ENGINE_INCREMENT_V2.md).

@@ -80,13 +80,14 @@
     },
     {
       "id": "linear-algebra",
-      "name": "Dense Matrix Engine v1",
+      "name": "Dense and Sparse Matrix Engines v1",
       "domain": "numerics",
       "status": "added_unverified",
       "owner": "Reaper",
-      "boundary": "Dense row-major operations include matrix-vector and matrix-matrix products, transpose, row/column extraction, identity, trace, Frobenius norm squared, f64 partial-pivot determinant, solve and inverse. Sparse formats, QR/SVD/Cholesky/LU APIs, condition estimates and optimized native kernels are not implemented.",
+      "boundary": "Dense row-major operations include matrix-vector and matrix-matrix products, transpose, row/column extraction, identity, trace, Frobenius norm squared, f64 partial-pivot determinant, solve and inverse. Sparse CSR v1 adds canonical descriptor validation, dense conversion, lookup, density, sparse addition, scaling and matrix-vector multiplication. Sparse direct solvers, QR/SVD/Cholesky/LU APIs, condition estimates, native sparse storage and optimized kernels are not implemented.",
       "evidence": [
         "platform/reaper/matrix_engine.rpr",
+        "platform/reaper/sparse_csr_engine.rpr",
         "platform/reaper/scientific_studio_smoke.rpr"
       ]
     },
@@ -150,11 +151,15 @@
     },
     {
       "id": "optimization-statistics",
-      "name": "Optimization, statistics and uncertainty analysis",
+      "name": "Statistics and least-squares analysis v1",
       "domain": "data-science",
-      "status": "specified",
+      "status": "added_unverified",
       "owner": "Reaper",
-      "boundary": "Numerical tolerances, random seeds, distribution assumptions and diagnostics must be explicit."
+      "boundary": "Stable online mean/variance moments, sample/population variance, paired covariance, and ordinary least-squares simple linear regression with R-squared and residual diagnostics are present. Distribution inference, hypothesis testing, confidence intervals, robust regression and general optimization remain unimplemented.",
+      "evidence": [
+        "platform/reaper/statistics_engine.rpr",
+        "platform/reaper/scientific_studio_smoke.rpr"
+      ]
     },
     {
       "id": "signal-image-processing",

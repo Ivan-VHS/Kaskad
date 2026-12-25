@@ -135,3 +135,8 @@ The project-wide Scientific Studio workflow pins the Reaper toolchain revision, 
 ## Engineering rule
 
 Do not market Kaskad as faster or more capable than MATLAB, Julia, Python/NumPy or other scientific platforms until a reproducible workload suite supports the comparison. The target is to exceed them in an integrated workflow and selected measurable workloads, not to replace evidence with slogans.
+
+
+## 2026-12 engine increment
+
+The current Reaper reference implementation adds [Sparse CSR Engine v1](reaper/sparse_csr_engine.rpr) and [Statistics Engine v1](reaper/statistics_engine.rpr). See [the increment record](../docs/KASKAD_SCIENTIFIC_STUDIO_ENGINE_INCREMENT_V2.md) for descriptor invariants, supported operations, numerical boundaries and verification status. Both modules are listed as added-unverified until the pinned runtime workflow passes.

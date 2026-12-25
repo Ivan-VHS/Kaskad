@@ -3,6 +3,8 @@ import "typed_array_engine.rpr"
 import "matrix_engine.rpr"
 import "numerical_runtime.rpr"
 import "plot_engine.rpr"
+import "sparse_csr_engine.rpr"
+import "statistics_engine.rpr"
 
 craft kaskad_demo_square(value) {
     yield value * value
@@ -78,9 +80,44 @@ make bounds := kaskad_plot_bounds(plot)
 assert(bounds == [0, 3, 0, 9], "KAS-TEST-PLOT-001: automatic bounds")
 assert(kaskad_plot_scene_validate(plot), "KAS-TEST-PLOT-002: plot descriptor")
 
+# Sparse CSR conformance.
+make sparse_a := kaskad_sparse_csr_make(3, 4, "f64", [0, 2, 4, 7], [0, 3, 0, 1, 1, 2, 3], [10, 2, 3, 9, 7, 8, 7])
+assert(kaskad_sparse_csr_validate(sparse_a), "KAS-TEST-SP-001: CSR descriptor")
+assert(kaskad_sparse_csr_nnz(sparse_a) == 7, "KAS-TEST-SP-002: nnz")
+assert(kaskad_numeric_close(kaskad_sparse_csr_density(sparse_a), 7 / 12, 1e-12, 1e-12), "KAS-TEST-SP-003: density")
+assert(kaskad_sparse_csr_get(sparse_a, 2, 3) == 7, "KAS-TEST-SP-004: stored lookup")
+assert(kaskad_sparse_csr_get(sparse_a, 0, 1) == 0, "KAS-TEST-SP-005: implicit zero")
+make sparse_vector := kaskad_array_make("f64", [4], [1, 2, 3, 4])
+make sparse_product := kaskad_sparse_csr_matvec(sparse_a, sparse_vector)
+assert(sparse_product[3] == [18, 21, 57], "KAS-TEST-SP-006: CSR matrix-vector")
+make sparse_sum := kaskad_sparse_csr_add(sparse_a, sparse_a)
+assert(sparse_sum[5] == [20, 4, 6, 18, 14, 16, 14], "KAS-TEST-SP-007: CSR merge addition")
+make sparse_zero := kaskad_sparse_csr_scale(sparse_a, 0)
+assert(kaskad_sparse_csr_nnz(sparse_zero) == 0, "KAS-TEST-SP-008: zero scaling canonicalizes")
+make dense_again := kaskad_sparse_csr_to_dense(sparse_a)
+assert(dense_again[3] == [10, 0, 0, 2, 3, 9, 0, 0, 0, 7, 8, 7], "KAS-TEST-SP-009: CSR dense roundtrip")
+make sparse_from_dense := kaskad_sparse_csr_from_dense(dense_again, 3, 4, "f64", 0)
+assert(sparse_from_dense[3] == sparse_a[3] and sparse_from_dense[4] == sparse_a[4] and sparse_from_dense[5] == sparse_a[5], "KAS-TEST-SP-010: dense to CSR roundtrip")
+
+# Statistics and least-squares conformance.
+make sample_x := kaskad_array_make("f64", [4], [1, 2, 3, 4])
+make sample_y := kaskad_array_make("f64", [4], [3, 5, 7, 9])
+assert(kaskad_numeric_close(kaskad_stats_mean(sample_x), 2.5, 1e-12, 1e-12), "KAS-TEST-STAT-001: mean")
+assert(kaskad_numeric_close(kaskad_stats_population_variance(sample_x), 1.25, 1e-12, 1e-12), "KAS-TEST-STAT-002: population variance")
+assert(kaskad_numeric_close(kaskad_stats_sample_variance(sample_x), 5 / 3, 1e-12, 1e-12), "KAS-TEST-STAT-003: sample variance")
+assert(kaskad_numeric_close(kaskad_stats_covariance(sample_x, sample_y, true), 10 / 3, 1e-12, 1e-12), "KAS-TEST-STAT-004: sample covariance")
+make fit := kaskad_stats_linear_regression(sample_x, sample_y)
+assert(kaskad_numeric_close(fit[0], 2, 1e-12, 1e-12), "KAS-TEST-STAT-005: regression slope")
+assert(kaskad_numeric_close(fit[1], 1, 1e-12, 1e-12), "KAS-TEST-STAT-006: regression intercept")
+assert(kaskad_numeric_close(fit[2], 1, 1e-12, 1e-12), "KAS-TEST-STAT-007: regression R squared")
+assert(kaskad_numeric_close(fit[3], 0, 1e-12, 1e-12), "KAS-TEST-STAT-008: regression residual sum")
+make stats_summary := kaskad_stats_summary(sample_x)
+assert(stats_summary[0] == 4 and stats_summary[4] == 1 and stats_summary[5] == 4, "KAS-TEST-STAT-009: descriptive summary")
+
 emit "Kaskad Studio Reaper engine smoke: PASS"
 emit "array-dot = " ++ text(kaskad_array_dot(vector_a, vector_b))
 emit "matrix-det = " ++ text(kaskad_matrix_determinant(matrix_a, 1e-12))
 emit "simpson-integral-x2 = " ++ text(area_simpson)
-emit "sqrt(2)-root = " ++ text(root[0])
+emit "csr-nnz = " ++ text(kaskad_sparse_csr_nnz(sparse_a))
+emit "regression-slope = " ++ text(fit[0])
 emit "plot-bounds = " ++ text(bounds)
