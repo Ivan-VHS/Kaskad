@@ -3,7 +3,7 @@
 **Model:** IJK Interaction–Power–Constraint (IJK-IPC)  
 **Version:** 0.2.0  
 **Reference date:** 2026-12-25  
-**Status:** static algebraic model candidate; conditional proofs and nondegenerate structural-identifiability results included; independent review and empirical validation not performed.
+**Status:** static algebraic model candidate; conditional proofs and nondegenerate structural-identifiability results included; subject-domain IJK-THX specialization tested on a chronological holdout from one published study; independent laboratory replication and external proof review not performed.
 
 ## Canonical document
 
@@ -53,3 +53,14 @@ These are conditional mathematical results under the working parse. They do not 
 
 
 The J-block analysis distinguishes independently measured per-observation offsets from a constant unknown offset; their parameter sets and identifiability conditions differ. See the canonical specification §§16.2 and 18.
+
+
+## Предметная специализация: IJK-THX
+
+[Теория двухпоточного теплообменника](../../docs/IJK_THERMAL_EXCHANGER_DOMAIN_MODEL_V1.md) задаёт измеряемый смысл всех переменных для вода–воздух радиатора, выводит энергетический баланс из первого закона термодинамики и документирует тест на опубликованных данных Zhao (2025).
+
+[Машиночитаемые агрегированные блоки](THERMAL_EXCHANGER_BLOCKS.v1.json) содержат 137 режимов: 91 обучающий и 46 хронологических holdout-блоков. Это отложенная проверка внутри одного исследования, не независимая лабораторная репликация.
+
+**Результат на holdout:** энергетический остаток \(K\) имеет RMSE 1.385 kW (22.2% нормированной величины). Исходный степенной блок \(J\) имеет RMSE 11.17 °C; простой аффинный базис — 3.68 °C. Следовательно, первая формула имеет классический термодинамический смысл, но текущая степенная зависимость не подтверждена как переносимая модель выхода теплообменника.
+
+В этой специализации \(p=Y\) — один секущий теплоёмкостный расход горячего потока, а не два независимых параметра. Доказательство использует энтальпийную разность, поэтому сохраняет размерностную и энергетическую согласованность.
