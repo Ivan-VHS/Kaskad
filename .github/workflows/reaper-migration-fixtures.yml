@@ -42,3 +42,7 @@ jobs:
           python -m reaper --check "reaper/k3_radix_arithmetic_tests.rpr"
           python -m reaper "reaper/k3_radix_arithmetic_tests.rpr" | tee "$RUNNER_TEMP/reaper-fixture-1.log"
           grep -Fxq "KASKAD_REAPER_K3_ARITHMETIC_V1:PASS" "$RUNNER_TEMP/reaper-fixture-1.log"
+          echo "Checking reaper/k3_syntax_dialects_tests.rpr"
+          python -m reaper --check "reaper/k3_syntax_dialects_tests.rpr"
+          python -m reaper "reaper/k3_syntax_dialects_tests.rpr" | tee "$RUNNER_TEMP/reaper-fixture-2.log"
+          grep -Fxq "KASKAD_REAPER_K3_DIALECTS_V1:PASS" "$RUNNER_TEMP/reaper-fixture-2.log"
