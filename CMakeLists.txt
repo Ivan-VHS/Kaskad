@@ -8,6 +8,7 @@ set(CMAKE_C_EXTENSIONS OFF)
 
 include(CTest)
 add_subdirectory(native/k3)
+add_subdirectory(native/predicates)
 
 add_subdirectory(native/research_search)
 add_subdirectory(native/function_access)
