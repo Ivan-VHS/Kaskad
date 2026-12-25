@@ -13,11 +13,14 @@
 #include <math.h>
 
 #include "plot_engine.h"
+#include "kaskad_studio/k3_workspace.h"
 
 enum {
     ID_PROJECT=2001, ID_EDITOR=2002, ID_CONSOLE=2003, ID_DATA=2004,
     ID_OPEN=2010, ID_SAVE=2011, ID_RUN=2012, ID_CSV=2013, ID_DEMO=2014,
-    ID_STATUS=2015, ID_CLEAR=2016, ID_PLOT=2017, WM_APP_RUN_DONE=WM_APP+31
+    ID_STATUS=2015, ID_CLEAR=2016, ID_PLOT=2017,
+    ID_K3_LEFT=2020, ID_K3_OPERATION=2021, ID_K3_RIGHT=2022,
+    ID_K3_RUN=2023, ID_K3_OUTPUT=2024, WM_APP_RUN_DONE=WM_APP+31
 };
 #define APP_CLASS L"KaskadScientificStudio"
 #define PLOT_CLASS L"KaskadPlotSurface"
@@ -31,6 +34,7 @@ static const COLORREF C_TEXT=RGB(255,255,255), C_MUTED=RGB(175,175,175);
 static const COLORREF C_BORDER=RGB(74,74,74), C_YELLOW=RGB(255,230,0);
 static HWND g_main,g_nav,g_editor,g_console,g_data,g_plot,g_status;
 static HWND g_open,g_save,g_run,g_csv,g_demo,g_clear;
+static HWND g_k3_left,g_k3_operation,g_k3_right,g_k3_run,g_k3_output;
 static HFONT g_ui_font,g_heading_font,g_mono_font;
 static HBRUSH g_page_brush,g_panel_brush,g_work_brush,g_header_brush;
 static wchar_t g_source_path[32768];
@@ -421,12 +425,27 @@ static void choose_and_open(void)
 }
 static void layout_controls(HWND window)
 {
-    RECT r; int w,h,left=194,bottom=198,gap=10,content_w,half,work_top=104;
+    RECT r;
+    int w,h,left=194,bottom=198,gap=10,content_w,half,work_top=142;
+    int k3_x=left+gap;
+    int output_x=k3_x+610;
+    int output_width=w-output_x-12;
+
     GetClientRect(window,&r); w=r.right; h=r.bottom;
+    output_width=w-output_x-12;
+    if(output_width<120) output_width=120;
+
     MoveWindow(g_open,12,56,76,34,TRUE); MoveWindow(g_save,94,56,76,34,TRUE);
     MoveWindow(g_run,176,56,96,34,TRUE); MoveWindow(g_csv,278,56,112,34,TRUE);
     MoveWindow(g_demo,396,56,110,34,TRUE); MoveWindow(g_clear,512,56,76,34,TRUE);
     MoveWindow(g_status,602,56,(w>620?w-614:100),34,TRUE);
+
+    MoveWindow(g_k3_left,k3_x,101,164,31,TRUE);
+    MoveWindow(g_k3_operation,k3_x+171,101,122,160,TRUE);
+    MoveWindow(g_k3_right,k3_x+300,101,164,31,TRUE);
+    MoveWindow(g_k3_run,k3_x+471,101,130,31,TRUE);
+    MoveWindow(g_k3_output,output_x,101,output_width,31,TRUE);
+
     MoveWindow(g_nav,12,work_top,left,h-work_top-12,TRUE);
     content_w=w-left-3*gap; half=(content_w-2*gap)/2;
     MoveWindow(g_editor,left+gap,work_top,half,h-bottom-work_top,TRUE);
@@ -439,25 +458,114 @@ static HWND make_edit(HWND parent,int id,DWORD style)
     return CreateWindowExW(WS_EX_CLIENTEDGE,L"EDIT",L"",WS_CHILD|WS_VISIBLE|style,
         0,0,100,100,parent,(HMENU)(INT_PTR)id,GetModuleHandleW(NULL),NULL);
 }
+static int read_ascii_k3_word(HWND control,char *output,size_t capacity)
+{
+    int length;
+    wchar_t *wide;
+    size_t index;
+    if(control==NULL||output==NULL||capacity<2u) return 0;
+    length=GetWindowTextLengthW(control);
+    if(length<=0||(size_t)length>=capacity) return 0;
+    wide=(wchar_t*)malloc(((size_t)length+1u)*sizeof(wchar_t));
+    if(wide==NULL) return 0;
+    if(GetWindowTextW(control,wide,length+1)<=0) { free(wide); return 0; }
+    for(index=0U;index<(size_t)length;++index) {
+        if(wide[index]>0x7Fu) { free(wide); return 0; }
+        output[index]=(char)wide[index];
+    }
+    output[length]='\0';
+    free(wide);
+    return 1;
+}
+
+static void run_k3_calculation(void)
+{
+    char left[17000],right[17000],result[17000];
+    wchar_t display[17000];
+    k3_error error;
+    k3_status status;
+    LRESULT selected;
+    k3_studio_operation operation;
+
+    if(!read_ascii_k3_word(g_k3_left,left,sizeof(left))||
+       !read_ascii_k3_word(g_k3_right,right,sizeof(right))) {
+        SetWindowTextW(g_k3_output,L"Enter canonical ASCII K3 words.");
+        status_text(L"K3 input must be non-empty ASCII words.");
+        return;
+    }
+
+    selected=SendMessageW(g_k3_operation,CB_GETCURSEL,0,0);
+    switch(selected) {
+        case 0: operation=K3_STUDIO_ADD; break;
+        case 1: operation=K3_STUDIO_SUBTRACT; break;
+        case 2: operation=K3_STUDIO_MULTIPLY; break;
+        case 3: operation=K3_STUDIO_COMPARE; break;
+        default:
+            SetWindowTextW(g_k3_output,L"Select an exact operation.");
+            return;
+    }
+
+    status=kaskad_studio_k3_calculate(left,right,operation,result,sizeof(result),&error);
+    if(status==K3_OK) {
+        if(MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,result,-1,
+            display,(int)(sizeof(display)/sizeof(display[0])))<=0) {
+            SetWindowTextW(g_k3_output,L"Result display failed.");
+            status_text(L"K3 result could not be displayed.");
+            return;
+        }
+        SetWindowTextW(g_k3_output,display);
+        status_text(L"Exact K3 computation completed. This result is not a proof.");
+        return;
+    }
+
+    {
+        wchar_t name[64]=L"unknown";
+        wchar_t detail[160]=L"Input rejected.";
+        (void)MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,k3_status_name(status),
+            -1,name,(int)(sizeof(name)/sizeof(name[0])));
+        if(error.message[0]!='\0') {
+            (void)MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,error.message,
+                -1,detail,(int)(sizeof(detail)/sizeof(detail[0])));
+        }
+        (void)swprintf(display,sizeof(display)/sizeof(display[0]),
+            L"K3 error [%ls]: %ls",name,detail);
+        SetWindowTextW(g_k3_output,display);
+        status_text(L"K3 rejected the input. No result was produced.");
+    }
+}
+
 static void create_controls(HWND window)
 {
     HINSTANCE instance=GetModuleHandleW(NULL);
-    g_open=CreateWindowW(L"BUTTON",L"OPEN",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW0,70,28,window,(HMENU)(INT_PTR)ID_OPEN,instance,NULL);
-    g_save=CreateWindowW(L"BUTTON",L"SAVE",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW0,70,28,window,(HMENU)(INT_PTR)ID_SAVE,instance,NULL);
-    g_run=CreateWindowW(L"BUTTON",L"RUN F5",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,0,0,90,28,window,(HMENU)(INT_PTR)ID_RUN,instance,NULL);
-    g_csv=CreateWindowW(L"BUTTON",L"IMPORT CSV",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW0,100,28,window,(HMENU)(INT_PTR)ID_CSV,instance,NULL);
-    g_demo=CreateWindowW(L"BUTTON",L"DEMO PLOT",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW0,100,28,window,(HMENU)(INT_PTR)ID_DEMO,instance,NULL);
-    g_clear=CreateWindowW(L"BUTTON",L"CLEAR LOG",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW0,80,28,window,(HMENU)(INT_PTR)ID_CLEAR,instance,NULL);
-    g_status=CreateWindowW(L"STATIC",L"KASKAD STUDIO / READY",WS_CHILD|WS_VISIBLE|SS_CENTERIMAGE,0,0,100,28,window,(HMENU)(INT_PTR)ID_STATUS,instance,NULL);
+    g_open=CreateWindowW(L"BUTTON",L"OPEN",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,0,0,76,34,window,(HMENU)(INT_PTR)ID_OPEN,instance,NULL);
+    g_save=CreateWindowW(L"BUTTON",L"SAVE",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,0,0,76,34,window,(HMENU)(INT_PTR)ID_SAVE,instance,NULL);
+    g_run=CreateWindowW(L"BUTTON",L"RUN F5",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,0,0,96,34,window,(HMENU)(INT_PTR)ID_RUN,instance,NULL);
+    g_csv=CreateWindowW(L"BUTTON",L"IMPORT CSV",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,0,0,112,34,window,(HMENU)(INT_PTR)ID_CSV,instance,NULL);
+    g_demo=CreateWindowW(L"BUTTON",L"DEMO PLOT",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,0,0,110,34,window,(HMENU)(INT_PTR)ID_DEMO,instance,NULL);
+    g_clear=CreateWindowW(L"BUTTON",L"CLEAR LOG",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,0,0,76,34,window,(HMENU)(INT_PTR)ID_CLEAR,instance,NULL);
+    g_status=CreateWindowW(L"STATIC",L"KASKAD STUDIO / READY",WS_CHILD|WS_VISIBLE|SS_CENTERIMAGE,0,0,100,34,window,(HMENU)(INT_PTR)ID_STATUS,instance,NULL);
+    g_k3_left=make_edit(window,ID_K3_LEFT,ES_AUTOHSCROLL);
+    g_k3_operation=CreateWindowW(L"COMBOBOX",L"",WS_CHILD|WS_VISIBLE|CBS_DROPDOWNLIST|WS_VSCROLL,0,0,122,160,window,(HMENU)(INT_PTR)ID_K3_OPERATION,instance,NULL);
+    g_k3_right=make_edit(window,ID_K3_RIGHT,ES_AUTOHSCROLL);
+    g_k3_run=CreateWindowW(L"BUTTON",L"RUN K3",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,0,0,130,31,window,(HMENU)(INT_PTR)ID_K3_RUN,instance,NULL);
+    g_k3_output=make_edit(window,ID_K3_OUTPUT,ES_AUTOHSCROLL|ES_READONLY);
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Add (+)");
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Subtract (-)");
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Multiply (*)");
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Compare");
+    (void)SendMessageW(g_k3_operation,CB_SETCURSEL,0,0);
+    SetWindowTextW(g_k3_left,L"1k");
+    SetWindowTextW(g_k3_right,L"1");
+    SetWindowTextW(g_k3_output,L"Exact radix-1000 arithmetic");
     g_nav=make_edit(window,ID_PROJECT,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
     g_editor=make_edit(window,ID_EDITOR,ES_MULTILINE|ES_AUTOVSCROLL|ES_WANTRETURN|WS_VSCROLL|WS_HSCROLL);
     g_console=make_edit(window,ID_CONSOLE,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
     g_data=make_edit(window,ID_DATA,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
     g_plot=CreateWindowExW(WS_EX_CLIENTEDGE,PLOT_CLASS,L"",WS_CHILD|WS_VISIBLE,0,0,100,100,window,(HMENU)(INT_PTR)ID_PLOT,instance,NULL);
-    SetWindowTextW(g_nav,L"KASKAD STUDIO\r\n\r\nPROJECT\r\n  Reaper Workspace\r\n  Datasets\r\n  Experiments\r\n  Figures\r\n  Reports\r\n\r\nCOMPUTE\r\n  Typed Arrays\r\n  Dense Matrices\r\n  Sparse CSR\r\n  Statistics\r\n  Adaptive ODE\r\n  Optimization\r\n\r\nVISUALIZATION\r\n  Plot Engine / 2D\r\n\r\nOpen a .rpr file to edit and run.");
-    SetWindowTextW(g_editor,L"# Kaskad Studio / Reaper\r\n# Open or create a .rpr source file.\r\n# Use typed arrays and matrix functions from Kaskad modules.\r\n\r\nmake values := [1, 2, 3, 4, 5]\r\nemit values :: sum\r\n");
-    SetWindowTextW(g_data,L"DATA EXPLORER\r\n\r\nImport a CSV file to preview the first two numeric columns and plot them.\r\n");
-    SetWindowTextW(g_console,L"COMMAND OUTPUT\r\n\r\nF5 / RUN executes the current .rpr source through the installed Reaper CLI.\r\n");
+    SetWindowTextW(g_nav,L"KASKAD MAT STUDIO\r\n\r\nRESEARCH\r\n  K3 Exact Arithmetic\r\n  Reaper Workspace\r\n  Datasets\r\n  Experiments\r\n  Figures\r\n  Reports\r\n\r\nCOMPUTE\r\n  Typed Arrays\r\n  Dense Matrices\r\n  Sparse CSR\r\n  Statistics\r\n  Adaptive ODE\r\n  Optimization\r\n\r\nVISUALIZATION\r\n  Plot Engine / 2D\r\n\r\nFinite computation is evidence, not proof.");
+    SetWindowTextW(g_editor,L"# Kaskad Mat Studio / Reaper\r\n# ASCII-first source. Research records remain canonical in Kaskad.\r\n# A passing computation does not promote a claim to a theorem.\r\n\r\nmake values := [1, 2, 3, 4, 5]\r\nemit values :: sum\r\n");
+    SetWindowTextW(g_data,L"COMPUTATIONAL EVIDENCE\r\n\r\nImport a bounded CSV file to preview the first two numeric columns and plot them.\r\nKeep datasets, units and source provenance with the research record.\r\n");
+    SetWindowTextW(g_console,L"REAPER OUTPUT\r\n\r\nF5 / RUN executes the saved .rpr source through the installed Reaper CLI.\r\nThis compatibility execution path is separate from mathematical proof status.\r\n");
     SendMessageW(g_editor,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
     SendMessageW(g_console,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
     SendMessageW(g_data,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
@@ -468,6 +576,11 @@ static void create_controls(HWND window)
     SendMessageW(g_csv,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
     SendMessageW(g_demo,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
     SendMessageW(g_clear,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
+    SendMessageW(g_k3_left,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
+    SendMessageW(g_k3_operation,WM_SETFONT,(WPARAM)g_ui_font,TRUE);
+    SendMessageW(g_k3_right,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
+    SendMessageW(g_k3_run,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
+    SendMessageW(g_k3_output,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
 }
 static void draw_command_button(const DRAWITEMSTRUCT *item)
 {
@@ -480,12 +593,12 @@ static void draw_command_button(const DRAWITEMSTRUCT *item)
     if(!item||!item->hwndItem||!item->hDC) return;
     rect=item->rcItem; focus=rect;
     pressed=(item->itemState&ODS_SELECTED)!=0;
-    background=(item->CtlID==ID_RUN)?C_YELLOW:C_RAISED;
-    foreground=(item->CtlID==ID_RUN)?C_PAGE:C_TEXT;
-    if(pressed) background=(item->CtlID==ID_RUN)?RGB(220,195,0):C_BORDER;
+    background=(item->CtlID==ID_RUN||item->CtlID==ID_K3_RUN)?C_YELLOW:C_RAISED;
+    foreground=(item->CtlID==ID_RUN||item->CtlID==ID_K3_RUN)?C_PAGE:C_TEXT;
+    if(pressed) background=(item->CtlID==ID_RUN||item->CtlID==ID_K3_RUN)?RGB(220,195,0):C_BORDER;
     if((item->itemState&ODS_DISABLED)!=0) { background=C_PANEL; foreground=C_MUTED; }
     fill=CreateSolidBrush(background);
-    border=CreateSolidBrush((item->CtlID==ID_RUN)?C_YELLOW:C_BORDER);
+    border=CreateSolidBrush((item->CtlID==ID_RUN||item->CtlID==ID_K3_RUN)?C_YELLOW:C_BORDER);
     if(fill) { FillRect(item->hDC,&rect,fill); DeleteObject(fill); }
     if(border) { FrameRect(item->hDC,&rect,border); DeleteObject(border); }
     SetBkMode(item->hDC,TRANSPARENT); SetTextColor(item->hDC,foreground);
@@ -516,6 +629,7 @@ static LRESULT CALLBACK app_proc(HWND window,UINT message,WPARAM wparam,LPARAM l
         case ID_CSV:if(!import_csv())status_text(L"CSV import failed: expected at least two numeric columns.");return 0;
         case ID_DEMO:load_demo_plot();return 0;
         case ID_CLEAR:console_text(L"Console cleared.\r\n");return 0;
+        case ID_K3_RUN:run_k3_calculation();return 0;
         default:break;
         } break;
     case WM_APP_RUN_DONE: {
@@ -533,7 +647,7 @@ static LRESULT CALLBACK app_proc(HWND window,UINT message,WPARAM wparam,LPARAM l
     }
     case WM_DRAWITEM: {
         const DRAWITEMSTRUCT *item=(const DRAWITEMSTRUCT*)lparam;
-        if(item&&(item->CtlID==ID_OPEN||item->CtlID==ID_SAVE||item->CtlID==ID_RUN||item->CtlID==ID_CSV||item->CtlID==ID_DEMO||item->CtlID==ID_CLEAR)) {
+        if(item&&(item->CtlID==ID_OPEN||item->CtlID==ID_SAVE||item->CtlID==ID_RUN||item->CtlID==ID_CSV||item->CtlID==ID_DEMO||item->CtlID==ID_CLEAR||item->CtlID==ID_K3_RUN)) {
             draw_command_button(item); return TRUE;
         }
         break;
@@ -587,7 +701,7 @@ int WINAPI WinMain(HINSTANCE instance,HINSTANCE previous,LPSTR command_line,int 
     if(!RegisterClassW(&plot_class))return 2;
     ZeroMemory(&app_class,sizeof(app_class));app_class.lpfnWndProc=app_proc;app_class.hInstance=instance;app_class.hCursor=LoadCursorW(NULL,IDC_ARROW);app_class.hbrBackground=g_page_brush;app_class.lpszClassName=APP_CLASS;
     if(!RegisterClassW(&app_class))return 2;
-    g_main=CreateWindowExW(0,APP_CLASS,L"Kaskad | Scientific Studio",WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN,CW_USEDEFAULT,CW_USEDEFAULT,1500,960,NULL,NULL,instance,NULL);
+    g_main=CreateWindowExW(0,APP_CLASS,L"Kaskad Mat Studio 2027 | Scientific Research",WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN,CW_USEDEFAULT,CW_USEDEFAULT,1500,960,NULL,NULL,instance,NULL);
     if(!g_main)return 2;
     {
         ACCEL accel[3]={{FVIRTKEY,VK_F5,ID_RUN},{FVIRTKEY|FCONTROL,'O',ID_OPEN},{FVIRTKEY|FCONTROL,'S',ID_SAVE}};
