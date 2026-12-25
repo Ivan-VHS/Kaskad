@@ -20,6 +20,8 @@ _SOURCE_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_SOURCE_ROOT / "src"))
 sys.path.insert(0, str(_SOURCE_ROOT / "design-system"))
 
+from concept_tk import apply_concept_tk  # noqa: E402
+
 from kaskad_k3 import (  # noqa: E402
     RADIX,
     add,
@@ -297,6 +299,7 @@ class KaskadWorkbench(tk.Tk):
                   foreground=[("selected", p["accent"])])
         style.configure("TScrollbar", background=p["surfaceRaised"], troughcolor=p["surface"])
         style.configure("TSeparator", background=p["border"])
+        apply_concept_tk(self, style, "chronos")
 
     def _build(self) -> None:
         self._palette = _palette_for(self._theme_mode)
