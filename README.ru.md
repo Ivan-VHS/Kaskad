@@ -108,3 +108,75 @@ Python reference package и native utilities — независимые реал
 
 ## Полнота инженерной организации репозитория
 Карта приёмки проекта по шкале 0→100: [профиль инженерной полноты](docs/REPOSITORY_ENGINEERING_COMPLETENESS_V1.md). Машинный контракт путей и workflow: [repository-completeness.v1.json](repository-completeness.v1.json). Проверка запускается командой `python tools/verify_repository_completeness.py`.
+
+## Установка Kaskad Workbench
+
+Для Workbench и отдельно устанавливаемых компонентов используется пакетный установщик репозитория:
+
+```sh
+python .ivhs-package-manager/installer.py
+python .ivhs-package-manager/installer.py list
+python .ivhs-package-manager/installer.py install kaskad-workbench --target ~/Applications/Kaskad
+python .ivhs-package-manager/installer.py verify --target ~/Applications/Kaskad
+```
+
+Корень пользовательской установки — `~/Applications/Kaskad`; пакет Workbench размещается в `kaskad-workbench/`. Другие ID перечислены в каталоге установщика. См. [руководство установщика](.ivhs-package-manager/README.md) и [каталог пакетов](.ivhs-package-manager/catalog.json).
+
+## Исследовательский сайт и native utilities
+
+Запуск статического исследовательского сайта:
+
+```sh
+python -m http.server 8080 --directory site
+```
+
+Открой [http://127.0.0.1:8080](http://127.0.0.1:8080). Сайт является слоем представления; канонические определения, утверждения, исследовательские документы и вычислительные свидетельства остаются в репозитории.
+
+![Текущий исследовательский сайт Kaskad](assets/screenshots/kaskad-live-site.png)
+
+Корневой CMake-проект предоставляет нативные инструменты исследовательского поиска и доступа к функциям:
+
+```sh
+cmake -S . -B build
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+Python reference package K3 и native utilities — независимые поверхности реализации. Успешная сборка нативных инструментов сама по себе не подтверждает математический статус доказательства.
+
+## Типы свидетельств и их интерпретация
+
+| Тип записи | Что она устанавливает |
+|---|---|
+| Определение | Значение математического объекта или термина |
+| Постулат / предположение | Явно объявленная предпосылка аргумента |
+| Теорема с доказательством | Следствие, выведенное при заданных предположениях |
+| Гипотеза / conjecture | Открытое утверждение, ожидающее доказательства или контрпримера |
+| Независимое ревью | Оценка конкретного аргумента или утверждения |
+| Конечный вычислительный тест | Поведение только для фактически исполненных случаев |
+
+Успешный software test не является математическим доказательством. Черновик доказательства не означает автоматического независимого ревью. Конечное вычисление может поддержать или оспорить утверждение, но только в пределах своих входных данных и процедуры. Статус каждого тезиса следует проверять в его канонической записи, а не выводить из краткого описания или схемы.
+
+## Исследовательская документация и управление
+
+- [Полный исследовательский индекс](docs/INDEX.md)
+- [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
+- [Канонический синтаксис K3](docs/K3_CANONICAL_SYNTAX.md)
+- [Арифметика составного основания K3](docs/K3_COMPOSITE_RADIX_ARITHMETIC.md)
+- [Научная консолидация K3](docs/K3_SCIENTIFIC_CONSOLIDATION.md)
+- [Реестр утверждений K3](docs/K3_CLAIM_REGISTRY.json)
+- [Эталонные векторы K3](docs/K3_REFERENCE_VECTORS.json)
+- [Формальная эпистемическая и доказательная система](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
+- [Контрпримеры и границы](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)
+- [Прослеживаемость реализации](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md)
+- [Книги и распространение](book/README.md)
+
+## Визуальная система, вклад и статус
+
+Проект использует [цветовую систему IVHS Triad 22](design-system/IVHS_COLOR_SYSTEM_V1.md). Канонические 22 цветовых token проверяются командой `python design-system/validate_palette.py`.
+
+- [Начало работы](GETTING_STARTED.md): сборка, запуск и проверка первого поддерживаемого workflow.
+- [FAQ](FAQ.md): типичные вопросы и границы проекта.
+- [Аудит product core](PRODUCT_CORE_AUDIT_V1.json): выбранные модули, наблюдаемый статус реализации, исходные пути и productization gates.
+
+Аудит — это контракт отбора и интеграции; его статусы не означают подтверждённую runtime- или release-готовность. Перед изменениями прочитай [CONTRIBUTING.md](CONTRIBUTING.md). Лицензия — [Apache-2.0](LICENSE).
