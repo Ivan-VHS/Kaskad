@@ -426,7 +426,7 @@ static void layout_controls(HWND window)
     int w,h,left=208,bottom=198,gap=10,margin=12;
     int top=112,content_x,content_w,top_h,bottom_y,bottom_h;
     int editor_w,plot_w,data_w,console_w;
-    int button_x=12,button_y=64,button_h=36,button_gap=8;
+    int button_x=12,button_y=64,button_h=36;
 
     GetClientRect(window,&r);
     w=r.right; h=r.bottom;
