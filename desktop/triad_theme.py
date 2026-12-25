@@ -9,29 +9,31 @@ from tkinter import ttk
 from typing import Any
 
 THEME_OPTIONS = {
-    "01 · Вулкан / янтарь": "triad-1-volcanic-amber",
-    "02 · Фьорд / медь": "triad-2-fjord-copper",
-    "03 · Хвоя / шафран": "triad-3-pine-saffron",
-    "04 · Ледник / кобальт": "triad-4-alpine-cobalt",
-    "05 · Дюна / терракота": "triad-5-dune-terracotta",
-    "06 · Эвкалипт / коралл": "triad-6-eucalyptus-coral",
-    "07 · Океан / биолюминесценция": "triad-7-ocean-bioluminescence",
-    "08 · Инжир / нектар": "triad-8-fig-nectar",
-    "09 · Базальт / мох": "triad-9-basalt-moss",
+    "01 · Noir / signal yellow": "triad-1-volcanic-amber",
+    "02 · Graphite / warm ochre": "triad-2-fjord-copper",
+    "03 · Carbon / antique gold": "triad-3-pine-saffron",
+    "04 · Paper / ochre": "triad-4-alpine-cobalt",
+    "05 · Chalk / bronze": "triad-5-dune-terracotta",
+    "06 · Alabaster / signal": "triad-6-eucalyptus-coral",
+    "07 · Noir / soft gold": "triad-7-ocean-bioluminescence",
+    "08 · Warm paper / brass": "triad-8-fig-nectar",
+    "09 · Basalt / antique": "triad-9-basalt-moss",
 }
 THEME_LABELS = tuple(THEME_OPTIONS)
 DEFAULT_THEME = "triad-1-volcanic-amber"
 
+# Stable legacy IDs retain saved preferences; every preset now stays within the
+# 2027 black / chalk / yellow-or-ochre palette.
 TRIADS = {
-    "triad-1-volcanic-amber": ("#08090B", "#F6F7F4", "#FFE600"),
-    "triad-2-fjord-copper": ("#0D1B2A", "#E0E6ED", "#FF6B35"),
-    "triad-3-pine-saffron": ("#11221B", "#F7F5EE", "#F2A900"),
-    "triad-4-alpine-cobalt": ("#F8FAFC", "#0F172A", "#0066FF"),
-    "triad-5-dune-terracotta": ("#FAF6F0", "#231F20", "#D94E34"),
-    "triad-6-eucalyptus-coral": ("#EEF4F2", "#16262E", "#FF4F5E"),
-    "triad-7-ocean-bioluminescence": ("#06121E", "#E6F4F1", "#00E5A8"),
-    "triad-8-fig-nectar": ("#1B1026", "#F9F6F2", "#F5B700"),
-    "triad-9-basalt-moss": ("#0C0F0D", "#F2F4F3", "#A3E635"),
+    "triad-1-volcanic-amber": ("#050505", "#FFFFFF", "#FFD600"),
+    "triad-2-fjord-copper": ("#101010", "#F5F5F2", "#E0B400"),
+    "triad-3-pine-saffron": ("#0B0B0B", "#F0F0EE", "#CBA900"),
+    "triad-4-alpine-cobalt": ("#F6F5F2", "#080808", "#D6A900"),
+    "triad-5-dune-terracotta": ("#FFFFFF", "#121212", "#B88F24"),
+    "triad-6-eucalyptus-coral": ("#EEEDE9", "#080808", "#D6B900"),
+    "triad-7-ocean-bioluminescence": ("#050505", "#FFFFFF", "#FFE66E"),
+    "triad-8-fig-nectar": ("#F6F5F2", "#080808", "#C5A14C"),
+    "triad-9-basalt-moss": ("#080808", "#F5F5F2", "#A88931"),
 }
 
 
@@ -66,7 +68,7 @@ def _palette(mode: str) -> dict[str, str]:
         "text": ink, "muted": _mix(ink, dominant, 0.30),
         "border": _mix(dominant, structure, 0.16),
         "cta": cta, "on_cta": _contrast_ink(cta),
-        "focus": "#CC3F4B" if mode == "triad-6-eucalyptus-coral" else cta,
+        "focus": cta,
         "hover": _mix(cta, "#FFFFFF" if dark else "#000000", 0.08),
         "selection": selection, "selection_text": _contrast_ink(selection),
     }

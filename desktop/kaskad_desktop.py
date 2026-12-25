@@ -96,8 +96,26 @@ class KaskadWorkbench(tk.Tk):
         _set_windows_dpi_awareness()
         super().__init__()
         self.title("Kaskad · K3 Research Workbench")
-        self.geometry("980x680")
-        self.minsize(760, 520)
+        screen_width = self.winfo_screenwidth()
+        screen_height = self.winfo_screenheight()
+        target_width = min(
+            1440,
+            int(screen_width * 0.94),
+            int(screen_height * 0.90 * 16 / 9),
+        )
+        target_width = max(800, target_width)
+        target_height = round(target_width * 9 / 16)
+        minimum_width = min(960, target_width)
+        minimum_height = round(minimum_width * 9 / 16)
+        left = max(0, (screen_width - target_width) // 2)
+        top = max(0, (screen_height - target_height) // 2)
+        self.geometry(f"{target_width}x{target_height}+{left}+{top}")
+        self.minsize(minimum_width, minimum_height)
+        try:
+            self.aspect(16, 9, 16, 9)
+        except tk.TclError:
+            # Retain the 16:9 launch geometry if the window manager lacks aspect hints.
+            pass
         self._ui_preferences = _load_ui_preferences()
         self._theme_mode = str(self._ui_preferences["theme"])
         self._font_size = int(self._ui_preferences["font_size"])
