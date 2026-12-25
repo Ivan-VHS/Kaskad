@@ -36,3 +36,10 @@ ctest --test-dir build/studio --output-on-failure
 ~~~
 
 On Windows, CMake additionally builds the kaskad_studio GUI executable. A successful Windows Scientific Studio workflow uploads the executable as the kaskad-studio-windows-x64 artifact. The CI build is the compiler gate for that target; this session has not run the binary on an interactive Windows desktop.
+
+
+## Kaskad Studio shell styling
+
+The native Win32 shell uses the shared black, white and yellow workspace hierarchy. The header, command strip and work area occupy separate vertical bands so controls do not overlap the Kaskad product lockup. The command strip uses owner-drawn controls, with RUN receiving the high-emphasis yellow treatment. The sidebar lists the Reaper compute modules (typed arrays, dense and sparse matrices, statistics, adaptive ODE and bounded optimization). The C11 Plot Engine and Win32 renderer remain native; no browser shell is embedded.
+
+The Windows build requires the work-surface brush token C_WORK. Build and verify the executable through the Windows job in .github/workflows/scientific-studio.yml.

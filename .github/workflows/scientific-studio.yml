@@ -46,6 +46,10 @@ jobs:
             platform/reaper/matrix_engine.rpr \
             platform/reaper/numerical_runtime.rpr \
             platform/reaper/plot_engine.rpr \
+            platform/reaper/sparse_csr_engine.rpr \
+            platform/reaper/statistics_engine.rpr \
+            platform/reaper/adaptive_ode_engine.rpr \
+            platform/reaper/optimization_engine.rpr \
             platform/reaper/scientific_numerics.rpr \
             platform/reaper/scientific_studio_smoke.rpr; do
             python -m reaper --check --syntax-only "$source"
