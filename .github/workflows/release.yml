@@ -191,19 +191,54 @@ jobs:
         run: python -m pip install --upgrade pyinstaller
 
       - name: Build standalone desktop application
-        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name Kaskad-Workbench --paths src desktop/kaskad_desktop.py
+        run: >-
+          python -m PyInstaller --noconfirm --clean --onefile --windowed
+          --name Kaskad-Workbench --paths src --paths design-system
+          --add-data "design-system/ivhs-color-system-v1.json;design-system"
+          desktop/kaskad_desktop.py
+
+      - name: Smoke test standalone Windows executable
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path "dist/Kaskad-Workbench.exe").Path
+          $process = Start-Process -FilePath $exe -WorkingDirectory (Get-Location).Path -PassThru
+          try {
+            Start-Sleep -Seconds 5
+            $process.Refresh()
+            if ($process.HasExited) {
+              throw "Kaskad Workbench exited during startup (exit code $($process.ExitCode))."
+            }
+            Write-Host "KASKAD_WINDOWS_EXE_SMOKE_TEST=PASS"
+          }
+          finally {
+            $process.Refresh()
+            if (-not $process.HasExited) {
+              Stop-Process -Id $process.Id -Force
+            }
+          }
 
       - name: Prepare IVHS v1 application package
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path dist/release-assets | Out-Null
+          New-Item -ItemType Directory -Force -Path package, dist/release-assets | Out-Null
+          if (-not (Test-Path -LiteralPath "dist/Kaskad-Workbench.exe" -PathType Leaf)) {
+            throw "PyInstaller did not produce dist/Kaskad-Workbench.exe."
+          }
+          Copy-Item -LiteralPath "dist/Kaskad-Workbench.exe" -Destination "package/Kaskad-Workbench.exe" -Force
+          Copy-Item -LiteralPath "README.md", "LICENSE" -Destination "package/" -Force
           python scripts/ivhs_release.py package --source-dir package --output-dir dist/release-assets --product-id kaskad-workbench --name "Kaskad Workbench" --version "$env:GITHUB_REF_NAME" --platform windows-x64 --repository Ivan-VHS/Kaskad --source-ref "$env:GITHUB_REF" --commit "$env:GITHUB_SHA" --entrypoint Kaskad-Workbench.exe
           if ($LASTEXITCODE -ne 0) { throw "IVHS application packaging failed." }
+          $archive = "dist/release-assets/ivhs-kaskad-workbench-windows-x64.zip"
+          if (-not (Test-Path -LiteralPath $archive -PathType Leaf)) {
+            throw "IVHS application archive was not created: $archive"
+          }
+          python -m zipfile -t $archive
+          if ($LASTEXITCODE -ne 0) { throw "IVHS application archive is corrupt." }
 
       - name: Attest Windows desktop package
         uses: actions/attest@v4
         with:
-          subject-path: Kaskad-Workbench-windows-x64.zip
+          subject-path: dist/release-assets/ivhs-kaskad-workbench-windows-x64.zip
 
       - name: Upload desktop distribution
         uses: actions/upload-artifact@v7
@@ -241,7 +276,11 @@ jobs:
           python -m compileall -q src tests desktop
           python -m unittest discover -s tests -v
       - name: Build standalone Linux desktop application
-        run: python -m PyInstaller --noconfirm --clean --onefile --name Kaskad-Workbench --paths src desktop/kaskad_desktop.py
+        run: >-
+          python -m PyInstaller --noconfirm --clean --onefile --name Kaskad-Workbench
+          --paths src --paths design-system
+          --add-data "design-system/ivhs-color-system-v1.json:design-system"
+          desktop/kaskad_desktop.py
       - name: Smoke test Tk application under Xvfb
         shell: bash
         run: |
@@ -293,7 +332,11 @@ jobs:
           python -m compileall -q src tests desktop
           python -m unittest discover -s tests -v
       - name: Build standalone macOS application bundle
-        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --target-architecture arm64 --name Kaskad-Workbench --paths src desktop/kaskad_desktop.py
+        run: >-
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --target-architecture arm64
+          --name Kaskad-Workbench --paths src --paths design-system
+          --add-data "design-system/ivhs-color-system-v1.json:design-system"
+          desktop/kaskad_desktop.py
       - name: Smoke test macOS application bundle
         run: |
           test -d dist/Kaskad-Workbench.app
