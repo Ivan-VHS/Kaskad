@@ -661,6 +661,20 @@ static void create_controls(HWND window)
     g_help=make_edit(window,ID_HELP,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
     g_plot=CreateWindowExW(0,PLOT_CLASS,L"",WS_CHILD|WS_VISIBLE|WS_CLIPSIBLINGS,0,0,100,100,window,(HMENU)(INT_PTR)ID_PLOT,GetModuleHandleW(NULL),NULL);
     g_csv=make_button(window,ID_CSV,L"↥ CSV");g_demo=make_button(window,ID_DEMO,L"▶ Demo");g_clear=make_button(window,ID_CLEAR,L"× Очистить");
+    g_k3_left=make_edit(window,ID_K3_LEFT,ES_AUTOHSCROLL);
+    g_k3_operation=CreateWindowW(L"COMBOBOX",L"",WS_CHILD|WS_VISIBLE|CBS_DROPDOWNLIST|WS_VSCROLL,
+        0,0,132,150,window,(HMENU)(INT_PTR)ID_K3_OPERATION,GetModuleHandleW(NULL),NULL);
+    g_k3_right=make_edit(window,ID_K3_RIGHT,ES_AUTOHSCROLL);
+    g_k3_run=make_button(window,ID_K3_RUN,L"Вычислить K3");
+    g_k3_output=make_edit(window,ID_K3_OUTPUT,ES_AUTOHSCROLL|ES_READONLY);
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Сложить (+)");
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Вычесть (−)");
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Умножить (×)");
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Сравнить");
+    (void)SendMessageW(g_k3_operation,CB_SETCURSEL,0,0);
+    SetWindowTextW(g_k3_left,L"1k");
+    SetWindowTextW(g_k3_right,L"1");
+    SetWindowTextW(g_k3_output,L"Exact radix-1000 output");
     SetWindowTextW(g_nav,L"▾  📁 examples\r\n    ▤  ode_system.rpr\r\n    ▤  regression.rpr\r\n    ▤  pde_heat.rpr\r\n    ▸  📁 data/\r\n    ▸  📁 results/\r\n");
     SetWindowTextW(g_data,L"Имя                 Размер       Тип\r\n──────────────────────────────\r\n▤  A                 1000×1000    sparse\r\n▤  x                 201×1        double\r\n▤  t                 201×1        double\r\n▤  y                 201×1        double\r\n▤  beta              2×1          double\r\n");
     SetWindowTextW(g_modules,L"☑  LinearAlgebra                      ✓\r\n☑  Sparse                             ✓\r\n☑  Statistics                         ✓\r\n☑  Optimization                       ✓\r\n☑  ODE                                ✓\r\n☑  PDE                                ✓\r\n☑  Symbolic                           ✓\r\n☑  Plot                               ✓\r\n");
@@ -674,6 +688,11 @@ static void create_controls(HWND window)
         for(i=0;i<8;i++)SendMessageW(edits[i],WM_SETFONT,(WPARAM)((i==3||i==4||i==5||i==6)?g_mono_font:g_ui_font),TRUE);
         for(i=0;i<9;i++)SendMessageW(g_categories[i],WM_SETFONT,(WPARAM)g_heading_font,TRUE);
         for(i=0;i<13;i++)SendMessageW(g_tools[i],WM_SETFONT,(WPARAM)g_heading_font,TRUE);
+        SendMessageW(g_k3_left,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
+        SendMessageW(g_k3_operation,WM_SETFONT,(WPARAM)g_ui_font,TRUE);
+        SendMessageW(g_k3_right,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
+        SendMessageW(g_k3_run,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
+        SendMessageW(g_k3_output,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
         SendMessageW(g_editor,EM_SETLIMITTEXT,(WPARAM)MAX_SOURCE,0);
     }
     ShowWindow(g_history,SW_HIDE);EnableWindow(g_stop,FALSE);
@@ -686,7 +705,7 @@ static void draw_command_button(const DRAWITEMSTRUCT *item)
     id=(int)item->CtlID;r=item->rcItem;focus=r;
     if(id>=ID_CAT_BASE&&id<ID_CAT_BASE+9){category=1;selected=(id-ID_CAT_BASE)==g_active_category;}
     if(id>=ID_TOOL_BASE&&id<ID_TOOL_BASE+13)toolbar=1;
-    if(id==ID_TOOL_BASE+3)run=1;
+    if(id==ID_TOOL_BASE+3||id==ID_K3_RUN)run=1;
     if(id==ID_DOC_ODE||id==ID_DOC_REGRESSION||id==ID_DOC_PDE){
         tab=1;selected=((id==ID_DOC_ODE&&g_active_doc==0)||(id==ID_DOC_REGRESSION&&g_active_doc==1)||(id==ID_DOC_PDE&&g_active_doc==2));
     }
@@ -778,6 +797,7 @@ static LRESULT CALLBACK app_proc(HWND window,UINT message,WPARAM wparam,LPARAM l
         case ID_CSV:if(!import_csv())status_text(L"CSV: ожидались два числовых столбца.");return 0;
         case ID_DEMO:load_demo_plot();return 0;
         case ID_CLEAR:console_text(L"Консоль очищена.\r\n");return 0;
+        case ID_K3_RUN:run_k3_calculation();return 0;
         case ID_DOC_ODE:set_document(0);return 0;
         case ID_DOC_REGRESSION:set_document(1);return 0;
         case ID_DOC_PDE:set_document(2);return 0;
