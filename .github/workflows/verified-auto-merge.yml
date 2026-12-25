@@ -32,7 +32,7 @@ permissions:
 
 concurrency:
   group: verified-mainline-auto-merge-omega
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   validate-policy:
@@ -60,6 +60,15 @@ jobs:
 
 
   evaluate-and-enable:
+    if: >-
+      (github.event_name == 'pull_request_target' &&
+       github.event.pull_request.base.ref == 'main' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.draft == false) ||
+      (github.event_name == 'pull_request_review' &&
+       github.event.pull_request.base.ref == 'main' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.draft == false)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
