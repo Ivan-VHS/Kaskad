@@ -2488,6 +2488,104 @@
       ],
       "evidence_status": "counterexample",
       "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-EXPDIG-DEF-001",
+      "kind": "definition",
+      "statement": "For every integer base b≥2, the digit-value set is D_b={0,1,…,b−1}; a numeric value is a base-b digit exactly when it belongs to this set.",
+      "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
+      "proof_reference": "§3.1, Definition 3.1",
+      "dependencies": [],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-EXPDIG-DEF-002",
+      "kind": "definition",
+      "statement": "For every nonzero integer c, the zero-exponent convention used by this classification is c^0=1; c=0 is excluded and 0^0 is not assigned a value.",
+      "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
+      "proof_reference": "§2, exponent-zero domain convention",
+      "dependencies": [],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-EXPDIG-DEF-003",
+      "kind": "definition",
+      "statement": "The variable glyph x is a syntactic identifier, while val(x) is its denoted numeric value; evaluation does not change the glyph's letter category.",
+      "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
+      "proof_reference": "§3.2, Definition 3.2",
+      "dependencies": [],
+      "evidence_status": "definition",
+      "independent_review": "not_recorded"
+    },
+    {
+      "id": "K3-EXPDIG-THM-001",
+      "kind": "theorem",
+      "statement": "For every integer b≥2, z∈Z, c∈Z\\{0}, and x=z²+c⁰, x∈D_b if and only if |z|≤floor(sqrt(b−2)); the attainable values are exactly 1+s² for integers 0≤s≤floor(sqrt(b−2)).",
+      "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
+      "proof_reference": "§4, Theorem 4.1 and Steps 1–6",
+      "dependencies": [
+        "K3-EXPDIG-DEF-001",
+        "K3-EXPDIG-DEF-002"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Integer-valued expression x=z²+c⁰ classified against the digit set of an integer base b≥2",
+        "assumptions": [
+          "b is an integer with b≥2",
+          "z is an integer",
+          "c is a nonzero integer",
+          "c⁰=1 for c≠0",
+          "D_b={0,1,…,b−1}"
+        ],
+        "boundary": "This theorem classifies the evaluated numeric value; it does not change the syntax token x from a letter into a numeral glyph."
+      }
+    },
+    {
+      "id": "K3-EXPDIG-THM-002",
+      "kind": "theorem",
+      "statement": "For integers z,c with c≠0, the value x=z²+c⁰ is a decimal digit if and only if z∈{−2,−1,0,1,2}; the possible results are exactly 1, 2 and 5.",
+      "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
+      "proof_reference": "§5, Theorem 5.1 and exact substitution table",
+      "dependencies": [
+        "K3-EXPDIG-THM-001"
+      ],
+      "evidence_status": "proof_written_pending_independent_review",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Integer-valued expression x=z²+c⁰ in base 10",
+        "assumptions": [
+          "z is an integer",
+          "c is a nonzero integer",
+          "D_10={0,1,2,3,4,5,6,7,8,9}"
+        ],
+        "boundary": "The result set excludes zero and does not claim that every decimal digit is attainable."
+      }
+    },
+    {
+      "id": "K3-EXPDIG-CTR-001",
+      "kind": "counterexample",
+      "statement": "Without a bound on the integer z, the expression x=z²+c⁰ does not always evaluate to a decimal digit.",
+      "source": "docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md",
+      "proof_reference": "§6, unbounded-z counterexample",
+      "dependencies": [
+        "K3-EXPDIG-DEF-001",
+        "K3-EXPDIG-DEF-002"
+      ],
+      "evidence_status": "counterexample",
+      "independent_review": "not_recorded",
+      "scope": {
+        "domain": "Integer-valued expression x=z²+c⁰ in base 10 without a bound on z",
+        "assumptions": [
+          "z and c are integers",
+          "c is nonzero",
+          "D_10={0,1,2,3,4,5,6,7,8,9}"
+        ],
+        "boundary": "The witness refutes an unconditional digit claim; it does not refute the conditional theorem."
+      },
+      "witness": "Choose z=3 and c=1. Then x=3²+1⁰=9+1=10, and 10 is not in D_10."
     }
   ],
   "schema": "schemas/k3-claim-registry.v1.schema.json"

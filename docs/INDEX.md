@@ -378,6 +378,10 @@ flowchart TD
 
 **Граница аксиоматик:** KFW не входит в аксиоматику K3. Связи с K3 и другими дисциплинами допускаются только через явно заданные типизированные отображения с проверенными предпосылками.
 
+## XIII. Каскадная степенно-цифровая классификация
+
+- [Каскадная теория степенно-цифровой классификации (КТСК)](CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md) — полный вывод для \(x=z^2+c^0\), необходимое и достаточное условие принадлежности \(D_b\), десятичное следствие \(x\in\{1,2,5\}\), а также явное различие буквенного обозначения и числового значения. Самостоятельный слой; не меняет основание K3.
+
 ## Repository reorganization
 
 - [Repository-specific reorganization plan](REPOSITORY_REORGANIZATION_PLAN.md) — concrete migration priorities, canonical paths, safety boundaries and acceptance checks.

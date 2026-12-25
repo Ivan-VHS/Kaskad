@@ -121,6 +121,7 @@ A passing software test is not a mathematical proof. A proof draft is not automa
 - [K3 scientific consolidation](docs/K3_SCIENTIFIC_CONSOLIDATION.md)
 - [K3 reference vectors](docs/K3_REFERENCE_VECTORS.json)
 - [K3 original cascade formulas](docs/K3_ORIGINAL_CASCADE_FORMULAS.md)
+- [Cascade exponent-to-digit classification](docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md) — complete proof and exact conditions for decimal digit values.
 - [K3 biprime geometry and carry law](docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md)
 - [K3 composite radix arithmetic](docs/K3_COMPOSITE_RADIX_ARITHMETIC.md)
 - [Formal epistemic and proof framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
