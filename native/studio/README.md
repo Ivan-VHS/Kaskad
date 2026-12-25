@@ -43,3 +43,19 @@ On Windows, CMake additionally builds the kaskad_studio GUI executable. A succes
 The native Win32 shell uses the shared black, white and yellow workspace hierarchy. The header, command strip and work area occupy separate vertical bands so controls do not overlap the Kaskad product lockup. The command strip uses owner-drawn controls, with RUN receiving the high-emphasis yellow treatment. The sidebar lists the Reaper compute modules (typed arrays, dense and sparse matrices, statistics, adaptive ODE and bounded optimization). The C11 Plot Engine and Win32 renderer remain native; no browser shell is embedded.
 
 The Windows build requires the work-surface brush token C_WORK. Build and verify the executable through the Windows job in .github/workflows/scientific-studio.yml.
+
+## Kaskad Mat Studio — exact K3 workspace
+
+The native Studio includes a dedicated K3 calculation strip backed by the canonical
+native radix-1000 library in `native/k3`. It supports exact addition, subtraction,
+multiplication and comparison over canonical K3 integer words. Inputs are ASCII-first
+(for example `1k`, `1k1` and `50k0k1`); malformed and non-canonical words are
+rejected by the native parser.
+
+The portable `kaskad_studio_k3_workspace` adapter is built with the Studio and has
+a focused CTest target. On Windows the adapter is linked into the current native
+Win32 application, preserving the existing owner-drawn command bar, research
+navigator, editor, CSV data preview and plot viewport.
+
+A calculator result is a finite computation, not a mathematical proof, an
+independent review or a change to any Kaskad claim status.
