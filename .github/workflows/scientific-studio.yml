@@ -50,7 +50,7 @@ jobs:
             platform/reaper/scientific_studio_smoke.rpr; do
             python -m reaper --check --syntax-only "$source"
           done
-      - name: Execute array, dense/sparse matrix, statistics, numerical and plot smoke
+      - name: Execute array, dense/sparse matrix, statistics, adaptive ODE, optimization, numerical and plot smoke
         run: python -m reaper --steps 1000000 --items 100000 platform/reaper/scientific_studio_smoke.rpr
 
   native-plot-and-desktop:

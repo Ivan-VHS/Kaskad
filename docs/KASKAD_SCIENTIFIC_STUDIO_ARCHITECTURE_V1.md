@@ -278,3 +278,8 @@ The native Plot Engine has portable unit tests. The Reaper source is checked by 
 ## 10. Engine increment v2 — implementation boundary
 
 The Reaper source now also contains a canonical sparse CSR reference module and a descriptive-statistics module. CSR v1 validates sorted, unique, zero-free row storage and supports dense conversion, element lookup, density, sparse addition, scalar scaling and matrix-vector products. Statistics v1 implements Welford-style moments, sample/population variance, paired covariance and simple ordinary least-squares regression with residual diagnostics. Their committed smoke vectors run through the pinned Reaper compatibility workflow. These modules remain list-backed reference implementations; they do not imply native sparse kernels, optimized large-array storage, MATLAB parity or inference/optimization coverage. See [Engine Increment v2](KASKAD_SCIENTIFIC_STUDIO_ENGINE_INCREMENT_V2.md).
+
+
+## 11. Adaptive integration and bounded optimization increment
+
+The Reaper layer additionally defines scalar adaptive Dormand-Prince 5(4) integration with embedded error estimation, absolute/relative tolerances, bounded step adjustment, attempt limits and explicit accepted/rejected/converged diagnostics. It also defines golden-section minimization for a caller-supplied unimodal scalar objective on a finite interval. These first reference implementations are covered by the Scientific Studio smoke source. Vector-state and stiff ODE solvers, event detection, multidimensional and constrained optimization, and optimized native kernels remain outside the current implementation boundary.

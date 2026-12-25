@@ -143,9 +143,10 @@
       "domain": "numerics",
       "status": "added_unverified",
       "owner": "Reaper",
-      "boundary": "Finite-difference derivative and gradient, trapezoid/Simpson quadrature, bisection, Newton and scalar RK4 are present in Reaper source. Runtime smoke is pending CI; convergence is reported explicitly, and no stiff solver, adaptive solver, interval arithmetic or PDE implementation is included.",
+      "boundary": "Finite-difference derivative/gradient, trapezoid/Simpson quadrature, bisection, Newton, scalar fixed-step RK4 and scalar adaptive Dormand-Prince 5(4) with embedded error control are present in Reaper source. Runtime smoke is the CI gate; vector ODE systems, stiff solvers, interval arithmetic and PDEs are not included.",
       "evidence": [
         "platform/reaper/numerical_runtime.rpr",
+        "platform/reaper/adaptive_ode_engine.rpr",
         "platform/reaper/scientific_studio_smoke.rpr"
       ]
     },
@@ -248,6 +249,19 @@
         ".github/workflows/scientific-studio.yml"
       ],
       "boundary": "Pinned Reaper compatibility runner parses and executes the Reaper smoke source; Linux and Windows CMake jobs build native targets and run portable Plot Engine tests. Workflow result is the release gate, not a mathematical proof."
+    },
+    {
+      "id": "bounded-optimization",
+      "name": "Bounded scalar optimization v1",
+      "domain": "numerics",
+      "status": "added_unverified",
+      "owner": "Reaper",
+      "source": "platform/reaper/optimization_engine.rpr",
+      "boundary": "Golden-section minimization for a caller-supplied finite unimodal objective on a bounded scalar interval. Multidimensional, constrained, stochastic, gradient-based and non-smooth optimization are not implemented.",
+      "evidence": [
+        "platform/reaper/optimization_engine.rpr",
+        "platform/reaper/scientific_studio_smoke.rpr"
+      ]
     }
   ]
 }

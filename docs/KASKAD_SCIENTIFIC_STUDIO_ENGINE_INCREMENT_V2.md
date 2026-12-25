@@ -40,3 +40,18 @@ Statistics use approximate numeric arithmetic even when integer-valued input arr
 The Scientific Studio workflow parses both new modules and executes the expanded scientific_studio_smoke.rpr against the repository's pinned Reaper compatibility runtime. Smoke assertions check expected CSR matrix-vector results, density, sparse add/scale, dense conversion round trips, Welford moments and a known linear-regression fixture.
 
 A green workflow establishes that these source paths pass the committed parser/runtime checks. It does not establish MATLAB parity, native AOT support, large-matrix performance or mathematical proof status.
+
+
+## Adaptive ODE v1
+
+The module platform/reaper/adaptive_ode_engine.rpr implements a scalar Dormand-Prince 5(4) embedded Runge-Kutta method. It estimates local error from the fifth- and fourth-order solutions, accepts/rejects a step against absolute-plus-relative tolerance, adjusts the next step within a bounded factor, and reports accepted/rejected step counts, trajectory, convergence state and final error estimate.
+
+The solver is limited to scalar state variables and forward-time integration. Vector systems, event detection, dense output, stiff solvers, Jacobian handling, mass matrices and PDE discretizations are not implemented. Its current Reaper list-backed execution path is a correctness reference, not a high-performance solver backend.
+
+## Bounded optimization v1
+
+The module platform/reaper/optimization_engine.rpr implements golden-section minimization for a finite unimodal scalar objective on a caller-supplied closed interval. It validates bounds and objective samples, obeys an iteration limit and returns the minimizer, objective value, convergence flag, iteration count and final bracket.
+
+The routine does not search for a valid unimodal bracket. Multidimensional, constrained, stochastic, gradient-based, derivative-free population and nonsmooth optimization remain unimplemented.
+
+The expanded smoke program checks y'=y over [0,1] against exp(1), verifies that an over-large initial step is rejected, and minimizes (x-2)^2 on [0,5]. These tests are executed by the pinned Reaper workflow; until the workflow completes, these modules remain added-unverified.
