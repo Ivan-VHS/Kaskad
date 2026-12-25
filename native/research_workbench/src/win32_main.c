@@ -14,6 +14,7 @@
 
 #include "ivh/function_access.h"
 #include "kaskad/workbench_catalog.h"
+#include "kaskad/claim_graph_view.h"
 
 enum {
     ID_SOURCE_LIST = 1001,
@@ -565,9 +566,7 @@ static void open_catalog_item(const kw_source *source)
 {
     wchar_t path[KW_PATH_WIDE_CAP];
 
-    if (source == NULL) {
-        return;
-    }
+    if (source == NULL) return;
     if (source->kind == KW_SOURCE_FUNCTION_CATALOG) {
         open_catalog_source();
         return;
@@ -585,9 +584,15 @@ static void open_catalog_item(const kw_source *source)
             L"Quick links resolve when the executable is located inside the Kaskad checkout, or when the current directory is the repository root.");
         SetWindowTextW(g_path_label, L"REPOSITORY ROOT NOT DETECTED");
         SetWindowTextW(g_inspector,
-            L"The quick-link catalog is available, but a repository root could not be located.\r\n\r\nOpen a source file manually. No files have been changed.");
+            L"The quick-link catalog is available, but a repository root could not be located.\r\n\r\n"
+            L"Open a source file manually. No files have been changed.");
         EnableWindow(g_find_button, FALSE);
         set_status(L"Open a local source file or run the application from the Kaskad checkout.");
+        return;
+    }
+    if (source->kind == KW_SOURCE_CLAIM_GRAPH) {
+        (void)kg_graph_view_open(g_window, path);
+        set_status(L"Canonical K3 claim dependency graph · read-only view.");
         return;
     }
     open_source_file(path, source);
