@@ -10,14 +10,20 @@ make edges := [
     ["K3-DEF-001", "K3-THM-001", "registry_dependency_reference"],
     ["K3-THM-001", "K3-HYP-001", "registry_dependency_reference"]
 ]
+make order := ["K3-DEF-001", "K3-THM-001", "K3-HYP-001"]
 make duplicate_nodes := [nodes[0], nodes[0]]
 make missing_endpoint := [["K3-UNKNOWN", "K3-THM-001", "registry_dependency_reference"]]
 make wrong_relation := [["K3-DEF-001", "K3-THM-001", "proof_dependency"]]
+make cyclic_edges := [
+    ["K3-DEF-001", "K3-THM-001", "registry_dependency_reference"],
+    ["K3-THM-001", "K3-DEF-001", "registry_dependency_reference"]
+]
 
-assert(graph["claim_graph_view_model_valid"](nodes, edges), "valid registry references are displayable")
-assert(not graph["claim_graph_view_model_valid"](duplicate_nodes, []), "duplicate node IDs are denied")
-assert(not graph["claim_graph_view_model_valid"](nodes, missing_endpoint), "unresolved endpoints are denied")
-assert(not graph["claim_graph_view_model_valid"](nodes, wrong_relation), "unregistered relation labels are denied")
+assert(graph["claim_graph_view_topology_valid"](nodes, edges, order), "valid graph and topological order are accepted")
+assert(not graph["claim_graph_view_topology_valid"](duplicate_nodes, [], ["K3-DEF-001", "K3-DEF-001"]), "duplicate node IDs are denied")
+assert(not graph["claim_graph_view_edge_valid"](missing_endpoint[0], ["K3-DEF-001", "K3-THM-001"]), "unresolved endpoints are denied")
+assert(not graph["claim_graph_view_edge_valid"](wrong_relation[0], ["K3-DEF-001", "K3-THM-001"]), "unregistered relation labels are denied")
+assert(not graph["claim_graph_view_topology_valid"](nodes, cyclic_edges, order), "a cycle that contradicts the order is denied")
 assert(graph["claim_graph_view_relation_label"]("registry_dependency_reference") == "Registry dependency reference", "edge labels remain explicit")
 assert(not graph["claim_graph_view_proof_promotion_allowed"](), "the graph view cannot promote proof status")
 
