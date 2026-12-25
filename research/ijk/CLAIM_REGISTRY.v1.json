@@ -1,13 +1,13 @@
 {
   "schema": "kaskad.external-math-research-claims.v1",
   "research_track": "ijk-interaction-power-constraint",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reference_date": "2026-12-25",
   "scope": {
     "coefficient_domain": "real scalars under the explicitly declared nonzero and domain assumptions",
-    "model": "I/i = pP - YT + OG; J = O + C*P^L; K-o = 0/H",
-    "evidence_boundary": "hand-derived conditional algebraic proofs and one exact arithmetic reference case; no external proof review and no empirical data",
-    "notation_status": "working normalization; [p]P, &YT, **, HTML entity L, and lowercase i require confirmation"
+    "model": "Static algebraic input-output map: I=i*(p*P-Y*T+O*G); J=O+C*P^L; constraint K=o for H!=0",
+    "evidence_boundary": "hand-derived conditional algebraic proofs, exact derivative and Jacobian analyses, exact O-elimination invariant, structural-identifiability results in declared nondegenerate regimes, and one exact arithmetic reference case; no machine-checked formal proof, external proof review, or empirical data",
+    "notation_status": "working normalization; [p]P, &YT, **, HTML entity L, and lowercase i require author confirmation"
   },
   "claims": [
     {
@@ -122,6 +122,79 @@
       "status": "open",
       "limitations": [
         "No empirical dataset or experimental measurements are currently available."
+      ]
+    },
+    {
+      "id": "IJK-THM-006",
+      "kind": "theorem",
+      "statement": "For the model I=i*(p*P-Y*T+O*G) and J=O+C*P^L, the combination I-i*G*J equals i*(p*P-Y*T-C*G*P^L), and is independent of O when the other quantities are fixed.",
+      "evidence": "Exact cancellation of the common O*G term; canonical specification section 14.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "This is an algebraic invariant of the static parameterization, not a conservation law in time.",
+        "The invariance is with respect to O only while i,G,P,Y,T,C,L are fixed."
+      ]
+    },
+    {
+      "id": "IJK-THM-007",
+      "kind": "theorem",
+      "statement": "For the response map F(P,Y,T,O,G)=(i*(p*P-Y*T+O*G), O+C*P^L), with i!=0 and P>0, the input Jacobian has rank one exactly when Y=T=O=0 and p=G*C*L*P^(L-1); otherwise its rank is two.",
+      "evidence": "Row proportionality criterion for the explicitly displayed 2-by-5 Jacobian; canonical specification section 15.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "The rank statement is local and does not establish numerical conditioning or empirical adequacy."
+      ]
+    },
+    {
+      "id": "IJK-ID-001",
+      "kind": "identifiability_result",
+      "statement": "For the I-block represented as I=alpha*P+beta*(Y*T)+gamma*(O*G), with i!=0, the IJK parameterization is equivalent to gamma!=0 and beta+gamma=0, with i=gamma and p=alpha/gamma. The three unrestricted coefficients are identifiable from exact observations only if the design matrix with columns P, Y*T, O*G has rank three.",
+      "evidence": "Invertible reparameterization on gamma!=0 and standard full-column-rank criterion for the linear map; canonical specification section 16.1.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "The relation p=alpha/gamma is parameter recovery, not an extra testable restriction when p is free.",
+        "Statistical testing of beta+gamma=0 requires a declared observation-error model."
+      ]
+    },
+    {
+      "id": "IJK-ID-002",
+      "kind": "identifiability_result",
+      "statement": "For a calibration curve J=O+A*x^L on x>0 with constant unknown O, A!=0 and L!=0, the parameters (O,A,L) are globally identifiable from the exact curve on any nonempty open interval. The local sensitivity matrix has full column rank at any three distinct positive x values.",
+      "evidence": "Derivative-log-slope uniqueness proof and nonzero Wronskians W1=1, W2=L*exp(L*t), W3=A*L^2*exp(2*L*t), t=ln(x); canonical specification section 16.2.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "The result assumes O is constant over the calibration sweep.",
+        "Finite noisy observations only support local/practical identifiability and uncertainty assessment, not exact continuous-curve identification."
+      ]
+    },
+    {
+      "id": "IJK-ID-003",
+      "kind": "identifiability_result",
+      "statement": "In the J-block, A=0 makes L unidentifiable; L=0 makes only O+A identifiable; in the K-block, H is unidentifiable because it disappears from the reduced model whenever H!=0.",
+      "evidence": "Direct reduction of the parameterized output equations; canonical specification sections 16.2–16.3.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "The conclusions apply to the current equation syntax and may change if the original notation is clarified differently."
+      ]
+    },
+    {
+      "id": "IJK-THM-008",
+      "kind": "theorem",
+      "statement": "With reference scales P0>0, R0>0 of dimension [I]/[i], and J0>0 of dimension [J], the substitutions x=P/P0, r=I/(i*R0), u=Y*T/R0, v=O*G/R0, a=p*P0/R0, j=J/J0, omega=O/J0, and kappa=C*P0^L/J0 yield the dimensionless forms r=a*x-u+v and j=omega+kappa*x^L.",
+      "evidence": "Direct substitution and cancellation of reference units; canonical specification section 17.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "This is a scaling normalization, not a full Buckingham-Pi analysis; that requires the actual dimensions of all domain variables."
+      ]
+    },
+    {
+      "id": "IJK-METHOD-001",
+      "kind": "methodological_correction",
+      "statement": "When p is a free parameter, p=alpha/gamma is a reparameterization and not an independent empirical constraint; the testable linear coefficient restriction of the I-block is beta+gamma=0 with gamma!=0.",
+      "evidence": "The map (i,p)->(gamma=i, alpha=i*p) is bijective for gamma!=0; canonical specification sections 3 and 16.1.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "A statistical test requires full-rank design and a specified noise model."
       ]
     }
   ]
