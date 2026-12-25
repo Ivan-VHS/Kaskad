@@ -4,6 +4,26 @@
 
 import "k3_radix_arithmetic.rpr" as arithmetic
 
+export craft k3_dialect_drop_first(value) {
+    vary result := ""
+    vary index := 1
+    loop while index < size(value) {
+        change result := result ++ value[index]
+        change index := index + 1
+    }
+    yield result
+}
+
+export craft k3_dialect_drop_last(value) {
+    vary result := ""
+    vary index := 0
+    loop while index < size(value) - 1 {
+        change result := result ++ value[index]
+        change index := index + 1
+    }
+    yield result
+}
+
 export craft k3_pad_parse_group(group, index) {
     assert(kind(group) == "text" and size(group) >= 1 and size(group) <= 3,
         "K3-PAD-E001: each group must contain 1..3 decimal digits")
@@ -31,7 +51,7 @@ export craft k3_parse_pad(word) {
     make negative := starts_with(word, "-")
     vary body := word
     when negative {
-        change body := arithmetic["k3_drop_first"](body)
+        change body := k3_dialect_drop_first(body)
     }
     assert(body != "",
         "K3-PAD-E006: sign must be followed by groups")
@@ -44,7 +64,7 @@ export craft k3_parse_pad(word) {
     make implicit_zero := ends_with(body, "k")
     vary explicit := body
     when implicit_zero {
-        change explicit := arithmetic["k3_drop_last"](explicit)
+        change explicit := k3_dialect_drop_last(explicit)
     }
     make groups := split(explicit, "k")
     vary total := 0
