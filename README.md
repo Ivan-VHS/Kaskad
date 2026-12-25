@@ -32,6 +32,14 @@ A finite K3 integer is represented by positional groups whose canonical coeffici
 
 The Python reference package implements parsing, formatting, normalization, exact integer arithmetic, comparison, serialization and related finite K3 operations.
 
+## Predicate graph engine
+
+The separate `kaskad_core` package provides typed predicate graphs, deterministic SCC stratification, bounded fixed-point rounds, modular residue gates and transactional snapshots. It does not replace the canonical radix-1000 `kaskad_k3` package or the `kaskad_chirva` structure generator. The C17 library currently validates DAGs and supplies overflow-safe modular ring arithmetic; cyclic SCC execution remains Python-reference-only.
+
+- [Predicate Engine v1](docs/PREDICATE_ENGINE_V1.md)
+- Python regression suite: `python -m unittest tests.test_predicates`
+- Native target: `kaskad_predicate_native` in `native/predicates/`
+
 ## Install the Python reference package
 
 **Requirements:** Python 3.11 or newer.
