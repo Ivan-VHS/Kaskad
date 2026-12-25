@@ -43,3 +43,10 @@ On Windows, CMake additionally builds the kaskad_studio GUI executable. A succes
 The native Win32 shell uses the shared black, white and yellow workspace hierarchy. The header, command strip and work area occupy separate vertical bands so controls do not overlap the Kaskad product lockup. The command strip uses owner-drawn controls, with RUN receiving the high-emphasis yellow treatment. The sidebar lists the Reaper compute modules (typed arrays, dense and sparse matrices, statistics, adaptive ODE and bounded optimization). The C11 Plot Engine and Win32 renderer remain native; no browser shell is embedded.
 
 The Windows build requires the work-surface brush token C_WORK. Build and verify the executable through the Windows job in .github/workflows/scientific-studio.yml.
+
+
+## Scientific Studio v2 desktop layout
+
+The Windows shell is a native Win32/GDI application (no embedded HTML/CSS/JS runtime). Its workspace follows the Kaskad Studio v2 reference layout: custom dark header and window controls, nine white/yellow mode tiles, a full-width command strip, project/workspace/module navigator, multi-tab Reaper editor, native Lotka–Volterra chart, console/history, results table, help pane, and a segmented status footer. The sample workspace is included as an editable starting point; Open, Save, Run/F5 and CSV import remain native actions.
+
+The Win32 target is installed by CMake to the package root so the Windows workflow can create Kaskad-Studio-windows-x64.zip after the Release build and CTest gates pass.
