@@ -21,6 +21,7 @@ sys.path.insert(0, str(_SOURCE_ROOT / "src"))
 sys.path.insert(0, str(_SOURCE_ROOT / "design-system"))
 
 from concept_tk import apply_concept_tk  # noqa: E402
+from workbench_lab import WorkbenchLabMixin  # noqa: E402
 
 from kaskad_k3 import (  # noqa: E402
     RADIX,
@@ -203,7 +204,7 @@ def _palette_for(theme: str) -> dict[str, str]:
     return fallback[theme]
 
 
-class KaskadWorkbench(tk.Tk):
+class KaskadWorkbench(WorkbenchLabMixin, tk.Tk):
     """Three-pane desktop workbench for exact finite K3 operations."""
 
     def __init__(self) -> None:
@@ -241,6 +242,9 @@ class KaskadWorkbench(tk.Tk):
         self.status_text = tk.StringVar(value="Готово · точная конечная арифметика · локальная сессия")
         self.last_result: K3WorkbenchResult | None = None
         self.history: list[K3WorkbenchResult] = []
+        self._sheet_cells: dict[str, str] = {}
+        self._sheet_path: Path | None = None
+        self._plot_values: tuple[list[int], list[int]] | None = None
 
         self._build()
         self.bind("<Control-Return>", self._calculate_shortcut)
@@ -365,16 +369,23 @@ class KaskadWorkbench(tk.Tk):
         ttk.Label(inputs, text="Вычислительная проверка не является математическим доказательством.",
                   style="Muted.TLabel", wraplength=290).pack(anchor="w", side="bottom", pady=(12, 0))
 
-        center = ttk.Frame(workspace, style="Panel.TFrame", padding=16)
+        center = ttk.Frame(workspace, style="Panel.TFrame", padding=0)
         center.grid(row=0, column=1, sticky="nsew", padx=(0, 10))
         center.columnconfigure(0, weight=1)
-        center.rowconfigure(3, weight=1)
-        result_header = ttk.Frame(center, style="Panel.TFrame")
+        center.rowconfigure(0, weight=1)
+        center_tabs = ttk.Notebook(center)
+        center_tabs.grid(row=0, column=0, sticky="nsew")
+        overview = ttk.Frame(center_tabs, style="Panel.TFrame", padding=16)
+        center_tabs.add(overview, text="Overview")
+        overview.columnconfigure(0, weight=1)
+        overview.rowconfigure(3, weight=1)
+        self._build_workbench_lab_tabs(center_tabs)
+        result_header = ttk.Frame(overview, style="Panel.TFrame")
         result_header.grid(row=0, column=0, sticky="ew", pady=(0, 9))
         ttk.Label(result_header, text="RESULT INSPECTOR", style="Eyebrow.TLabel").pack(side="left")
         ttk.Label(result_header, text="EXACT RESULT  /  GROUP PROFILE",
                   style="Muted.TLabel").pack(side="right")
-        result_card = ttk.Frame(center, style="Raised.TFrame", padding=(14, 12))
+        result_card = ttk.Frame(overview, style="Raised.TFrame", padding=(14, 12))
         result_card.grid(row=1, column=0, sticky="ew", pady=(0, 12))
         ttk.Label(result_card, textvariable=self.result_text, style="Result.TLabel",
                   wraplength=820).pack(anchor="w", fill="x")
@@ -382,12 +393,12 @@ class KaskadWorkbench(tk.Tk):
                                      style="Muted.TLabel")
         self.result_note.pack(anchor="w", pady=(5, 0))
 
-        chart_header = ttk.Frame(center, style="Panel.TFrame")
+        chart_header = ttk.Frame(overview, style="Panel.TFrame")
         chart_header.grid(row=2, column=0, sticky="ew", pady=(0, 6))
         ttk.Label(chart_header, text="K3 COEFFICIENT MAP", style="Eyebrow.TLabel").pack(side="left")
         ttk.Label(chart_header, text="LSG ←  ·  коэффициенты 0–999",
                   style="Muted.TLabel").pack(side="right")
-        chart_frame = ttk.Frame(center, style="Panel.TFrame")
+        chart_frame = ttk.Frame(overview, style="Panel.TFrame")
         chart_frame.grid(row=3, column=0, sticky="nsew")
         chart_frame.columnconfigure(0, weight=1)
         chart_frame.rowconfigure(0, weight=1)
@@ -399,12 +410,12 @@ class KaskadWorkbench(tk.Tk):
         self.group_canvas.configure(xscrollcommand=chart_xscroll.set)
         self.group_canvas.bind("<Configure>", lambda _event: self._draw_group_chart())
 
-        table_header = ttk.Frame(center, style="Panel.TFrame")
+        table_header = ttk.Frame(overview, style="Panel.TFrame")
         table_header.grid(row=4, column=0, sticky="ew", pady=(12, 5))
         ttk.Label(table_header, text="POSITIONAL DECOMPOSITION", style="Eyebrow.TLabel").pack(side="left")
         self.group_count_label = ttk.Label(table_header, text="0 групп", style="Muted.TLabel")
         self.group_count_label.pack(side="right")
-        table_frame = ttk.Frame(center, style="Panel.TFrame")
+        table_frame = ttk.Frame(overview, style="Panel.TFrame")
         table_frame.grid(row=5, column=0, sticky="ew")
         table_frame.columnconfigure(0, weight=1)
         self.group_table = ttk.Treeview(
