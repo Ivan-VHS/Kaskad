@@ -414,9 +414,9 @@ class KaskadWorkbench(tk.Tk):
         self.group_table.heading("position", text="ПОЗИЦИЯ")
         self.group_table.heading("coefficient", text="КОЭФФИЦИЕНТ")
         self.group_table.heading("contribution", text="ВКЛАД В ЧИСЛО")
-        self.group_table.column("position", width=100, anchor="center", stretch=False)
-        self.group_table.column("coefficient", width=130, anchor="e", stretch=False)
-        self.group_table.column("contribution", width=250, anchor="e", stretch=True)
+        self.group_table.column("position", width=82, anchor="center", stretch=False)
+        self.group_table.column("coefficient", width=90, anchor="e", stretch=False)
+        self.group_table.column("contribution", width=180, anchor="e", stretch=True)
         self.group_table.grid(row=0, column=0, sticky="ew")
         table_scroll = ttk.Scrollbar(table_frame, orient="vertical", command=self.group_table.yview)
         table_scroll.grid(row=0, column=1, sticky="ns")
@@ -462,6 +462,7 @@ class KaskadWorkbench(tk.Tk):
                   style="Eyebrow.TLabel").pack(side="left")
         ttk.Label(footer, textvariable=self.status_text, style="Muted.TLabel").pack(side="right")
 
+        self._refresh_history()
         self._draw_group_chart()
         if self.last_result is not None:
             self._render_result(self.last_result)
