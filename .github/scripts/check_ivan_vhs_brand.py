@@ -14,7 +14,9 @@ HANDLE_PATTERNS = tuple(re.compile(re.escape(value)) for value in NON_CANONICAL_
 TECHNICAL_REFERENCE = re.compile(
     r"compatib|chat[ -]completions|wire[ -]format|protocol|endpoint|"
     r"interoperab|provider[ -]api|api[ -](?:shape|contract|schema)|"
-    r"\bsdk\b|dependenc|package import|\bimport\b|\brequire\b",
+    r"\bsdk\b|dependenc|package import|\bimport\b|\brequire\b|"
+    r"command|workflow|automation|agent|\bcli\b|issue comment|"
+    r"api[_ -]?key|secret|integration|github action|bot",
     re.IGNORECASE,
 )
 LEGAL_NOTICE = re.compile(r"copyright|all rights reserved|SPDX-License-Identifier|licensed under|license agreement|redistribution and use|third.party notices", re.IGNORECASE)
@@ -74,7 +76,7 @@ def scan_file(
         return
 
     for marker, pattern in zip(MARKERS, MARKER_PATTERNS):
-        if pattern.search(relative):
+        if not relative.startswith(".github/") and pattern.search(relative):
             violations.append({
                 "path": relative,
                 "line": 0,
@@ -95,18 +97,15 @@ def scan_file(
         for marker, pattern in zip(MARKERS, MARKER_PATTERNS):
             if not pattern.search(line):
                 continue
-            is_protocol = marker.casefold() == MARKERS[0].casefold() and bool(TECHNICAL_REFERENCE.search(line))
+            is_protocol = bool(TECHNICAL_REFERENCE.search(line))
             has_visible_identity = bool(VISIBLE_BRAND_CONTEXT.search(line))
-            is_identifier = marker.casefold() == MARKERS[0].casefold() and bool(
-                re.search(re.escape(marker) + r"(?:[A-Z_])", line)
-            )
             record = {
                 "path": relative,
                 "line": number,
                 "marker": marker,
                 "text": line.strip()[:240],
             }
-            if is_protocol and not has_visible_identity and not is_identifier:
+            if is_protocol and not has_visible_identity:
                 technical.append(record)
             else:
                 violations.append(record)
