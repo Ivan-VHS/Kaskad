@@ -76,8 +76,8 @@
     {
       "id": "IJK-EX-001",
       "kind": "exact_example",
-      "statement": "For i=2, p=3, P=4, Y=1, T=2, O=5, G=7, C=2, L=2, H=3, o=9, the equations give I=90, J=37, K=9 and the inverse formula recovers P=4.",
-      "evidence": "Exact integer substitution displayed in canonical specification section 7.",
+      "statement": "For i=2, p=3, P=4, Y=1, T=2, O=5, G=7, C=2, L=2, H=3, o=9, the equations give I=90, J=37, K=9; the inverse formula recovers P=4; both sides of the O-elimination invariant equal -428; the input Jacobian has rank two, with the P,O minor equal to -218.",
+      "evidence": "Exact integer substitution, derivative evaluation, invariant evaluation, and Jacobian minor displayed in canonical specification section 7.",
       "status": "verified_exact_example",
       "limitations": [
         "One exact arithmetic point does not prove the universal statements and is not empirical evidence."
