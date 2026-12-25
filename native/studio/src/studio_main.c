@@ -771,13 +771,17 @@ int WINAPI WinMain(HINSTANCE instance,HINSTANCE previous,LPSTR command_line,int 
     g_panel_brush=CreateSolidBrush(C_PANEL);g_work_brush=CreateSolidBrush(C_WORK);
     g_ui_font=CreateFontW(-15,0,0,0,FW_NORMAL,FALSE,FALSE,FALSE,DEFAULT_CHARSET,OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,CLEARTYPE_QUALITY,DEFAULT_PITCH|FF_DONTCARE,L"Segoe UI");
     g_heading_font=CreateFontW(-14,0,0,0,FW_SEMIBOLD,FALSE,FALSE,FALSE,DEFAULT_CHARSET,OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,CLEARTYPE_QUALITY,DEFAULT_PITCH|FF_DONTCARE,L"Segoe UI");
+    g_small_font=CreateFontW(-12,0,0,0,FW_NORMAL,FALSE,FALSE,FALSE,DEFAULT_CHARSET,OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,CLEARTYPE_QUALITY,DEFAULT_PITCH|FF_DONTCARE,L"Segoe UI");
+    g_title_font=CreateFontW(-28,0,0,0,FW_BOLD,FALSE,FALSE,FALSE,DEFAULT_CHARSET,OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,CLEARTYPE_QUALITY,DEFAULT_PITCH|FF_DONTCARE,L"Segoe UI Semibold");
     g_mono_font=CreateFontW(-14,0,0,0,FW_NORMAL,FALSE,FALSE,FALSE,DEFAULT_CHARSET,OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,CLEARTYPE_QUALITY,FIXED_PITCH|FF_MODERN,L"Consolas");
-    if(!g_page_brush||!g_header_brush||!g_panel_brush||!g_work_brush||!g_ui_font||!g_heading_font||!g_mono_font) return 2;
+    if(!g_page_brush||!g_header_brush||!g_panel_brush||!g_work_brush||!g_ui_font||!g_heading_font||!g_mono_font||!g_small_font||!g_title_font) return 2;
     ZeroMemory(&plot_class,sizeof(plot_class));plot_class.lpfnWndProc=plot_proc;plot_class.hInstance=instance;plot_class.hCursor=LoadCursorW(NULL,IDC_CROSS);plot_class.hbrBackground=g_panel_brush;plot_class.lpszClassName=PLOT_CLASS;
     if(!RegisterClassW(&plot_class))return 2;
     ZeroMemory(&app_class,sizeof(app_class));app_class.lpfnWndProc=app_proc;app_class.hInstance=instance;app_class.hCursor=LoadCursorW(NULL,IDC_ARROW);app_class.hbrBackground=g_page_brush;app_class.lpszClassName=APP_CLASS;
     if(!RegisterClassW(&app_class))return 2;
-    g_main=CreateWindowExW(0,APP_CLASS,L"Kaskad | Scientific Studio",WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN,CW_USEDEFAULT,CW_USEDEFAULT,1500,960,NULL,NULL,instance,NULL);
+    g_main=CreateWindowExW(WS_EX_APPWINDOW,APP_CLASS,L"Kaskad | Scientific Studio v2.0",
+        WS_POPUP|WS_THICKFRAME|WS_MINIMIZEBOX|WS_MAXIMIZEBOX|WS_SYSMENU|WS_CLIPCHILDREN,
+        CW_USEDEFAULT,CW_USEDEFAULT,1680,1020,NULL,NULL,instance,NULL);
     if(!g_main)return 2;
     {
         ACCEL accel[3]={{FVIRTKEY,VK_F5,ID_RUN},{FVIRTKEY|FCONTROL,'O',ID_OPEN},{FVIRTKEY|FCONTROL,'S',ID_SAVE}};
