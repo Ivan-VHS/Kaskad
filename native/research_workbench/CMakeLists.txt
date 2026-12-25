@@ -14,10 +14,21 @@ else()
         -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
 endif()
 
+add_library(kaskad_claim_graph STATIC src/claim_graph.c)
+target_include_directories(kaskad_claim_graph PUBLIC include)
+if(MSVC)
+    target_compile_options(kaskad_claim_graph PRIVATE /W4 /sdl /utf-8)
+else()
+    target_compile_options(kaskad_claim_graph PRIVATE
+        -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
+endif()
+
 if(WIN32)
-    add_executable(kaskad_research_workbench WIN32 src/win32_main.c)
+    add_executable(kaskad_research_workbench WIN32
+        src/win32_main.c
+        src/claim_graph_view.c)
     target_link_libraries(kaskad_research_workbench PRIVATE
-        kaskad_workbench_catalog ivh_function_access
+        kaskad_workbench_catalog kaskad_claim_graph ivh_function_access
         user32 gdi32 comdlg32)
     target_compile_definitions(kaskad_research_workbench PRIVATE
         UNICODE _UNICODE WINVER=0x0603 _WIN32_WINNT=0x0603)
@@ -28,7 +39,7 @@ if(WIN32)
             -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
     endif()
 else()
-    message(STATUS "Kaskad Research Workbench GUI is a native Win32 target; catalog tests remain portable.")
+    message(STATUS "Kaskad Research Workbench GUI is native Win32; portable catalog and graph decoding libraries are enabled.")
 endif()
 
 include(CTest)
