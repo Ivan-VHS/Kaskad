@@ -224,3 +224,42 @@ export craft claim_graph_view_theme_tokens() {
 
 export craft claim_graph_view_proof_promotion_allowed() { yield false }
 export craft claim_graph_view_source_mutation_allowed() { yield false }
+
+export craft claim_graph_view_source_descriptor() {
+    yield [
+        "kaskad.claim-graph-source.v1",
+        "docs/K3_CLAIM_DEPENDENCY_GRAPH.v1.json",
+        ["schema_version", "theory_version", "source_registry_blob_sha",
+            "node_count", "edge_count", "nodes", "edges", "topological_order", "validation"],
+        ["id", "kind", "evidence_status", "source", "proof_reference"],
+        ["from", "to", "relation"],
+        "registry_dependency_reference",
+        "read_only",
+        "native_host_json_adapter_required"
+    ]
+}
+
+export craft claim_graph_view_projection(nodes, edges, order, selected_id,
+    query, kind_filter, status_filter, result_limit) {
+    when not claim_graph_view_model_valid(nodes, edges, order) {
+        yield ["ERR", "invalid-claim-graph"]
+    }
+    when kind(selected_id) != "text" or
+        kind(query) != "text" or kind(kind_filter) != "text" or
+        kind(status_filter) != "text" {
+        yield ["ERR", "invalid-view-state"]
+    }
+    when result_limit < 1 or result_limit > 100 { yield ["ERR", "invalid-result-limit"] }
+    make inspector := claim_graph_view_inspector(selected_id, nodes, edges, order)
+    yield [
+        "kaskad.claim-graph-projection.v1",
+        claim_graph_view_summary(nodes, edges, order),
+        claim_graph_view_search(nodes, query, kind_filter, status_filter, result_limit),
+        inspector,
+        claim_graph_view_neighbor_ids(selected_id, nodes, edges, "dependencies", 16),
+        claim_graph_view_neighbor_ids(selected_id, nodes, edges, "dependents", 16),
+        claim_graph_view_integrity_report(nodes, edges, order),
+        claim_graph_view_source_paths(nodes),
+        claim_graph_view_edge_legend()
+    ]
+}
