@@ -24,7 +24,7 @@
 | 7 | Enumerate boundaries and a counterexample. | Prevents overclaiming at singularities and under sign constraints. | Section 10 records excluded denominators and an exact case with J=-7/22. | No extension through singular points is claimed. | High | Verified |
 | 8 | Produce KFDS-13 document, formula passport, claim registry and exact vectors. | Canonical research artifacts for Kaskad. | Theory, passport, claim registry and four-vector reference set are committed and linked from docs/INDEX.md. | Formula passport records the chosen interpretation and epistemic limits. | High | Verified |
 | 9 | Validate JSON structure, claim links and all exact rational vectors. | Required before review. | All four JSON files parse; required passport fields and claim links pass; all four exact rational cases match both sides and produce zero residual. Full JSON-Schema validation was NOT RUN. | CI diagnostics unavailable; no schema pass is claimed. | High | Partially verified |
-| 10 | Keep a focused draft PR and reconcile CI/review blockers. | Preserves protected main and enables independent review. | PR #539 is open as draft; multiple repository Actions checks report failure, while the job endpoint returns no job diagnostics. | Do not merge; treat CI as blocked/unresolved until actionable run output and independent mathematical review are available. | High | Blocked |
+| 10 | Keep a focused draft PR and reconcile CI/review blockers. | Preserves protected main and enables independent review. | PR #539 is open as draft. On prior PR head 500edd19, multiple repository Actions checks reported failure; the job endpoint returned no job diagnostics. The newer head has no PR-run records returned yet. | Do not merge; treat CI as blocked/unresolved until actionable run output and independent mathematical review are available. | High | Blocked |
 
 ## Execution record
 
@@ -33,7 +33,7 @@
 - The chosen semantics are conditional on the explicit scalar interpretation recorded in the theory document. The original string is preserved verbatim.
 - Delivered artifacts: the complete ASLIO–DY / LOS rational theory, JSON formula passport, claim registry, four exact rational reference vectors, research-index entry and this task-local forecast.
 - One-off verification: all four rational vectors were recomputed exactly; each has equal left/right sides, zero residual and a nonzero source denominator. JSON parsing, passport-required-field checks and claim-reference resolution passed.
-- Full JSON-Schema validation was NOT RUN. On the current PR head, several repository Actions workflows report failure (including K3 contract validation, scientific review gate and structural invariants validation); the accessible job endpoint returns no job records or logs. The cause cannot be attributed to this research change from available evidence.
+- Full JSON-Schema validation was NOT RUN. On prior PR head 500edd19, several repository Actions workflows reported failure (including K3 contract validation, scientific review gate and structural invariants validation); the accessible job endpoint returned no job records or logs. These workflows validate separate existing K3/review/structural contracts that this patch did not edit, but the cause cannot be attributed from available evidence. The newest PR head has no updated run records available yet.
 
 ## Completion policy
 
