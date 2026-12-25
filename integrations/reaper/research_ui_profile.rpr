@@ -36,6 +36,20 @@ export craft ui_profile() {
         "capabilities": ["research.read", "model.evaluate", "dataset.inspect", "plot.render", "proof.inspect", "proof.verify", "report.export"],
         "restrictions": ["finite_computation_is_not_proof", "preserve_source_axioms_and_citations", "unknown_backend_denied", "no_claim_promotion_without_verification"],
         "visualization": {"primary": "model_and_dependency_graph", "secondary": "plot_grid", "proof_status": "evidence_backed"},
+        "layout": "guide-matrix-workbench",
+        "regions": [
+            {"id": "project_library", "dock": "left", "role": "research_sources_datasets_experiments"},
+            {"id": "expression_editor", "dock": "center-left", "role": "editable_ascii_first_reaper_rpr_flow"},
+            {"id": "plot_surface", "dock": "right", "role": "finite_xy_figure"},
+            {"id": "data_inspector", "dock": "bottom-left", "role": "numeric_xy_preview"},
+            {"id": "execution_log", "dock": "bottom-right", "role": "reaper_stdout_stderr"}
+        ],
+        "figure_modes": [
+            {"id": "surf", "projection": "filled_xy_profile"},
+            {"id": "mesh", "projection": "sampled_xy_stems"},
+            {"id": "contour", "projection": "xy_levels_and_interpolated_crossings"}
+        ],
+        "plot_contract": {"dimensions": 2, "coordinates": "finite_xy", "true_3d_surface": false, "matrix_contour": false},
         "host_boundary": {"numerical_runtime": "kaskad_owned", "proof_engine": "explicit_backend", "research_records": "immutable_provenance"}
     }
 }
@@ -45,6 +59,15 @@ export craft profile_valid(profile) {
         yield false
     }
     when size(profile["panels"]) != 7 or size(profile["navigation"]) != 8 {
+        yield false
+    }
+    when profile["layout"] != "guide-matrix-workbench" or size(profile["regions"]) != 5 {
+        yield false
+    }
+    when size(profile["figure_modes"]) != 3 or profile["plot_contract"]["coordinates"] != "finite_xy" {
+        yield false
+    }
+    when profile["plot_contract"]["true_3d_surface"] != false or profile["plot_contract"]["matrix_contour"] != false {
         yield false
     }
     yield profile["restrictions"][0] == "finite_computation_is_not_proof"

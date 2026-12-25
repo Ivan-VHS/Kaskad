@@ -4,14 +4,17 @@ This is the first native desktop host target for Kaskad Studio.
 
 ## Native desktop surfaces
 
-- Project navigator / source entry list.
-- Reaper source editor with open and save.
-- Run action that invokes the installed Reaper CLI and captures stdout/stderr.
-- Bounded numeric CSV preview (first two numeric columns).
-- Plot view that draws validated series through the portable Plot Engine.
-- Status and console area.
+The native Studio shell uses a GUIDE-inspired matrix workbench composition:
 
-The UI uses Win32 controls and GDI; there is no embedded browser. Reaper owns scientific operations. C11 host code owns windowing, process integration, CSV preview and plot viewport geometry.
+- **Project / library rail:** research sources, datasets, experiments, figures and evidence navigation, including the dense/sparse matrix, statistics, adaptive ODE and optimization modules.
+- **Expression Flow / .rpr:** the editable Reaper source surface with open, save and F5 execution.
+- **Figure 01:** a native GDI figure window with immediate **Surf**, **Mesh** and **Contour** view selection.
+- **Data Inspector:** bounded preview of the first two numeric CSV columns.
+- **Reaper Output:** the bottom execution log and process result surface.
+
+The command strip separates source actions from figure modes. Section captions, monospace source/data areas, selected-mode state and visible keyboard focus keep the work zones readable without decorative motion or glow.
+
+The UI uses Win32 controls and GDI; there is no embedded browser. Reaper owns scientific operations. C11 host code owns windowing, process integration, CSV preview and plot viewport geometry. The native host remains a presentation and bounded inspection layer; it does not replace mathematical source records or proof review.
 
 ## Reaper process contract
 
@@ -21,9 +24,21 @@ The desktop host invokes the Reaper command installed on the machine. The defaul
 
 The import path is bounded to UTF-8/ASCII-compatible numeric text up to 4 MiB and 100,000 rows. It reads the first two comma- or semicolon-separated numeric columns, skips headers and non-numeric rows, previews up to 24 entries, and creates a line series. Quoted CSV, dates, categories, multiple files, streaming and data joins are not in this increment.
 
-## Plot Engine
+## Plot Engine and figure modes
 
-plot_engine.h exposes finite-value validation, automatic bounds, degenerate-range expansion, coordinate transforms, hit-testing and nice axis ticks. It does not mutate source arrays. The desktop uses the geometry API to draw a 2D line chart. 3D rendering, linked brushing, scene serialization, zoom/pan and export formats remain follow-on work.
+plot_engine.h exposes finite-value validation, automatic bounds, degenerate-range expansion, coordinate transforms, hit-testing and nice axis ticks. It does not mutate source arrays.
+
+The figure toolbar offers three immediate views over the same validated **finite XY series**:
+
+| View | Current rendering |
+|---|---|
+| **Surf** | Filled area profile between the XY line and a clamped zero baseline. |
+| **Mesh** | Sampled vertical stems and nodes along the XY profile. |
+| **Contour** | Five horizontal levels with linearly interpolated XY crossings. |
+
+These names describe useful 2D profile projections, not a 3D surface or a true matrix contour map. The current CSV contract imports only two numeric columns (X and Y); it has no Z-grid or matrix-surface data model. A true 3D Surf/Mesh/Contour implementation requires a bounded Z-grid contract and a separate 3D plotting backend, and is intentionally not claimed here.
+
+The figure redraws synchronously on mode selection and after data import. 3D rendering, linked brushing, scene serialization, zoom/pan and export formats remain follow-on work.
 
 ## Build and verification
 
@@ -40,6 +55,6 @@ On Windows, CMake additionally builds the kaskad_studio GUI executable. A succes
 
 ## Kaskad Studio shell styling
 
-The native Win32 shell uses the shared black, white and yellow workspace hierarchy. The header, command strip and work area occupy separate vertical bands so controls do not overlap the Kaskad product lockup. The command strip uses owner-drawn controls, with RUN receiving the high-emphasis yellow treatment. The sidebar lists the Reaper compute modules (typed arrays, dense and sparse matrices, statistics, adaptive ODE and bounded optimization). The C11 Plot Engine and Win32 renderer remain native; no browser shell is embedded.
+The native Win32 shell uses the shared black, white and yellow workspace hierarchy. The header, command strip and work area occupy separate vertical bands so controls do not overlap the Kaskad product lockup. The command strip uses owner-drawn controls: RUN receives the high-emphasis yellow treatment and the selected Surf/Mesh/Contour mode has a clear active state. The sidebar lists the Reaper compute modules (typed arrays, dense and sparse matrices, statistics, adaptive ODE and bounded optimization). The C11 Plot Engine and Win32 renderer remain native; no browser shell is embedded.
 
 The Windows build requires the work-surface brush token C_WORK. Build and verify the executable through the Windows job in .github/workflows/scientific-studio.yml.
