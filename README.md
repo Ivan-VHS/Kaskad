@@ -69,12 +69,9 @@ python .ivhs-package-manager/installer.py verify --target ~/Applications/Kaskad
 The user install root is `~/Applications/Kaskad`; the Workbench package is placed under `kaskad-workbench/`. Other package IDs are listed by the installer. See the [installer guide](.ivhs-package-manager/README.md) and [catalogue](.ivhs-package-manager/catalog.json).
 
 
-### Native K3 desktop research Workbench
+### K3 Workbench
 
-The desktop Workbench source is [`desktop/kaskad_desktop.py`](desktop/kaskad_desktop.py). It provides an exact K3 calculator, a bounded 20 × 12 worksheet with a closed formula grammar and CSV exchange, finite matrix operations, 2D plots and a read-only research-document viewer. This is a K3-focused research surface, not full MATLAB or Excel compatibility. See the [Workbench design contract](desktop/WORKBENCH_DESIGN.md).
-
-The Windows x64 build is produced by the Release workflow. The standalone executable and per-user Setup installer are considered published only after the matching GitHub Actions build and release checks succeed; a branch commit alone is not a binary release.
-
+The K3 Studio includes Worksheet, Matrix Lab, Plot Studio and Research pages. Windows builds include an installer.
 ## Open the research website
 
 **Requirements:** Python 3 for the local static server and a modern browser.
@@ -156,3 +153,8 @@ Kaskad follows the shared Ivan-VHS portfolio identity. The canonical project loc
 ## Product core audit
 
 The selected main-application modules, observed implementation status, source paths and productization gates are recorded in [PRODUCT_CORE_AUDIT_V1.json](product-core/PRODUCT_CORE_AUDIT_V1.json). The manifest is an audited selection and integration contract; its status labels do not claim runtime or release verification.
+
+
+## Desktop Workbench
+
+The native three-pane K3 Studio UI and its exact coefficient laboratory are documented in [Kaskad Workbench Studio UI v1](docs/uiux/KASKAD_WORKBENCH_STUDIO_V1.md).
