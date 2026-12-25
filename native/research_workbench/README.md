@@ -34,3 +34,27 @@ The viewer accepts UTF-8 text up to 4 MiB, rejects binary and invalid UTF-8 inpu
 The composition follows the attached three-zone VHS-MATLAB reference structurally, adapted to Kaskad's Jade / Obsidian research identity and restrained gold accents. Frequent actions are labelled; the source list and controls are keyboard reachable; F5 invokes the current search; the window reflows when the inspector is hidden at constrained widths; reduced-motion is not needed for decorative continuous animation because the UI has no ambient animation. DPI awareness uses Per-Monitor V2 when available with a system-aware fallback.
 
 The static research website remains a separate publication and navigation surface. This desktop workbench is a read-only local research tool, not Kaskad Studio, an IDE, a proof assistant or a replacement for the canonical research documents.
+
+
+## K3 Claim Dependency Graph
+
+The first Library entry opens a separate native graph workspace for
+`docs/K3_CLAIM_DEPENDENCY_GRAPH.v1.json`. It provides:
+
+- bounded UTF-8 JSON decoding of the checked-in graph artifact;
+- searchable claim navigation by ID;
+- a click-through neighborhood showing direct registry dependencies and dependents;
+- an inspector with the exact kind, evidence status, source path, recorded proof reference,
+  direct-reference counts and topological position;
+- status-distribution, source-reference and structural-integrity views.
+
+The view preserves the graph's declared edge convention:
+`from` is a dependency and `to` is the dependent claim. The only current edge
+relation is `registry_dependency_reference`. The UI does not create a predicate
+execution engine, return SAT judgements, prove theorems, edit claim records or
+promote evidence statuses. Canonical source documents remain authoritative.
+
+The graph decoder is a presentation adapter with bounded input/token limits.
+The Reaper contract in `reaper/claim_graph_view.rpr` owns the view-model
+record/edge contract; `tests/claim_graph_view_checks.rpr` supplies regression
+fixtures for malformed records, duplicate IDs and unresolved endpoints.
