@@ -429,7 +429,7 @@ static void layout_controls(HWND window)
     int w,h,left=194,bottom=198,gap=10,content_w,half,work_top=142;
     int k3_x=left+gap;
     int output_x=k3_x+610;
-    int output_width=w-output_x-12;
+    int output_width;
 
     GetClientRect(window,&r); w=r.right; h=r.bottom;
     output_width=w-output_x-12;
