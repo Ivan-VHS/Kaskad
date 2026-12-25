@@ -71,3 +71,19 @@ ctest --test-dir build/native/native/research_workbench -C Release --output-on-f
 ```
 
 On non-Windows hosts, the portable catalog and native C-library tests remain buildable; no non-native GUI substitute is created.
+
+
+## Claim Dependency Graph workspace
+
+The canonical `docs/K3_CLAIM_DEPENDENCY_GRAPH.v1.json` can be opened from the
+first Library entry in a dedicated native window. It presents the existing
+finite graph, its recorded dependency references, exact claim evidence
+statuses, source paths, proof-reference strings and the graph artifact's
+declared structural flags.
+
+The graph window is a read-only navigator, not a claim-graph service or proof
+assistant. It does not infer semantic edge roles beyond
+`registry_dependency_reference`, execute cascades, return SAT results, or
+change claim/proof statuses. The Reaper-side view-model contract is
+`reaper/claim_graph_view.rpr`; its fixture checks are in
+`tests/claim_graph_view_checks.rpr`.
