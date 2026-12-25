@@ -129,7 +129,7 @@ class PredicateEngineTests(unittest.TestCase):
         with self.assertRaises(CascadeConvergenceError):
             engine.run(
                 compile_graph(graph),
-                lambda _node, _incoming, _external: not bool(engine.snapshot.get("toggle", False)),
+                lambda _node, incoming, _external: not bool(incoming.get("toggle", False)),
             )
         self.assertEqual(engine.epoch, 0)
         self.assertEqual(dict(engine.snapshot), {})
@@ -164,7 +164,7 @@ class PredicateEngineTests(unittest.TestCase):
     def test_reducible_extension_polynomial_is_rejected(self) -> None:
         domain = DomainDescriptor(
             "bad-field", DomainKind.FIELD_GF, 2, degree=3,
-            extension_polynomial=(1, 0, 1, 1),
+            extension_polynomial=(1, 0, 0, 1),
         )
         self.assertTrue(any("irreducible" in item for item in domain.validate()))
 
