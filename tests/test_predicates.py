@@ -32,6 +32,10 @@ class PredicateEngineTests(unittest.TestCase):
         plan_b = compile_graph(second)
         self.assertEqual(plan_a.graph_hash, plan_b.graph_hash)
         self.assertEqual(plan_a.components, (("a",), ("b",), ("c",)))
+        payload = plan_a.to_dict()
+        self.assertEqual(payload["schema"], "kaskad.predicate-plan.v1")
+        self.assertEqual(payload["graph_schema"], "kaskad.predicate-graph.v1")
+        self.assertEqual(payload["graph_hash"], plan_a.graph_hash)
 
     def test_dag_execution_uses_data_edges_in_order(self) -> None:
         graph = PredicateGraph(
