@@ -1,11 +1,7 @@
 name: Verified Mainline Auto-Merge
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
-  pull_request_review:
-    types: [submitted, edited, dismissed]
   pull_request:
     branches: [main]
     paths:
@@ -15,24 +11,13 @@ on:
       - ".github/workflows/verified-auto-merge.yml"
       - ".github/workflows/copilot-auto-review.yml"
 
-  workflow_run:
-    workflows:
-      - "K3 reference checks"
-      - "Repository structure"
-      - "Independent Review Gate"
-      - "Scientific review gate"
-      - "Repository quality"
-      - "Secret history scan"
-      - "Workflow Static Analysis"
-      - "Automatic Copilot code review"
-    types: [completed]
 
 permissions:
   contents: read
 
 concurrency:
-  group: verified-mainline-auto-merge-omega
-  cancel-in-progress: false
+  group: verified-mainline-auto-merge-policy-${{ github.repository }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate-policy:
@@ -60,6 +45,12 @@ jobs:
 
 
   evaluate-and-enable:
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.base.ref == 'main' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.draft == false) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
