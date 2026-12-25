@@ -252,14 +252,19 @@ jobs:
         with:
           subject-path: dist/installer/Kaskad-Workbench-0.2.0-Setup-x64.exe
 
+      - name: Stage flat desktop release assets
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/release-publish | Out-Null
+          Copy-Item "dist/release-assets/ivhs-kaskad-workbench-windows-x64.zip" "dist/release-publish/" -Force
+          Copy-Item "dist/installer/Kaskad-Workbench-0.2.0-Setup-x64.exe" "dist/release-publish/" -Force
+          Copy-Item "dist/installer/Kaskad-Workbench-0.2.0-Setup-x64.exe.sha256" "dist/release-publish/" -Force
+
       - name: Upload desktop distribution
         uses: actions/upload-artifact@v7
         with:
           name: ivhs-kaskad-workbench-windows-x64
-          path: |
-            dist/release-assets/ivhs-kaskad-workbench-windows-x64.zip
-            dist/installer/Kaskad-Workbench-0.2.0-Setup-x64.exe
-            dist/installer/Kaskad-Workbench-0.2.0-Setup-x64.exe.sha256
+          path: dist/release-publish/*
           if-no-files-found: error
           retention-days: 90
 
@@ -291,7 +296,7 @@ jobs:
           python -m compileall -q src tests desktop
           python -m unittest discover -s tests -v
       - name: Build standalone Linux desktop application
-        run: python -m PyInstaller --noconfirm --clean --onefile --name Kaskad-Workbench --paths src desktop/kaskad_desktop.py
+        run: python -m PyInstaller --noconfirm --clean --onefile --name Kaskad-Workbench --paths src --paths design-system --add-data "docs:docs" desktop/kaskad_desktop.py
       - name: Smoke test Tk application under Xvfb
         shell: bash
         run: |
@@ -343,7 +348,7 @@ jobs:
           python -m compileall -q src tests desktop
           python -m unittest discover -s tests -v
       - name: Build standalone macOS application bundle
-        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --target-architecture arm64 --name Kaskad-Workbench --paths src desktop/kaskad_desktop.py
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --target-architecture arm64 --name Kaskad-Workbench --paths src --paths design-system --add-data "docs:docs" desktop/kaskad_desktop.py
       - name: Smoke test macOS application bundle
         run: |
           test -d dist/Kaskad-Workbench.app
