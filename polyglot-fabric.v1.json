@@ -1,0 +1,48 @@
+{
+  "schema": "ivhs.polyglot-fabric.v1",
+  "version": "1.0.0",
+  "repository": "Ivan-VHS/Kaskad",
+  "source_of_truth": "LANGUAGE_PORTFOLIO.json",
+  "mode": "parallel-host-readiness",
+  "parallelism": "auto",
+  "policy": {
+    "toolchain_discovery": "read-only-path-lookup",
+    "automatic_install": false,
+    "automatic_code_execution": false,
+    "adapter_verification": "separate-required-gate",
+    "language_tests": "existing-language-specific-workflows"
+  },
+  "surfaces": [
+    {
+      "id": "python-k3-reference",
+      "language": "Python",
+      "kind": "language",
+      "maturity": "implemented",
+      "execution": "toolchain-or-adapter",
+      "toolchains": [
+        "python"
+      ]
+    },
+    {
+      "id": "c-native-research-tools",
+      "language": "C11",
+      "kind": "native-runtime",
+      "maturity": "implemented",
+      "execution": "toolchain-or-adapter",
+      "toolchains": [
+        "c",
+        "cmake"
+      ]
+    },
+    {
+      "id": "reaper-research-fixtures",
+      "language": "Reaper (.rpr)",
+      "kind": "adapter-set",
+      "maturity": "specification",
+      "execution": "toolchain-or-adapter",
+      "toolchains": [
+        "reaper-cli"
+      ]
+    }
+  ]
+}
