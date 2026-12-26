@@ -133,8 +133,8 @@ jobs:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
 
-      - name: Install Python distribution validators
-        run: python -m pip install --upgrade build twine
+      - name: Install Python distribution and test validators
+        run: python -m pip install --upgrade build twine pytest
 
       - name: Build the K3 source distribution and wheel
         shell: bash
