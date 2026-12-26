@@ -1,5 +1,8 @@
 # Kaskad
 
+> **Project Atlas:** [Research and proof architecture map](PROJECT_ATLAS.md) · [Interactive Control Center](control-center/index.html)
+
+
 <p align="center"><strong>Mathematical research corpus and K3 positional system.</strong></p>
 <p align="center">[English](README.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)</p>
 
