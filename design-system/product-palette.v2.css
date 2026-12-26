@@ -47,3 +47,37 @@
  .eyebrow,.section-kicker,.brand-mark,.brand-accent{color:var(--ivhs-accent)}
  input,select,textarea,.editor,.terminal{background:var(--ivhs-surface);color:var(--ivhs-text);border-color:var(--ivhs-border)}
  :focus-visible{outline:2px solid var(--ivhs-focus);outline-offset:2px}
+
+
+/* Kaskad compatibility bridge: map every historical visual layer to Proof Indigo. */
+:root,[data-product-theme="dark"]{
+ --bg:var(--ivhs-page);--bg-deep:#0C1021;--surface:var(--ivhs-surface);--surface-raised:var(--ivhs-elevated);
+ --line:rgba(145,164,255,.14);--line-strong:rgba(145,164,255,.27);
+ --text:var(--ivhs-text);--muted:var(--ivhs-muted);--dim:#7E89B7;
+ --jade:#91A4FF;--jade-bright:#B9C5FF;--jade-deep:#6577CC;--violet:#66C9D7;--gold:#E7C17A;--earth:#28324F;
+ --status-defined:#75CDA6;--status-pending:#66C9D7;--status-open:#E7C17A;--status-counterexample:#E47F87;--status-computation:#8FCBF0;
+ --atlas-frame:rgba(145,164,255,.28);--atlas-grid:rgba(145,164,255,.055);--atlas-focus:#B9C5FF;
+ --atlas-metal:#273252;--atlas-metal-edge:rgba(189,205,213,.25);--atlas-glass:rgba(26,35,64,.92);
+ --atlas-command:#273252;--atlas-command-hover:#303D6C;
+}
+[data-product-theme="light"]{
+ --bg:var(--ivhs-page);--bg-deep:#E9ECF8;--surface:var(--ivhs-surface);--surface-raised:var(--ivhs-elevated);
+ --line:rgba(67,93,180,.14);--line-strong:rgba(67,93,180,.27);
+ --text:var(--ivhs-text);--muted:var(--ivhs-muted);--dim:#606D91;
+ --jade:#435DB4;--jade-bright:#657BCD;--jade-deep:#354C9A;--violet:#246A8C;--gold:#80570E;--earth:#273252;
+ --status-defined:#236C50;--status-pending:#246A8C;--status-open:#80570E;--status-counterexample:#A43F52;--status-computation:#435DB4;
+ --atlas-frame:rgba(67,93,180,.22);--atlas-grid:rgba(67,93,180,.055);--atlas-focus:#435DB4;
+ --atlas-metal:#E9ECF8;--atlas-metal-edge:rgba(67,93,180,.25);--atlas-glass:rgba(255,255,255,.94);
+ --atlas-command:#E9ECF8;--atlas-command-hover:#DFE5FB;
+}
+body{background-color:var(--ivhs-page)!important;color:var(--ivhs-text)!important}
+.site-header{background:rgba(26,35,64,.94)!important;border-bottom-color:var(--ivhs-border)!important;color:var(--ivhs-text)!important}
+.brand-symbol,.eyebrow-mark,.note-rule,.base-symbol,.main-formula>span,.specimen-radix span,.atlas-glyph,.theory-symbol{color:var(--jade)!important}
+.hero-figure,.k3-specimen,.k3-example,.theory-row,.evidence-block,.library-card{
+ background:var(--ivhs-elevated)!important;color:var(--ivhs-text)!important;border-color:var(--ivhs-border)!important;
+}
+.button-primary{background:linear-gradient(110deg,#B9C5FF,#91A4FF)!important;color:#11162A!important;border-color:#91A4FF!important}
+.button-primary:hover{background:#B9C5FF!important;color:#11162A!important}
+.button-quiet,.button-outline{background:var(--ivhs-surface)!important;color:var(--ivhs-text)!important;border-color:var(--ivhs-border)!important}
+a:focus-visible,summary:focus-visible,:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--ivhs-focus)!important;outline-offset:4px}
+::selection{color:var(--ivhs-text)!important;background:var(--ivhs-selection)!important}
