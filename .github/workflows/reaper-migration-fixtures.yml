@@ -1,0 +1,48 @@
+name: Reaper migration fixtures
+
+on:
+  pull_request:
+    paths:
+      - '**/*.rpr'
+      - '.github/workflows/reaper-migration-fixtures.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reaper-reference-fixtures:
+    name: Reaper reference runtime fixtures (Python 3.12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: Ivan-VHS/Reaper
+          ref: main
+          path: .reaper-runtime
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install Reaper reference runtime
+        run: python -m pip install --editable ./.reaper-runtime
+      - name: Check and execute Reaper migration fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checking reaper/right_zero_words_tests.rpr"
+          python -m reaper --check "reaper/right_zero_words_tests.rpr"
+          python -m reaper "reaper/right_zero_words_tests.rpr" | tee "$RUNNER_TEMP/reaper-fixture-0.log"
+          grep -Fxq "KASKAD_RIGHT_ZERO_WORD_RPR_V1:PASS" "$RUNNER_TEMP/reaper-fixture-0.log"
+          echo "Checking reaper/k3_radix_arithmetic_tests.rpr"
+          python -m reaper --check "reaper/k3_radix_arithmetic_tests.rpr"
+          python -m reaper "reaper/k3_radix_arithmetic_tests.rpr" | tee "$RUNNER_TEMP/reaper-fixture-1.log"
+          grep -Fxq "KASKAD_REAPER_K3_ARITHMETIC_V1:PASS" "$RUNNER_TEMP/reaper-fixture-1.log"
+          echo "Checking reaper/k3_syntax_dialects_tests.rpr"
+          python -m reaper --check "reaper/k3_syntax_dialects_tests.rpr"
+          python -m reaper "reaper/k3_syntax_dialects_tests.rpr" | tee "$RUNNER_TEMP/reaper-fixture-2.log"
+          grep -Fxq "KASKAD_REAPER_K3_DIALECTS_V1:PASS" "$RUNNER_TEMP/reaper-fixture-2.log"
