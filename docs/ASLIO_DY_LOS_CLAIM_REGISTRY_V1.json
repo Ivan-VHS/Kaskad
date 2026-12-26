@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "theory_id": "ASLIODY-LOS-RBT",
+  "theory_version": "1.0.0",
+  "source_document": "docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md",
+  "epistemic_policy": "Statuses describe derivations under the declared scalar interpretation. They do not imply independent review, machine-checked proof, empirical validity or global novelty.",
+  "claims": [
+    {
+      "id": "ASLIODY-DEF-001",
+      "kind": "definition",
+      "statement": "Formal scalar interpretation and domain (2).",
+      "status": "definition",
+      "scope": "Assumptions (2) and the notation rules in Section 1.",
+      "proof_reference": "ASLIODY-DEF-001 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
+    },
+    {
+      "id": "ASLIODY-DEF-002",
+      "kind": "definition",
+      "statement": "Definitions of P0, C, q, P and T.",
+      "status": "definition",
+      "scope": "Assumptions (2) and the notation rules in Section 1.",
+      "proof_reference": "ASLIODY-DEF-002 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
+    },
+    {
+      "id": "ASLIODY-LEM-001",
+      "kind": "lemma",
+      "statement": "Exact cancellation of the composite left product as in equation (8).",
+      "status": "proved_in_text",
+      "scope": "Assumptions (2) and the notation rules in Section 1.",
+      "proof_reference": "ASLIODY-LEM-001 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
+    },
+    {
+      "id": "ASLIODY-LEM-002",
+      "kind": "lemma",
+      "statement": "Normalization of the right quotient as in equation (9).",
+      "status": "proved_in_text",
+      "scope": "Assumptions (2) and the notation rules in Section 1.",
+      "proof_reference": "ASLIODY-LEM-002 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
+    },
+    {
+      "id": "ASLIODY-THM-001",
+      "kind": "theorem",
+      "statement": "Equivalence of the source equation to P=T/(AD+JO) and P(AD+JO)=T.",
+      "status": "proved_in_text",
+      "scope": "Assumptions (2) and the notation rules in Section 1.",
+      "proof_reference": "ASLIODY-THM-001 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
+    },
+    {
+      "id": "ASLIODY-THM-002",
+      "kind": "theorem",
+      "statement": "There is exactly one real solution J=(T-ADP)/(OP), and its source denominator is nonzero.",
+      "status": "proved_in_text",
+      "scope": "Assumptions (2) and the notation rules in Section 1.",
+      "proof_reference": "ASLIODY-THM-002 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
+    },
+    {
+      "id": "ASLIODY-THM-003",
+      "kind": "theorem",
+      "statement": "A solution with J>=0 exists if and only if T>=ADP.",
+      "status": "proved_in_text",
+      "scope": "Assumptions (2) and the notation rules in Section 1.",
+      "proof_reference": "ASLIODY-THM-003 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
+    },
+    {
+      "id": "ASLIODY-THM-004",
+      "kind": "theorem",
+      "statement": "The nonnegative-solution threshold in q=(Yd)^2 is exactly (16).",
+      "status": "proved_in_text",
+      "scope": "Assumptions (2) and the notation rules in Section 1.",
+      "proof_reference": "ASLIODY-THM-004 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
+    },
+    {
+      "id": "ASLIODY-THM-005",
+      "kind": "theorem",
+      "statement": "J(q) is strictly decreasing with derivative (19).",
+      "status": "proved_in_text",
+      "scope": "Assumptions (2) and the notation rules in Section 1.",
+      "proof_reference": "ASLIODY-THM-005 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
+    },
+    {
+      "id": "ASLIODY-THM-006",
+      "kind": "theorem",
+      "statement": "The inverse real-pair classification through Q in equation (21) is complete.",
+      "status": "proved_in_text",
+      "scope": "Assumptions (2) and the notation rules in Section 1.",
+      "proof_reference": "ASLIODY-THM-006 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
+    },
+    {
+      "id": "ASLIODY-THM-007",
+      "kind": "theorem",
+      "statement": "The equation is invariant under the sign and product-preserving transformations stated in Section 9.",
+      "status": "proved_in_text",
+      "scope": "Assumptions (2) and the notation rules in Section 1.",
+      "proof_reference": "ASLIODY-THM-007 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
+    },
+    {
+      "id": "ASLIODY-CTR-001",
+      "kind": "counterexample",
+      "statement": "The claim that a nonnegative J always exists is false.",
+      "status": "counterexample",
+      "scope": "Assumptions (2) and the notation rules in Section 1.",
+      "proof_reference": "ASLIODY-CTR-001 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
+    },
+    {
+      "id": "ASLIODY-THM-008",
+      "kind": "theorem",
+      "statement": "The exact image of q -> J(q) for q>=0 is the half-open interval stated in equation (20).",
+      "status": "proved_in_text",
+      "scope": "Assumptions (2), with A,S,L,I,O,D fixed and q ranging over [0,+infinity).",
+      "proof_reference": "ASLIODY-THM-008 in docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
+    }
+  ]
+}
