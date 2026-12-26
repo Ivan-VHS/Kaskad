@@ -106,18 +106,18 @@ struct CommandSpec {
     std::wstring label;
 };
 
-constexpr COLORREF kPage = RGB(12, 16, 15);
-constexpr COLORREF kHeader = RGB(20, 27, 24);
-constexpr COLORREF kPanel = RGB(23, 31, 27);
-constexpr COLORREF kRaised = RGB(31, 41, 35);
-constexpr COLORREF kEditorSurface = RGB(15, 21, 18);
-constexpr COLORREF kInputSurface = RGB(10, 15, 12);
-constexpr COLORREF kText = RGB(233, 238, 230);
-constexpr COLORREF kMuted = RGB(166, 180, 169);
-constexpr COLORREF kJade = RGB(164, 205, 164);
-constexpr COLORREF kGold = RGB(216, 173, 88);
-constexpr COLORREF kSelected = RGB(39, 58, 46);
-constexpr COLORREF kBorder = RGB(58, 76, 64);
+constexpr COLORREF kPage = RGB(17, 22, 42);
+constexpr COLORREF kHeader = RGB(26, 35, 64);
+constexpr COLORREF kPanel = RGB(32, 42, 76);
+constexpr COLORREF kRaised = RGB(39, 50, 82);
+constexpr COLORREF kEditorSurface = RGB(21, 28, 54);
+constexpr COLORREF kInputSurface = RGB(15, 20, 39);
+constexpr COLORREF kText = RGB(244, 242, 255);
+constexpr COLORREF kMuted = RGB(168, 175, 206);
+constexpr COLORREF kJade = RGB(145, 164, 255); /* legacy symbol; now Proof Indigo accent */
+constexpr COLORREF kGold = RGB(102, 201, 215); /* secondary information accent */
+constexpr COLORREF kSelected = RGB(48, 61, 108);
+constexpr COLORREF kBorder = RGB(60, 70, 109);
 
 HWND g_window = nullptr;
 HWND g_repositories = nullptr;

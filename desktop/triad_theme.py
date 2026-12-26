@@ -9,6 +9,7 @@ from tkinter import ttk
 from typing import Any
 
 THEME_OPTIONS = {
+    "00 · Proof Indigo": "proof-indigo",
     "01 · Noir / signal yellow": "triad-1-volcanic-amber",
     "02 · Graphite / warm ochre": "triad-2-fjord-copper",
     "03 · Carbon / antique gold": "triad-3-pine-saffron",
@@ -20,11 +21,12 @@ THEME_OPTIONS = {
     "09 · Basalt / antique": "triad-9-basalt-moss",
 }
 THEME_LABELS = tuple(THEME_OPTIONS)
-DEFAULT_THEME = "triad-1-volcanic-amber"
+DEFAULT_THEME = "proof-indigo"
 
 # Stable legacy IDs retain saved preferences; every preset now stays within the
 # 2027 black / chalk / yellow-or-ochre palette.
 TRIADS = {
+    "proof-indigo": ("#11162A", "#F4F2FF", "#91A4FF"),
     "triad-1-volcanic-amber": ("#050505", "#FFFFFF", "#FFD600"),
     "triad-2-fjord-copper": ("#101010", "#F5F5F2", "#E0B400"),
     "triad-3-pine-saffron": ("#0B0B0B", "#F0F0EE", "#CBA900"),

@@ -32,8 +32,8 @@ def test_reading_progress_is_nonsemantic_decoration():
 
 
 def test_kaskad_preserves_its_mathematical_editorial_palette():
-    assert "--jade: #b9d7a5" in CSS
-    assert "--violet: #b1a9cf" in CSS
+    assert "--jade: #91A4FF" in CSS
+    assert "--violet: #66C9D7" in CSS
     assert '"Kaskad": "semantic-html-css"' in CONTRACT
 
 
@@ -44,21 +44,21 @@ def test_shared_geometry_and_accessibility_contract_exists():
 
 
 def test_kaskad_mora_revival_accent_preserves_jade_identity():
-    assert "--gold: #d8ad58" in CSS
-    assert "--earth: #5d4227" in CSS
-    assert "--jade: #b9d7a5" in CSS
-    assert "--violet: #b1a9cf" in CSS
-    assert ".button-primary { color: #0b130c; background: linear-gradient(110deg, #e6c77e, #d8ad58);" in CSS
+    assert "--gold: #E7C17A" in CSS
+    assert "--earth: #28324F" in CSS
+    assert "--jade: #91A4FF" in CSS
+    assert "--violet: #66C9D7" in CSS
+    assert ".button-primary { color: #11162A; background: linear-gradient(110deg, #B9C5FF, #91A4FF);" in CSS
     assert ".mobile-menu > summary { width: 44px; height: 44px; }" in CSS
-    assert ".atlas-number { width: 28px; height: 28px; border-color: rgba(216,173,88,.56); }" in CSS
+    assert ".atlas-number { width: 28px; height: 28px; border-color: rgba(145,164,255,.56); }" in CSS
     assert "@media (prefers-reduced-motion: reduce)" in CSS
 
 
 def test_retro_future_atlas_layer_preserves_jade_and_imperial_gold_identity():
     for token in (
-        "--atlas-frame: #151B22",
+        "--atlas-frame: #1A2340",
         "--atlas-metal-edge:",
-        "--atlas-focus: #E6C77E",
+        "--atlas-focus: #B9C5FF",
         ".site-header",
         ".mobile-menu > summary",
         "min-width:44px",
@@ -66,9 +66,9 @@ def test_retro_future_atlas_layer_preserves_jade_and_imperial_gold_identity():
         "prefers-reduced-motion:reduce",
     ):
         assert token in CSS, f"missing retro-future visual contract: {token}"
-    assert "--jade: #b9d7a5" in CSS
-    assert "--violet: #b1a9cf" in CSS
-    assert "--gold: #d8ad58" in CSS
+    assert "--jade: #91A4FF" in CSS
+    assert "--violet: #66C9D7" in CSS
+    assert "--gold: #E7C17A" in CSS
 
 
 def test_mobile_reader_has_viewport_and_small_screen_reflow_contract():
@@ -106,6 +106,6 @@ def test_mobile_navigation_and_content_targets_remain_reachable():
 def test_mora_common_accessibility_baseline_does_not_recolor_kaskad_identity():
     assert "prefers-reduced-motion:reduce" in CSS
     assert ":focus-visible" in CSS
-    assert "--jade: #b9d7a5" in CSS
-    assert "--violet: #b1a9cf" in CSS
-    assert "--gold: #d8ad58" in CSS
+    assert "--jade: #91A4FF" in CSS
+    assert "--violet: #66C9D7" in CSS
+    assert "--gold: #E7C17A" in CSS
