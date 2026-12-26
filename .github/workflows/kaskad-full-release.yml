@@ -20,6 +20,7 @@ on:
     branches:
       - main
       - "release/**"
+      - "ci/**"
     paths:
       - ".github/workflows/kaskad-full-release.yml"
       - "README.md"
