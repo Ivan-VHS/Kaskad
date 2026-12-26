@@ -21,4 +21,14 @@ assert(is_err(try_call(k3.k3_modular_inverse_radix_power, 7, 0)),
     "zero depth is rejected")
 assert(is_err(try_call(k3.k3_parse, "-0")),
     "negative zero is not canonical")
+
+assert(k3.k3_equal("1k", "1k") and not k3.k3_equal("1k", "999"),
+    "canonical equality must agree with numeric comparison")
+assert(k3.k3_low_groups(0, 3) == [0, 0, 0],
+    "zero must produce zero-padded low groups")
+assert(k3.k3_shift_coefficients([], 2) == [0, 0],
+    "empty coefficient vector still supports positional shift")
+assert(k3.k3_evaluate_coefficients([3, 2, 1]) == 1002003,
+    "least-significant-first coefficient evaluation")
+
 emit "KASKAD_K3_ARITHMETIC_CONFORMANCE:PASS"
