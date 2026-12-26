@@ -1,0 +1,45 @@
+{
+  "schema": "polyglot-nexus.project.v1",
+  "version": 1,
+  "project": {
+    "id": "kaskad",
+    "repository": "Ivan-VHS/Kaskad"
+  },
+  "role": "mathematical research corpus, exact computation, proof records and K3 tooling",
+  "execution_boundary": "host-user-space; canonical mathematical statements and proof status remain authoritative in Kaskad",
+  "supervisor": "Ivan-VHS/DAK/tools/polyglot_nexus.py",
+  "source_container": ".pnx",
+  "transport": "polyglot-nexus.json.v1",
+  "languages": [
+    {
+      "id": "c11",
+      "maturity": "confirmed",
+      "adapter": "nexus.c11.v1",
+      "evidence": "The architecture and native build profile include C11 components."
+    },
+    {
+      "id": "cpp20",
+      "maturity": "confirmed",
+      "adapter": "nexus.cpp20.v1",
+      "evidence": "The native computation/workbench profile includes C++ components."
+    },
+    {
+      "id": "python3",
+      "maturity": "confirmed",
+      "adapter": "nexus.python3.v1",
+      "evidence": "The K3 package and research/site tooling expose a Python integration surface."
+    }
+  ],
+  "integration_status": "manifest-declared; native build graphs remain project-owned",
+  "policy": {
+    "kernel_execution": false,
+    "implicit_ffi": false,
+    "network_access": "host-policy",
+    "max_parallel_cells": 4
+  },
+  "notes": [
+    "The maturity value records evidence in this repository and is not a claim of universal compiler/runtime availability.",
+    "A language adapter must be installed and discoverable on the host before its cells can execute.",
+    "The existing project compiler, runtime, build graph and domain ownership remain authoritative."
+  ]
+}
