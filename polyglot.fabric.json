@@ -36,6 +36,56 @@
               "-q",
               "."
             ]
+          },
+          {
+            "id": "python-install-test-deps",
+            "command": [
+              "python",
+              "-m",
+              "pip",
+              "install",
+              "-e",
+              ".[test]"
+            ]
+          },
+          {
+            "id": "python-unit-tests",
+            "command": [
+              "python",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests",
+              "-v"
+            ],
+            "depends_on": [
+              "python-install-test-deps"
+            ],
+            "env": {
+              "PYTHONPATH": "src"
+            },
+            "timeout": 900
+          },
+          {
+            "id": "reaper-shell-contract",
+            "command": [
+              "python",
+              "-m",
+              "reaper",
+              "--check",
+              "research/visual_shell_contract.rpr"
+            ]
+          },
+          {
+            "id": "reaper-shell-fixture",
+            "command": [
+              "python",
+              "-m",
+              "reaper",
+              "--check",
+              "tests/research_visual_shell_contract.rpr"
+            ]
           }
         ]
       }
