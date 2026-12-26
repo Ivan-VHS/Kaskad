@@ -1,0 +1,21 @@
+{
+  "schema": "vhs.polyglot-mesh-project.v1",
+  "version": "1.0.0",
+  "project_id": "kaskad",
+  "parallelism": 0,
+  "language_surfaces": [
+    "python",
+    "reaper",
+    "c",
+    "cpp",
+    "swift",
+    "javascript"
+  ],
+  "execution_policy": {
+    "default_mode": "inspect",
+    "require_consent": true,
+    "network": "not_isolated",
+    "filesystem": "host_user"
+  },
+  "tasks": []
+}
