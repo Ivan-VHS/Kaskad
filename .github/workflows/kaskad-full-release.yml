@@ -20,6 +20,7 @@ on:
     branches:
       - main
       - "release/**"
+      - "ci/**"
     paths:
       - ".github/workflows/kaskad-full-release.yml"
       - "README.md"
@@ -123,6 +124,9 @@ jobs:
           print(f"KASKAD_K3_PACKAGE_VERSION={package_version}")
           PY
 
+      - name: Install Python distribution and test validators
+        run: python -m pip install --upgrade build twine pytest
+
       - name: Compile the K3 reference package and tests
         env:
           PYTHONPATH: src
@@ -133,8 +137,6 @@ jobs:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
 
-      - name: Install Python distribution validators
-        run: python -m pip install --upgrade build twine
 
       - name: Build the K3 source distribution and wheel
         shell: bash

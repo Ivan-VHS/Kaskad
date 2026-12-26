@@ -7,6 +7,7 @@ on:
       - "docs/**"
       - "theory/**"
       - "research/**"
+      - "ci/**"
   pull_request:
     branches:
       - main
