@@ -1,0 +1,116 @@
+{
+  "schema": "vhs.polyglot-fabric.v1",
+  "id": "Kaskad",
+  "name": "Kaskad · Mathematical and Native Research Fabric",
+  "lanes": [
+    {
+      "id": "python-research-tests",
+      "language": "Python",
+      "argv": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "requires": [
+        "pytest"
+      ],
+      "optional": true,
+      "timeout_seconds": 1800
+    },
+    {
+      "id": "k3-native-configure",
+      "language": "C/C++",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "{build_dir}",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_TESTING=ON",
+        "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
+      ],
+      "build_key": "k3-native",
+      "requires": [
+        "cmake"
+      ],
+      "optional": true,
+      "timeout_seconds": 900
+    },
+    {
+      "id": "k3-native-build",
+      "language": "C/C++",
+      "argv": [
+        "cmake",
+        "--build",
+        "{build_dir}",
+        "--config",
+        "Release",
+        "--parallel",
+        "2"
+      ],
+      "build_key": "k3-native",
+      "depends_on": [
+        "k3-native-configure"
+      ],
+      "requires": [
+        "cmake"
+      ],
+      "optional": true,
+      "timeout_seconds": 1800
+    },
+    {
+      "id": "k3-native-tests",
+      "language": "C/C++",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "{build_dir}",
+        "-C",
+        "Release",
+        "--output-on-failure"
+      ],
+      "build_key": "k3-native",
+      "depends_on": [
+        "k3-native-build"
+      ],
+      "requires": [
+        "ctest"
+      ],
+      "optional": true,
+      "timeout_seconds": 1200
+    },
+    {
+      "id": "swift-k3-tests",
+      "language": "Swift / C",
+      "argv": [
+        "swift",
+        "test",
+        "--package-path",
+        "native-k3",
+        "--skip-update"
+      ],
+      "requires": [
+        "swift"
+      ],
+      "optional": true,
+      "timeout_seconds": 1200
+    },
+    {
+      "id": "javascript-contract-tests",
+      "language": "JavaScript",
+      "argv": [
+        "node",
+        "--test",
+        "tests/framework-mathematics.test.mjs",
+        "tests/ivan-vhs-ecosystem-mesh-peer.test.mjs"
+      ],
+      "requires": [
+        "node"
+      ],
+      "optional": true,
+      "timeout_seconds": 900
+    }
+  ]
+}
