@@ -18,7 +18,12 @@ def evaluate_k3_operation(left: str, right: str, operation: str) -> dict[str, ob
     """Compatibility adapter returning the stable desktop-test report shape."""
     if not isinstance(left, str) or not isinstance(right, str) or not left.strip() or not right.strip():
         raise ValueError("both K3 operands are required.")
-    result = _evaluate_k3_operation(left, right, operation)
+    try:
+        result = _evaluate_k3_operation(left, right, operation)
+    except ValueError as error:
+        if "Unsupported K3 operation" in str(error):
+            raise ValueError(f"Unsupported operation: {operation!r}") from error
+        raise
     relation = result.comparison
     result_word = (
         {-1: "<", 0: "=", 1: ">"}[relation]
