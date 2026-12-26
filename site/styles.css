@@ -657,7 +657,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 .eyebrow-mark, .note-rule { background: var(--gold); box-shadow: 0 0 12px rgba(216,173,88,.28); }
 .header-link { min-height: 44px; }
 .button { min-height: 48px; border-radius: 7px; }
-.button-primary { border-color: rgba(216,173,88,.38); color: #17130b; }
+.button-primary { border-color: rgba(145,164,255,.38); color: #11162A; }
 .button-primary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 .button-quiet { border-radius: 7px; }
 .inline-link { min-height: 44px; align-items: center; color: #d8c49b; border-bottom-color: rgba(216,173,88,.34); }
@@ -685,12 +685,12 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
   :root {
     --status-defined: #8BC8A6;
     --status-pending: #B1A9CF;
-    --status-open: #D8AD58;
+    --status-open: #E7C17A;
     --status-counterexample: #B83A45;
     --status-computation: #769194;
-    --atlas-frame: rgba(216, 173, 88, .28);
+    --atlas-frame: rgba(145,164,255,.28);
     --atlas-grid: rgba(222, 188, 161, .055);
-    --atlas-focus: #E8C879;
+    --atlas-focus: #B9C5FF;
   }
 }
 @layer components {
@@ -715,13 +715,13 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 @layer tokens {
   :root {
     --atlas-frame: #1A2340;
-    --atlas-metal: #29333E;
+    --atlas-metal: #273252;
     --atlas-metal-edge: rgba(189,205,213,.25);
     --atlas-chrome-glint: rgba(240,246,242,.10);
     --atlas-glass: rgba(12,18,17,.88);
     --atlas-command: #17221E;
     --atlas-command-hover: #24332B;
-    --atlas-focus: #E6C77E;
+    --atlas-focus: #B9C5FF;
     --atlas-shadow: 0 20px 54px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.055);
   }
 }
@@ -771,10 +771,10 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
     transition:background-color .12s ease,border-color .12s ease,color .12s ease;
   }
   .button-primary {
-    border:1px solid rgba(230,199,126,.42);
-    background:linear-gradient(110deg,#E6C77E,#D8AD58);
+    border:1px solid rgba(145,164,255,.42);
+    background:linear-gradient(110deg,#B9C5FF,#91A4FF);
   }
-  .button-primary:hover { background:linear-gradient(110deg,#F1D69A,#E3BD75); }
+  .button-primary:hover { background:linear-gradient(110deg,#C6D0FF,#B9C5FF); }
   .button-quiet {
     border:1px solid var(--atlas-metal-edge);
     background:linear-gradient(180deg,#1C2823,#111A16);
@@ -843,7 +843,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
     --atlas-glass: rgba(244, 239, 231, .96);
     --atlas-command: #E1DAC8;
     --atlas-command-hover: #E8D4C8;
-    --atlas-focus: #612D22;
+    --atlas-focus: #435DB4;
     --atlas-shadow: 0 20px 54px rgba(45, 33, 27, .12), inset 0 1px rgba(255,255,255,.72);
   }
 }
