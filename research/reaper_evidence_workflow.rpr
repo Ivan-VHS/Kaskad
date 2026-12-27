@@ -33,7 +33,8 @@ export craft evidence_admission(record) {
 export craft claim_status(evidence_kind, independently_reviewed, source_trace_valid, boundary_unresolved) {
     when not evidence_kind_valid(evidence_kind) { yield "unknown-evidence-kind" }
     when evidence_kind == "formal-proof" {
-        when independently_reviewed == true and source_trace_valid == true and boundary_unresolved == false { yield "proof-reviewed" }
+        when boundary_unresolved == true { yield "boundary-unresolved" }
+        when independently_reviewed == true and source_trace_valid == true { yield "proof-reviewed" }
         yield "proof-awaiting-independent-review"
     }
     when evidence_kind == "counterexample" { yield "counterexample-recorded" }

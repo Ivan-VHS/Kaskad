@@ -37,7 +37,7 @@ jobs:
           cp -a "$source_root/site/." _site/
           find _site -type f -name '*.html' -print0 | xargs -0 -r sed -i 's#../docs/#https://github.com/Ivan-VHS/Kaskad/blob/main/docs/#g'
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:

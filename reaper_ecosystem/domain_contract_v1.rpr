@@ -56,8 +56,11 @@ export craft research_claim_valid(claim) {
     }
     when not contains(["supports", "refutes", "uncertain"], claim[4]) { yield false }
     when not contains(["unverified", "candidate", "independently-reviewed"], claim[5]) { yield false }
+    vary seen_sources := []
     each source in claim[2] {
         when kind(source) != "text" or size(source) == 0 { yield false }
+        when contains(seen_sources, source) { yield false }
+        change seen_sources := push(seen_sources, source)
     }
     yield true
 }
