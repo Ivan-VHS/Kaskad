@@ -9,6 +9,9 @@ on:
   workflow_run:
     branches-ignore: [main]
     workflows:
+      - "Repository structure"
+      - "Independent Review Gate"
+      - "Scientific review gate"
       - "Orchestration Contract"
     types: [completed]
   push:
