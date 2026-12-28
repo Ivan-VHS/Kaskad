@@ -1,11 +1,9 @@
-# Kaskad / experiments / sample_count
-# Pure Reaper reference contract for finite exact K3 arithmetic, research and evidence contracts.
-# Accepted integer range: 1..1000000. Host adapters must supply verified values.
+# Kaskad / sample_count
+# Compatibility facade over the shared declarative finite-metric engine.
+import "../metric_engine.rpr" as metrics
+
 export craft validate_sample_count(value) {
-    when kind(value) != "number" { yield "REJECT_TYPE" }
-    when value % 1 != 0 { yield "REJECT_INTEGER" }
-    when value < 1 or value > 1000000 { yield "REJECT_RANGE" }
-    yield "ACCEPT"
+    yield metrics["evaluate"]("sample_count", value, 1, 1000000)
 }
 
 assert(validate_sample_count(1) == "ACCEPT", "lower boundary must be accepted")
