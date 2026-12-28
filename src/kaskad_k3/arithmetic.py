@@ -8,6 +8,7 @@ from math import gcd, inf
 
 from .syntax import (
     RADIX,
+    MAX_GROUPS,
     _coerce_coefficients,
     _require_int,
     format_k3,
@@ -50,8 +51,8 @@ def residue(value: int, depth: int) -> int:
     """Return the Euclidean residue modulo 1000**depth."""
     number = _require_int(value, "value")
     depth = _require_int(depth, "depth")
-    if depth < 0:
-        raise ValueError("depth must be nonnegative")
+    if not 0 <= depth <= MAX_GROUPS:
+        raise ValueError(f"depth must be between 0 and {MAX_GROUPS}")
     return number % (RADIX**depth)
 
 
@@ -92,8 +93,8 @@ def low_groups(value: int, count: int) -> tuple[int, ...]:
     """Return count least-significant magnitude groups, zero-padded."""
     number = abs(_require_int(value, "value"))
     length = _require_int(count, "count")
-    if length < 0:
-        raise ValueError("count must be nonnegative")
+    if not 0 <= length <= MAX_GROUPS:
+        raise ValueError(f"count must be between 0 and {MAX_GROUPS}")
     groups: list[int] = []
     for _ in range(length):
         number, group = divmod(number, RADIX)
@@ -112,8 +113,8 @@ def shift_coefficients(
     """Apply the positional shift S_B by prepending zero coefficients."""
     values = _coerce_coefficients(coefficients)
     shift = _require_int(positions, "positions")
-    if shift < 0:
-        raise ValueError("positions must be nonnegative")
+    if shift < 0 or len(values) + shift > MAX_GROUPS:
+        raise ValueError(f"shifted vector must fit within {MAX_GROUPS} groups")
     return (0,) * shift + values
 
 
