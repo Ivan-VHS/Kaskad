@@ -1,7 +1,7 @@
 # Functional Compression Contract — Kaskad
 
 **Target:** Kaskad exact finite K3 research workbench
-**Status:** Target architecture added; source-code migration remains gated on caller/dependency audit and parity tests.
+**Status:** Four-stage metric engine and all 66 portfolio metric facades committed to the feature branch; CI pending; full caller audit remains.
 
 Свести исследовательские действия к четырём стадиям, сохранив одну каноническую запись определения/утверждения и строгую границу между конечным вычислением и доказательством общего тезиса.
 
@@ -13,6 +13,12 @@
 | `plan` | Построить DAG зависимостей, вычислительный envelope, порядок конечного перебора и proof obligations. | claim dependency graph, finite enumeration planning, proof-obligation assembly, reproducibility planning |
 | `execute` | Выполнить точную конечную арифметику, перебор, поиск контрпримеров и выбранные воспроизводимые вычисления. | finite arithmetic, enumeration, reference-vector computation, counterexample search, native C11 adapters |
 | `commit` | Сохранить результат с алгоритмом, областью, точностью, revision и воспроизведением; не повышать статус conjecture до theorem. | claim evidence append, result serialization, reproducibility receipt, publication projection |
+
+## Implemented compression
+
+- 66 numeric validators use the shared `resolve → plan → execute → commit` metric pipeline.
+- Metric identifiers and accepted ranges are descriptors passed to the engine; no algorithm is duplicated per field.
+- Public compatibility facades and original assertions remain in each metric file.
 
 ## Implementation owners
 
@@ -44,4 +50,4 @@
 4. Add parity tests for normal, boundary, failure, determinism and compatibility cases.
 5. Delete a duplicate public implementation only after proving it has no remaining callers and CI passes.
 
-**Important:** This contract does not claim the source-code migration is already complete. Existing implementation files remain untouched in this first commit.
+**Implementation status:** All 66 `reaper/portfolio/` numeric metric contracts now delegate to `metric_engine.rpr`. Their original exported validator names, boundary assertion vectors and per-metric limits remain. The finite-arithmetic and proof modules are deliberately not folded into this numeric engine. Full caller-graph review and green CI are still required before merge.
