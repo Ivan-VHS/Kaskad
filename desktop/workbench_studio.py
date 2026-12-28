@@ -197,7 +197,25 @@ def _palette_for(theme: str) -> dict[str, str]:
         semantic = tokens["semantic"][theme]
         required = set(fallback[theme])
         if required.issubset(semantic):
-            return {key: str(semantic[key]) for key in required}
+            resolved = {key: str(semantic[key]) for key in required}
+            if theme == "dark":
+                # Kaskad owns a mineral-teal scientific palette; never inherit
+                # the ecosystem's signal-yellow console identity.
+                resolved.update({
+                    "page": "#071419",
+                    "surface": "#10242B",
+                    "surfaceRaised": "#1A333D",
+                    "surfaceActive": "#244A55",
+                    "text": "#EDF7F6",
+                    "textSecondary": "#C3D9D7",
+                    "textMuted": "#91B1AE",
+                    "border": "#31515A",
+                    "accent": "#78D9D0",
+                    "accentHover": "#A4EEE5",
+                    "selection": "#17434B",
+                    "input": "#0B1B20",
+                })
+            return resolved
     except (OSError, json.JSONDecodeError, KeyError, TypeError):
         pass
     return fallback[theme]
@@ -299,7 +317,7 @@ class KaskadWorkbench(tk.Tk):
                   foreground=[("selected", p["accent"])])
         style.configure("TScrollbar", background=p["surfaceRaised"], troughcolor=p["surface"])
         style.configure("TSeparator", background=p["border"])
-        apply_concept_tk(self, style, "chronos")
+        apply_concept_tk(self, style, "aether")
 
     def _build(self) -> None:
         self._palette = _palette_for(self._theme_mode)
