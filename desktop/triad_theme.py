@@ -9,7 +9,7 @@ from tkinter import ttk
 from typing import Any
 
 THEME_OPTIONS = {
-    "01 · Noir / signal yellow": "triad-1-volcanic-amber",
+    "01 · Sovereign / signal yellow": "triad-1-volcanic-amber",
     "02 · Graphite / warm ochre": "triad-2-fjord-copper",
     "03 · Carbon / antique gold": "triad-3-pine-saffron",
     "04 · Paper / ochre": "triad-4-alpine-cobalt",
@@ -25,7 +25,7 @@ DEFAULT_THEME = "triad-1-volcanic-amber"
 # Stable legacy IDs retain saved preferences; every preset now stays within the
 # 2027 black / chalk / yellow-or-ochre palette.
 TRIADS = {
-    "triad-1-volcanic-amber": ("#050505", "#FFFFFF", "#FFD600"),
+    "triad-1-volcanic-amber": ("#08090B", "#F5F6F4", "#F4D34E"),
     "triad-2-fjord-copper": ("#101010", "#F5F5F2", "#E0B400"),
     "triad-3-pine-saffron": ("#0B0B0B", "#F0F0EE", "#CBA900"),
     "triad-4-alpine-cobalt": ("#F6F5F2", "#080808", "#D6A900"),
