@@ -26,6 +26,7 @@ jobs:
       python_version: "3.12"
       python_compile_paths: "src tests"
       python_test_command: "python -m unittest discover -s tests -v"
+      python_install_command: 'python -m pip install -e ".[test]"'
       python_path: "src"
       python_build: true
       go_version: "1.22.x"
