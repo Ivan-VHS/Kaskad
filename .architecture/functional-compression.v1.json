@@ -1,0 +1,104 @@
+{
+  "schema": "ivhs.functional-compression.v1",
+  "version": 1,
+  "repository": "Ivan-VHS/Kaskad",
+  "status": "target-contract-added; source-refactor-pending-callgraph-and-parity-audit",
+  "goal": "Expose exactly four orchestration mechanisms while preserving specialized leaf handlers and all current behavior.",
+  "api_contract": {
+    "resolve": "resolve(input, context) -> ResolvedInput | Diagnostic",
+    "plan": "plan(resolved, operation, budget) -> ExecutionPlan | Diagnostic",
+    "execute": "execute(plan, backend) -> ExecutionResult | Diagnostic",
+    "commit": "commit(result, target, telemetry) -> CommitReceipt | Diagnostic"
+  },
+  "mechanisms": [
+    {
+      "id": "resolve",
+      "api": "resolve(input, context)",
+      "responsibility": "Нормализовать обозначения, аксиомы, предположения, claim IDs и конечные входные наборы; проверять домен и арифметическую модель.",
+      "absorbs": [
+        "notation parsing",
+        "claim lookup",
+        "assumption validation",
+        "finite-domain/input validation"
+      ],
+      "owner_paths": [
+        "docs/VYUNENKO_THEORY.md",
+        "docs/K3_CLAIM_REGISTRY.json",
+        "schemas/",
+        "src/kaskad_k3/"
+      ]
+    },
+    {
+      "id": "plan",
+      "api": "plan(input, context)",
+      "responsibility": "Построить DAG зависимостей, вычислительный envelope, порядок конечного перебора и proof obligations.",
+      "absorbs": [
+        "claim dependency graph",
+        "finite enumeration planning",
+        "proof-obligation assembly",
+        "reproducibility planning"
+      ],
+      "owner_paths": [
+        "docs/K3_CLAIM_DEPENDENCY_GRAPH.v1.json",
+        "formal/",
+        "src/kaskad_k3/",
+        "native/research_search/"
+      ]
+    },
+    {
+      "id": "execute",
+      "api": "execute(input, context)",
+      "responsibility": "Выполнить точную конечную арифметику, перебор, поиск контрпримеров и выбранные воспроизводимые вычисления.",
+      "absorbs": [
+        "finite arithmetic",
+        "enumeration",
+        "reference-vector computation",
+        "counterexample search",
+        "native C11 adapters"
+      ],
+      "owner_paths": [
+        "src/kaskad_k3/",
+        "native/k3/",
+        "native/research_search/",
+        "tests/"
+      ]
+    },
+    {
+      "id": "commit",
+      "api": "commit(input, context)",
+      "responsibility": "Сохранить результат с алгоритмом, областью, точностью, revision и воспроизведением; не повышать статус conjecture до theorem.",
+      "absorbs": [
+        "claim evidence append",
+        "result serialization",
+        "reproducibility receipt",
+        "publication projection"
+      ],
+      "owner_paths": [
+        "docs/K3_CLAIM_REGISTRY.json",
+        "docs/03-proofs-and-theorems/",
+        "book/",
+        "site/"
+      ]
+    }
+  ],
+  "guards": [
+    "Конечный расчёт или тест не является доказательством общего утверждения.",
+    "Статус claim меняется только через прослеживаемое доказательство и review.",
+    "Python/C11/native реализации являются адаптерами одного канонического исследовательского контракта.",
+    "Каждый результат содержит область, алгоритм, arithmetic model, source revision и команду воспроизведения."
+  ],
+  "migration_sequence": [
+    "Inventory exported functions and actual callers; classify wrappers, configuration data and leaf algorithms.",
+    "Move repeated formats, presets, thresholds, units and profiles into typed declarative registries.",
+    "Route public operations through the four orchestration mechanisms; retain domain-specific handlers behind them.",
+    "Add old/new parity tests for success, boundary, failure, determinism and compatibility cases.",
+    "Remove duplicate public implementations only after zero-caller proof and passing CI."
+  ],
+  "acceptance": [
+    "There are four public orchestration entry points; internal leaf handlers may be numerous and specialized.",
+    "No mode-flag mega-function, 300-line branch or generic untyped argument bag is introduced.",
+    "Existing API/ABI, serialized forms, identifiers and user-visible behavior are preserved.",
+    "Planning is deterministic and side-effect-free unless the domain explicitly defines a later commit stage.",
+    "Tests and CI validate each stage independently."
+  ]
+}
