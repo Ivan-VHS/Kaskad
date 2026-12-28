@@ -20,7 +20,8 @@ export craft finite_result_is_proof(finite_computation_only, proof_artifact_vali
 }
 
 export craft evidence_quality_gate(discrepancy_bp, maximum_discrepancy_bp, reproducible, source_provenance_valid, schema_valid) {
-    yield discrepancy_bp >= 0 and discrepancy_bp <= maximum_discrepancy_bp and
+    yield maximum_discrepancy_bp >= 0 and maximum_discrepancy_bp <= 10000 and
+        discrepancy_bp >= 0 and discrepancy_bp <= maximum_discrepancy_bp and
         reproducible == true and source_provenance_valid == true and
         schema_valid == true
 }
