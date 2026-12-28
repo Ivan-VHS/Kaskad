@@ -9,6 +9,7 @@ import ctypes
 import json
 import math
 import os
+import sys
 from importlib.resources import files as resource_files
 import tempfile
 from dataclasses import dataclass
