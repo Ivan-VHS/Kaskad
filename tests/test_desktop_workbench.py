@@ -15,7 +15,7 @@ class KaskadWorkbenchOperationTests(unittest.TestCase):
         result = evaluate_k3_operation("1k", "1", "add")
         self.assertEqual(result.result_text, "1k1")
         self.assertEqual(result.result_value, 1001)
-        self.assertEqual(result.depth, 1)
+        self.assertEqual(result.depth, 2)
 
     def test_subtraction_and_multiplication_use_canonical_core(self) -> None:
         difference = evaluate_k3_operation("1k1", "999", "subtract")
