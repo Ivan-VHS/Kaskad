@@ -109,9 +109,23 @@ class ClaimGraphTests(unittest.TestCase):
             document["claims"][0]["source"] = "docs/missing.md"
             errors, _, _ = validate_claim_graph(document, root)
             self.assertTrue(any("does not resolve" in error for error in errors))
-            document["claims"][0]["source"] = "../outside.md"
-            errors, _, _ = validate_claim_graph(document, root)
-            self.assertTrue(any("safe repository-relative path" in error for error in errors))
+            for unsafe in ("../outside.md", "C:/Windows/system.ini",
+                           "folder\\source.md", "./docs/source.md",
+                           "docs//source.md", "https://example.org/ref"):
+                document["claims"][0]["source"] = unsafe
+                errors, _, _ = validate_claim_graph(document, root)
+                self.assertTrue(any("canonical repository-relative path" in error
+                                    for error in errors), unsafe)
+
+    def test_claim_and_dependency_ids_must_be_trimmed(self) -> None:
+        errors, _, _ = validate_claim_graph({
+            "claims": [
+                {"id": " A ", "dependencies": []},
+                {"id": "B", "dependencies": [" "]},
+            ]
+        })
+        self.assertTrue(any("trimmed non-empty string" in error for error in errors))
+        self.assertTrue(any("untrimmed dependency id" in error for error in errors))
 
 
 if __name__ == "__main__":
