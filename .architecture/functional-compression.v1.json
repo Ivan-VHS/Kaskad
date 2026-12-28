@@ -2,7 +2,7 @@
   "schema": "ivhs.functional-compression.v1",
   "version": 1,
   "repository": "Ivan-VHS/Kaskad",
-  "status": "target-contract-added; source-refactor-pending-callgraph-and-parity-audit",
+  "status": "source-refactor-implemented; 66-of-66-portfolio-metric-facades-updated; CI-pending; caller-audit-required",
   "goal": "Expose exactly four orchestration mechanisms while preserving specialized leaf handlers and all current behavior.",
   "api_contract": {
     "resolve": "resolve(input, context) -> ResolvedInput | Diagnostic",
