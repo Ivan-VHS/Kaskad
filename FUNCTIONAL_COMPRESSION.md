@@ -1,6 +1,6 @@
 # Functional Compression Contract — Kaskad
 
-**Target:** Kaskad exact finite K3 research workbench  
+**Target:** Kaskad exact finite K3 research workbench
 **Status:** Target architecture added; source-code migration remains gated on caller/dependency audit and parity tests.
 
 Свести исследовательские действия к четырём стадиям, сохранив одну каноническую запись определения/утверждения и строгую границу между конечным вычислением и доказательством общего тезиса.
