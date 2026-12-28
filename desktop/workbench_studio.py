@@ -214,12 +214,12 @@ class KaskadWorkbench(tk.Tk):
         _set_windows_dpi_awareness()
         super().__init__()
         self.title("Kaskad · K3 Research Workbench")
-        self.minsize(1120, 630)
+        self.minsize(760, 428)
 
         screen_width = self.winfo_screenwidth()
         screen_height = self.winfo_screenheight()
         target_width = min(int(screen_width * 0.94), int(screen_height * 0.90 * 16 / 9))
-        target_width = max(1120, target_width)
+        target_width = max(760, target_width)
         target_height = round(target_width * 9 / 16)
         left = max(0, (screen_width - target_width) // 2)
         top = max(0, (screen_height - target_height) // 2)
@@ -333,9 +333,9 @@ class KaskadWorkbench(tk.Tk):
 
         workspace = ttk.Frame(page, style="Page.TFrame")
         workspace.grid(row=1, column=0, sticky="nsew")
-        workspace.columnconfigure(0, weight=3, minsize=270)
-        workspace.columnconfigure(1, weight=6, minsize=420)
-        workspace.columnconfigure(2, weight=3, minsize=245)
+        workspace.columnconfigure(0, weight=3, minsize=190)
+        workspace.columnconfigure(1, weight=6, minsize=320)
+        workspace.columnconfigure(2, weight=3, minsize=175)
         workspace.rowconfigure(0, weight=1)
 
         inputs = ttk.Frame(workspace, style="Panel.TFrame", padding=17)
