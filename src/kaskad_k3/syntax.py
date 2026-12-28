@@ -120,7 +120,7 @@ def parse_k3(word: str) -> int:
     explicit = body[:-1] if has_implicit_zero else body
     parts = explicit.split("k")
 
-    if len(parts) > MAX_GROUPS:
+    if len(parts) + int(has_implicit_zero) > MAX_GROUPS:
         raise K3SyntaxError(f"K3 word exceeds the {MAX_GROUPS}-group input limit")
     if not parts or any(not part for part in parts):
         raise K3SyntaxError("empty groups and repeated separators are forbidden")
@@ -177,7 +177,7 @@ def parse_k3_pad(word: str) -> int:
     has_implicit_zero = body.endswith("k")
     explicit = body[:-1] if has_implicit_zero else body
     parts = explicit.split("k")
-    if len(parts) > MAX_GROUPS:
+    if len(parts) + int(has_implicit_zero) > MAX_GROUPS:
         raise K3SyntaxError(f"K3-PAD word exceeds the {MAX_GROUPS}-group input limit")
     if not parts or any(not part for part in parts):
         raise K3SyntaxError("empty groups and repeated separators are forbidden")
