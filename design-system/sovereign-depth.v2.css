@@ -150,3 +150,58 @@ body[data-sovereign-product] .sv-live { animation: sovereign-glow 3.6s ease-in-o
     transition-duration:.01ms !important; scroll-behavior:auto !important;
   }
 }
+
+/* Sovereign UX refinement — Kaskad evidence-first research surface */
+body[data-sovereign-product="kaskad"] .site-header {
+  box-shadow:0 10px 28px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.04);
+}
+body[data-sovereign-product="kaskad"] .brand-mark {
+  border-radius:11px;
+  box-shadow:0 8px 22px rgba(114,201,190,.2),inset 0 1px rgba(255,255,255,.12);
+}
+body[data-sovereign-product="kaskad"] .hero {
+  padding-block:clamp(54px,7vw,92px);
+  background:radial-gradient(ellipse at 84% 4%,rgba(114,201,190,.13),transparent 36%);
+}
+body[data-sovereign-product="kaskad"] .console {
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(255,255,255,.06),transparent 45%),linear-gradient(160deg,#202E34,#121C22);
+  box-shadow:0 28px 72px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.075);
+}
+body[data-sovereign-product="kaskad"] .signal span {border-radius:99px;box-shadow:0 0 12px rgba(114,201,190,.14)}
+body[data-sovereign-product="kaskad"] .feature,
+body[data-sovereign-product="kaskad"] .step,
+body[data-sovereign-product="kaskad"] .download-card {
+  border-radius:17px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),transparent 48%),#172329;
+  box-shadow:0 14px 34px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.065);
+}
+body[data-sovereign-product="kaskad"] .feature:hover,
+body[data-sovereign-product="kaskad"] .step:hover,
+body[data-sovereign-product="kaskad"] .download-card:hover {
+  border-color:rgba(114,201,190,.44);
+  box-shadow:0 22px 50px rgba(0,0,0,.34),0 0 24px rgba(114,201,190,.08);
+}
+body[data-sovereign-product="kaskad"] .note-panel,
+body[data-sovereign-product="kaskad"] .start-copy,
+body[data-sovereign-product="kaskad"] .clone-panel {
+  border-radius:17px;
+  background:linear-gradient(145deg,rgba(255,255,255,.05),transparent 55%),#172329;
+  box-shadow:0 16px 42px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06);
+}
+body[data-sovereign-product="kaskad"] .clone-line,
+body[data-sovereign-product="kaskad"] .download-command {
+  border-radius:10px;background:#0D151B;border-color:rgba(114,201,190,.22);
+}
+body[data-sovereign-product="kaskad"] .copy,
+body[data-sovereign-product="kaskad"] .download-link {
+  border-radius:10px;min-height:42px;
+}
+body[data-sovereign-product="kaskad"] .copy:hover,
+body[data-sovereign-product="kaskad"] .download-link:hover {
+  transform:translateY(-2px);box-shadow:0 10px 24px rgba(114,201,190,.14);
+}
+body[data-sovereign-product="kaskad"] .resource-links a {text-underline-offset:4px}
+body[data-sovereign-product="kaskad"] :where(button,a,input):focus-visible {
+  outline:2px solid var(--sv-accent);outline-offset:4px;
+}
