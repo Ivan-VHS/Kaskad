@@ -1,26 +1,21 @@
 from __future__ import annotations
 
 from kaskad_k3.computation_pipeline import ComputationPlan, ComputationTask
+from kaskad_k3.facade import FacadeError, execute
 from kaskad_k3.research_ledger import ResearchLedger
-from kaskad_k3.facade import (
-    attach_evidence,
-    calculate_exact,
-    register_hypothesis,
-    validate_computation_plan,
-)
 
 
-def test_calculation_facade_uses_exact_workbench_service() -> None:
-    result = calculate_exact("1", "2", "add")
+def test_single_entry_calculates_exact_k3() -> None:
+    result = execute("calculate", left="1", right="2", operation="add")
     assert result["schema"] == "kaskad.workbench-result.v1"
     assert result["ok"] is True
     assert result["operation"] == "add"
 
 
-def test_computation_facade_preserves_resource_and_graph_validation() -> None:
+def test_single_entry_validates_a_bounded_plan() -> None:
     plan = ComputationPlan(
         plan_id="plan-01",
-        purpose="facade contract test",
+        purpose="unified facade test",
         created_at_utc="2026-12-28T00:00:00Z",
         inputs=(),
         tasks=(
@@ -34,27 +29,31 @@ def test_computation_facade_preserves_resource_and_graph_validation() -> None:
             ),
         ),
         root_claim_ref="claim-01",
-        assumptions=("test is finite",),
+        assumptions=("finite fixture",),
     )
-    report = validate_computation_plan(plan)
-    assert report.valid
-    assert report.topological_order == ("task-01",)
-    assert report.plan_sha256
+    result = execute("validate_plan", plan=plan)
+    assert result["valid"] is True
+    assert result["topological_order"] == ("task-01",)
+    assert result["plan_sha256"]
 
 
-def test_research_facade_keeps_evidence_and_review_separate() -> None:
+def test_single_entry_owns_the_research_ledger_lifecycle() -> None:
     ledger = ResearchLedger()
-    hypothesis = register_hypothesis(
-        ledger,
-        "claim-01",
-        "A bounded test statement.",
-        "finite-domain",
+    hypothesis = execute(
+        "ledger.add_hypothesis",
+        ledger=ledger,
+        hypothesis_id="claim-01",
+        statement="A bounded test statement.",
+        scope="finite-domain",
         created_at_utc="2026-12-28T00:00:00Z",
     )
-    evidence = attach_evidence(
-        ledger,
-        "evidence-01",
-        hypothesis.hypothesis_id,
+    assert hypothesis["status"] == "proposed"
+
+    evidence = execute(
+        "ledger.add_evidence",
+        ledger=ledger,
+        evidence_id="evidence-01",
+        hypothesis_id="claim-01",
         relation="contextualizes",
         source_ref="source-01",
         source_sha256="a" * 64,
@@ -62,6 +61,23 @@ def test_research_facade_keeps_evidence_and_review_separate() -> None:
         observed_at_utc="2026-12-28T00:00:00Z",
         measurement_state="simulated",
     )
-    assert evidence.hypothesis_id == hypothesis.hypothesis_id
-    assert hypothesis.status == "proposed"
-    assert ledger.verify_chain()
+    assert evidence["hypothesis_id"] == "claim-01"
+    assert execute("ledger.verify_chain", ledger=ledger) is True
+    assert execute("ledger.snapshot", ledger=ledger)["schema"] == "kaskad.research-ledger.v1"
+    assert execute("ledger.evidence_for", ledger=ledger, hypothesis_id="claim-01")[0]["evidence_id"] == "evidence-01"
+
+
+def test_single_entry_rejects_unknown_operations_and_bad_envelopes() -> None:
+    try:
+        execute("does_not_exist")
+    except FacadeError:
+        pass
+    else:
+        raise AssertionError("unknown facade command must fail closed")
+
+    try:
+        execute("validate_plan", plan={})
+    except FacadeError:
+        pass
+    else:
+        raise AssertionError("invalid plan type must fail closed")
