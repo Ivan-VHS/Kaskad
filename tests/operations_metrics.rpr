@@ -19,6 +19,7 @@ assert(research["finite_result_is_proof"](false, true, true, true), "verified pr
 assert(research["evidence_quality_gate"](100, 200, true, true, true), "reproducible evidence may pass")
 assert(not research["evidence_quality_gate"](300, 200, true, true, true), "discrepancy over budget must fail")
 assert(not research["evidence_quality_gate"](100, 200, false, true, true), "non-reproducible result must fail")
+assert(not research["evidence_quality_gate"](1, 10001, true, true, true), "invalid discrepancy budget must fail")
 
 assert(research["archive_export_permitted"](true, true, true, 512, 4096), "requested provenance-preserving archive may pass")
 assert(not research["archive_export_permitted"](false, true, true, 512, 4096), "archive export needs an explicit action")
