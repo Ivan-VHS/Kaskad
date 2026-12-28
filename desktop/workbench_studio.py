@@ -183,8 +183,8 @@ def _palette_for(theme: str) -> dict[str, str]:
         "dark": {
             "page": "#050505", "surface": "#141414", "surfaceRaised": "#1F1F1F",
             "surfaceActive": "#2E2E2E", "text": "#FFFFFF", "textSecondary": "#E4E4E4",
-            "textMuted": "#B8B8B8", "border": "#3A3A3A", "accent": "#FFD600",
-            "accentHover": "#FFE66E", "selection": "#514400", "input": "#141414",
+            "textMuted": "#B8B8B8", "border": "#3A3A3A", "accent": "#72C9BE",
+            "accentHover": "#A9E5DD", "selection": "#244B49", "input": "#141414",
         },
         "light": {
             "page": "#F6F5F2", "surface": "#FFFFFF", "surfaceRaised": "#EEEDE9",
@@ -198,7 +198,10 @@ def _palette_for(theme: str) -> dict[str, str]:
         semantic = tokens["semantic"][theme]
         required = set(fallback[theme])
         if required.issubset(semantic):
-            return {key: str(semantic[key]) for key in required}
+            palette = {key: str(semantic[key]) for key in required}
+            palette.update({"accent": "#72C9BE", "accentHover": "#A9E5DD",
+                            "selection": "#244B49", "border": "#3E5A5A"})
+            return palette
     except (OSError, json.JSONDecodeError, KeyError, TypeError):
         pass
     return fallback[theme]
