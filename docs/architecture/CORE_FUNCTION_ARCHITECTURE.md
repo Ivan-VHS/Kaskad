@@ -1,8 +1,8 @@
 # Kaskad: core function compression architecture
 
-**Version:** 1.0  
-**Status:** target architecture / migration blueprint  
-**Target public domain operations:** **10** (within the portfolio standard of 4–40)  
+**Version:** 1.0
+**Status:** target architecture / migration blueprint
+**Target public domain operations:** **10** (within the portfolio standard of 4–40)
 **Primary implementation:** Python 3 package for exact computation and evidence-ledger workflows
 
 ## 1. Objective and scope
