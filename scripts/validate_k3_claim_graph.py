@@ -10,7 +10,7 @@ import argparse
 import json
 import sys
 from collections import deque
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 
@@ -40,8 +40,9 @@ def validate_claim_graph(document: Any, repository_root: Path | None = None) -> 
             errors.append(f"claims[{index}] must be an object")
             continue
         claim_id = claim.get("id")
-        if not isinstance(claim_id, str) or not claim_id.strip():
-            errors.append(f"claims[{index}].id must be a non-empty string")
+        if (not isinstance(claim_id, str) or not claim_id.strip()
+                or claim_id != claim_id.strip()):
+            errors.append(f"claims[{index}].id must be a trimmed non-empty string")
             continue
         if claim_id in by_id:
             errors.append(f"duplicate claim id: {claim_id}")
@@ -67,8 +68,9 @@ def validate_claim_graph(document: Any, repository_root: Path | None = None) -> 
             continue
         seen: set[str] = set()
         for dependency in dependencies:
-            if not isinstance(dependency, str) or not dependency:
-                errors.append(f"{claim_id} has a non-string or empty dependency id")
+            if (not isinstance(dependency, str) or not dependency.strip()
+                    or dependency != dependency.strip()):
+                errors.append(f"{claim_id} has a non-string, empty or untrimmed dependency id")
                 continue
             if dependency in seen:
                 errors.append(f"{claim_id} repeats dependency {dependency}")
@@ -104,9 +106,17 @@ def validate_claim_graph(document: Any, repository_root: Path | None = None) -> 
             source = claim.get("source")
             if not isinstance(source, str) or not source.strip():
                 continue
+            windows_relative = PureWindowsPath(source)
+            path_parts = source.split("/")
             relative = Path(source)
-            if relative.is_absolute() or ".." in relative.parts:
-                errors.append(f"{claim_id}.source must be a safe repository-relative path")
+            if (
+                "\\" in source
+                or relative.is_absolute()
+                or windows_relative.is_absolute()
+                or windows_relative.drive
+                or any(part in ("", ".", "..") for part in path_parts)
+            ):
+                errors.append(f"{claim_id}.source must be a canonical repository-relative path")
                 continue
             resolved = (root / relative).resolve()
             if root not in resolved.parents or not resolved.is_file():
