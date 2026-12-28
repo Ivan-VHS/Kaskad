@@ -77,6 +77,7 @@ jobs:
             esac
 
             if [[ -f "${path}" && "${path}" == *.json ]]; then
+              # shellcheck disable=SC2016
               node -e '
                 const fs = require("node:fs");
                 const path = process.argv[1];
