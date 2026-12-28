@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 
-def validate_claim_graph(document: Any) -> tuple[list[str], int, int]:
+def validate_claim_graph(document: Any, repository_root: Path | None = None) -> tuple[list[str], int, int]:
     errors: list[str] = []
     if not isinstance(document, dict):
         return ["registry root must be an object"], 0, 0
@@ -98,6 +98,20 @@ def validate_claim_graph(document: Any) -> tuple[list[str], int, int]:
         cyclic = sorted(claim_id for claim_id, degree in indegree.items() if degree > 0)
         errors.append("dependency cycle detected among: " + ", ".join(cyclic))
 
+    if repository_root is not None:
+        root = repository_root.resolve()
+        for claim_id, claim in by_id.items():
+            source = claim.get("source")
+            if not isinstance(source, str) or not source.strip():
+                continue
+            relative = Path(source)
+            if relative.is_absolute() or ".." in relative.parts:
+                errors.append(f"{claim_id}.source must be a safe repository-relative path")
+                continue
+            resolved = (root / relative).resolve()
+            if root not in resolved.parents or not resolved.is_file():
+                errors.append(f"{claim_id}.source does not resolve to a tracked project file: {source}")
+
     return errors, len(by_id), edge_count
 
 
@@ -116,7 +130,7 @@ def main() -> int:
         print(f"claim graph: cannot read registry: {error}", file=sys.stderr)
         return 2
 
-    errors, claim_count, edge_count = validate_claim_graph(document)
+    errors, claim_count, edge_count = validate_claim_graph(document, Path.cwd())
     if errors:
         for error in errors:
             print(f"claim graph: {error}", file=sys.stderr)
