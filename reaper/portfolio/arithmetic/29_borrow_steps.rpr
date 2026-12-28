@@ -1,11 +1,9 @@
-# Kaskad / arithmetic / borrow_steps
-# Pure Reaper reference contract for finite exact K3 arithmetic, research and evidence contracts.
-# Accepted integer range: 0..128. Host adapters must supply verified values.
+# Kaskad / borrow_steps
+# Compatibility facade over the shared declarative finite-metric engine.
+import "../metric_engine.rpr" as metrics
+
 export craft validate_borrow_steps(value) {
-    when kind(value) != "number" { yield "REJECT_TYPE" }
-    when value % 1 != 0 { yield "REJECT_INTEGER" }
-    when value < 0 or value > 128 { yield "REJECT_RANGE" }
-    yield "ACCEPT"
+    yield metrics["evaluate"]("borrow_steps", value, 0, 128)
 }
 
 assert(validate_borrow_steps(0) == "ACCEPT", "lower boundary must be accepted")
