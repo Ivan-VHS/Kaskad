@@ -41,6 +41,12 @@ from .terminal import (
 from .right_zero_words import Word, right_zero_word
 from .review_frontier import build_review_frontier, build_proof_frontier
 from .research_workspace import build_research_workspace
+from .facade import (
+    attach_evidence,
+    calculate_exact,
+    register_hypothesis,
+    validate_computation_plan,
+)
 
 __version__ = "0.2.0"
 
@@ -82,4 +88,8 @@ __all__ = [
     "build_proof_frontier",
     "modular_inverse_radix_power",
     "build_research_workspace",
+    "attach_evidence",
+    "calculate_exact",
+    "register_hypothesis",
+    "validate_computation_plan",
 ]
