@@ -55,6 +55,19 @@ class ClaimGraphTests(unittest.TestCase):
         )
         self.assertTrue(any("repeats dependency A" in error for error in errors))
 
+    status_vocabulary = document.get("status_vocabulary")
+    valid_statuses: set[str] | None = None
+    if status_vocabulary is not None:
+        if (not isinstance(status_vocabulary, list)
+                or not status_vocabulary
+                or not all(isinstance(item, str) and item.strip() for item in status_vocabulary)):
+            errors.append("status_vocabulary must be a non-empty array of strings")
+        elif len(status_vocabulary) != len(set(status_vocabulary)):
+            errors.append("status_vocabulary contains duplicate values")
+        else:
+            valid_statuses = set(status_vocabulary)
+
+
 
 if __name__ == "__main__":
     unittest.main()
