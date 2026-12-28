@@ -1,94 +1,100 @@
-# Kaskad
+# K3 位置记数系统数学研究资料库 / 精确有限参考实现
 
-<p align="center"><strong>K3 位置记数系统的数学研究资料库与精确参考实现。</strong></p>
-<p align="center">[English (US)](README.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md)</p>
+<p align="center"><strong>Kaskad 是可追溯的研究资料库，用于组织定义、假设、主张、证明义务、反例、可复现计算和面向读者的出版内容。</strong></p>
+<p align="center">[English (US)](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)</p>
+<p align="center"><sub>SOVEREIGN EDITION 2027 · K3 RESEARCH ARCHIVE</sub></p>
 
-<p align="center"><img src="assets/screenshots/kaskad-live-site.png" alt="Kaskad research website preview" width="100%"></p>
+## 1. 🜏 本体契约
 
-[CI](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml) · [CodeQL](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml) · [Project Atlas](https://cdn.jsdelivr.net/gh/Ivan-VHS/Kaskad@main/PROJECT_ATLAS.html) · [Machine-readable manifest](project-atlas/atlas.json)
+参考计算在文档规定的有限范围内本地精确执行。Python 3.11+ 和可选 CMake 工具是明确依赖。有限 K3 运算不需要云服务；计算不能证明无界数学命题。
 
-## 研究概览
+## 2. ⚔️ 主权宣言
 
-Kaskad 将数学研究组织为可追溯的定义、假设、主张、证明义务、反例、可复现的计算证据以及面向读者的出版内容。Python 包是有限 K3 运算的精确参考实现。原生 C 工具和静态研究网站是独立的实现与展示层。
+- K3 基数为 `1000 = 10³`。
+- `k` 分隔位置组，不是乘法符号。
+- 保留规范表示所需的零填充。
+- 精确有限运算与浮点近似严格区分。
+- 计算、猜想、定理和独立审查保持不同认识论状态。
 
-## 仓库结构
+## 3. 🩸 血契规范
 
-- 基础层：规范术语、假设、定义和符号约定。
-- K3 系统：以 1000 为基数的位置记数法、规范语法和有限运算。
-- 主张与证明：主张注册表、证明义务、推导过程和审查状态。
-- 反例：已知边界、失败案例和开放问题。
-- 计算证据：可复现的有限实验和实现追踪记录。
-- 出版物与网站：由主要研究记录整理而成的读者材料。
+当前：规范语法、精确有限 Python 运算、主张记录和可复现证据。下一阶段：更严谨的形式证明链接和反例覆盖。Ω：构建机器可检查的研究资料库，使每项主张都关联假设、推导、审查状态和有限证据。
 
-### 网站不是规范研究记录。
+## 4. 🔮 Ω 阶段路线图
 
-静态网站用于导航和展示。定义、假设、证明义务、反例和可复现过程仍保存在源仓库及规范文档中。
+通过 pip 安装 Python 参考包。静态网站在本地提供；原生 C 工具使用独立 CMake 构建。不宣称自编译编译器。
 
-## K3 位置记数系统
+## 5. ⚙️ 自举链
 
-K3 的基数为 B = 1000 = 10³。有限数值由位置组表示，每组的规范系数范围为 0 至 999；每个系数乘以对应的 1000 次幂。分隔符 `k` 用于分隔位置组，不是乘法运算符。规范表示所需的零必须保留。Python 参考包实现了有限 K3 数值的解析、格式化、规范化、精确整数运算、比较和序列化。K3-TI 有限测度 API 使用精确有理数运算；连续积分和浮点近似不属于该精确 API。
-
-## 推荐研究流程
-
-先阅读研究索引，并找到正在讨论的术语或主张对应的规范记录。在引用结论前，先阅读其假设和依赖关系。检查推导时，应将逻辑论证与支持性计算分开。按照文档记录的输入和过程复现实验，并准确说明实验能够证明什么。发布解释性文章时，应链接回主要定义、主张记录和证据。
-
-## 安装精确 Python 参考实现
-
-要求：Python 3.11 或更新版本。
-
-~~~sh
 python -m pip install -e .
-~~~
-
-~~~python
-from kaskad_k3 import add, parse_k3, format_k3
-
-total = add("1k", "1")
-value = parse_k3("1k1")
-
-assert total == "1k1"
-assert value == 1001
-assert format_k3(value) == "1k1"
-~~~
-
-## 运行研究网站
-
-要求：Python 3 和现代浏览器。
-
-~~~sh
 python -m http.server 8080 --directory site
-~~~
-
-在浏览器中打开 http://127.0.0.1:8080。
-
-## 构建原生工具
-
-~~~sh
 cmake -S . -B build
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
+
+~~~sh
+| 非规范位置输入 | 解析规范分组并验证有限范围内的系数。 | 解析器正确不等于数学定理成立。 |
+| 溢出 / 规范化漂移 | 使用精确整数或有理运算，并测试规范化向量。 | 不要外推到未测试范围。 |
+| 认识论夸大 | 将主张关联到假设、证明义务、反例和审查状态。 | 有限计算不是无界证明。 |
 ~~~
 
-Python 参考包与原生工具是独立实现。原生构建成功并不能证明某个数学主张为真。
+## 6. 🛡️ 威胁模型矩阵
 
-## 如何理解证据
+一致性路径包括 Python 测试、K3 规范 parse/format/运算向量、原生 CMake 测试和可复现有限实验。测试通过不能证明定理。
 
-每个研究陈述都应标记正确的认识论状态。定义明确术语；假设说明论证前提；定理必须在其假设下具有有效推导；猜想在得到证明或反例之前保持开放；独立审查记录对某一具体论证的评估；有限计算只报告实际计算范围内的结果。不要在 README、出版物、图示或软件输出中混淆这些类别。
+## 7. 📐 一致性向量
 
-证据模型刻意保持谨慎：计算可以验证有限案例、发现反例或帮助定位实现缺陷，但不能替代对一般性命题的证明。
+python -m pytest
+cmake -S . -B build
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
 
-## 学术诚信与贡献
+~~~sh
+K3 有限值由基数 1000 的位置组表示；每个规范系数在 0..999 之间，并乘以对应的 1000 次幂。K3-TI 有限测度操作使用精确有理数运算。连续积分和浮点近似不属于该精确 API。
+~~~
 
-保留主要来源的可追溯性、引用、署名和第三方声明。修改定义或主张时，应同步更新规范记录及依赖它的出版内容。增加计算功能时，应记录输入范围、算法、精确性保证和限制。将可复现测试数据与解释性文字分开。不得未经证明就把假设提升为定理，也不得将软件测试通过视为数学证明。
+命令定义验证路径，但不承诺通用通过率。请针对精确 commit 查看 CI。
 
-Kaskad 是研究与软件仓库，并不宣称其中每个陈述都已得到独立证明。使用某项结果前，请阅读规范记录、明确假设和审查状态。
+## 8. 🗣️ 错误方言
 
-## 研究导航
+Dark Architect / Mathematical Archive：深墨色、纸白符号、克制的黄铜索引和严谨表格；仅在有助于理解证明或数据关系时使用图示。
 
-[研究索引](docs/INDEX.md) · [V'yunenko 理论](docs/VYUNENKO_THEORY.md) · [K3 规范语法](docs/K3_CANONICAL_SYNTAX.md) · [主张注册表](docs/K3_CLAIM_REGISTRY.json) · [形式认识论与证明框架](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) · [反例与边界](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md) · [实现可追溯性](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md) · [科学数学文档标准](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [书籍索引](book/README.md)
+保留原生异常、解析位置、出错值和操作上下文；不要虚构 K3 稳定错误 ID。
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [ATTRIBUTION_AND_RIGHTS.md](docs/ATTRIBUTION_AND_RIGHTS.md) before changing primary research material. Kaskad is distributed under [Apache-2.0](LICENSE).
+## 9. 🧬 ABI / 类型代数
+
+Kaskad 是独立数学参考资料。其源代码树也作为普通跟踪树纳入 Duck 联邦；这只是源代码组织，不是运行时依赖。Reaper 或 Builder-UPT 可协助运行检查，但不拥有数学真理。
+
+## 10. ⏳ 时间锚点
+
+- Anchor date: **2026-12-28**
+- Baseline commit: `18aad90516bb2f9d0cd1d7f48ab00e65f9c940b2`
+- Git tree object: `f59d9e0647ba7d3ac7e8c1fd3da2a41cfaf4f8ce`
+
+Git commit 和 tree ID 标识精确基线，是原生 Git 对象 ID，不是虚构的 SHA-3 哈希。
+
+## 11. 🎭 美学原型
+
+不把有限实验描述成普遍证明。不将猜想静默升级为定理。不宣称未经支持的浮点属性。网站摘要不能替代规范研究记录。不虚构同行评审。
+
+## 12. 🔄 生态共生
+
+Apache License 2.0。保留 LICENSE、NOTICE 和署名。引用作品、嵌入资源及第三方数据可能具有独立权利；代码许可证不会消除这些权利。
+
+## 13. 🪦 反模式墓园
+
+[研究索引](docs/INDEX.md) · [K3 规范语法](docs/K3_CANONICAL_SYNTAX.md) · [主张注册表](docs/K3_CLAIM_REGISTRY.json) · [形式证明框架](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) · [反例](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)
+
+## 14. 📜 许可证即契约
+
+undefined
+
+## 15. ✍️ 作者签名
+
+仓库所有者 / 维护者标识：`Ivan-VHS`。本文不声明个人 GPG 指纹；请通过 GitHub 元数据核验签名。
+
+**Maintainer seal:** Ivan-VHS · Kaskad · Sovereign Edition 2027
 
 ---
 
-<p align="center"><sub>Kaskad · K3 positional system · Mathematical research · Four-language documentation</sub></p>
+<p align="center"><sub>Definitions before claims. Proof before certainty. Computation with declared scope.</sub></p>
