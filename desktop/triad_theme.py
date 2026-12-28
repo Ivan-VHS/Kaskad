@@ -169,6 +169,16 @@ def apply_theme(root: tk.Misc, app_key: str, mode: str | None = None) -> str:
               foreground=[("selected", colors["selection_text"])])
     style.configure("Treeview.Heading", background=colors["elevated"],
                     foreground=colors["text"], padding=(8, 8))
+    style.configure("TNotebook", background=colors["page"], borderwidth=0, tabmargins=(4, 8, 4, 0))
+    style.configure("TNotebook.Tab", padding=(14, 9), background=colors["elevated"], foreground=colors["text"])
+    style.map("TNotebook.Tab", background=[("selected", colors["selection"]), ("active", colors["hover"])],
+              foreground=[("selected", colors["selection_text"]), ("active", colors["text"])])
+    style.configure("TCheckbutton", background=colors["surface"], foreground=colors["text"], padding=(6, 6))
+    style.map("TCheckbutton", foreground=[("disabled", colors["muted"]), ("active", colors["cta"])])
+    style.configure("TRadiobutton", background=colors["surface"], foreground=colors["text"], padding=(6, 6))
+    style.map("TRadiobutton", foreground=[("disabled", colors["muted"]), ("active", colors["cta"])])
+    style.configure("TProgressbar", background=colors["cta"], troughcolor=colors["elevated"], thickness=8)
+    style.configure("TScrollbar", background=colors["elevated"], troughcolor=colors["page"])
     for widget in _walk(root):
         try:
             if isinstance(widget, tk.Text):
