@@ -1,94 +1,100 @@
 # Kaskad
 
-<p align="center"><strong>Mathematical research corpus and exact reference implementation for the K3 positional system.</strong></p>
-<p align="center">[English (US)](README.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md)</p>
+<p align="center"><strong>MATHEMATICAL RESEARCH CORPUS / EXACT FINITE K3 REFERENCE</strong></p>
+<p align="center">[English (US)](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)</p>
+<p align="center"><sub>SOVEREIGN EDITION 2027 · K3 RESEARCH ARCHIVE</sub></p>
 
-<p align="center"><img src="assets/screenshots/kaskad-live-site.png" alt="Kaskad research website preview" width="100%"></p>
+## 1. 🜏 ONTOLOGICAL CONTRACT
 
-[CI](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml) · [CodeQL](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml) · [Project Atlas](https://cdn.jsdelivr.net/gh/Ivan-VHS/Kaskad@main/PROJECT_ATLAS.html) · [Machine-readable manifest](project-atlas/atlas.json)
+A traceable research corpus for definitions, assumptions, claims, proof obligations, counterexamples, reproducible computation, and reader-facing publications.
 
-## Research overview
+## 2. ⚔️ SOVEREIGNTY DECLARATION
 
-Kaskad organizes mathematical research into traceable definitions, assumptions, claims, proof obligations, counterexamples, reproducible computational evidence, and reader-facing publications. The Python package is an exact reference implementation for finite K3 operations. Native C utilities and the static research website are separate implementation and presentation surfaces.
+Finite reference computation is local and exact within its documented domain. Python 3.11+ and optional CMake tooling are explicit dependencies. Finite K3 operations need no cloud service; computation is not proof of unrestricted mathematics.
 
-## Repository structure
+## 3. 🩸 BLOOD PACT SPEC
 
-- Foundations: canonical terminology, assumptions, definitions, and notation.
-- K3 system: base-1000 positional notation, canonical syntax, and finite operations.
-- Claims and proofs: a claim registry, proof obligations, derivations, and review status.
-- Counterexamples: known boundaries, failed cases, and open questions.
-- Computational evidence: reproducible finite experiments and implementation traces.
-- Publications and website: reader-facing material derived from primary research records.
+- K3 radix: `1000 = 10³`.
+- `k` separates positional groups; it is not multiplication.
+- Preserve canonical zero-padding.
+- Keep exact finite arithmetic separate from floating-point approximation.
+- Keep conjecture, theorem, computation and review status distinct.
 
-### The website is not the canonical research record.
+## 4. 🔮 STAGE Ω ROADMAP
 
-The static site is built for navigation and presentation. Definitions, assumptions, proof obligations, counterexamples, and reproducibility procedures remain in the source repository and its canonical documents.
+Now: canonical syntax, exact finite Python operations, claim records and reproducible evidence. Next: stronger proof links and counterexample coverage. Ω: a machine-checkable corpus where every claim points to assumptions, derivation, review and bounded evidence.
 
-## K3 positional system
+## 5. ⚙️ BOOTSTRAP CHAIN
 
-The K3 radix is B = 1000 = 10³. A finite value is represented by positional groups with canonical coefficients from 0 through 999; each coefficient is multiplied by its corresponding power of 1000. The separator `k` separates positional groups and is not a multiplication operator. Zeroes required by the canonical representation must be preserved. The Python reference package implements parsing, formatting, normalization, exact integer arithmetic, comparison, and serialization for finite K3 values. The K3-TI finite-measure API uses exact rational arithmetic; continuous integrals and floating-point approximations are outside that exact API.
-
-## Recommended research workflow
-
-Begin with the research index and identify the canonical record for the term or claim under discussion. Read its assumptions and dependencies before quoting a result. When checking a derivation, separate the logical argument from any supporting computation. Reproduce finite experiments using the documented inputs and procedure, then state exactly what those experiments establish. When publishing an explanatory text, link it back to the primary definitions, claim records, and evidence.
-
-## Install the exact Python reference
-
-Requirements: Python 3.11 or newer.
+Install the Python reference package with pip. Serve the static site locally. Native C tools use a separate CMake build; no self-compiling compiler is claimed.
 
 ~~~sh
 python -m pip install -e .
-~~~
-
-~~~python
-from kaskad_k3 import add, parse_k3, format_k3
-
-total = add("1k", "1")
-value = parse_k3("1k1")
-
-assert total == "1k1"
-assert value == 1001
-assert format_k3(value) == "1k1"
-~~~
-
-## Run the research website
-
-Requirements: Python 3 and a modern browser.
-
-~~~sh
 python -m http.server 8080 --directory site
-~~~
-
-Open http://127.0.0.1:8080 in a browser.
-
-## Build native utilities
-
-~~~sh
 cmake -S . -B build
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ~~~
 
-The Python reference package and native utilities are independent implementations. A successful native build does not establish the truth of a mathematical claim.
+## 6. 🛡️ THREAT MODEL MATRIX
 
-## How to read the evidence
+| Malformed positional input | Parse canonical groups and validate coefficients in range. | Parser correctness does not prove a theorem. |
+| Overflow / normalization drift | Use exact integer or rational operations; test normalization vectors. | Do not infer correctness outside tested finite bounds. |
+| Epistemic overclaim | Link claims to assumptions, proof obligations, counterexamples and review state. | A finite computation is not an unrestricted proof. |
 
-Every research statement should be assigned the right epistemic status. A definition fixes terminology; an assumption states a premise; a theorem requires a valid derivation under its assumptions; a conjecture remains open until proved or refuted; an independent review records an assessment of a specific argument; and a finite computation reports results only for its actual domain. Do not collapse these categories in the README, publications, diagrams, or software output.
+## 7. 📐 CONFORMANCE VECTORS
 
-The evidence model is deliberately conservative: a computation may confirm a finite case, expose a counterexample, or help detect an implementation defect. It does not replace a proof for an unrestricted statement.
+Use Python tests, canonical K3 parse/format/operation vectors, native CMake tests and reproducible finite experiments. A passing test is not a proof of a theorem.
 
-## Scientific integrity and contribution
+~~~sh
+python -m pytest
+cmake -S . -B build
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+~~~
 
-Preserve primary-source traceability, citations, attribution, and third-party notices. When changing a definition or claim, update its canonical record and any dependent publications. A computational addition should document its input domain, algorithm, exactness guarantees, and limitations. Keep reproducible test data separate from explanatory prose. Do not silently upgrade a hypothesis to a theorem or treat a passing software test as a proof.
+Commands define the verification route; they do not promise a universal pass rate. Check CI for this exact commit.
 
-Kaskad is a research and software repository, not a claim that every listed statement has been independently proved. Read the canonical record, stated assumptions, and review status before relying on a result.
+## 8. 🗣️ ERROR DIALECT
 
-## Research navigation
+K3 finite values use radix-1000 positional groups; each canonical coefficient is 0..999 multiplied by its corresponding power of 1000. K3-TI finite-measure operations use exact rational arithmetic. Continuous integration and floating-point approximation are outside that exact API.
 
-[Research index](docs/INDEX.md) · [V'yunenko Theory](docs/VYUNENKO_THEORY.md) · [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md) · [Claim registry](docs/K3_CLAIM_REGISTRY.json) · [Formal epistemic and proof framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) · [Counterexamples and boundaries](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md) · [Implementation traceability](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md) · [Scientific documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [Book index](book/README.md)
+Preserve native exception, parser position, offending value, and operation context. Do not invent stable K3 error IDs.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [ATTRIBUTION_AND_RIGHTS.md](docs/ATTRIBUTION_AND_RIGHTS.md) before changing primary research material. Kaskad is distributed under [Apache-2.0](LICENSE).
+## 9. 🧬 ABI / TYPE ALGEBRA
+
+Dark Architect / Mathematical Archive: deep ink, paper-white notation, restrained brass indexing, rigorous tables, and diagrams only where they clarify a proof or data relation.
+
+## 10. ⏳ TEMPORAL ANCHOR
+
+- Anchor date: **2026-12-28**
+- Baseline commit: `18aad90516bb2f9d0cd1d7f48ab00e65f9c940b2`
+- Git tree object: `f59d9e0647ba7d3ac7e8c1fd3da2a41cfaf4f8ce`
+
+Git commit and tree IDs identify the exact baseline; they are native Git object IDs, not invented SHA-3 hashes.
+
+## 11. 🎭 AESTHETIC ARCHETYPE
+
+Kaskad remains an independent mathematical reference. Its source tree is also tracked in Duck's federation; that is source organization, not runtime dependency. Reaper or Builder-UPT may orchestrate checks but do not own mathematical truth.
+
+## 12. 🔄 ECOSYSTEM SYMBIOSIS
+
+No finite experiment presented as universal proof. No conjecture silently promoted to theorem. No unsupported floating-point claims. No website summary replacing canonical records. No fabricated peer review.
+
+## 13. 🪦 ANTI-PATTERNS GRAVEYARD
+
+Apache License 2.0. Preserve LICENSE, NOTICE and attribution. Cited works, embedded assets and third-party data may have separate rights; the code license does not erase them.
+
+## 14. 📜 LICENSE AS COVENANT
+
+[Research index](docs/INDEX.md) · [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md) · [Claim registry](docs/K3_CLAIM_REGISTRY.json) · [Proof framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md) · [Counterexamples](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)
+
+## 15. ✍️ AUTHORIAL SIGNATURE
+
+Repository owner / maintainer handle: `Ivan-VHS`. No personal GPG fingerprint is asserted; verify signatures through GitHub metadata.
+
+**Maintainer seal:** Ivan-VHS · Kaskad · Sovereign Edition 2027
 
 ---
 
-<p align="center"><sub>Kaskad · K3 positional system · Mathematical research · Four-language documentation</sub></p>
+<p align="center"><sub>Definitions before claims. Proof before certainty. Computation with declared scope.</sub></p>
