@@ -61,6 +61,8 @@ def evaluate_k3_operation(left: str, right: str, operation: str) -> K3WorkbenchR
         raise TypeError("K3 operands must be text.")
     if len(left) > _MAX_OPERAND_LENGTH or len(right) > _MAX_OPERAND_LENGTH:
         raise ValueError(f"Each K3 operand is limited to {_MAX_OPERAND_LENGTH} characters.")
+    if not left.strip() or not right.strip():
+        raise ValueError("both K3 operands are required")
 
     left_value = parse_k3(left)
     right_value = parse_k3(right)
