@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F2EEDF">
+<meta name="theme-color" content="#0A0A0A">
 <meta name="description" content="A connected mathematical research corpus centered on V'yunenko Theory and the K3 positional system, with definitions, assumptions, proof boundaries and computational evidence kept distinct.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ivan-VHS">
@@ -160,6 +160,45 @@ input,select,textarea{border-radius:12px;border-color:var(--ivhs-polish-edge)}
 @media(max-width:620px){.container{width:min(100% - 28px,1220px)}.nav-links{gap:12px}.hero{padding-top:clamp(48px,12vw,78px)}.feature-grid,.grid{grid-template-columns:1fr}.console,.arch-panel,.start-box,.note-panel{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
+
+ 
+/* Sovereign research adapter: preserve the editorial serif, make evidence surfaces quiet and legible. */
+:root {
+  color-scheme: dark;
+  --bg: #0A0A0A;
+  --paper: #1A1A1A;
+  --surface: #1A1A1A;
+  --surface-raised: #2A2A2A;
+  --ink: #FFFFFF;
+  --muted: #BDBDBD;
+  --line: #3A3A3A;
+  --forest: #D4AF37;
+  --sage: #8A8A8A;
+  --copper: #D4AF37;
+  --radius: 4px;
+  --shadow: 0 16px 40px rgba(0,0,0,.28);
+}
+body { color: var(--ink); background: #0A0A0A; }
+.site-header { background: rgba(10,10,10,.94); border-color: var(--line); }
+.brand-mark { color: #0A0A0A; background: #D4AF37; box-shadow: none; }
+.nav-links, .hero-copy, .intro, .theory-copy, .evidence-copy { color: var(--muted); }
+.console, .card, .specimen, .example, .theory-card, .evidence-card,
+.library-card, .start-box, .note-panel {
+  color: var(--ink);
+  border-color: var(--line);
+  background: #1A1A1A;
+  box-shadow: none;
+}
+.nav-cta, .button.primary { color: #0A0A0A; background: #D4AF37; border-color: #D4AF37; }
+.button.secondary { color: #FFFFFF; background: #2A2A2A; border-color: var(--line); }
+a:hover { color: #D4AF37; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #D4AF37; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
 </style>
 <link rel="stylesheet" href="../design-system/ivhs-concept-2027.css">
   <link rel="stylesheet" href="research-editorial-polish.css">
