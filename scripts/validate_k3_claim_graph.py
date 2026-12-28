@@ -22,18 +22,38 @@ def validate_claim_graph(document: Any) -> tuple[list[str], int, int]:
     if not isinstance(claims, list):
         return ["claims must be an array"], 0, 0
 
+    status_vocabulary = document.get("status_vocabulary")
+    valid_statuses: set[str] | None = None
+    if status_vocabulary is not None:
+        if (not isinstance(status_vocabulary, list)
+                or not status_vocabulary
+                or not all(isinstance(item, str) and item.strip() for item in status_vocabulary)):
+            errors.append("status_vocabulary must be a non-empty array of strings")
+        elif len(status_vocabulary) != len(set(status_vocabulary)):
+            errors.append("status_vocabulary contains duplicate values")
+        else:
+            valid_statuses = set(status_vocabulary)
+
     by_id: dict[str, dict[str, Any]] = {}
     for index, claim in enumerate(claims):
         if not isinstance(claim, dict):
             errors.append(f"claims[{index}] must be an object")
             continue
         claim_id = claim.get("id")
-        if not isinstance(claim_id, str) or not claim_id:
+        if not isinstance(claim_id, str) or not claim_id.strip():
             errors.append(f"claims[{index}].id must be a non-empty string")
             continue
         if claim_id in by_id:
             errors.append(f"duplicate claim id: {claim_id}")
             continue
+        if valid_statuses is not None:
+            for field in ("kind", "statement", "source", "proof_reference", "independent_review"):
+                value = claim.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    errors.append(f"{claim_id}.{field} must be a non-empty string")
+            status = claim.get("evidence_status")
+            if not isinstance(status, str) or status not in valid_statuses:
+                errors.append(f"{claim_id}.evidence_status is not in status_vocabulary")
         by_id[claim_id] = claim
 
     edge_count = 0
