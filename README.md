@@ -42,3 +42,9 @@ Then open http://localhost:8080.
 A computation can check a finite case or support an observation; it does not replace a mathematical proof. Conjectures, estimates, and proven results retain distinct statuses.
 
 **Explore:** [Research corpus](book/) · [Documentation](docs/) · [K3 package](https://pypi.org/project/kaskad-k3/) · [Documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [Institute charter](docs/KASKAD_INSTITUTE_CHARTER.md) · [Releases](https://github.com/Ivan-VHS/Kaskad/releases) · [License](LICENSE) · [Licensing & collaboration](LICENSING_AND_COLLABORATION.md)
+
+## Reaper research-integrity integration
+
+[reaper-ops/research_integrity.rpr](reaper-ops/research_integrity.rpr) · [Integration contract](reaper-ops/README.md)
+
+Checks claim/evidence links, research graph references and reproducibility records without promoting computation to proof.
