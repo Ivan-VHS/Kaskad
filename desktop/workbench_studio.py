@@ -261,8 +261,8 @@ class KaskadWorkbench(tk.Tk):
 
         style.configure(".", background=p["surface"], foreground=p["text"], font=("Segoe UI", self._font_size))
         style.configure("TFrame", background=p["page"])
-        style.configure("Panel.TFrame", background=p["surface"], relief="flat", borderwidth=1)
-        style.configure("Raised.TFrame", background=p["surfaceRaised"])
+        style.configure("Panel.TFrame", background=p["surface"], relief="ridge", borderwidth=1)
+        style.configure("Raised.TFrame", background=p["surfaceRaised"], relief="groove", borderwidth=1)
         style.configure("Page.TFrame", background=p["page"])
         style.configure("TLabel", background=p["surface"], foreground=p["text"])
         style.configure("Page.TLabel", background=p["page"], foreground=p["text"])
