@@ -1,11 +1,9 @@
-# Kaskad / parsing / malformed_tokens
-# Pure Reaper reference contract for finite exact K3 arithmetic, research and evidence contracts.
-# Accepted integer range: 0..4096. Host adapters must supply verified values.
+# Kaskad / malformed_tokens
+# Compatibility facade over the shared declarative finite-metric engine.
+import "../metric_engine.rpr" as metrics
+
 export craft validate_malformed_tokens(value) {
-    when kind(value) != "number" { yield "REJECT_TYPE" }
-    when value % 1 != 0 { yield "REJECT_INTEGER" }
-    when value < 0 or value > 4096 { yield "REJECT_RANGE" }
-    yield "ACCEPT"
+    yield metrics["evaluate"]("malformed_tokens", value, 0, 4096)
 }
 
 assert(validate_malformed_tokens(0) == "ACCEPT", "lower boundary must be accepted")

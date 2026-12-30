@@ -1,11 +1,9 @@
-# Kaskad / evidence / evidence_timestamp_ms
-# Pure Reaper reference contract for finite exact K3 arithmetic, research and evidence contracts.
-# Accepted integer range: 0..4102444800000. Host adapters must supply verified values.
+# Kaskad / evidence_timestamp_ms
+# Compatibility facade over the shared declarative finite-metric engine.
+import "../metric_engine.rpr" as metrics
+
 export craft validate_evidence_timestamp_ms(value) {
-    when kind(value) != "number" { yield "REJECT_TYPE" }
-    when value % 1 != 0 { yield "REJECT_INTEGER" }
-    when value < 0 or value > 4102444800000 { yield "REJECT_RANGE" }
-    yield "ACCEPT"
+    yield metrics["evaluate"]("evidence_timestamp_ms", value, 0, 4102444800000)
 }
 
 assert(validate_evidence_timestamp_ms(0) == "ACCEPT", "lower boundary must be accepted")

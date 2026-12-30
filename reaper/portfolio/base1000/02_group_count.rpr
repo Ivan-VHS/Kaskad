@@ -1,11 +1,9 @@
-# Kaskad / base1000 / group_count
-# Pure Reaper reference contract for finite exact K3 arithmetic, research and evidence contracts.
-# Accepted integer range: 1..128. Host adapters must supply verified values.
+# Kaskad / group_count
+# Compatibility facade over the shared declarative finite-metric engine.
+import "../metric_engine.rpr" as metrics
+
 export craft validate_group_count(value) {
-    when kind(value) != "number" { yield "REJECT_TYPE" }
-    when value % 1 != 0 { yield "REJECT_INTEGER" }
-    when value < 1 or value > 128 { yield "REJECT_RANGE" }
-    yield "ACCEPT"
+    yield metrics["evaluate"]("group_count", value, 1, 128)
 }
 
 assert(validate_group_count(1) == "ACCEPT", "lower boundary must be accepted")

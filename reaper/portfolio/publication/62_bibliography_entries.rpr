@@ -1,11 +1,9 @@
-# Kaskad / publication / bibliography_entries
-# Pure Reaper reference contract for finite exact K3 arithmetic, research and evidence contracts.
-# Accepted integer range: 0..10000. Host adapters must supply verified values.
+# Kaskad / bibliography_entries
+# Compatibility facade over the shared declarative finite-metric engine.
+import "../metric_engine.rpr" as metrics
+
 export craft validate_bibliography_entries(value) {
-    when kind(value) != "number" { yield "REJECT_TYPE" }
-    when value % 1 != 0 { yield "REJECT_INTEGER" }
-    when value < 0 or value > 10000 { yield "REJECT_RANGE" }
-    yield "ACCEPT"
+    yield metrics["evaluate"]("bibliography_entries", value, 0, 10000)
 }
 
 assert(validate_bibliography_entries(0) == "ACCEPT", "lower boundary must be accepted")
