@@ -1,13 +1,8 @@
 # Kaskad: Vyunenko Theory K3 Research Corpus
 
-> **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
-> **Competitive readiness:** [COMPETITIVE_READINESS.md](COMPETITIVE_READINESS.md)
+![Ivan-VHS](assets/ivan-vhs-brand.svg)
 
-**Главный центр приложения:** [Control Center](control-center/) · [Карта системы](CONTROL_CENTER.md).
-
-
-<p align="center"><strong>Mathematical research corpus and K3 positional system.</strong></p>
-<p align="center">[English](README.en.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)</p>
+**A mathematical research repository for the K3 positional system and its formal, computational and explanatory records.**
 
 Kaskad keeps mathematical definitions, claims, proof obligations, computational experiments and reader-facing publications in one traceable repository. Its Python package provides an exact reference implementation for finite K3 operations; native C tools and the static research website are separate implementation surfaces.
 
