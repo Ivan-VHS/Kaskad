@@ -5,9 +5,9 @@
 **Главный центр приложения:** [Control Center](control-center/) · [Карта системы](CONTROL_CENTER.md).
 
 
-![Kaskad — Ivan-VHS portfolio hero](docs/uiux/hero.svg)
+![Kaskad — Proof Cartography](docs/uiux/hero.svg)
 
-**IVAN-VHS / IMPERIAL NOIR & GLASS.** This repository is part of an evidence-led engineering portfolio. The shared parent layer unifies contrast and typography while preserving Kaskad's research identity, mathematical notation and scientific data semantics. [Portfolio brand standard](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_BRAND_STANDARD_V1.md).
+**Visual atlas:** [Identity Profile](docs/visual-atlas/IDENTITY.md) · [Research Atlas (SVG)](docs/visual-atlas/atlas.svg) · [Tooling Map (SVG)](docs/visual-atlas/TOOLING.svg).
 
 
 **A mathematical research repository for the K3 positional system and its formal, computational and explanatory records.**

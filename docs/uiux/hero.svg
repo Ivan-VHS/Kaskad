@@ -1,36 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
-<title id="title">KASKAD — IVAN-VHS PORTFOLIO</title>
-<desc id="desc">K3 MATHEMATICAL RESEARCH. Imperial Noir &amp; Glass portfolio presentation with a restrained VHS timecode and signal motif.</desc>
-<defs>
-  <linearGradient id="noir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050505"/><stop offset=".58" stop-color="#101010"/><stop offset="1" stop-color="#181818"/></linearGradient>
-  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#F5F2E9" stroke-opacity=".055" stroke-width="1"/></pattern>
-  <pattern id="scan" width="1" height="5" patternUnits="userSpaceOnUse"><path d="M0 0H1" stroke="#FFFFFF" stroke-opacity=".11" stroke-width="1"/></pattern>
-</defs>
-<rect width="1200" height="320" fill="url(#noir)"/>
-<rect width="1200" height="320" fill="url(#grid)"/>
-<rect width="1200" height="320" fill="url(#scan)" opacity=".18"/>
-<path d="M0 0H1200V5H0Z" fill="#FFD700"/>
-<path d="M0 315H1200V320H0Z" fill="#FFD700" opacity=".78"/>
-<path d="M56 54V266" stroke="#FFD700" stroke-width="4"/>
-<path d="M68 54H82M68 266H82" stroke="#FFD700" stroke-width="2"/>
-<g font-family="Inter, Segoe UI, Arial, sans-serif">
-  <text x="104" y="67" fill="#FFD700" font-size="17" font-weight="700" letter-spacing="5">IVAN-VHS // IMPERIAL NOIR &amp; GLASS</text>
-  <text x="100" y="165" fill="#F5F2E9" font-size="76" font-weight="750" letter-spacing="1">KASKAD</text>
-  <text x="104" y="211" fill="#F5F2E9" font-size="22" font-weight="600" letter-spacing="1.2">K3 MATHEMATICAL RESEARCH</text>
-  <text x="104" y="264" fill="#A6A6A6" font-family="JetBrains Mono, Cascadia Code, Consolas, monospace" font-size="13" letter-spacing="2.5">BUILT WITH INTENT · PROVEN WITH EVIDENCE</text>
-</g>
-<g transform="translate(866 55)">
-  <rect x="0" y="0" width="276" height="210" rx="3" fill="#101010" fill-opacity=".72" stroke="#F5F2E9" stroke-opacity=".16"/>
-  <path d="M16 18H260M16 192H260" stroke="#F5F2E9" stroke-opacity=".12"/>
-  <text x="18" y="39" fill="#A6A6A6" font-family="JetBrains Mono, Cascadia Code, Consolas, monospace" font-size="10" letter-spacing="2">SIGNAL / FRAME 01</text>
-  <circle cx="82" cy="105" r="38" fill="none" stroke="#F5F2E9" stroke-opacity=".58" stroke-width="2"/>
-  <circle cx="82" cy="105" r="12" fill="none" stroke="#6F9D8C" stroke-width="3"/>
-  <circle cx="194" cy="105" r="38" fill="none" stroke="#F5F2E9" stroke-opacity=".58" stroke-width="2"/>
-  <circle cx="194" cy="105" r="12" fill="none" stroke="#6F9D8C" stroke-width="3"/>
-  <path d="M120 105H156M156 105L165 96M156 105L165 114" fill="none" stroke="#FFD700" stroke-width="2"/>
-  <path d="M20 163H45L55 151L65 175L76 157L86 163H116L126 154L136 171L148 163H252" fill="none" stroke="#6F9D8C" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
-  <text x="18" y="184" fill="#FFD700" font-family="JetBrains Mono, Cascadia Code, Consolas, monospace" font-size="10" letter-spacing="2">TC 00:13:26:04</text>
-</g>
-<path d="M824 281H1144" stroke="#FFD700" stroke-opacity=".4"/>
-<path d="M824 276V286M1144 276V286" stroke="#FFD700" stroke-opacity=".75"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="t d">
+<title id="t">Kaskad — Proof Cartography</title><desc id="d">A mathematical field atlas for K3 positional notation, proof obligations and exact finite computation.</desc>
+<rect width="1200" height="320" fill="#F2EEDF"/><path d="M0 0H1200V320H0Z" fill="#E9E4D2"/>
+<g fill="none" stroke="#91A97C" opacity=".34"><path d="M0 40C160 10 220 80 360 48S610 12 760 62 1000 92 1200 36"/><path d="M0 66C160 36 220 106 360 74S610 38 760 88 1000 118 1200 62"/><path d="M0 92C160 62 220 132 360 100S610 64 760 114 1000 144 1200 88"/></g>
+<g transform="translate(730 36)"><path d="M20 20H380V82H20Z" fill="#23483D"/><path d="M70 102H430V164H70Z" fill="#91A97C"/><path d="M120 184H480V246H120Z" fill="#9B6546"/><g font-family="Georgia,serif" font-size="29" font-weight="bold" fill="#F2EEDF"><text x="200" y="61" text-anchor="middle">FOUNDATIONS</text><text x="250" y="143" text-anchor="middle">CLAIMS / PROOFS</text><text x="300" y="225" text-anchor="middle">FINITE LAB</text></g><path d="M405 82l25 20M455 164l25 20" stroke="#29332D" stroke-width="3"/></g>
+<g font-family="Georgia,serif"><text x="55" y="65" fill="#9B6546" font-size="16" font-style="italic">A field atlas for exact positional research</text><text x="55" y="154" fill="#23483D" font-size="77" font-weight="bold" letter-spacing="-2">KASKAD</text><text x="60" y="196" fill="#29332D" font-size="25">Proof Cartography</text><text x="60" y="238" fill="#596B5D" font-size="16">K3 positional system · radix B = 1000</text></g>
+<path d="M54 275H640" stroke="#9B6546" stroke-width="2"/><circle cx="640" cy="275" r="6" fill="#9B6546"/>
+<g font-family="monospace" font-size="10" fill="#23483D"><text x="54" y="300">DEFINITION</text><text x="155" y="300">→</text><text x="180" y="300">CLAIM</text><text x="255" y="300">→</text><text x="280" y="300">OBLIGATION</text><text x="395" y="300">→</text><text x="420" y="300">EVIDENCE</text></g>
 </svg>
