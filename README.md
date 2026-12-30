@@ -28,11 +28,9 @@
 
 > **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
 
-## Research corpus
+![Kaskad — Ivan-VHS portfolio hero](docs/uiux/hero.svg)
 
-\[
-B = 1000 = 10^3,\qquad N = \sum_{i=0}^{m} a_i B^i.
-\]
+**IVAN-VHS / IMPERIAL NOIR & GLASS.** This repository is part of an evidence-led engineering portfolio. The shared parent layer unifies contrast and typography while preserving Kaskad's research identity, mathematical notation and scientific data semantics. [Portfolio brand standard](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_BRAND_STANDARD_V1.md).
 
 The symbol 'k' separates adjacent thousand-based positional groups. It is a group separator, not a multiplication sign.
 
