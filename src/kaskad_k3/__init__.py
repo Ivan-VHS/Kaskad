@@ -96,3 +96,17 @@ __all__ = [
     "MAX_BATCH_OPERATIONS",
     "evaluate_batch",
 ]
+
+from .computation_pipeline import (
+    ComputationPlan,
+    ComputationPlanError,
+    ComputationTask,
+    InputArtifact,
+    PlanValidation,
+    ResourceBudget,
+    TaskResult,
+    result_chain_payload,
+    sha256_json,
+    validate_plan,
+    validate_result_chain,
+)
