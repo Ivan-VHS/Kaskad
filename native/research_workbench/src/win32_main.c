@@ -30,7 +30,7 @@ enum {
     ID_WORKBENCH_LABEL = 1012,
     ID_INSPECTOR_LABEL = 1013,
     ID_RESULTS_LABEL = 1014,
-    ID_SAVE_DRAFT = 1015
+    ID_FOCUS_SEARCH = 1015
 };
 
 #define KW_WINDOW_CLASS L"KaskadNativeResearchWorkbench"
@@ -1350,21 +1350,8 @@ static LRESULT CALLBACK window_proc(HWND window, UINT message,
             search_current_source();
             return 0;
         }
-        if (LOWORD(wparam) == ID_SAVE_DRAFT && HIWORD(wparam) == BN_CLICKED) {
-            save_draft_file();
-            return 0;
-        }
-        if (LOWORD(wparam) == ID_DOCUMENT && HIWORD(wparam) == EN_CHANGE) {
-            g_document_dirty = SendMessageW(g_document, EM_GETMODIFY, 0, 0) != 0;
-            EnableWindow(g_find_button,
-                g_document_is_file && g_path_is_searchable && !g_document_dirty &&
-                GetWindowTextLengthW(g_search) > 0 ? TRUE : FALSE);
-            if (g_document_dirty) {
-                set_status(L"Unsaved draft edits. Save Draft to write a separate user-owned file.");
-            }
-            return 0;
-        }
-        if (LOWORD(wparam) == ID_CLEAR && HIWORD(wparam) == BN_CLICKED) {
+        if (LOWORD(wparam) == ID_CLEAR &&
+            (HIWORD(wparam) == BN_CLICKED || HIWORD(wparam) == 1u)) {
             SetWindowTextW(g_search, L"");
             SetWindowTextW(g_results,
                 L"Search output cleared. The selected source remains unchanged.");
