@@ -46,6 +46,8 @@ from .batch import K3BatchError, MAX_BATCH_OPERATIONS, evaluate_batch
 
 from .batch import K3BatchError, MAX_BATCH_OPERATIONS, evaluate_batch
 
+from .batch import K3BatchError, MAX_BATCH_OPERATIONS, evaluate_batch
+
 __version__ = "0.2.0"
 
 __all__ = [
