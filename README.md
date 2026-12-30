@@ -1,10 +1,12 @@
 # Kaskad — mathematical research corpus and K3 positional system
 
-<p align="center">
-  <img src="assets/ivan-vhs-brand.svg" alt="Ivan-VHS — Kaskad" width="800">
-</p>
+## Language editions
 
-![Ivan-VHS brand identity](assets/ivan-vhs-brand.svg)
+- [English](README.en.md)
+- [Українська](README.uk.md)
+- [中文](README.zh-CN.md)
+
+**Normative research governance:** [Cascade documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [Kaskad Institute Charter](docs/KASKAD_INSTITUTE_CHARTER.md) · [KTM-1 knowledge transition model](docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.md)
 
 > **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
 
