@@ -1,0 +1,62 @@
+{
+  "schema": "ivhs.ui-implementation-profile.v1",
+  "version": "1.0.0",
+  "repository": "Ivan-VHS/Kaskad",
+  "product": "Kaskad Research Workbench",
+  "status": "ui-shell-not-yet-implemented",
+  "primary_surface": "native-k3/Package.swift (core package only; no app shell found)",
+  "renderer": {
+    "framework": "SwiftUI proposed as a macOS-native shell; no UI target exists yet",
+    "language": "Swift 6 + C K3Core",
+    "platform": "macOS-native workbench proposal; core library remains portable",
+    "maturity": "proposed"
+  },
+  "supporting_stack": [
+    "Swift Package Manager",
+    "Swift 6",
+    "C11 K3Core",
+    "JSON/Markdown/LaTeX research records",
+    "Reaper and Pytyliki support contracts"
+  ],
+  "shared_contracts": [
+    "Ivan-VHS/Reaper:docs/UI_ECOSYSTEM_REWORK_V1.md",
+    "Ivan-VHS/Reaper:schemas/ivhs-ui-implementation-profile.v1.schema.json",
+    "K3 word parse/canonicalization contract"
+  ],
+  "reuse_from": [
+    {
+      "repository": "Ivan-VHS/Reaper",
+      "contract": "versioned research/workflow schemas and report orchestration",
+      "mode": "schema"
+    },
+    {
+      "repository": "Ivan-VHS/Pytyliki",
+      "contract": "bounded exact arithmetic and reproducible finite computation",
+      "mode": "versioned-data"
+    }
+  ],
+  "owned_surfaces": [
+    "foundation and notation browser",
+    "claim ledger",
+    "proof obligation viewer",
+    "proof/counterexample comparison",
+    "finite computation lab",
+    "publication preview"
+  ],
+  "guardrails": [
+    "Do not alter definitions, axioms, theorem statements or proof text as a side effect of UI changes.",
+    "A finite computation receipt never upgrades an open conjecture to a theorem.",
+    "Keep epistemic status and provenance visible.",
+    "The native UI is a projection of canonical research records, not a competing source of truth."
+  ],
+  "next_steps": [
+    "First create a minimal SwiftUI app target that consumes the existing K3Swift package without moving domain logic into the view layer.",
+    "Add claim/proof navigation and exact canonical-word preview before implementing advanced visualizations.",
+    "Keep any numerical chart annotated with domain, precision and error bounds."
+  ],
+  "validation": [
+    "Run swift test for native-k3 before introducing a UI target.",
+    "Add view-model tests over known K3Word vectors and epistemic-state fixtures.",
+    "Verify read-only source projection and offline availability."
+  ]
+}
