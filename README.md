@@ -1,6 +1,9 @@
 # Kaskad: Vyunenko Theory K3 Research Corpus
 
-> **Product experience:** [IVHS Modern Product System 2027](docs/IVHS_MODERN_PRODUCT_SYSTEM_2027.md)
+<p align="center"><strong>Ivan-VHS</strong> · <a href="https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_BRAND_STANDARD_V1.md">Ivan-VHS Portfolio Brand Standard v1</a></p>
+
+<p align="center"><strong>Mathematical research corpus and K3 positional system.</strong></p>
+<p align="center">[English](README.en.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)</p>
 
 > **Design system:** [Shared IVHS design system](design-system/README.md) · [Color](design-system/IVHS_COLOR_SYSTEM_V1.md) · [Typography](design-system/TYPOGRAPHY_SYSTEM_V1.md)
 

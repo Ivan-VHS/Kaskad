@@ -30,6 +30,7 @@ from .core import (
 )
 
 from .arithmetic import modular_inverse_radix_power
+from .batch import K3BatchError, MAX_BATCH_OPERATIONS, evaluate_batch
 
 from .terminal import (
     TerminalIntegralError,
@@ -82,6 +83,9 @@ __all__ = [
     "build_review_frontier",
     "build_proof_frontier",
     "modular_inverse_radix_power",
+    "K3BatchError",
+    "MAX_BATCH_OPERATIONS",
+    "evaluate_batch",
     "build_research_workspace",
     "K3BatchError",
     "MAX_BATCH_OPERATIONS",
