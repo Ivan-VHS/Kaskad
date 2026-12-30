@@ -1,6 +1,8 @@
 # Kaskad: Vyunenko Theory K3 Research Corpus
 
-> A mathematical research repository and exact reference implementation for finite base-1000 cascade numbers, their algebraic operations and related computational models.
+> **Product experience:** [IVHS Modern Product System 2027](docs/IVHS_MODERN_PRODUCT_SYSTEM_2027.md)
+
+> Карта проектов: [единый каталог проектов Ivan-VHS](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_INDEX.md).
 
 **English** · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
