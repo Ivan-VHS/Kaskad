@@ -1,0 +1,61 @@
+name: Kaskad claim graph Reaper scene
+
+on:
+  push:
+    branches: [main, "feat/**"]
+    paths:
+      - "reaper/claim_graph_view.rpr"
+      - "ui/kaskad_claim_graph_scene_v1.rpr"
+      - "tests/kaskad_claim_graph_scene_checks.rpr"
+      - "frameworks/native_ui_scene_v1.rpr"
+      - ".github/workflows/kaskad-claim-graph-scene.yml"
+  pull_request:
+    paths:
+      - "reaper/claim_graph_view.rpr"
+      - "ui/kaskad_claim_graph_scene_v1.rpr"
+      - "tests/kaskad_claim_graph_scene_checks.rpr"
+      - "frameworks/native_ui_scene_v1.rpr"
+      - ".github/workflows/kaskad-claim-graph-scene.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reaper-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out Kaskad
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check out the pinned Reaper reference runtime
+        uses: actions/checkout@v7
+        with:
+          repository: Ivan-VHS/Reaper
+          ref: 577bc5d8b55b4a1ca93b3d509ded20205d976ce3
+          path: .reaper-toolchain
+          persist-credentials: false
+      - name: Set up the reference runtime
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install the pinned Reaper runtime
+        run: python -m pip install -e .reaper-toolchain
+      - name: Parse and type-check the graph view model
+        run: python -m reaper --check reaper/claim_graph_view.rpr
+      - name: Parse and type-check the native UI scene
+        run: python -m reaper --check ui/kaskad_claim_graph_scene_v1.rpr
+      - name: Parse and type-check the regression suite
+        run: python -m reaper --check tests/kaskad_claim_graph_scene_checks.rpr
+      - name: Execute claim graph model and scene regressions
+        run: |
+          set -euo pipefail
+          python -m reaper tests/kaskad_claim_graph_scene_checks.rpr | tee claim-graph-scene-tests.txt
+          grep -qx "KASKAD_CLAIM_GRAPH_MODEL_AND_SCENE_V1:PASS" claim-graph-scene-tests.txt
+      - name: Execute regressions on the VM engine
+        run: |
+          set -euo pipefail
+          python -m reaper --engine vm tests/kaskad_claim_graph_scene_checks.rpr | tee claim-graph-scene-vm.txt
+          grep -qx "KASKAD_CLAIM_GRAPH_MODEL_AND_SCENE_V1:PASS" claim-graph-scene-vm.txt

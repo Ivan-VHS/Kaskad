@@ -46,3 +46,17 @@ The application is read-only. No remote repository browsing, recursive corpus in
 ## Verification status
 
 The portable catalog validation, native search tests and function-access tests must be shown from their actual CTest results. The Windows native UI build is separate host evidence. A passing build or test never establishes mathematical truth.
+
+
+## Reaper claim graph scene — planned host binding
+
+The semantic UI scene is declared in `ui/kaskad_claim_graph_scene_v1.rpr`.
+The data projection and interaction contracts are declared in
+`reaper/claim_graph_view.rpr`. They describe the graph/search/inspector UI,
+direct relationship navigation, evidence-status distribution, source list
+and structural validation without changing canonical records.
+
+The scene contract is host-neutral. It does not itself create pixels or a
+window, and the current Win32 command deck does not yet render it. Loading
+`docs/K3_CLAIM_DEPENDENCY_GRAPH.v1.json` and binding the declared view model
+to a selected native host remain explicit integration steps.
