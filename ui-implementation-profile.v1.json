@@ -2,21 +2,22 @@
   "schema": "ivhs.ui-implementation-profile.v1",
   "version": "1.0.0",
   "repository": "Ivan-VHS/Kaskad",
-  "product": "Kaskad Research Workbench",
-  "status": "ui-shell-not-yet-implemented",
-  "primary_surface": "native-k3/Package.swift (core package only; no app shell found)",
+  "product": "Kaskad K3 Research Workbench",
+  "status": "existing-native-ui-partial",
+  "primary_surface": "src/kaskad_k3/workbench_studio.py",
   "renderer": {
-    "framework": "SwiftUI proposed as a macOS-native shell; no UI target exists yet",
-    "language": "Swift 6 + C K3Core",
-    "platform": "macOS-native workbench proposal; core library remains portable",
-    "maturity": "proposed"
+    "framework": "Tk/ttk native desktop",
+    "language": "Python 3.11 over canonical K3Core/K3Swift and Kaskad research services",
+    "platform": "Windows, Linux and macOS where Tk is available",
+    "maturity": "implemented-partial"
   },
   "supporting_stack": [
-    "Swift Package Manager",
-    "Swift 6",
-    "C11 K3Core",
-    "JSON/Markdown/LaTeX research records",
-    "Reaper and Pytyliki support contracts"
+    "Python package kaskad_k3",
+    "Tk/ttk",
+    "C11 K3Core parser",
+    "Swift K3Swift portable library",
+    "ResearchLedger event chain",
+    "ComputationPlan and review-frontier services"
   ],
   "shared_contracts": [
     "Ivan-VHS/Reaper:docs/UI_ECOSYSTEM_REWORK_V1.md",
@@ -36,27 +37,32 @@
     }
   ],
   "owned_surfaces": [
-    "foundation and notation browser",
-    "claim ledger",
-    "proof obligation viewer",
-    "proof/counterexample comparison",
-    "finite computation lab",
-    "publication preview"
+    "exact K3 arithmetic",
+    "canonical coefficient map",
+    "positional decomposition",
+    "local calculation history",
+    "hypothesis and evidence ledger",
+    "sample assessments",
+    "hash-chain verification and snapshot receipts",
+    "review-frontier and deterministic computation services"
   ],
   "guardrails": [
-    "Do not alter definitions, axioms, theorem statements or proof text as a side effect of UI changes.",
-    "A finite computation receipt never upgrades an open conjecture to a theorem.",
-    "Keep epistemic status and provenance visible.",
-    "The native UI is a projection of canonical research records, not a competing source of truth."
+    "The native Tk/ttk Workbench is the canonical desktop entry; Python view code calls shared domain services.",
+    "A finite computation receipt is evidence, not a mathematical proof.",
+    "Research evidence never automatically promotes a hypothesis or claim status.",
+    "Ledger changes are replayed and hash-chain verified before a stored snapshot is accepted.",
+    "Keep canonical research records read-only in projection views."
   ],
   "next_steps": [
-    "First create a minimal SwiftUI app target that consumes the existing K3Swift package without moving domain logic into the view layer.",
-    "Add claim/proof navigation and exact canonical-word preview before implementing advanced visualizations.",
-    "Keep any numerical chart annotated with domain, precision and error bounds."
+    "Expose the existing review frontier and computation pipeline through read-only native tabs with explicit resource budgets.",
+    "Add a claim-registry browser once the canonical claim registry path and schema are qualified.",
+    "Connect publication preview/export to canonical reviewed records without duplicating claim text.",
+    "Add UI coverage tests for every public facade command and ledger action."
   ],
   "validation": [
-    "Run swift test for native-k3 before introducing a UI target.",
-    "Add view-model tests over known K3Word vectors and epistemic-state fixtures.",
-    "Verify read-only source projection and offline availability."
+    "Run the Kaskad Python unit suite and research-ledger replay/tamper tests.",
+    "Launch kaskad-studio and verify arithmetic, evidence, sample, review and snapshot flows.",
+    "Test corrupt snapshot recovery without overwriting original evidence.",
+    "Run swift test in native-k3 and preserve C11/Swift parser conformance."
   ]
 }
