@@ -1,16 +1,139 @@
 <!doctype html>
 <html lang="en" data-ui-2027="research">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10131A">
-  <meta name="description" content="Kaskad is a mathematical research corpus centered on V'yunenko Theory and the K3 positional system, with explicit assumptions, proof boundaries and reproducible evidence.">
-  <meta property="og:title" content="Kaskad — Mathematics, made traceable">
-  <meta property="og:description" content="From definitions and structures to proofs, counterexamples and computational evidence.">
-  <title>Kaskad — Mathematics, made traceable</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="technical-atlas.css">
-  <link rel="stylesheet" href="../design-system/ivhs-chromatic-shell-v1.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="A connected mathematical research corpus centered on V'yunenko Theory and the K3 positional system, with definitions, assumptions, proof boundaries and computational evidence kept distinct.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ivan-VHS">
+<meta property="og:title" content="Kaskad — MATHEMATICAL RESEARCH · STRUCTURES · EVIDENCE">
+<meta property="og:description" content="A connected mathematical research corpus centered on V'yunenko Theory and the K3 positional system, with definitions, assumptions, proof boundaries and computational evidence kept distinct.">
+<meta name="twitter:card" content="summary">
+<title>Kaskad — MATHEMATICAL RESEARCH · STRUCTURES · EVIDENCE</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F2EEDF;
+  --paper:#FAF8F1;
+  --surface:#F8F4E9;
+  --surface-raised:#FFFDF6;
+  --ink:#29332D;
+  --muted:#626C61;
+  --line:#D8D3C4;
+  --forest:#23483D;
+  --sage:#91A97C;
+  --copper:#9B6546;
+  --width:1180px;
+  --radius:18px;
+  --shadow:0 18px 42px rgba(41,51,45,.09),inset 0 1px 0 rgba(255,255,255,.82);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px;background:var(--bg)}
+body{
+  margin:0;min-width:320px;color:var(--ink);
+  font:16px/1.7 Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(145,169,124,.13),transparent 31rem),
+    linear-gradient(rgba(35,72,61,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(35,72,61,.025) 1px,transparent 1px),
+    var(--bg);
+  background-size:auto,48px 48px,48px 48px,auto;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--copper);outline-offset:4px}
+.skip{position:absolute;left:-9999px;top:12px;z-index:100;padding:10px 14px;background:var(--forest);color:#fff;border-radius:6px}
+.skip:focus{left:12px}
+.container{width:min(calc(100% - 48px),var(--width));margin:0 auto}
+.site-header{
+  position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);
+  background:rgba(242,238,223,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:13px;font-weight:700;letter-spacing:.06em}
+.brand-mark{
+  display:grid;place-items:center;width:38px;height:38px;border-radius:5px;
+  color:#FAF8F1;background:var(--forest);font:700 14px/1 ui-monospace,Consolas,monospace;
+  box-shadow:inset 0 1px rgba(255,255,255,.24),0 3px 0 rgba(35,72,61,.14);
+}
+.brand-name{font:800 13px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.18em}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.2vw,28px);color:var(--muted);font:600 12px/1.2 ui-sans-serif,system-ui,sans-serif}
+.nav-links a{padding:10px 0;border-bottom:1px solid transparent}
+.nav-links a:hover{color:var(--forest);border-color:var(--sage)}
+.nav-cta,.button{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 18px;
+  border:1px solid var(--forest);border-radius:6px;font:700 12px/1 ui-sans-serif,system-ui,sans-serif;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.nav-cta,.button.primary{background:var(--forest);color:#fff;box-shadow:0 4px 0 rgba(35,72,61,.12),inset 0 1px rgba(255,255,255,.18)}
+.button.secondary{background:transparent;color:var(--forest)}
+.nav-cta:hover,.button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(35,72,61,.13)}
+.hero{padding:clamp(58px,8vw,98px) 0 72px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);align-items:center;gap:clamp(32px,5vw,64px)}
+.eyebrow,.section-kicker{display:flex;align-items:center;gap:11px;color:var(--forest);font:800 10px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow:before,.section-kicker:before{content:"";width:26px;height:1px;background:var(--copper)}
+h1,h2,h3,p{margin-top:0}
+h1{max-width:760px;margin:20px 0 22px;font:700 clamp(44px,6.3vw,78px)/.99 Georgia,"Iowan Old Style",serif;letter-spacing:-.055em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--copper)}
+.hero-copy{max-width:640px;color:var(--muted);font-size:18px;line-height:1.8}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;color:var(--muted);font:600 11px/1.5 ui-sans-serif,system-ui,sans-serif}
+.hero-meta span{display:flex;align-items:center;gap:8px}
+.hero-meta i{width:7px;height:7px;border:1px solid var(--forest);border-radius:50%;background:var(--sage)}
+.console{
+  position:relative;overflow:hidden;padding:28px;border:1px solid var(--line);border-radius:4px;
+  background:linear-gradient(150deg,var(--surface-raised),var(--surface));box-shadow:var(--shadow);
+}
+.console:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--forest) 0 66%,var(--sage) 66% 84%,var(--copper) 84%)}
+.console-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:4px 0 20px;border-bottom:1px solid var(--line)}
+.console-head strong{font:800 10px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.16em}
+.console-head span{color:var(--copper);font:10px ui-monospace,Consolas,monospace}
+.signal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0}
+.signal span{height:4px;background:#D9D7C8}
+.signal span:nth-child(1),.signal span:nth-child(2){background:var(--sage)}
+.panel-row{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font:13px/1.4 ui-sans-serif,system-ui,sans-serif}
+.panel-row:last-child{border-bottom:0}
+.panel-row span{color:var(--muted);font:800 9px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.1em}
+.panel-row strong{text-align:right;font-weight:650}
+.panel-foot{margin-top:22px;padding:12px 14px;border-left:2px solid var(--copper);background:#EEE9DA;color:var(--forest);font:9px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.04em}
+.section{padding:72px 0}
+.section-heading{max-width:700px;margin-bottom:30px}
+.section-heading h2{margin:14px 0 12px;font:700 clamp(32px,4vw,48px)/1.05 Georgia,"Iowan Old Style",serif;letter-spacing:-.04em}
+.section-heading p{color:var(--muted);font:15px/1.75 ui-sans-serif,system-ui,sans-serif}
+.feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{position:relative;border:1px solid var(--line);border-radius:4px;background:var(--paper);box-shadow:0 3px 0 rgba(35,72,61,.045),inset 0 1px rgba(255,255,255,.9)}
+.feature{min-height:224px;padding:24px}
+.index,.step-no{color:var(--copper);font:11px ui-monospace,Consolas,monospace;letter-spacing:.14em}
+.feature h3,.step h3{margin:32px 0 10px;font:700 20px/1.2 Georgia,"Iowan Old Style",serif;letter-spacing:-.02em}
+.feature p,.step p{margin:0;color:var(--muted);font:13px/1.7 ui-sans-serif,system-ui,sans-serif}
+.architecture{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{min-height:188px;padding:24px}
+.step h3{margin-top:26px}
+.note-panel{display:grid;grid-template-columns:1fr auto;align-items:center;gap:26px;margin-top:26px;padding:24px 28px;border:1px solid var(--line);background:#EAE6D8}
+.note-panel p{margin:0;color:var(--muted);font:13px/1.7 ui-sans-serif,system-ui,sans-serif}
+.note-tag{white-space:nowrap;color:var(--copper);font:10px ui-monospace,Consolas,monospace;letter-spacing:.1em}
+.start{display:grid;grid-template-columns:1fr minmax(290px,.78fr);gap:20px;align-items:stretch}
+.start-copy,.clone-panel{padding:28px;border:1px solid var(--line);border-radius:4px;background:var(--paper);box-shadow:var(--shadow)}
+.start-copy h2{margin:14px 0;font:700 clamp(32px,4vw,44px)/1.05 Georgia,"Iowan Old Style",serif;letter-spacing:-.04em}
+.start-copy p{max-width:540px;color:var(--muted);font:14px/1.75 ui-sans-serif,system-ui,sans-serif}
+.clone-label{display:block;margin-bottom:12px;color:var(--copper);font:800 10px ui-monospace,Consolas,monospace;letter-spacing:.12em}
+.clone-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:1px solid var(--line);background:#EEEBDD;font:12px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.copy{flex:none;border:1px solid var(--line);background:var(--surface-raised);color:var(--forest);padding:8px 11px;cursor:pointer;font:700 11px ui-sans-serif,system-ui,sans-serif}
+.copy:hover{border-color:var(--forest);background:#E6ECDD}
+.resource-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.resource-links a{color:var(--muted);font:12px ui-sans-serif,system-ui,sans-serif;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.resource-links a:hover{color:var(--forest)}
+.site-footer{padding:28px 0 38px;margin-top:54px;border-top:1px solid var(--line);color:var(--muted);font:11px ui-sans-serif,system-ui,sans-serif}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.footer-brand{color:var(--forest);font-weight:850;letter-spacing:.12em}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:30px}.console{max-width:620px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.container{width:min(calc(100% - 30px),var(--width))}.nav{min-height:68px;flex-wrap:wrap;padding:12px 0}.nav-links{order:3;width:100%;justify-content:space-between;gap:10px;padding:4px 0 8px;font-size:11px}.nav-cta{min-height:42px;padding:0 13px}.hero{padding:54px 0 44px}.hero-copy{font-size:16px}.console{padding:22px}.feature-grid,.architecture,.start{grid-template-columns:1fr}.feature{min-height:176px}.note-panel{grid-template-columns:1fr}.note-tag{white-space:normal}.section{padding:50px 0}.footer-inner{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+<link rel="stylesheet" href="../design-system/ivhs-concept-2027.css">
+  <link rel="stylesheet" href="../design-system/ivhs-concept-surface.v2.css">
 </head>
 <body data-sovereign-product="kaskad">
 <a class="skip" href="#main">Skip to content</a>
