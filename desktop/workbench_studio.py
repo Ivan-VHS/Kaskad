@@ -1,16 +1,26 @@
-"""Source-tree compatibility import for the packaged Kaskad workbench."""
+"""Native Kaskad K3 research workbench.
+
+The visual laboratory plots canonical radix-1000 coefficients returned by the
+reference implementation. It does not synthesize unrelated scientific data.
+"""
 from __future__ import annotations
 
+import ctypes
+import json
+import math
+import os
 import sys
+import tempfile
+from dataclasses import dataclass
 from pathlib import Path
+from tkinter import messagebox, ttk
+import tkinter as tk
 
 _SOURCE_ROOT = Path(__file__).resolve().parents[1]
-_SOURCE_PACKAGE = str(_SOURCE_ROOT / "src")
-if _SOURCE_PACKAGE not in sys.path:
-    sys.path.insert(0, _SOURCE_PACKAGE)
+sys.path.insert(0, str(_SOURCE_ROOT / "src"))
+sys.path.insert(0, str(_SOURCE_ROOT / "design-system"))
 
 from concept_tk import apply_concept_tk  # noqa: E402
-from sovereign_tk import apply_sovereign_ttk  # noqa: E402
 
 from kaskad_k3 import (  # noqa: E402
     RADIX,
@@ -172,8 +182,8 @@ def _palette_for(theme: str) -> dict[str, str]:
         "dark": {
             "page": "#050505", "surface": "#141414", "surfaceRaised": "#1F1F1F",
             "surfaceActive": "#2E2E2E", "text": "#FFFFFF", "textSecondary": "#E4E4E4",
-            "textMuted": "#B8B8B8", "border": "#3A3A3A", "accent": "#72C9BE",
-            "accentHover": "#A9E5DD", "selection": "#244B49", "input": "#141414",
+            "textMuted": "#B8B8B8", "border": "#3A3A3A", "accent": "#FFD600",
+            "accentHover": "#FFE66E", "selection": "#514400", "input": "#141414",
         },
         "light": {
             "page": "#F6F5F2", "surface": "#FFFFFF", "surfaceRaised": "#EEEDE9",
@@ -187,10 +197,7 @@ def _palette_for(theme: str) -> dict[str, str]:
         semantic = tokens["semantic"][theme]
         required = set(fallback[theme])
         if required.issubset(semantic):
-            palette = {key: str(semantic[key]) for key in required}
-            palette.update({"accent": "#72C9BE", "accentHover": "#A9E5DD",
-                            "selection": "#244B49", "border": "#3E5A5A"})
-            return palette
+            return {key: str(semantic[key]) for key in required}
     except (OSError, json.JSONDecodeError, KeyError, TypeError):
         pass
     return fallback[theme]
@@ -203,12 +210,12 @@ class KaskadWorkbench(tk.Tk):
         _set_windows_dpi_awareness()
         super().__init__()
         self.title("Kaskad · K3 Research Workbench")
-        self.minsize(760, 428)
+        self.minsize(1120, 630)
 
         screen_width = self.winfo_screenwidth()
         screen_height = self.winfo_screenheight()
         target_width = min(int(screen_width * 0.94), int(screen_height * 0.90 * 16 / 9))
-        target_width = max(760, target_width)
+        target_width = max(1120, target_width)
         target_height = round(target_width * 9 / 16)
         left = max(0, (screen_width - target_width) // 2)
         top = max(0, (screen_height - target_height) // 2)
@@ -293,7 +300,6 @@ class KaskadWorkbench(tk.Tk):
         style.configure("TScrollbar", background=p["surfaceRaised"], troughcolor=p["surface"])
         style.configure("TSeparator", background=p["border"])
         apply_concept_tk(self, style, "chronos")
-        apply_sovereign_ttk(self, style=style, accent="#72C9BE", accent_secondary="#DDA875")
 
     def _build(self) -> None:
         self._palette = _palette_for(self._theme_mode)
@@ -322,9 +328,9 @@ class KaskadWorkbench(tk.Tk):
 
         workspace = ttk.Frame(page, style="Page.TFrame")
         workspace.grid(row=1, column=0, sticky="nsew")
-        workspace.columnconfigure(0, weight=3, minsize=190)
-        workspace.columnconfigure(1, weight=6, minsize=320)
-        workspace.columnconfigure(2, weight=3, minsize=175)
+        workspace.columnconfigure(0, weight=3, minsize=270)
+        workspace.columnconfigure(1, weight=6, minsize=420)
+        workspace.columnconfigure(2, weight=3, minsize=245)
         workspace.rowconfigure(0, weight=1)
 
         inputs = ttk.Frame(workspace, style="Panel.TFrame", padding=17)
