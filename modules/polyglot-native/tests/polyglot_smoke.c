@@ -61,11 +61,13 @@ int main(int argc,char **argv)
  if (status!=IVHS_STATUS_OK || ivhs_call(ctx,"ivhs.test.math","add",args,2,&out,&error)!=IVHS_STATUS_OK || out.as.i64!=42) return 4;
 #if defined(IVHS_POLYGLOT_TEST_WITH_REAPER_LOADER)
  if (!file_sha256(argv[1],digest)) return 5;
- if (ivhs_load_module_pinned(ctx,argv[1],"0000000000000000000000000000000000000000000000000000000000000000",&error)!=IVHS_STATUS_LIBRARY_FAILURE) return 6;
- if (ivhs_load_module_pinned(ctx,argv[1],digest,&error)!=IVHS_STATUS_OK) return 7;
- if (ivhs_call(ctx,"ivhs.example.math","multiply",args,2,&out,&error)!=IVHS_STATUS_OK || out.as.i64!=437) return 8;
- if (ivhs_call(ctx,"ivhs.example.math","multiply",args,1,&out,&error)!=IVHS_STATUS_ARITY_MISMATCH) return 9;
- if (ivhs_unload_module(ctx,"ivhs.example.math",&error)!=IVHS_STATUS_OK) return 10;
+ if (ivhs_load_module(ctx,argv[1],&error)!=IVHS_STATUS_LIBRARY_FAILURE) return 6;
+ if (strstr(error.message,"Unpinned")==NULL) return 7;
+ if (ivhs_load_module_pinned(ctx,argv[1],"0000000000000000000000000000000000000000000000000000000000000000",&error)!=IVHS_STATUS_LIBRARY_FAILURE) return 8;
+ if (ivhs_load_module_pinned(ctx,argv[1],digest,&error)!=IVHS_STATUS_OK) return 9;
+ if (ivhs_call(ctx,"ivhs.example.math","multiply",args,2,&out,&error)!=IVHS_STATUS_OK || out.as.i64!=437) return 10;
+ if (ivhs_call(ctx,"ivhs.example.math","multiply",args,1,&out,&error)!=IVHS_STATUS_ARITY_MISMATCH) return 11;
+ if (ivhs_unload_module(ctx,"ivhs.example.math",&error)!=IVHS_STATUS_OK) return 12;
 #else
  if (ivhs_load_module_pinned(ctx,argv[1],"0000000000000000000000000000000000000000000000000000000000000000",&error)!=IVHS_STATUS_LIBRARY_FAILURE) return 11;
  if (strstr(error.message,"disabled")==NULL) return 12;
