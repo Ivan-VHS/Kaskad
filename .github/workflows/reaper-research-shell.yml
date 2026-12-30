@@ -70,42 +70,11 @@ jobs:
           python -m reaper tests/tenant_workspace_tests.rpr | tee tenant-workspace.txt
           grep -qx "KASKAD_SAAS_RESEARCH_WORKSPACE_V1:PASS" tenant-workspace.txt
 
-      - name: Validate Reaper research evidence workflow
-        env:
-          PYTHONPATH: ${{ github.workspace }}/_deps/Reaper
-        run: |
-          python -m reaper --check research/reaper_evidence_workflow.rpr
-          python -m reaper --check tests/reaper_evidence_workflow_checks.rpr
-      - name: Execute Reaper research evidence workflow
-        shell: bash
+      - name: Execute Reaper exact-math and research provenance contract
         env:
           PYTHONPATH: ${{ github.workspace }}/_deps/Reaper
         run: |
           set -euo pipefail
-          python -m reaper tests/reaper_evidence_workflow_checks.rpr | tee research-evidence-workflow.txt
-          grep -qx "KASKAD_REAPER_EVIDENCE_WORKFLOW:PASS" research-evidence-workflow.txt
-
-      - name: Verify reproducibility metrics and proof boundary
-        env:
-          PYTHONPATH: ${{ github.workspace }}/_deps/Reaper
-        run: |
-          set -euo pipefail
-          python -m reaper --check research/operations_metrics.rpr
-          python -m reaper --check tests/operations_metrics.rpr
-          python -m reaper tests/operations_metrics.rpr | tee reproducibility-reference.txt
-          grep -qx "KASKAD_REPRODUCIBILITY_METRICS_V1:PASS" reproducibility-reference.txt
-          python -m reaper --engine vm tests/operations_metrics.rpr | tee reproducibility-vm.txt
-          grep -qx "KASKAD_REPRODUCIBILITY_METRICS_V1:PASS" reproducibility-vm.txt
-
-      - name: Validate Reaper application CLI entry point
-        env:
-          PYTHONPATH: ${{ github.workspace }}/_deps/Reaper
-        run: python -m reaper --check research/reaper_evidence_main.rpr
-      - name: Execute Reaper application CLI entry point
-        shell: bash
-        env:
-          PYTHONPATH: ${{ github.workspace }}/_deps/Reaper
-        run: |
-          set -euo pipefail
-          python -m reaper research/reaper_evidence_main.rpr | tee reaper-application-main.txt
-          grep -qx "KASKAD_REAPER_EVIDENCE_APP:READY" reaper-application-main.txt
+          python -m reaper --check reaper_ecosystem/domain_contract_v1.rpr
+          python -m reaper reaper_ecosystem/domain_contract_smoke_v1.rpr | tee reaper-ecosystem.txt
+          grep -qx "KASKAD_REAPER_ECOSYSTEM_CONTRACT_V1:PASS" reaper-ecosystem.txt
