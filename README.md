@@ -138,4 +138,9 @@ This repository follows the [IVHS Triad 22 color system](design-system/IVHS_COLO
 
 ## Research visibility and public communication
 
-See the [Kaskad research visibility and growth playbook](docs/GROWTH_VISIBILITY_PLAYBOOK_2026.md), [offline HTML audit](growth/search_visibility_audit.py) and [Google Sheets measurement workbook](growth/google_sheets_dashboard.gs). The guide preserves the distinction between definitions, assumptions, proof status and computational evidence.
+- [Getting started](GETTING_STARTED.md) — build, run, and verify the first supported workflow.
+- [FAQ](FAQ.md) — answers to common beginner questions and project boundaries.
+
+## Human Agency
+
+[Human Agency implementation and verification](docs/HUMAN_AGENCY_V1.md)
