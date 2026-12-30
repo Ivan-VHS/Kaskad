@@ -38,12 +38,6 @@ Workbench combines K3 calculation, notation inspection, claim/proof review, fini
 Run the repository's package, corpus and claim-graph validators alongside tests. Arithmetic requires exact boundary and round-trip fixtures; claims require dependency/status records; computation requires reproducible bounds; publications must trace to reviewed sources.
 
 - Definitions have one canonical source.
-- Every claim has a visible epistemic status.
-- Computational bounds are always disclosed.
-- Proof dependencies are traceable and reviewable.
-- Open questions remain open until the required proof obligation is met.
-
-
-## Ivan-VHS portfolio architecture
-
-This repository follows the [Ivan-VHS System Architecture v1](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_SYSTEM_ARCHITECTURE_V1.md). Its local layer and ownership map is recorded in [docs/IVAN_VHS_SYSTEM_ARCHITECTURE_V1.md](docs/IVAN_VHS_SYSTEM_ARCHITECTURE_V1.md), with the machine-readable profile at [.vhs/repository-architecture.v1.json](.vhs/repository-architecture.v1.json). These are architecture and path maps, not claims that every planned capability is already implemented.
+- Claims never lose epistemic status or proof dependencies.
+- Computational bounds and numeric model are explicit.
+- Open questions remain open until proof obligations are met.
