@@ -33,7 +33,7 @@ jobs:
           repository: Ivan-VHS/Reaper
           ref: d34e34f3d92a313391e038fd1059559cc04f5587
           path: _deps/Reaper
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Validate Reaper sources and deterministic chromatic contract
