@@ -19,17 +19,14 @@ target_include_directories(kaskad_k3_native PUBLIC
 )
 
 kaskad_apply_warnings(kaskad_k3_native STRICT)
-kaskad_apply_warnings(kaskad_k3_native STRICT)
 
 if(BUILD_TESTING)
     add_executable(kaskad-k3-native-bench tests/bench_k3.c)
     target_link_libraries(kaskad-k3-native-bench PRIVATE kaskad_k3_native)
     kaskad_apply_warnings(kaskad-k3-native-bench STRICT)
-    kaskad_apply_warnings(kaskad-k3-native-bench STRICT)
 
     add_executable(kaskad-k3-native-tests tests/test_k3.c)
     target_link_libraries(kaskad-k3-native-tests PRIVATE kaskad_k3_native)
-    kaskad_apply_warnings(kaskad-k3-native-tests)
     kaskad_apply_warnings(kaskad-k3-native-tests TEST)
     add_test(NAME kaskad-native-k3-v1 COMMAND kaskad-k3-native-tests)
 endif()
