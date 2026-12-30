@@ -4,18 +4,24 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if defined(_WIN32)
-#  define WIN32_LEAN_AND_MEAN
-#  include <windows.h>
-typedef HMODULE ivhs_library;
+#ifndef IVHS_POLYGLOT_HAS_REAPER_LOADER
+#define IVHS_POLYGLOT_HAS_REAPER_LOADER 0
+#endif
+
+#if IVHS_POLYGLOT_HAS_REAPER_LOADER
+#include "reaper/native_module.h"
+typedef struct ivhs_library_state {
+    ReaperNativeModule module;
+} ivhs_library_state;
 #else
-#  include <dlfcn.h>
-typedef void *ivhs_library;
+typedef struct ivhs_library_state {
+    void *unused;
+} ivhs_library_state;
 #endif
 
 typedef struct ivhs_module_entry {
     const ivhs_module *module;
-    ivhs_library library;
+    ivhs_library_state *library;
 } ivhs_module_entry;
 
 struct ivhs_context {
@@ -97,18 +103,19 @@ static int ivhs_value_is_valid(const ivhs_value *value)
     return 1;
 }
 
-static void ivhs_library_close(ivhs_library library)
+static void ivhs_library_close(ivhs_library_state *library)
 {
     if (library == NULL) return;
-#if defined(_WIN32)
-    (void)FreeLibrary(library);
+#if IVHS_POLYGLOT_HAS_REAPER_LOADER
+    (void)reaper_native_module_close(&library->module);
 #else
-    (void)dlclose(library);
+    (void)library;
 #endif
+    free(library);
 }
 
 static ivhs_status ivhs_register_internal(
-    ivhs_context *context, const ivhs_module *module, ivhs_library library, ivhs_error *error)
+    ivhs_context *context, const ivhs_module *module, ivhs_library_state *library, ivhs_error *error)
 {
     size_t i, next_capacity;
     ivhs_module_entry *grown;
@@ -185,57 +192,79 @@ ivhs_status ivhs_register_module(
 }
 
 ivhs_status ivhs_load_module(
-    ivhs_context *context, const char *library_path, ivhs_error *error)
+    ivhs_context *context,
+    const char *absolute_library_path,
+    const char *expected_sha256,
+    ivhs_error *error)
 {
-    ivhs_library library;
+#if !IVHS_POLYGLOT_HAS_REAPER_LOADER
+    (void)context;
+    (void)absolute_library_path;
+    (void)expected_sha256;
+    ivhs_set_error(error, IVHS_STATUS_LIBRARY_FAILURE,
+        "Dynamic DLL loading is disabled: configure IVHS_POLYGLOT_REAPER_SOURCE_DIR "
+        "to use Reaper's hash-pinned native-module loader.");
+    return IVHS_STATUS_LIBRARY_FAILURE;
+#else
+    ivhs_library_state *library;
     ivhs_plugin_query_fn query = NULL;
     const ivhs_module *module;
+    void *symbol;
+    char loader_error[REAPER_NATIVE_MODULE_PATH_CAPACITY];
+    ivhs_status status;
 
-    if (context == NULL || !ivhs_valid_name(library_path)) {
+    if (context == NULL || !ivhs_valid_name(absolute_library_path)
+        || expected_sha256 == NULL
+        || strlen(expected_sha256) != IVHS_POLYGLOT_SHA256_LENGTH) {
         ivhs_set_error(error, IVHS_STATUS_INVALID_ARGUMENT,
-                       "Context and library path are required.");
+            "Context, absolute DLL path and pinned SHA-256 are required.");
         return IVHS_STATUS_INVALID_ARGUMENT;
     }
 
-#if defined(_WIN32)
-    library = LoadLibraryA(library_path);
+    library = (ivhs_library_state *)calloc(1u, sizeof(*library));
     if (library == NULL) {
-        ivhs_set_error(error, IVHS_STATUS_LIBRARY_FAILURE, "LoadLibraryA could not open the module.");
-        return IVHS_STATUS_LIBRARY_FAILURE;
+        ivhs_set_error(error, IVHS_STATUS_OUT_OF_MEMORY,
+                       "Could not allocate native library state.");
+        return IVHS_STATUS_OUT_OF_MEMORY;
     }
-    query = (ivhs_plugin_query_fn)(uintptr_t)GetProcAddress(library, IVHS_POLYGLOT_PLUGIN_SYMBOL);
-#else
-    library = dlopen(library_path, RTLD_NOW | RTLD_LOCAL);
-    if (library == NULL) {
-        const char *detail = dlerror();
-        ivhs_set_error(error, IVHS_STATUS_LIBRARY_FAILURE,
-                       detail != NULL ? detail : "dlopen could not open the module.");
-        return IVHS_STATUS_LIBRARY_FAILURE;
-    }
-    {
-        void *symbol = dlsym(library, IVHS_POLYGLOT_PLUGIN_SYMBOL);
-        if (sizeof(query) == sizeof(symbol)) (void)memcpy(&query, &symbol, sizeof(query));
-    }
-#endif
 
-    if (query == NULL) {
+    loader_error[0] = '\0';
+    if (!reaper_native_module_open(
+            &library->module, absolute_library_path, expected_sha256,
+            loader_error, sizeof(loader_error))) {
+        ivhs_set_error(error, IVHS_STATUS_LIBRARY_FAILURE,
+            loader_error[0] != '\0' ? loader_error : "Reaper rejected the native module.");
+        free(library);
+        return IVHS_STATUS_LIBRARY_FAILURE;
+    }
+
+    symbol = reaper_native_module_symbol(
+        &library->module, IVHS_POLYGLOT_PLUGIN_SYMBOL,
+        loader_error, sizeof(loader_error));
+    if (symbol == NULL) {
         ivhs_library_close(library);
         ivhs_set_error(error, IVHS_STATUS_SYMBOL_NOT_FOUND,
-                       "The plugin entry point ivhs_polyglot_plugin_v1 was not found.");
+            loader_error[0] != '\0' ? loader_error : "The native plugin entry point was not found.");
         return IVHS_STATUS_SYMBOL_NOT_FOUND;
     }
+    _Static_assert(sizeof(query) == sizeof(symbol),
+        "the host ABI requires equal-sized function and data pointers");
+    (void)memcpy(&query, &symbol, sizeof(query));
+
     module = query();
     if (module == NULL) {
         ivhs_library_close(library);
         ivhs_set_error(error, IVHS_STATUS_ABI_MISMATCH,
-                       "The plugin entry point returned no module descriptor.");
+            "The plugin entry point returned no module descriptor.");
         return IVHS_STATUS_ABI_MISMATCH;
     }
-    {
-        ivhs_status status = ivhs_register_internal(context, module, library, error);
-        if (status != IVHS_STATUS_OK) ivhs_library_close(library);
-        return status;
+
+    status = ivhs_register_internal(context, module, library, error);
+    if (status != IVHS_STATUS_OK) {
+        ivhs_library_close(library);
     }
+    return status;
+#endif
 }
 
 ivhs_status ivhs_unload_module(
