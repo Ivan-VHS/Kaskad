@@ -1,6 +1,6 @@
 # Kaskad: Vyunenko Theory K3 Research Corpus
 
-> **Product core:** [Signature feature and unified architecture contract](PRODUCT_CORE_V1.md)
+> **Signature feature:** [K3 Exact Research Graph — foundations → definitions → claims → proof obligations → proofs/counterexamples → finite evidence](PRODUCT_CORE_V1.md)
 
 > **Shared style canon:** [Ivan-VHS / Infernal Systems](IVAN_VHS_STYLE_MANIFESTO.md) · [AI context](SYSTEM_CONTEXT.prompt)
 
