@@ -1,6 +1,14 @@
 # Kaskad — mathematical documentation
 
-## Shared ecosystem architecture
+## Controlled architecture
+
+- [Controlled Implosion Standard v1](CONTROLLED_IMPLOSION_V1.md) — lossless research consolidation that preserves assumptions, proof obligations and counterexamples.
+
+## Documentation governance
+
+- [Unified documentation standard](UNIFIED_DOCUMENTATION_STANDARD.md) — shared terminology, evidence and consolidation policy, adapted for research.
+- [Documentation control](DOCUMENTATION_CONTROL.md) — proof, notation and provenance gates.
+- [Compression and integrity](DOCUMENTATION_COMPRESSION_STANDARD.md) — lossless editing without removing proof obligations.
 
 - [Ivan-VHS ecosystem architecture v1](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_ECOSYSTEM_ARCHITECTURE_V1.md) — shared ownership, module boundaries, versioned contracts, compatibility and CI rules across the eight repositories.
 
