@@ -33,6 +33,16 @@ Keep the reference implementation exact and small. Integer/rational exactness mu
 
 Workbench combines K3 calculation, notation inspection, claim/proof review, finite experiments, counterexamples and publication. Services manage claims, proofs and computation; adapters provide desktop, CLI, site, documents and conformance checks. **Kaskad owns K3 definitions, claim semantics, proof records, exact finite algorithms and publications.** Reaper may provide executable research tooling; Ynifed may reference decisions/reviews, but neither replaces Kaskad's mathematical authority. No generic productivity or monitoring layer belongs in the mathematical core.
 
+## Native desktop Workbench
+
+`src/kaskad_k3/workbench_studio.py` is the primary native desktop projection of the research system. Its Arithmetic surface calls the canonical exact K3 API; Research Ledger persists user-authored working hypotheses and evidence in a separate hash-chained local store; Claim Registry reads `docs/K3_CLAIM_REGISTRY.json` and `review_frontier.py` without mutating claims.
+
+- Registry statements and evidence statuses are read-only and remain owned by the repository's canonical JSON record.
+- Claim dependencies are checked through the existing review-frontier service; the resulting queue is review planning only.
+- Source documents are opened from the selected checkout after canonical path resolution; the viewer is read-only and has no network fallback.
+- A packaged application without a local checkout can connect to a repository folder chosen by the user.
+- The desktop interface never promotes a claim, edits a proof, or treats a computation receipt as proof.
+
 ## Verification and invariants
 
 Run the repository's package, corpus and claim-graph validators alongside tests. Arithmetic requires exact boundary and round-trip fixtures; claims require dependency/status records; computation requires reproducible bounds; publications must trace to reviewed sources.
