@@ -50,7 +50,11 @@ def load_ledger(path: Path) -> ResearchLedger:
                     reviewed_at_utc=data["reviewed_at_utc"],
                 )
             elif kind == "sample.assessed":
-                ledger.add_sample_assessment(**data)
+                # Scope is an immutable record field with a schema default,
+                # not a caller-supplied mutation parameter.
+                sample_data = dict(data)
+                sample_data.pop("scope", None)
+                ledger.add_sample_assessment(**sample_data)
             else:
                 raise ResearchStoreError(f"Unknown research ledger event type: {kind!r}.")
         except (KeyError, TypeError, ValueError) as exc:
