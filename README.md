@@ -8,7 +8,23 @@
 <p align="center"><strong>Mathematical research corpus and K3 positional system.</strong></p>
 <p align="center">[English](README.en.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)</p>
 
-> **Design system:** [Shared IVHS design system](design-system/README.md) · [Color](design-system/IVHS_COLOR_SYSTEM_V1.md) · [Typography](design-system/TYPOGRAPHY_SYSTEM_V1.md)
+Kaskad keeps mathematical definitions, claims, proof obligations, computational experiments and reader-facing publications in one traceable repository. Its Python package provides an exact reference implementation for finite K3 operations; native C tools and the static research website are separate implementation surfaces.
+
+[![CI](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Ivan-VHS/Kaskad/actions/workflows/codeql.yml)
+
+
+## Repository handbook
+
+Исследовательский маршрут: [старт](docs/handbook/index.md) · [обучение](docs/handbook/LEARNING_PATH.md) · [архитектура](docs/handbook/ARCHITECTURE_MAP.md) · [доказательства и готовность](docs/handbook/QUALITY_AND_COMPLETION.md).
+
+## Desktop application
+
+[**Download Kaskad Workbench — Windows x64**](https://github.com/Ivan-VHS/Kaskad/releases)
+
+Kaskad Workbench provides exact finite K3 parsing, arithmetic, comparison and positional inspection. Version tags (v*) run the package tests, build the standalone desktop executable and attach Kaskad-Workbench-windows-x64.zip alongside the Python distributions. Its outputs are calculations, not proofs of conjectures.
+
+Run from source after installing the package with `python desktop/kaskad_desktop.py`.
 
 
 > **Experience system:** [IVHS Design System 2027](https://github.com/Ivan-VHS/Reaper/blob/chore/ivhs-experience-system-2026-12/docs/IVHS_DESIGN_SYSTEM_2027.md) · [Local product profile](docs/IVHS_EXPERIENCE_PROFILE.md)
