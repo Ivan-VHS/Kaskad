@@ -2,11 +2,11 @@
 
 ## Language editions
 
-- [English](README.en.md)
-- [Українська](README.uk.md)
-- [中文](README.zh-CN.md)
+> **Shared experience system:** [IVHS Modern Editorial 2027](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVHS_MODERN_EDITORIAL_2027.md).
 
-**Normative research governance:** [Cascade documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md) · [Kaskad Institute Charter](docs/KASKAD_INSTITUTE_CHARTER.md) · [KTM-1 knowledge transition model](docs/MATHEMATICAL_KNOWLEDGE_TRANSITION_MODEL.md)
+<p align="center">
+  <img src="docs/uiux/hero.svg" alt="Kaskad mathematical research corpus and K3 positional system" width="800">
+</p>
 
 > **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
 
