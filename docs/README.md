@@ -72,3 +72,9 @@ For each formula, state the formula and then read it in words. Define every symb
 ## Language identity additions
 
 - [K3 Research Tape v1](K3_RESEARCH_TAPE_V1.md) — proposed exact-mathematics claim, derivation, computation and evidence notation.
+
+
+## Documentation quality profile
+
+- [Repository documentation profile](DOCUMENTATION_PROFILE_V1.md) — this project's minimum context, technical details, evidence and useful-visual rules for independently readable pages.
+- [Shared documentation standard v1.3](https://github.com/Ivan-VHS/DAK/blob/docs/standalone-visual-documentation-v1/docs/UNIFIED_DOCUMENTATION_STANDARD.md) — common document roles, self-containment, technical preservation and visual-information acceptance.

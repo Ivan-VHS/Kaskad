@@ -1,6 +1,6 @@
 # Unified Documentation and Semantics Standard
 
-**Canonical specification:** [Ivan-VHS Unified Documentation and Semantics Standard v1.2](https://github.com/Ivan-VHS/DAK/blob/main/docs/UNIFIED_DOCUMENTATION_STANDARD.md).
+**Canonical specification:** [Ivan-VHS Unified Documentation and Semantics Standard v1.3](https://github.com/Ivan-VHS/DAK/blob/main/docs/UNIFIED_DOCUMENTATION_STANDARD.md).
 
 This page adapts the shared editorial and evidence vocabulary to Kaskad. Mathematical definitions, assumptions, claims, proofs, counterexamples, notation, citations and computational records remain governed by their own canonical research documents.
 

@@ -175,10 +175,6 @@ def parse_k3_pad(word: str) -> int:
             raise K3SyntaxError("the most-significant group must be nonzero")
         groups_high_to_low.append(group)
 
-    if not has_implicit_zero and groups_high_to_low[-1] == 0:
-        raise K3SyntaxError(
-            "a zero least-significant group must be represented by a terminal k"
-        )
     if has_implicit_zero:
         groups_high_to_low.append(0)
 
