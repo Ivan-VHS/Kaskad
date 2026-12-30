@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0.0",
+  "theory_id": "ASLIODY-LOS-RBT",
+  "theory_version": "1.0.0",
+  "source_document": "docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md",
+  "arithmetic": "Exact rational arithmetic; all values are represented as integer or reduced numerator/denominator strings. No floating-point operations.",
+  "cases": [
+    {
+      "id": "ASLIODY-RV-001",
+      "purpose": "Strictly positive J; primary worked example.",
+      "inputs": {
+        "A": "2",
+        "S": "3",
+        "L": "1",
+        "I": "4",
+        "O": "5",
+        "D": "1",
+        "Y": "2",
+        "d": "3"
+      },
+      "derived": {
+        "AI_minus_D": "7",
+        "P0": "16",
+        "C": "1/84",
+        "q": "36",
+        "P": "115/7",
+        "T": "75",
+        "AD_plus_JO": "105/23"
+      },
+      "solution": {
+        "J": "59/115",
+        "J_sign": "positive",
+        "left_side": "115/7",
+        "right_side": "115/7",
+        "residual": "0"
+      },
+      "expected": "Equation holds exactly and J>0."
+    },
+    {
+      "id": "ASLIODY-RV-002",
+      "purpose": "Valid real root that violates the optional nonnegative-J constraint.",
+      "inputs": {
+        "A": "1",
+        "S": "1",
+        "L": "1",
+        "I": "1",
+        "O": "1",
+        "D": "1/2",
+        "Y": "0",
+        "d": "0"
+      },
+      "derived": {
+        "AI_minus_D": "1/2",
+        "P0": "11/2",
+        "C": "2",
+        "q": "0",
+        "P": "11/2",
+        "T": "1",
+        "AD_plus_JO": "2/11"
+      },
+      "solution": {
+        "J": "-7/22",
+        "J_sign": "negative",
+        "left_side": "11/2",
+        "right_side": "11/2",
+        "residual": "0"
+      },
+      "expected": "The unique real solution exists but no solution with J>=0 exists."
+    },
+    {
+      "id": "ASLIODY-RV-003",
+      "purpose": "D=0 branch; J is necessarily strictly positive.",
+      "inputs": {
+        "A": "1",
+        "S": "1",
+        "L": "1",
+        "I": "1",
+        "O": "1",
+        "D": "0",
+        "Y": "1",
+        "d": "1"
+      },
+      "derived": {
+        "AI_minus_D": "1",
+        "P0": "5",
+        "C": "1",
+        "q": "1",
+        "P": "6",
+        "T": "1",
+        "AD_plus_JO": "1/6"
+      },
+      "solution": {
+        "J": "1/6",
+        "J_sign": "positive",
+        "left_side": "6",
+        "right_side": "6",
+        "residual": "0"
+      },
+      "expected": "For D=0 the root is positive for every finite real Y,d."
+    },
+    {
+      "id": "ASLIODY-RV-004",
+      "purpose": "Boundary case J=0 with D>0 and a nonzero source denominator.",
+      "inputs": {
+        "A": "1",
+        "S": "1",
+        "L": "1",
+        "I": "5/2",
+        "O": "2",
+        "D": "1/2",
+        "Y": "0",
+        "d": "0"
+      },
+      "derived": {
+        "AI_minus_D": "2",
+        "P0": "8",
+        "C": "1/2",
+        "q": "0",
+        "P": "8",
+        "T": "4",
+        "AD_plus_JO": "1/2"
+      },
+      "solution": {
+        "J": "0",
+        "J_sign": "zero",
+        "left_side": "8",
+        "right_side": "8",
+        "residual": "0"
+      },
+      "expected": "At T=ADP the unique root is J=0 and the original denominator remains positive."
+    }
+  ],
+  "scope_note": "These are exact reference substitutions for the declared scalar interpretation. They verify the listed finite cases only; the general theorems are proved separately in the canonical document."
+}

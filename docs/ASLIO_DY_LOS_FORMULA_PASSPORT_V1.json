@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.0.0",
+  "passport_id": "ASLIODY-LOS-FP-001",
+  "title": "ASLIO–DY / LOS rational balance formula",
+  "theory": {
+    "theory_id": "ASLIODY-LOS-RBT",
+    "version": "1.0.0",
+    "canonical_source": "docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md"
+  },
+  "formula": {
+    "notation": "ASLIO–DY / LOS rational balance",
+    "latex": "A+S+L+I+O+D+\\frac{(YO/(AS))LI(dd/(OASI))YS}{AI-D}=\\frac{LOS}{(A/O)D+J}",
+    "plain_text": "A+S+L+I+O+D + ((Y*(O/(A*S))*L*I*d*(d/(O*A*S*I))*Y*S)/(A*I-D)) = (L*O*S)/((A/O)*D+J)",
+    "reading": "The sum A+S+L+I+O+D plus the explicitly grouped product quotient equals LOS divided by (A/O)*D+J.",
+    "units": [
+      "dimensionless"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "A",
+      "meaning": "Positive real scalar parameter A.",
+      "mathematical_type": "real scalar",
+      "domain": "(0,+infinity)",
+      "constraints": [
+        "strictly positive"
+      ]
+    },
+    {
+      "symbol": "S",
+      "meaning": "Positive real scalar parameter S.",
+      "mathematical_type": "real scalar",
+      "domain": "(0,+infinity)",
+      "constraints": [
+        "strictly positive"
+      ]
+    },
+    {
+      "symbol": "L",
+      "meaning": "Positive real scalar parameter L.",
+      "mathematical_type": "real scalar",
+      "domain": "(0,+infinity)",
+      "constraints": [
+        "strictly positive"
+      ]
+    },
+    {
+      "symbol": "I",
+      "meaning": "Positive real scalar parameter I.",
+      "mathematical_type": "real scalar",
+      "domain": "(0,+infinity)",
+      "constraints": [
+        "strictly positive"
+      ]
+    },
+    {
+      "symbol": "O",
+      "meaning": "Positive real scalar parameter O.",
+      "mathematical_type": "real scalar",
+      "domain": "(0,+infinity)",
+      "constraints": [
+        "strictly positive"
+      ]
+    },
+    {
+      "symbol": "D",
+      "meaning": "Nonnegative real scalar parameter.",
+      "mathematical_type": "real scalar",
+      "domain": "[0,+infinity)",
+      "constraints": [
+        "nonnegative",
+        "A*I>D"
+      ]
+    },
+    {
+      "symbol": "Y",
+      "meaning": "Real scalar parameter appearing only through (Y*d)^2 in the reduced equation.",
+      "mathematical_type": "real scalar",
+      "domain": "R"
+    },
+    {
+      "symbol": "d",
+      "meaning": "Real scalar parameter appearing only through (Y*d)^2 in the reduced equation.",
+      "mathematical_type": "real scalar",
+      "domain": "R"
+    },
+    {
+      "symbol": "J",
+      "meaning": "Unknown real balance parameter solved uniquely by the equation.",
+      "mathematical_type": "real scalar",
+      "domain": "R",
+      "constraints": [
+        "for a nonnegative solution require L*O^2*S >= A*D*P"
+      ]
+    },
+    {
+      "symbol": "P0",
+      "meaning": "A+S+L+I+O+D.",
+      "mathematical_type": "real scalar",
+      "domain": "(0,+infinity)"
+    },
+    {
+      "symbol": "C",
+      "meaning": "L/(A^2*S*(A*I-D)).",
+      "mathematical_type": "real scalar",
+      "domain": "(0,+infinity)"
+    },
+    {
+      "symbol": "q",
+      "meaning": "(Y*d)^2.",
+      "mathematical_type": "real scalar",
+      "domain": "[0,+infinity)"
+    },
+    {
+      "symbol": "P",
+      "meaning": "P0+C*q.",
+      "mathematical_type": "real scalar",
+      "domain": "(0,+infinity)"
+    },
+    {
+      "symbol": "T",
+      "meaning": "L*O^2*S.",
+      "mathematical_type": "real scalar",
+      "domain": "(0,+infinity)"
+    }
+  ],
+  "domain": {
+    "universe": "The real field R with its usual addition, multiplication and division.",
+    "assumptions": [
+      "A,S,L,I,O are strictly positive real numbers.",
+      "D is a nonnegative real number.",
+      "Y and d are arbitrary real numbers.",
+      "A*I>D.",
+      "All variables are dimensionless under this formal algebraic interpretation."
+    ],
+    "scope": "Exact algebraic consequences of the explicitly declared scalar parse of the supplied source string.",
+    "preconditions": [
+      "A*S*O*I is nonzero.",
+      "A*I-D is nonzero.",
+      "(A/O)*D+J is nonzero in the source equation."
+    ],
+    "excluded_cases": [
+      "Alternative readings where Y(...) or d(...) are function applications.",
+      "Alternative scopes of the colon or of the final denominator.",
+      "Any empirical interpretation not separately defined."
+    ]
+  },
+  "semantics": {
+    "interpretation": "The product notation Y(O:AS) is interpreted as Y*(O/(A*S)); d(d:OASI) as d*(d/(O*A*S*I)); the final left denominator is (A*I-D); the right denominator is (A/O)*D+J.",
+    "exactness": "exact",
+    "operation_order": "All adjacent letters are products; products and quotients are grouped exactly as written in the canonical source formula.",
+    "invariants": [
+      "The reduced expression depends on Y and d only through q=(Y*d)^2.",
+      "P>0 and T>0 on the declared parameter domain.",
+      "The unique real solution satisfies A*D+J*O=T/P>0.",
+      "For fixed base parameters, the image of q -> J(q) on q>=0 is (-A*D/O, (T/P0-A*D)/O]."
+    ],
+    "codomain": "A unique real scalar J; a nonnegative solution exists iff T>=A*D*P."
+  },
+  "derivation": {
+    "state": "complete",
+    "steps": [
+      "Cancel the nonzero factors in the left product to obtain L*Y^2*d^2/(A^2*S*(A*I-D)).",
+      "Rewrite the right denominator as (A*D+J*O)/O.",
+      "Define P0=A+S+L+I+O+D, C=L/(A^2*S*(A*I-D)), q=(Y*d)^2, P=P0+C*q, and T=L*O^2*S.",
+      "Obtain P*(A*D+J*O)=T.",
+      "Solve the linear equation uniquely for J=(T-A*D*P)/(O*P)."
+    ],
+    "references": [
+      "ASLIODY-LEM-001",
+      "ASLIODY-LEM-002",
+      "ASLIODY-THM-001",
+      "ASLIODY-THM-002",
+      "ASLIODY-THM-008"
+    ],
+    "notes": "Proofs are written in the canonical source document. They are hand-derived, not proof-assistant checked or independently reviewed."
+  },
+  "claim_references": [
+    "ASLIODY-DEF-001",
+    "ASLIODY-DEF-002",
+    "ASLIODY-LEM-001",
+    "ASLIODY-LEM-002",
+    "ASLIODY-THM-001",
+    "ASLIODY-THM-002",
+    "ASLIODY-THM-003",
+    "ASLIODY-THM-004",
+    "ASLIODY-THM-005",
+    "ASLIODY-THM-006",
+    "ASLIODY-THM-007",
+    "ASLIODY-CTR-001",
+    "ASLIODY-THM-008"
+  ],
+  "dependencies": [
+    "The ordered-field laws of R",
+    "The usual field laws for nonzero denominators",
+    "The explicit parsing convention in Section 1 of the canonical source"
+  ],
+  "boundaries": [
+    {
+      "case": "A*I=D",
+      "expected_behavior": "Excluded: the left rational term has zero denominator."
+    },
+    {
+      "case": "A=0, S=0, O=0, or I=0",
+      "expected_behavior": "Excluded: one or more source denominators are undefined."
+    },
+    {
+      "case": "A*D+J*O=0",
+      "expected_behavior": "Excluded from the source equation; the unique solved J never lies here."
+    },
+    {
+      "case": "T<A*D*P",
+      "expected_behavior": "A unique real J exists but it is negative; no J>=0 solution exists.",
+      "witness": "A=S=L=I=O=1, D=1/2, Y=d=0 gives J=-7/22."
+    }
+  ],
+  "computational_evidence": [
+    {
+      "kind": "reference_vector",
+      "scope": "Four exact rational parameter tuples covering J>0, J<0, D=0 and the J=0 boundary.",
+      "procedure": "Evaluate all cases in docs/ASLIO_DY_LOS_REFERENCE_VECTORS_V1.json with exact rational arithmetic and compare both sides of the normalized equation.",
+      "result_reference": "docs/ASLIO_DY_LOS_REFERENCE_VECTORS_V1.json; every listed case has equal exact left/right sides and zero residual.",
+      "precision": "Exact rational arithmetic.",
+      "rounding_mode": "None.",
+      "error_bound": "0",
+      "input_reference": "docs/ASLIO_DY_LOS_REFERENCE_VECTORS_V1.json"
+    },
+    {
+      "kind": "reference_vector",
+      "scope": "Exact rational boundary/branch case ASLIODY-RV-002.",
+      "procedure": "Evaluate the parameter tuple and derived quantities using exact rational arithmetic.",
+      "input_reference": "docs/ASLIO_DY_LOS_REFERENCE_VECTORS_V1.json",
+      "result_reference": "ASLIODY-RV-002: exact left side equals exact right side; residual 0.",
+      "precision": "Exact rational arithmetic.",
+      "rounding_mode": "None.",
+      "error_bound": "0"
+    },
+    {
+      "kind": "reference_vector",
+      "scope": "Exact rational boundary/branch case ASLIODY-RV-003.",
+      "procedure": "Evaluate the parameter tuple and derived quantities using exact rational arithmetic.",
+      "input_reference": "docs/ASLIO_DY_LOS_REFERENCE_VECTORS_V1.json",
+      "result_reference": "ASLIODY-RV-003: exact left side equals exact right side; residual 0.",
+      "precision": "Exact rational arithmetic.",
+      "rounding_mode": "None.",
+      "error_bound": "0"
+    },
+    {
+      "kind": "reference_vector",
+      "scope": "Exact rational boundary/branch case ASLIODY-RV-004.",
+      "procedure": "Evaluate the parameter tuple and derived quantities using exact rational arithmetic.",
+      "input_reference": "docs/ASLIO_DY_LOS_REFERENCE_VECTORS_V1.json",
+      "result_reference": "ASLIODY-RV-004: exact left side equals exact right side; residual 0.",
+      "precision": "Exact rational arithmetic.",
+      "rounding_mode": "None.",
+      "error_bound": "0"
+    }
+  ],
+  "sources": [
+    "The source string supplied by the user in the conversation.",
+    "The field axioms and ordered-field properties of R.",
+    "docs/ASLIO_DY_LOS_REFERENCE_VECTORS_V1.json"
+  ],
+  "provenance": {
+    "author": "Ivan-VHS research task; formalized with assistant support.",
+    "source_document": "docs/ASLIO_DY_LOS_RATIONAL_BALANCE_THEORY_V1.md",
+    "revision_date": "2026-12-25",
+    "bibliography": [],
+    "change_note": "First formalization under one explicit scalar interpretation. Original source notation is preserved verbatim and its ambiguity is not erased."
+  },
+  "editorial_note": "This passport describes a conditional mathematical model. It does not assert that the selected parse matches the author's intended semantics or that the equation is an empirically validated law."
+}
