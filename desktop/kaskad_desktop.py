@@ -181,8 +181,24 @@ class KaskadWorkbench(tk.Tk):
             foreground=PALETTE["accent"],
         )
         style.configure(
-            "TButton", background=PALETTE["raised"], foreground=PALETTE["text"],
-            bordercolor=PALETTE["border"], padding=(12, 8),
+            "Section.TLabel",
+            background=palette["surface"],
+            foreground=palette["secondary"],
+            font=("Segoe UI Semibold", 10),
+        )
+        style.configure(
+            "Muted.TLabel",
+            background=palette["surface"],
+            foreground=palette["muted"],
+        )
+        style.configure(
+            "TButton",
+            background=palette["raised"],
+            foreground=palette["text"],
+            bordercolor=palette["border"],
+            padding=(16, 11),
+            focusthickness=2,
+            focuscolor=palette["accent"],
         )
         style.map(
             "TButton",
@@ -194,8 +210,66 @@ class KaskadWorkbench(tk.Tk):
             foreground=[("disabled", PALETTE["muted"]), ("active", PALETTE["accent"])],
         )
         style.configure(
-            "Accent.TButton", background=PALETTE["accent"], foreground=PALETTE["ink"],
-            bordercolor=PALETTE["accent"], font=("Segoe UI Semibold", 10),
+            "Accent.TButton",
+            background=palette["accent"],
+            foreground=palette["ink"],
+            bordercolor=palette["accent"],
+            font=("Segoe UI Semibold", 10),
+            padding=(16, 10),
+        )
+        style.map(
+            "Accent.TButton",
+            background=[("pressed", palette["hover"]), ("active", palette["hover"])],
+            foreground=[("disabled", palette["muted"])],
+        )
+        style.configure(
+            "TEntry",
+            fieldbackground=palette["raised"],
+            foreground=palette["text"],
+            insertcolor=palette["accent"],
+            bordercolor=palette["border"],
+            padding=(12, 10),
+        )
+        style.configure(
+            "TCombobox",
+            fieldbackground=palette["raised"],
+            background=palette["raised"],
+            foreground=palette["text"],
+            arrowcolor=palette["accent"],
+            padding=(8, 7),
+        )
+        style.map(
+            "TCombobox",
+            fieldbackground=[("readonly", palette["raised"])],
+            foreground=[("readonly", palette["text"])],
+        )
+        style.configure(
+            "Treeview",
+            background=palette["surface"],
+            fieldbackground=palette["surface"],
+            foreground=palette["text"],
+            bordercolor=palette["border"],
+            rowheight=38,
+            font=("Segoe UI", 10),
+        )
+        style.configure(
+            "Treeview.Heading",
+            background=palette["raised"],
+            foreground=palette["secondary"],
+            relief="flat",
+            font=("Segoe UI Semibold", 9),
+            padding=(8, 8),
+        )
+        style.map(
+            "Treeview",
+            background=[("selected", palette["selection"])],
+            foreground=[("selected", palette["accent"])],
+        )
+        style.configure("TNotebook", background=palette["page"], bordercolor=palette["border"])
+        style.configure(
+            "TNotebook.Tab",
+            background=palette["raised"],
+            foreground=palette["secondary"],
             padding=(14, 9),
         )
         style.map(
