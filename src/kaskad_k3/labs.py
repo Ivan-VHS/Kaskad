@@ -109,12 +109,20 @@ class Worksheet:
         value = value.strip()
         if len(value) > CELL_TEXT_LIMIT:
             raise K3LabError(f"Cell {cell} exceeds the {CELL_TEXT_LIMIT}-character limit.")
+        previous = self.cells.get(cell)
         if not value:
             self.cells.pop(cell, None)
         else:
             self.cells[cell] = value
-        # Validate the entire dependency graph before accepting the new source.
-        self.evaluate_all()
+        # Validation is transactional: a rejected formula never poisons the sheet.
+        try:
+            self.evaluate_all()
+        except K3LabError:
+            if previous is None:
+                self.cells.pop(cell, None)
+            else:
+                self.cells[cell] = previous
+            raise
 
     def source(self, address: str) -> str:
         return self.cells.get(_cell_id(address), "")
