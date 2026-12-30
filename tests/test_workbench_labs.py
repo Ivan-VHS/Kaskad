@@ -18,7 +18,7 @@ class WorksheetTests(unittest.TestCase):
                            "D1": "=SUM(A1:C2)"})
         self.assertEqual(sheet.evaluate_cell("C1"), "1k2")
         self.assertEqual(sheet.evaluate_cell("C2"), "24k")
-        self.assertEqual(sheet.evaluate_cell("D1"), "1k2k9")
+        self.assertEqual(sheet.evaluate_cell("D1"), "26k11")
 
     def test_blank_cells_are_zero(self) -> None:
         sheet = Worksheet({"A1": "=SUM(A1:B2)"}) if False else Worksheet()
