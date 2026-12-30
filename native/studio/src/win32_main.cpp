@@ -106,19 +106,18 @@ struct CommandSpec {
     std::wstring label;
 };
 
-/* Mora shared application chrome: black / white / signal yellow. */
-constexpr COLORREF kPage = RGB(8, 8, 8);
-constexpr COLORREF kHeader = RGB(12, 12, 12);
-constexpr COLORREF kPanel = RGB(17, 17, 17);
-constexpr COLORREF kRaised = RGB(27, 27, 27);
-constexpr COLORREF kEditorSurface = RGB(10, 10, 10);
-constexpr COLORREF kInputSurface = RGB(11, 11, 11);
-constexpr COLORREF kText = RGB(247, 247, 243);
-constexpr COLORREF kMuted = RGB(165, 165, 160);
-constexpr COLORREF kJade = RGB(255, 230, 0);
-constexpr COLORREF kGold = RGB(255, 230, 0);
-constexpr COLORREF kSelected = RGB(58, 49, 0);
-constexpr COLORREF kBorder = RGB(74, 74, 69);
+constexpr COLORREF kPage = RGB(17, 22, 42);
+constexpr COLORREF kHeader = RGB(26, 35, 64);
+constexpr COLORREF kPanel = RGB(32, 42, 76);
+constexpr COLORREF kRaised = RGB(39, 50, 82);
+constexpr COLORREF kEditorSurface = RGB(21, 28, 54);
+constexpr COLORREF kInputSurface = RGB(15, 20, 39);
+constexpr COLORREF kText = RGB(244, 242, 255);
+constexpr COLORREF kMuted = RGB(168, 175, 206);
+constexpr COLORREF kJade = RGB(145, 164, 255); /* legacy symbol; now Proof Indigo accent */
+constexpr COLORREF kGold = RGB(102, 201, 215); /* secondary information accent */
+constexpr COLORREF kSelected = RGB(48, 61, 108);
+constexpr COLORREF kBorder = RGB(60, 70, 109);
 
 HWND g_window = nullptr;
 HWND g_repositories = nullptr;
