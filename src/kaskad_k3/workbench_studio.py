@@ -657,6 +657,7 @@ class KaskadWorkbench(tk.Tk):
                 fields["hypothesis_id"], fields["statement"], fields["scope"],
                 created_at_utc=now,
             )
+            self._persist_research_mutation()
             self._refresh_research_view(fields["hypothesis_id"])
         except (TypeError, ValueError) as exc:
             messagebox.showerror("Hypothesis rejected", str(exc), parent=self)
@@ -686,6 +687,7 @@ class KaskadWorkbench(tk.Tk):
                 source_sha256=fields["source_sha256"], method_ref=fields["method_ref"],
                 observed_at_utc=now,
             )
+            self._persist_research_mutation()
             self._refresh_research_view(hypothesis.hypothesis_id)
         except (TypeError, ValueError) as exc:
             messagebox.showerror("Evidence rejected", str(exc), parent=self)
@@ -744,6 +746,7 @@ class KaskadWorkbench(tk.Tk):
                 measured_at_utc=now, metric_values=metrics,
                 source_sha256=fields["source_sha256"],
             )
+            self._persist_research_mutation()
             self._refresh_research_view()
         except (TypeError, ValueError, json.JSONDecodeError) as exc:
             messagebox.showerror("Sample assessment rejected", str(exc), parent=self)
@@ -754,6 +757,18 @@ class KaskadWorkbench(tk.Tk):
         self._refresh_research_view()
         if not valid:
             messagebox.showerror("Research ledger", "The in-memory event chain failed verification.", parent=self)
+
+    def _persist_research_mutation(self) -> None:
+        """Persist each accepted event so a successful UI action survives shutdown."""
+        try:
+            receipt = save_ledger(self.research_ledger, self.research_store_path)
+        except ResearchStoreError as exc:
+            self.status_text.set(f"Ledger changed in memory but was not saved · {exc}")
+            messagebox.showerror("Research ledger save failed", str(exc), parent=self)
+            return
+        self.status_text.set(
+            f"Ledger auto-saved · {receipt['event_count']} events · {receipt['head_sha256'][:12]}"
+        )
 
     def _save_research_ledger(self) -> None:
         if self.research_load_error:
