@@ -1,0 +1,42 @@
+{
+  "schema": "vhs.application-foundation-profile.v1",
+  "version": "1.0.0",
+  "repository": "Ivan-VHS/Kaskad",
+  "product_role": "Mathematical research corpus with bounded reproducible computational support.",
+  "execution_model": "Documentation-first research and local deterministic finite computation.",
+  "implemented": [
+    "data.research_provenance",
+    "compute.reproducible_finite_experiments",
+    "compute.exact_discrete_arithmetic"
+  ],
+  "partial": [
+    "data.versioned_research_records",
+    "operations.native_validation_tools"
+  ],
+  "pending_ci": [],
+  "host_required": [],
+  "planned": [
+    "data.signed_research_artifact_provenance",
+    "compute.reproducible_job_resource_limits"
+  ],
+  "not_applicable": [
+    "identity.passkeys_application_login",
+    "identity.ai_agent_principals",
+    "ai.mcp_product_server",
+    "network.edge_delivery",
+    "network.public_webhooks",
+    "data.crdt_application_sync",
+    "operations.production_slo",
+    "client.application_accessibility_suite"
+  ],
+  "boundaries": [
+    "Kaskad remains mathematics-first and documentation-first; it is not a general application or OS.",
+    "Never modify theorem, proof, axiom, definition or claim status as a side effect of application-foundation work.",
+    "Finite verification and numerical approximation do not replace proof.",
+    "Preserve exact arithmetic, source provenance, dataset checksums, seeds and epistemic status."
+  ],
+  "evidence": [
+    "README.md",
+    "AGENTS.md"
+  ]
+}
