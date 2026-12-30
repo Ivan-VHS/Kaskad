@@ -14,10 +14,13 @@ from importlib.resources import files as resource_files
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
-from tkinter import messagebox, ttk
+from datetime import datetime, timezone
+from tkinter import messagebox, simpledialog, ttk
 import tkinter as tk
 
 from .concept_tk import apply_concept_tk
+from .research_ledger import ResearchLedger
+from .research_store import ResearchStoreError, load_ledger, save_ledger
 
 from kaskad_k3 import (
     RADIX,
@@ -174,6 +177,16 @@ def _save_preferences(preferences: dict[str, object]) -> bool:
                 pass
 
 
+def _research_store_path() -> Path:
+    if os.name == "nt":
+        base = Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming"))
+    elif sys.platform == "darwin":
+        base = Path.home() / "Library" / "Application Support"
+    else:
+        base = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share"))
+    return base / "Ivan-VHS" / "Kaskad" / "research-ledger.v1.json"
+
+
 def _palette_for(theme: str) -> dict[str, str]:
     fallback = {
         "dark": {
@@ -238,6 +251,16 @@ class KaskadWorkbench(tk.Tk):
         self.status_text = tk.StringVar(value="Готово · точная конечная арифметика · локальная сессия")
         self.last_result: K3WorkbenchResult | None = None
         self.history: list[K3WorkbenchResult] = []
+        self.research_store_path = _research_store_path()
+        self.research_load_error: str | None = None
+        try:
+            self.research_ledger = load_ledger(self.research_store_path)
+        except ResearchStoreError as exc:
+            # Keep a corrupt snapshot untouched; never silently overwrite evidence.
+            self.research_ledger = ResearchLedger()
+            self.research_load_error = str(exc)
+        self.research_summary = tk.StringVar(value="Loading research ledger…")
+        self.research_selection: str | None = None
 
         self._build()
         self.bind("<Control-Return>", self._calculate_shortcut)
@@ -323,8 +346,14 @@ class KaskadWorkbench(tk.Tk):
         theme_label = "Светлая тема" if self._theme_mode == "dark" else "Тёмная тема"
         ttk.Button(header_actions, text=theme_label, command=self._toggle_theme).pack(side="left")
 
-        workspace = ttk.Frame(page, style="Page.TFrame")
-        workspace.grid(row=1, column=0, sticky="nsew")
+        workspace_tabs = ttk.Notebook(page)
+        workspace_tabs.grid(row=1, column=0, sticky="nsew")
+        arithmetic_page = ttk.Frame(workspace_tabs, style="Page.TFrame", padding=(0, 8, 0, 0))
+        research_page = ttk.Frame(workspace_tabs, style="Page.TFrame", padding=(0, 8, 0, 0))
+        workspace_tabs.add(arithmetic_page, text="Arithmetic")
+        workspace_tabs.add(research_page, text="Research Ledger")
+        workspace = ttk.Frame(arithmetic_page, style="Page.TFrame")
+        workspace.pack(fill="both", expand=True)
         workspace.columnconfigure(0, weight=3, minsize=270)
         workspace.columnconfigure(1, weight=6, minsize=420)
         workspace.columnconfigure(2, weight=3, minsize=245)
@@ -459,10 +488,363 @@ class KaskadWorkbench(tk.Tk):
                   style="Eyebrow.TLabel").pack(side="left")
         ttk.Label(footer, textvariable=self.status_text, style="Muted.TLabel").pack(side="right")
 
+        self._build_research_page(research_page)
+        self._refresh_research_view()
         self._refresh_history()
         self._draw_group_chart()
         if self.last_result is not None:
             self._render_result(self.last_result)
+
+    def _build_research_page(self, parent: ttk.Frame) -> None:
+        p = self._palette
+        parent.columnconfigure(0, weight=3)
+        parent.columnconfigure(1, weight=4)
+        parent.rowconfigure(1, weight=1)
+
+        header = ttk.Frame(parent, style="Page.TFrame")
+        header.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 10))
+        ttk.Label(header, text="PROVENANCE-AWARE RESEARCH",
+                  style="Eyebrow.TLabel").pack(side="left")
+        ttk.Label(header, textvariable=self.research_summary,
+                  style="Muted.TLabel").pack(side="right")
+
+        registry = ttk.Frame(parent, style="Panel.TFrame", padding=12)
+        registry.grid(row=1, column=0, sticky="nsew", padx=(0, 8))
+        registry.columnconfigure(0, weight=1)
+        registry.rowconfigure(1, weight=1)
+        ttk.Label(registry, text="HYPOTHESIS & EVIDENCE LEDGER",
+                  style="PanelTitle.TLabel").grid(row=0, column=0, sticky="w", pady=(0, 8))
+
+        self.research_table = ttk.Treeview(
+            registry, columns=("status", "evidence", "revision"), show="tree headings",
+            selectmode="browse",
+        )
+        self.research_table.heading("#0", text="HYPOTHESIS")
+        self.research_table.heading("status", text="STATUS")
+        self.research_table.heading("evidence", text="EVIDENCE")
+        self.research_table.heading("revision", text="REV.")
+        self.research_table.column("#0", width=180, minwidth=120)
+        self.research_table.column("status", width=105, anchor="center", stretch=False)
+        self.research_table.column("evidence", width=85, anchor="center", stretch=False)
+        self.research_table.column("revision", width=55, anchor="center", stretch=False)
+        self.research_table.grid(row=1, column=0, sticky="nsew")
+        table_scroll = ttk.Scrollbar(registry, orient="vertical", command=self.research_table.yview)
+        table_scroll.grid(row=1, column=1, sticky="ns")
+        self.research_table.configure(yscrollcommand=table_scroll.set)
+        self.research_table.bind("<<TreeviewSelect>>", self._show_research_selection)
+
+        action_grid = ttk.Frame(registry, style="Panel.TFrame")
+        action_grid.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(10, 0))
+        for column in range(2):
+            action_grid.columnconfigure(column, weight=1)
+        actions = (
+            ("＋ Hypothesis", self._add_hypothesis),
+            ("＋ Evidence", self._add_evidence),
+            ("Review status", self._review_hypothesis),
+            ("Sample assessment", self._add_sample_assessment),
+            ("Verify chain", self._verify_research_chain),
+            ("Save ledger", self._save_research_ledger),
+        )
+        for index, (label, command) in enumerate(actions):
+            ttk.Button(action_grid, text=label, command=command).grid(
+                row=index // 2, column=index % 2, sticky="ew", padx=3, pady=3
+            )
+
+        inspector = ttk.Frame(parent, style="Panel.TFrame", padding=12)
+        inspector.grid(row=1, column=1, sticky="nsew", padx=(8, 0))
+        inspector.columnconfigure(0, weight=1)
+        inspector.rowconfigure(1, weight=1)
+        ttk.Label(inspector, text="SELECTED RECORD", style="Eyebrow.TLabel").grid(
+            row=0, column=0, sticky="w", pady=(0, 6))
+        self.research_detail = tk.Text(
+            inspector, height=12, wrap="word", relief="flat", borderwidth=0,
+            background=p["surfaceRaised"], foreground=p["text"],
+            insertbackground=p["accent"], padx=10, pady=9,
+            font=("Cascadia Mono", max(8, self._font_size - 1)),
+        )
+        self.research_detail.grid(row=1, column=0, sticky="nsew")
+        self.research_detail.configure(state="disabled")
+        ttk.Label(inspector, text="HASH-CHAIN EVENT LOG", style="Eyebrow.TLabel").grid(
+            row=2, column=0, sticky="w", pady=(12, 6))
+        self.research_events = ttk.Treeview(
+            inspector, columns=("event", "digest"), show="headings", height=7)
+        self.research_events.heading("event", text="EVENT")
+        self.research_events.heading("digest", text="EVENT SHA-256")
+        self.research_events.column("event", width=190, minwidth=120)
+        self.research_events.column("digest", width=290, minwidth=160)
+        self.research_events.grid(row=3, column=0, sticky="ew")
+        ttk.Label(
+            inspector,
+            text=("Evidence never automatically changes a hypothesis status. "
+                  "A finite computation is not a proof."),
+            style="Muted.TLabel", wraplength=520, justify="left",
+        ).grid(row=4, column=0, sticky="ew", pady=(9, 0))
+
+    def _research_form(self, title: str, fields: tuple[tuple[str, str], ...],
+                       multiline: tuple[str, ...] = ()) -> dict[str, str] | None:
+        dialog = tk.Toplevel(self)
+        dialog.title(title)
+        dialog.transient(self)
+        dialog.resizable(True, True)
+        dialog.configure(background=self._palette["page"])
+        dialog.columnconfigure(1, weight=1)
+        variables: dict[str, tk.StringVar] = {}
+        text_widgets: dict[str, tk.Text] = {}
+        for row, (key, label) in enumerate(fields):
+            ttk.Label(dialog, text=label).grid(row=row, column=0, sticky="nw", padx=12, pady=7)
+            if key in multiline:
+                widget = tk.Text(
+                    dialog, height=4, width=58, wrap="word",
+                    background=self._palette["input"], foreground=self._palette["text"],
+                    insertbackground=self._palette["accent"],
+                )
+                widget.grid(row=row, column=1, sticky="ew", padx=(0, 12), pady=7)
+                text_widgets[key] = widget
+            else:
+                variable = tk.StringVar()
+                variables[key] = variable
+                ttk.Entry(dialog, textvariable=variable, width=58).grid(
+                    row=row, column=1, sticky="ew", padx=(0, 12), pady=7)
+        result: dict[str, str] = {}
+
+        def accept() -> None:
+            result.update({key: value.get().strip() for key, value in variables.items()})
+            result.update({key: widget.get("1.0", "end").strip()
+                           for key, widget in text_widgets.items()})
+            missing = [key for key, value in result.items() if not value]
+            if missing:
+                messagebox.showerror("Required fields", "Fill in all fields.", parent=dialog)
+                return
+            dialog.destroy()
+
+        buttons = ttk.Frame(dialog)
+        buttons.grid(row=len(fields), column=0, columnspan=2, sticky="e", padx=12, pady=12)
+        ttk.Button(buttons, text="Cancel", command=dialog.destroy).pack(side="right")
+        ttk.Button(buttons, text="Save", style="Accent.TButton", command=accept).pack(
+            side="right", padx=(0, 8))
+        dialog.grab_set()
+        dialog.wait_window()
+        return result or None
+
+    def _selected_hypothesis(self):
+        selection = self.research_table.selection()
+        if not selection:
+            messagebox.showinfo("Research ledger", "Select a hypothesis first.", parent=self)
+            return None
+        hypothesis_id = selection[0]
+        hypothesis = self.research_ledger.hypotheses.get(hypothesis_id)
+        if hypothesis is None:
+            return None
+        return hypothesis
+
+    def _add_hypothesis(self) -> None:
+        if self.research_load_error:
+            messagebox.showerror("Research ledger is read-only",
+                                 "The stored ledger failed validation. Preserve and repair it before adding records.",
+                                 parent=self)
+            return
+        fields = self._research_form(
+            "New hypothesis",
+            (("hypothesis_id", "Stable ID"), ("statement", "Statement"),
+             ("scope", "Scope / assumptions")),
+            multiline=("statement", "scope"),
+        )
+        if not fields:
+            return
+        try:
+            now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+            self.research_ledger.add_hypothesis(
+                fields["hypothesis_id"], fields["statement"], fields["scope"],
+                created_at_utc=now,
+            )
+            self._refresh_research_view(fields["hypothesis_id"])
+        except (TypeError, ValueError) as exc:
+            messagebox.showerror("Hypothesis rejected", str(exc), parent=self)
+
+    def _add_evidence(self) -> None:
+        hypothesis = self._selected_hypothesis()
+        if hypothesis is None:
+            return
+        if self.research_load_error:
+            messagebox.showerror("Research ledger is read-only",
+                                 "The stored ledger failed validation. Preserve and repair it before adding records.",
+                                 parent=self)
+            return
+        fields = self._research_form(
+            "Attach evidence",
+            (("evidence_id", "Evidence ID"), ("source_ref", "Source reference"),
+             ("source_sha256", "Source SHA-256"), ("method_ref", "Method reference"),
+             ("relation", "Relation: supports / contradicts / contextualizes")),
+        )
+        if not fields:
+            return
+        try:
+            now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+            self.research_ledger.add_evidence(
+                fields["evidence_id"], hypothesis.hypothesis_id,
+                relation=fields["relation"], source_ref=fields["source_ref"],
+                source_sha256=fields["source_sha256"], method_ref=fields["method_ref"],
+                observed_at_utc=now,
+            )
+            self._refresh_research_view(hypothesis.hypothesis_id)
+        except (TypeError, ValueError) as exc:
+            messagebox.showerror("Evidence rejected", str(exc), parent=self)
+
+    def _review_hypothesis(self) -> None:
+        hypothesis = self._selected_hypothesis()
+        if hypothesis is None:
+            return
+        if self.research_load_error:
+            messagebox.showerror("Research ledger is read-only",
+                                 "The stored ledger failed validation. Preserve and repair it before changing records.",
+                                 parent=self)
+            return
+        status = simpledialog.askstring(
+            "Review hypothesis",
+            "New status: proposed, reviewed, contested, unresolved, withdrawn",
+            initialvalue=hypothesis.status, parent=self,
+        )
+        if status is None:
+            return
+        reason = simpledialog.askstring("Review reason", "Why is this status being set?", parent=self)
+        if reason is None:
+            return
+        try:
+            now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+            self.research_ledger.review_hypothesis(
+                hypothesis.hypothesis_id, status.strip().lower(),
+                reason=reason, reviewed_at_utc=now,
+            )
+            self._refresh_research_view(hypothesis.hypothesis_id)
+        except (TypeError, ValueError) as exc:
+            messagebox.showerror("Review rejected", str(exc), parent=self)
+
+    def _add_sample_assessment(self) -> None:
+        if self.research_load_error:
+            messagebox.showerror("Research ledger is read-only",
+                                 "The stored ledger failed validation. Preserve and repair it before adding records.",
+                                 parent=self)
+            return
+        fields = self._research_form(
+            "Record sample assessment",
+            (("sample_id", "Sample ID"), ("protocol_id", "Protocol ID"),
+             ("assessment", "PASS / FAIL / INDETERMINATE"),
+             ("source_sha256", "Source SHA-256"), ("metric_values", "Metric values as JSON")),
+            multiline=("metric_values",),
+        )
+        if not fields:
+            return
+        try:
+            metrics = json.loads(fields["metric_values"])
+            if not isinstance(metrics, dict):
+                raise ValueError("Metric values must be a JSON object.")
+            now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+            self.research_ledger.add_sample_assessment(
+                fields["sample_id"], fields["protocol_id"], fields["assessment"].upper(),
+                measured_at_utc=now, metric_values=metrics,
+                source_sha256=fields["source_sha256"],
+            )
+            self._refresh_research_view()
+        except (TypeError, ValueError, json.JSONDecodeError) as exc:
+            messagebox.showerror("Sample assessment rejected", str(exc), parent=self)
+
+    def _verify_research_chain(self) -> None:
+        valid = self.research_ledger.verify_chain()
+        self.status_text.set("Research hash chain verified" if valid else "Research hash chain INVALID")
+        self._refresh_research_view()
+        if not valid:
+            messagebox.showerror("Research ledger", "The in-memory event chain failed verification.", parent=self)
+
+    def _save_research_ledger(self) -> None:
+        if self.research_load_error:
+            messagebox.showerror(
+                "Research ledger not saved",
+                "The original stored ledger failed validation and has been preserved. "
+                "Repair or move that file before saving a replacement.",
+                parent=self,
+            )
+            return
+        try:
+            receipt = save_ledger(self.research_ledger, self.research_store_path)
+        except ResearchStoreError as exc:
+            messagebox.showerror("Research ledger not saved", str(exc), parent=self)
+            return
+        self.status_text.set(
+            f"Ledger saved · {receipt['event_count']} events · {receipt['snapshot_sha256'][:12]}"
+        )
+        self._refresh_research_view()
+
+    def _refresh_research_view(self, selected_id: str | None = None) -> None:
+        if not hasattr(self, "research_table"):
+            return
+        for item in self.research_table.get_children():
+            self.research_table.delete(item)
+        for hypothesis_id in sorted(self.research_ledger.hypotheses):
+            hypothesis = self.research_ledger.hypotheses[hypothesis_id]
+            evidence_count = len(self.research_ledger.evidence_for(hypothesis_id))
+            self.research_table.insert(
+                "", "end", iid=hypothesis_id,
+                text=hypothesis.statement[:80],
+                values=(hypothesis.status, evidence_count, hypothesis.revision),
+            )
+        if selected_id and self.research_table.exists(selected_id):
+            self.research_table.selection_set(selected_id)
+            self.research_table.focus(selected_id)
+        for item in self.research_events.get_children():
+            self.research_events.delete(item)
+        for event in self.research_ledger.events[-30:]:
+            self.research_events.insert(
+                "", "end", values=(event["event_type"], event["event_sha256"])
+            )
+        snapshot = self.research_ledger.snapshot()
+        state = "CHAIN VERIFIED" if self.research_ledger.verify_chain() else "CHAIN INVALID"
+        if self.research_load_error:
+            state = f"LOAD ERROR · {self.research_load_error}"
+        self.research_summary.set(
+            f"{len(self.research_ledger.hypotheses)} hypotheses · "
+            f"{len(self.research_ledger.evidence)} evidence · "
+            f"{len(self.research_ledger.samples)} samples · {state}"
+        )
+        self._set_research_detail(
+            "Select a hypothesis to inspect its statement, scope and attached evidence.\n\n"
+            f"Ledger head: {snapshot['head_sha256']}\n"
+            f"Snapshot: {snapshot['snapshot_sha256']}\n"
+            f"Store: {self.research_store_path}"
+        )
+
+    def _show_research_selection(self, _event: object = None) -> None:
+        hypothesis = self._selected_hypothesis()
+        if hypothesis is None:
+            return
+        evidence = self.research_ledger.evidence_for(hypothesis.hypothesis_id)
+        lines = [
+            f"ID: {hypothesis.hypothesis_id}",
+            f"Status: {hypothesis.status}",
+            f"Revision: {hypothesis.revision}",
+            "",
+            "STATEMENT",
+            hypothesis.statement,
+            "",
+            "SCOPE",
+            hypothesis.scope,
+            "",
+            f"EVIDENCE ({len(evidence)})",
+        ]
+        for item in evidence:
+            lines.extend((
+                f"• {item.evidence_id} · {item.relation}",
+                f"  Source: {item.source_ref}",
+                f"  SHA-256: {item.source_sha256}",
+                f"  Method: {item.method_ref}",
+                f"  State: {item.measurement_state}",
+            ))
+        self._set_research_detail("\n".join(lines))
+
+    def _set_research_detail(self, value: str) -> None:
+        self.research_detail.configure(state="normal")
+        self.research_detail.delete("1.0", "end")
+        self.research_detail.insert("1.0", value)
+        self.research_detail.configure(state="disabled")
 
     def _toggle_theme(self) -> None:
         self._theme_mode = "light" if self._theme_mode == "dark" else "dark"
