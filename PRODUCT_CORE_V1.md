@@ -1,51 +1,35 @@
-# Kaskad — Exact Base-1000 Research and Arithmetic Core
+# Kaskad — K3 Exact Research and Evidence Workbench
 
-**Document type:** Product Core contract v1  
-**Status:** Research and implementation architecture. Mathematical claims remain classified by their proof status and stated assumptions.
+**Signature feature:** one canonical mathematical research graph connecting the base-1000 positional system, formal claims, proof obligations, counterexamples and reproducible finite computation.
 
-## Signature feature
+## The recognizable research flow
 
-Kaskad's defining feature is an **exact finite base-1000 number system** with a reproducible reference implementation and a research corpus that separates formal results from computational evidence.
+**Foundations → Definitions → Claims → Proof Obligations → Proofs / Counterexamples → Reproducible Computation → Publication.**
 
-For the positional object
-`N = Σ aᵢ · 1000ⁱ`, the coefficients and their order are the canonical data. The symbol `k` is a group separator, not a multiplication sign.
+The primary object is a finite exact positional representation over radix 1000. Canonical coefficient sequences and explicitly defined operations form the computational core; the symbol `k` is a group separator, not multiplication.
 
-## Canonical product flow
+## The product's defining records and services
 
-1. Parse a finite base-1000 representation into a canonical coefficient sequence.
-2. Validate sign, coefficient range, length and normalization rules.
-3. Apply exact arithmetic and algebraic operations using integer semantics.
-4. Compare results against independently constructed reference vectors.
-5. Record computational experiments with inputs, algorithm versions and reproducible outputs.
-6. Attach each research statement to its assumptions, proof obligations, proof artifact or bounded computational evidence.
+- **Foundation Book:** notation, assumptions, definitions and dependency order.
+- **Claim Ledger:** stable IDs, exact statements and epistemic state.
+- **Proof Desk:** derivations and machine-checkable proof artifacts.
+- **Finite Lab:** exact enumeration, arithmetic and experiments.
+- **Counterexample Atlas:** minimal counterexamples and claim boundaries.
+- **Review Frontier:** open obligations and independent review.
+- **Publication Press:** reader-facing documents projected from reviewed records.
+- **Workbench / CLI / site:** views over the same canonical research corpus.
 
-## One mathematical core
+## Canonical implementation authority
 
-- **Canonical representation:** owns coefficient ordering, normalization and serialization rules.
-- **Exact arithmetic:** owns addition, subtraction, multiplication, division/remainder where defined, comparison and conversion.
-- **Python reference implementation:** is the behavioral reference for finite arithmetic and test-vector generation.
-- **Native C/C++ components:** are optimized implementations of the same semantics, not alternate definitions of the number system.
-- **Research corpus:** owns definitions, hypotheses, proofs, counterexamples, citations and status labels.
-- **Experiment tools:** consume canonical inputs and emit reproducible evidence; they do not silently promote conjectures to theorems.
+- [System architecture](ARCHITECTURE.md) — research graph, proof status and computation evidence.
+- [Vyunenko Theory K3](docs/VYUNENKO_THEORY.md).
+- [Documentation index](docs/README.md).
+- [Citation metadata](CITATION.cff).
 
-## Integration rules
+## Scientific integrity
 
-- Do not use floating-point arithmetic for exact integer/radix operations.
-- Normalize representations at explicit boundaries and preserve round-trip serialization.
-- Define overflow, negative values, division and exceptional cases before optimizing them.
-- Cross-check native implementations against the reference implementation with property and differential tests.
-- Separate a theorem's proof from a finite test, simulation or numerical observation.
-- Reuse the canonical coefficient model instead of maintaining parallel numeric representations.
+Definitions, conjectures, proofs, refutations, conditional results and computational verification remain distinct states. A finite calculation or passing program test never establishes an unrestricted theorem. Native acceleration must be checked against exact reference vectors, and every experiment must record its domain bounds and numeric model.
 
-## Acceptance gates
+## Verification
 
-- Arithmetic results are exact and stable across supported implementations.
-- Parse/serialize round trips preserve canonical values.
-- Carry, borrow, sign, zero, large coefficient sequences and boundary lengths have dedicated fixtures.
-- Native and Python implementations pass differential and property-based tests over documented ranges.
-- Every research claim carries a status: definition, conjecture, proposed statement, proof, reviewed result or computational evidence.
-- Experiments record enough metadata to be independently reproduced.
-
-## Product boundary
-
-Kaskad is an exact finite arithmetic and mathematical research system. Computational confirmation over a finite domain does not establish an unrestricted theorem; research extensions remain subordinate to clearly defined assumptions and proof obligations.
+Use `python -m pytest` and the documented CMake/CTest targets. The implementation and proof records—not this summary—decide whether a mathematical claim is established.
