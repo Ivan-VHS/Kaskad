@@ -85,7 +85,19 @@ The Python K3 reference package and the native utilities are separate implementa
 
 ## How to interpret evidence
 
-| Record type | What it establishes |
+The C11/Win32 desktop target provides a three-zone research workspace over canonical local documents and the existing native function registry. The central editor is writable, and **SAVE DRAFT** persists an editable user-owned copy through a separate save dialog; the opened source is protected from overwrite. Native search operates on the saved source/draft selected in the workspace. This target does not add a proof engine, recursively index the corpus, or replace the static research site.
+
+~~~powershell
+cmake -S . -B build/native -A x64
+cmake --build build/native --config Release --target kaskad_research_workbench
+ctest --test-dir build/native/native/research_workbench -C Release --output-on-failure
+~~~
+
+See [Native Research Workbench](docs/KASKAD_NATIVE_WORKBENCH.md) for its supported operations and boundaries. The executable is emitted under `build/native/native/research_workbench/Release/` with Visual Studio generators.
+
+## How to read research evidence
+
+| Record | Meaning |
 |---|---|
 | Definition | Meaning of a mathematical object or term |
 | Postulate / assumption | A declared premise used by an argument |
