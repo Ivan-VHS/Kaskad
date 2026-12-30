@@ -33,7 +33,7 @@ cmake --build build/polyglot-native --config Release
 ctest --test-dir build/polyglot-native --output-on-failure
 ```
 
-A plugin exports `IVHS_PLUGIN_EXPORT const ivhs_module *ivhs_polyglot_plugin_v1(void)`. Its descriptor and function table must remain valid while loaded. Set the magic, ABI version and struct size from the header. Module and function names must be unique. The load API requires an absolute UTF-8 path and a 64-character lowercase SHA-256 pin: `ivhs_load_module(context, path, expected_sha256, error)`. Wrong hashes are rejected before the module is loaded.
+A plugin exports `IVHS_PLUGIN_EXPORT const ivhs_module *ivhs_polyglot_plugin_v1(void)`. Its descriptor and function table must remain valid while loaded. Set the magic, ABI version and struct size from the header. Module and function names must be unique. The pinned load API requires an absolute UTF-8 path and a 64-character lowercase SHA-256 pin: `ivhs_load_module_pinned(context, path, expected_sha256, error)`. Wrong hashes are rejected before the module is loaded. The original v1 `ivhs_load_module(context, path, error)` symbol remains for source/ABI compatibility but always rejects unpinned loads.
 
 C/C++ can use the ABI directly (`extern "C"` for C++). Rust, Zig and Fortran can expose a C ABI. Swift and Objective-C use a C-callable shim. Go typically uses cgo and retains the Go runtime. Python uses a CPython extension/ctypes/CFFI; Java/Kotlin use JNI; JavaScript/TypeScript use Node-API; C# uses P/Invoke or a separately qualified NativeAOT export; Lua, PHP, Ruby, Haskell and Erlang use their extension/FFI mechanisms and retain their normal runtime where applicable. D, Nim, Crystal, Odin, Pascal and Ada require compiler/target qualification. Shell and esoteric languages default to a process boundary.
 
@@ -46,7 +46,7 @@ A language listed here is an integration route, not a claim that its adapter is 
 - ABI v1 requires `flags == 0`.
 - A context is not thread-safe: serialize access or use one context per thread.
 - Native plugins run with host-process privileges. Load only trusted libraries. SHA-256 pins bytes but do not establish publisher identity or sandbox native code.
-- Dynamic loading is disabled in a standalone build without the Reaper loader; there is no fallback to direct `LoadLibrary` or `dlopen`.
+- Dynamic loading is disabled in a standalone build without the Reaper loader; there is no fallback to direct `LoadLibrary` or `dlopen`. The legacy unpinned entrypoint is retained only as a fail-closed compatibility shim.
 - Callers must serialize calls against module unload and keep all borrowed buffers alive for the duration of each callback.
 
 The module does not compile languages, marshal arbitrary object graphs, sandbox native code, provide distributed RPC or promise zero-runtime support for every language.
