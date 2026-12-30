@@ -188,8 +188,6 @@ def parse_k3_pad(word: str) -> int:
     significant group, and an explicit terminal k for a zero low group.
     The returned integer is exact; format_k3 returns its strict canonical word.
     """
-    from .representation.codec import parse_k3_pad as parse_padded, K3SyntaxError as SyntaxError
-
     if not isinstance(word, str):
         raise TypeError("word must be a string")
     if not word:
@@ -234,15 +232,13 @@ def parse_k3_pad(word: str) -> int:
 
 
 def parse_k3_raw(word: str) -> tuple[int, ...]:
-    """Parse an explicitly selected K3-RAW high-to-low group sequence.
+    """Parse a typed K3-RAW operand into high-to-low explicit group values.
 
     Unlike a canonical word or K3-PAD import, K3-RAW may retain an explicitly
     written final zero group (for example, 5k0). It is a structural operand,
     not a canonical textual number. A terminal separator is not accepted:
     every raw group must be explicit.
     """
-    from .representation.codec import parse_k3_raw as parse_raw, K3SyntaxError as SyntaxError
-
     if not isinstance(word, str):
         raise TypeError("word must be a string")
     if not word:

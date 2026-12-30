@@ -4,7 +4,6 @@ import math
 import unittest
 
 from kaskad_k3 import core, syntax
-from kaskad_k3.syntax import MAX_GROUPS
 from kaskad_k3 import (
     K3SyntaxError,
     add,
