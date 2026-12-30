@@ -71,7 +71,7 @@ class KaskadMathLabs(ttk.Frame):
         grid.rowconfigure(0, weight=1)
         grid.columnconfigure(0, weight=1)
         columns = tuple(chr(ord("A") + index) for index in range(12))
-        self.sheet_table = ttk.Treeview(grid, columns=columns, show="headings", selectmode="browse")
+        self.sheet_table = ttk.Treeview(grid, columns=columns, show="tree headings", selectmode="browse")
         self.sheet_table.heading("#0", text="ROW")
         for column in columns:
             self.sheet_table.heading(column, text=column)
