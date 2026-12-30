@@ -1,0 +1,311 @@
+{
+  "schema": "kaskad.external-math-research-claims.v1",
+  "research_track": "ijk-interaction-power-constraint",
+  "version": "0.3.0",
+  "reference_date": "2026-12-25",
+  "scope": {
+    "coefficient_domain": "real scalars under the explicitly declared nonzero and domain assumptions",
+    "model": "Static algebraic input-output map: I=i*(p*P-Y*T+O*G); J=O+C*P^L; constraint K=o for H!=0",
+    "evidence_boundary": "conditional algebraic proofs for generic IJK; thermodynamic energy-balance derivation for IJK-THX; analysis of 27,569 published time-series rows aggregated into 137 time blocks with chronological 91/46 train/holdout split; no independent laboratory replication, no instrument uncertainty budget, and no machine-checked proof",
+    "notation_status": "working normalization; [p]P, &YT, **, HTML entity L, and lowercase i require author confirmation",
+    "subject_domain": "single-phase water-to-air automotive radiator / two-fluid heat exchanger, subject specialization IJK-THX v0.1.0",
+    "subject_mapping": "IJK-THX: i=1; p=Y=hot-stream secant heat-capacity rate; P=hot inlet minus cold inlet temperature; T=hot outlet minus cold inlet temperature; O=cold inlet relative to reference; G=cold-stream heat-capacity rate; I=cold outlet enthalpy rate; J=cold outlet temperature relative to reference; K=block mean energy residual; o=0; H=accepted sample count"
+  },
+  "claims": [
+    {
+      "id": "IJK-DEF-001",
+      "kind": "definition",
+      "statement": "Under the stated working parse, IJK-IPC is the triple of scalar relations I/i = pP - Y*T + O*G, J = O + C*P^L, and K-o = 0/H.",
+      "evidence": "Canonical specification docs/IJK_INTERACTION_POWER_CONSTRAINT_MODEL_V1.md, sections 1–2.",
+      "status": "defined",
+      "limitations": [
+        "The original typography admits alternative parses.",
+        "The variables have no assigned subject-domain semantics or units."
+      ]
+    },
+    {
+      "id": "IJK-THM-001",
+      "kind": "theorem",
+      "statement": "If i and p are nonzero, then P = (I/i + Y*T - O*G)/p; substituting this expression into J yields the coupled I-J relation, on the domain where P^L is defined.",
+      "evidence": "Direct algebraic rearrangement and substitution; canonical specification section 6.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "For arbitrary real L, the real-valued branch uses P > 0.",
+        "The result is a reformulation of the defining equations, not an independent empirical law."
+      ]
+    },
+    {
+      "id": "IJK-THM-002",
+      "kind": "theorem",
+      "statement": "For I = i*(p*P - Y*T + O*G), the derivatives satisfy dI/dP = i*p, d2I/(dY dT) = -i, and d2I/(dO dG) = i.",
+      "evidence": "Direct differentiation of the expanded polynomial; canonical specification section 3.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "The statements apply to the declared scalar model and fixed remaining variables."
+      ]
+    },
+    {
+      "id": "IJK-THM-003",
+      "kind": "theorem",
+      "statement": "For J = O + C*P^L on P > 0, dJ/dP = C*L*P^(L-1) and d2J/dP2 = C*L*(L-1)*P^(L-2).",
+      "evidence": "Power rule for real powers on the positive real domain; canonical specification section 4.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "The domain must be adjusted when L is restricted to integers or another power convention."
+      ]
+    },
+    {
+      "id": "IJK-THM-004",
+      "kind": "theorem",
+      "statement": "If H is nonzero, K-o = 0/H is equivalent to K=o; H has no effect on the reduced constraint.",
+      "evidence": "Zero divided by a nonzero field element is zero; canonical specification section 5.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "The expression is undefined for H=0.",
+        "No dynamic equilibrium or stability property follows."
+      ]
+    },
+    {
+      "id": "IJK-THM-005",
+      "kind": "theorem",
+      "statement": "When the I-block is expressed as I = alpha*P + beta*(Y*T) + gamma*(O*G), the IJK parameterization imposes beta + gamma = 0 and, if gamma is nonzero, p = alpha/gamma.",
+      "evidence": "Coefficient matching: alpha=i*p, beta=-i, gamma=i; canonical specification section 3.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "An empirical test requires independently variable design columns and a specified measurement model."
+      ]
+    },
+    {
+      "id": "IJK-EX-001",
+      "kind": "exact_example",
+      "statement": "For i=2, p=3, P=4, Y=1, T=2, O=5, G=7, C=2, L=2, H=3, o=9, the equations give I=90, J=37, K=9; the inverse formula recovers P=4; both sides of the O-elimination invariant equal -428; the input Jacobian has rank two, with the P,O minor equal to -218.",
+      "evidence": "Exact integer substitution, derivative evaluation, invariant evaluation, and Jacobian minor displayed in canonical specification section 7.",
+      "status": "verified_exact_example",
+      "limitations": [
+        "One exact arithmetic point does not prove the universal statements and is not empirical evidence."
+      ]
+    },
+    {
+      "id": "IJK-LIT-001",
+      "kind": "literature_comparison",
+      "statement": "The product-interaction terms and shifted power-response form have standard analogues in regression and nonlinear modelling; novelty of the IJK composition is not established.",
+      "evidence": "Preliminary comparison with Penn State STAT 501 interaction models, University of Oslo nonlinear-fit guide, and NASA Cost Estimating Handbook Appendix C.",
+      "status": "preliminary_non_exhaustive",
+      "limitations": [
+        "This is not a systematic or exhaustive literature review.",
+        "No global priority or novelty claim is made."
+      ]
+    },
+    {
+      "id": "IJK-OPEN-001",
+      "kind": "open_problem",
+      "statement": "Resolve the intended semantics of [p]P, &YT, the exponent markup, and lowercase i from the source author.",
+      "evidence": "Ambiguities preserved in canonical specification section 1.",
+      "status": "open",
+      "limitations": [
+        "A different parse changes the mathematical model."
+      ]
+    },
+    {
+      "id": "IJK-OPEN-002",
+      "kind": "open_problem",
+      "statement": "Assign a concrete subject domain, operational definitions, units, and measurement procedures to all variables.",
+      "evidence": "No subject-domain interpretation or units were supplied with the seed expressions.",
+      "status": "open",
+      "limitations": [
+        "No physical or empirical interpretation is currently justified."
+      ]
+    },
+    {
+      "id": "IJK-OPEN-003",
+      "kind": "open_problem",
+      "statement": "Determine structural identifiability, design an experiment, estimate uncertainty, compare the model with baseline alternatives, and independently replicate the results.",
+      "evidence": "Validation protocol in canonical specification section 10.",
+      "status": "open",
+      "limitations": [
+        "No empirical dataset or experimental measurements are currently available."
+      ]
+    },
+    {
+      "id": "IJK-THM-006",
+      "kind": "theorem",
+      "statement": "For the model I=i*(p*P-Y*T+O*G) and J=O+C*P^L, the combination I-i*G*J equals i*(p*P-Y*T-C*G*P^L), and is independent of O when the other quantities are fixed.",
+      "evidence": "Exact cancellation of the common O*G term; canonical specification section 14.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "This is an algebraic invariant of the static parameterization, not a conservation law in time.",
+        "The invariance is with respect to O only while i,G,P,Y,T,C,L are fixed."
+      ]
+    },
+    {
+      "id": "IJK-THM-007",
+      "kind": "theorem",
+      "statement": "For the response map F(P,Y,T,O,G)=(i*(p*P-Y*T+O*G), O+C*P^L), with i!=0 and P>0, the input Jacobian has rank one exactly when Y=T=O=0 and p=G*C*L*P^(L-1); otherwise its rank is two.",
+      "evidence": "Row proportionality criterion for the explicitly displayed 2-by-5 Jacobian; canonical specification section 15.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "The rank statement is local and does not establish numerical conditioning or empirical adequacy."
+      ]
+    },
+    {
+      "id": "IJK-ID-001",
+      "kind": "identifiability_result",
+      "statement": "For the I-block represented as I=alpha*P+beta*(Y*T)+gamma*(O*G), with i!=0, the IJK parameterization is equivalent to gamma!=0 and beta+gamma=0, with i=gamma and p=alpha/gamma. The three unrestricted coefficients are identifiable from exact observations only if the design matrix with columns P, Y*T, O*G has rank three.",
+      "evidence": "Invertible reparameterization on gamma!=0 and standard full-column-rank criterion for the linear map; canonical specification section 16.1.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "The relation p=alpha/gamma is parameter recovery, not an extra testable restriction when p is free.",
+        "Statistical testing of beta+gamma=0 requires a declared observation-error model."
+      ]
+    },
+    {
+      "id": "IJK-ID-002",
+      "kind": "identifiability_result",
+      "statement": "For the J calibration design with O held constant but unknown, J=O+A*x^L on x>0 and A*L!=0, the parameters (O,A,L) are globally identifiable from the exact curve on any nonempty open interval. The local sensitivity matrix has full column rank at any three distinct positive x values.",
+      "evidence": "Derivative-log-slope uniqueness proof and nonzero Wronskians W1=1, W2=L*exp(L*t), W3=A*L^2*exp(2*L*t), t=ln(x); canonical specification section 16.2.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "O must be constant over the calibration sweep; this result does not apply when O_k varies freely between observations.",
+        "Finite noisy observations require practical-identifiability and uncertainty analysis."
+      ]
+    },
+    {
+      "id": "IJK-ID-003",
+      "kind": "identifiability_result",
+      "statement": "In the J-block, A=0 makes L unidentifiable; L=0 makes only O+A identifiable; in the K-block, H is unidentifiable because it disappears from the reduced model whenever H!=0.",
+      "evidence": "Direct reduction of the parameterized output equations; canonical specification sections 16.2–16.3.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "The conclusions apply to the current equation syntax and may change if the original notation is clarified differently."
+      ]
+    },
+    {
+      "id": "IJK-THM-008",
+      "kind": "theorem",
+      "statement": "With reference scales P0>0, R0>0 of dimension [I]/[i], and J0>0 of dimension [J], the substitutions x=P/P0, r=I/(i*R0), u=Y*T/R0, v=O*G/R0, a=p*P0/R0, j=J/J0, omega=O/J0, and kappa=C*P0^L/J0 yield the dimensionless forms r=a*x-u+v and j=omega+kappa*x^L.",
+      "evidence": "Direct substitution and cancellation of reference units; canonical specification section 17.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "This is a scaling normalization, not a full Buckingham-Pi analysis; that requires the actual dimensions of all domain variables."
+      ]
+    },
+    {
+      "id": "IJK-METHOD-001",
+      "kind": "methodological_correction",
+      "statement": "When p is a free parameter, p=alpha/gamma is a reparameterization and not an independent empirical constraint; the testable linear coefficient restriction of the I-block is beta+gamma=0 with gamma!=0.",
+      "evidence": "The map (i,p)->(gamma=i, alpha=i*p) is bijective for gamma!=0; canonical specification sections 3 and 16.1.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "A statistical test requires full-rank design and a specified noise model."
+      ]
+    },
+    {
+      "id": "IJK-ID-004",
+      "kind": "identifiability_result",
+      "statement": "If O_k is independently measured for each observation and z_k=J_k-O_k=A*x_k^L, then (A,L) are locally identifiable from two distinct positive x values whenever A!=0; the 2-by-2 sensitivity determinant is A*x1^L*x2^L*ln(x2/x1), which is nonzero.",
+      "evidence": "Direct determinant of rows (x_k^L, A*x_k^L*ln(x_k)) in the parameter sensitivity matrix; canonical specification sections 16.2 and 18.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "O_k must be independently measured without unmodelled confounding.",
+        "This is a structural local-identifiability condition, not a guarantee of precise estimation under noise."
+      ]
+    },
+    {
+      "id": "IJK-OPEN-004",
+      "kind": "open_problem",
+      "statement": "Determine whether the intended applied design treats O as an independently measured per-observation input or as a constant unknown offset during calibration; specify the measurement protocol accordingly.",
+      "evidence": "The two cases have different parameter vectors and identifiability conditions in canonical specification sections 16.2 and 18.",
+      "status": "open",
+      "limitations": [
+        "The original equations alone do not specify the sampling or measurement design."
+      ]
+    },
+    {
+      "id": "IJK-THX-DEF-001",
+      "kind": "subject_domain_definition",
+      "statement": "IJK-THX specializes the IJK equations to a single-phase two-fluid heat exchanger. With reference temperature Tr, set i=1, I=G*(Tc,out-Tr), O=Tc,in-Tr, J=Tc,out-Tr, P=Th,in-Tc,in, T=Th,out-Tc,in, G=mdot_c*cp_c, and p=Y=mdot_h*[h_h(Th,in)-h_h(Th,out)]/(Th,in-Th,out).",
+      "evidence": "Canonical subject-domain document docs/IJK_THERMAL_EXCHANGER_DOMAIN_MODEL_V1.md, sections 1–3.",
+      "status": "defined",
+      "limitations": [
+        "p and Y are the same secant heat-capacity rate in this subject specialization; they are not independently estimated.",
+        "The evaluated public data use constant cp approximations."
+      ]
+    },
+    {
+      "id": "IJK-THX-THM-001",
+      "kind": "theorem",
+      "statement": "For a steady two-fluid exchanger control volume with equal hot-stream mass flow at inlet and outlet, negligible unaccounted heat loss, and p=Y=mdot_h*[h_h(Th,in)-h_h(Th,out)]/(Th,in-Th,out), the hot-side enthalpy decrease is p*(P-T), and the cold-side outlet enthalpy flow satisfies I= pP-YT+O*G.",
+      "evidence": "Exact algebraic reduction of the hot-side enthalpy difference and steady-flow first-law balance; canonical subject-domain document section 3.",
+      "status": "proved_under_declared_assumptions",
+      "limitations": [
+        "It is the classical first law written in the IJK notation, not a new physical law.",
+        "Unmodelled external heat loss, transient storage, leakage or sensor bias appears in the measured residual K."
+      ]
+    },
+    {
+      "id": "IJK-THX-DATA-001",
+      "kind": "dataset_and_protocol",
+      "statement": "The Zhao (2025) public automotive heat-exchanger data set contains 27,569 parsed 5-second records. After time segmentation, burn-in trimming and stated thermodynamic/measurement filters, 137 aggregated operating blocks remain; a chronological split assigns 91 blocks to training and 46 later blocks to holdout.",
+      "evidence": "Mendeley Data DOI 10.17632/zjspz5gffh.1; reproducible block records in research/ijk/THERMAL_EXCHANGER_BLOCKS.v1.json; preprocessing in docs/IJK_THERMAL_EXCHANGER_DOMAIN_MODEL_V1.md section 5.",
+      "status": "computed_on_published_dataset",
+      "limitations": [
+        "The holdout is later-in-time data from one publication, not an independent laboratory replication.",
+        "The duplicate air-mass-flow header was interpreted using the numerical relation to volumetric flow and density; RH correction to air cp was not applied.",
+        "Filtering is a plausibility/settling procedure, not full derivative-based proof of steady state."
+      ]
+    },
+    {
+      "id": "IJK-THX-EXP-001",
+      "kind": "energy_balance_evaluation",
+      "statement": "On 46 chronological holdout blocks, mean calculated air-side heat rate is 6.127 kW, mean water-side heat rate is 6.361 kW, mean balance residual K=Q_air-Q_water is -0.234 kW, and residual RMSE is 1.385 kW, equal to 22.2% of the mean absolute two-side heat rate.",
+      "evidence": "Recomputed from block-level water and air mass flows, cp assumptions, temperatures and density; metrics in the evidence JSON and subject-domain document section 6.1.",
+      "status": "observed_on_published_holdout",
+      "limitations": [
+        "This is a nonzero measured/derived residual, not experimental confirmation of exact K=0.",
+        "No sensor accuracy/uncertainty budgets were supplied; error sources may include heat loss, air moisture, mass-flow inference and control-volume definition."
+      ]
+    },
+    {
+      "id": "IJK-THX-EXP-002",
+      "kind": "predictive_model_evaluation",
+      "statement": "For the subject mapping P=Th,in-Tc,in and J=Tc,out-Tr, a train-fitted power law J=O+C*P^L yields C=0.00247675 K^(1-L), L=2.194, training RMSE 5.376 C, chronological holdout RMSE 11.171 C and holdout MAE 9.723 C.",
+      "evidence": "Fit on first 91 aggregated blocks; evaluate once on the subsequent 46 blocks; canonical metrics and all block values in research/ijk/THERMAL_EXCHANGER_BLOCKS.v1.json.",
+      "status": "poor_holdout_predictive_performance",
+      "limitations": [
+        "The result rejects adequate transfer of this specific power-only response over the tested operating split; it does not prove every possible IJK extension invalid.",
+        "The source covers one radiator, and the holdout has covariate shift."
+      ]
+    },
+    {
+      "id": "IJK-THX-EXP-003",
+      "kind": "baseline_comparison",
+      "statement": "On the same 46-block holdout, the affine empirical baseline J=a+b*O+c*P has RMSE 3.679 C and MAE 2.705 C, substantially below the IJK power-law block's RMSE 11.171 C and MAE 9.723 C. A flow-aware linear regression has holdout RMSE 4.009 C and MAE 2.969 C.",
+      "evidence": "All baselines fitted only to the first 91 blocks and evaluated on the later 46; coefficients and metrics stored in the canonical subject-domain document and machine-readable evidence.",
+      "status": "baseline_outperforms_current_power_block",
+      "limitations": [
+        "The affine and flow-aware baselines are empirical, not first-principles heat-transfer theories.",
+        "The comparison does not validate all epsilon-NTU variants; tested constant-UA variants were simplified and flow-dependent UA remains open."
+      ]
+    },
+    {
+      "id": "IJK-THX-OPEN-001",
+      "kind": "open_problem",
+      "statement": "Run an independent, calibrated water-to-air heat-exchanger experiment on a separate rig with replicated days, explicit sensor uncertainty budgets, independently measured hot and cold mass flows, controlled inlet temperatures and air humidity.",
+      "evidence": "Prospective 81-condition factorial design and measurement protocol in docs/IJK_THERMAL_EXCHANGER_DOMAIN_MODEL_V1.md section 8.",
+      "status": "open",
+      "limitations": [
+        "No new laboratory measurements were taken in this task."
+      ]
+    },
+    {
+      "id": "IJK-THX-OPEN-002",
+      "kind": "open_problem",
+      "statement": "Develop and test a physically constrained extension of the J block that includes both heat-capacity rates, heat-transfer conductance UA, flow arrangement and humidity; compare on held-out rigs against a correctly specified epsilon-NTU model.",
+      "evidence": "Model omissions and preliminary baseline comparison in docs/IJK_THERMAL_EXCHANGER_DOMAIN_MODEL_V1.md sections 4 and 6.3.",
+      "status": "open",
+      "limitations": [
+        "Flow arrangement and geometry-specific UA are not fully identified in the current public dataset."
+      ]
+    }
+  ]
+}
