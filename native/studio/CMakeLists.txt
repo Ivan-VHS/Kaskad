@@ -1,57 +1,55 @@
 cmake_minimum_required(VERSION 3.16)
-project(KaskadStudio LANGUAGES C)
+project(KaskadStudio VERSION 0.1.0 LANGUAGES C)
+
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
-add_library(kaskad_plot_engine STATIC src/plot_engine.c include/plot_engine.h)
-target_include_directories(kaskad_plot_engine PUBLIC include)
 
-add_library(kaskad_k3_native STATIC ../k3/src/k3.c ../k3/include/kaskad/k3.h)
-target_include_directories(kaskad_k3_native PUBLIC ../k3/include)
-
-add_library(kaskad_studio_k3_workspace STATIC
-    src/k3_workspace.c
-    include/kaskad_studio/k3_workspace.h
+add_library(kaskad_studio_catalog STATIC
+    src/studio_catalog.c
+    src/repository_contract.c
 )
-target_include_directories(kaskad_studio_k3_workspace PUBLIC include)
-target_link_libraries(kaskad_studio_k3_workspace PUBLIC kaskad_k3_native)
+target_include_directories(kaskad_studio_catalog PUBLIC include)
 if(MSVC)
-  target_compile_options(kaskad_plot_engine PRIVATE /W4 /sdl /utf-8)
-  target_compile_options(kaskad_k3_native PRIVATE /W4 /WX /sdl /utf-8)
-  target_compile_options(kaskad_studio_k3_workspace PRIVATE /W4 /WX /sdl /utf-8)
+    target_compile_options(kaskad_studio_catalog PRIVATE /W4 /sdl /utf-8)
 else()
-  target_compile_options(kaskad_plot_engine PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
-  target_compile_options(kaskad_k3_native PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror)
-  target_compile_options(kaskad_studio_k3_workspace PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror)
+    target_compile_options(kaskad_studio_catalog PRIVATE
+        -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
 endif()
-if(NOT WIN32)
-  target_link_libraries(kaskad_plot_engine PUBLIC m)
-endif()
+
 if(WIN32)
-  add_executable(kaskad_studio WIN32 src/studio_main.c)
-  target_link_libraries(kaskad_studio PRIVATE kaskad_plot_engine kaskad_studio_k3_workspace user32 gdi32 comdlg32 comctl32)
-  target_compile_definitions(kaskad_studio PRIVATE UNICODE _UNICODE WINVER=0x0603 _WIN32_WINNT=0x0603)
-  if(MSVC)
-    target_compile_options(kaskad_studio PRIVATE /W4 /sdl /utf-8)
-  else()
-    target_compile_options(kaskad_studio PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
-  endif()
-  install(TARGETS kaskad_studio RUNTIME DESTINATION .)
+    add_executable(kaskad_studio WIN32
+        src/win32_main.c
+        src/repository.c
+        src/peer_bridge.c
+    )
+    target_include_directories(kaskad_studio PRIVATE include)
+    target_compile_definitions(kaskad_studio PRIVATE
+        UNICODE _UNICODE WINVER=0x0603 _WIN32_WINNT=0x0603)
+    target_link_libraries(kaskad_studio PRIVATE
+        kaskad_studio_catalog
+        kaskad_workbench_catalog
+        ivh_function_access
+        kaskad_research_search
+        user32 gdi32 comdlg32 comctl32 shell32 advapi32 ole32)
+    install(TARGETS kaskad_studio RUNTIME DESTINATION .)
+    if(MSVC)
+        target_compile_options(kaskad_studio PRIVATE /W4 /sdl /utf-8)
+    else()
+        target_compile_options(kaskad_studio PRIVATE
+            -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
+    endif()
 else()
-  message(STATUS "Kaskad Studio desktop shell is native Win32; portable Plot Engine and tests are enabled.")
+    message(STATUS "Kaskad Studio GUI is a native Win32 target; portable catalog tests remain available.")
 endif()
+
 include(CTest)
 if(BUILD_TESTING)
-  add_executable(kaskad_plot_engine_tests tests/test_plot_engine.c)
-  target_link_libraries(kaskad_plot_engine_tests PRIVATE kaskad_plot_engine)
-  add_test(NAME kaskad_plot_engine COMMAND kaskad_plot_engine_tests)
+    add_executable(kaskad_studio_catalog_tests tests/test_studio_catalog.c)
+    target_link_libraries(kaskad_studio_catalog_tests PRIVATE kaskad_studio_catalog)
+    add_test(NAME kaskad_studio_catalog COMMAND kaskad_studio_catalog_tests)
 
-  add_executable(kaskad_studio_k3_workspace_tests tests/test_k3_workspace.c)
-  target_link_libraries(kaskad_studio_k3_workspace_tests PRIVATE kaskad_studio_k3_workspace)
-  if(MSVC)
-    target_compile_options(kaskad_studio_k3_workspace_tests PRIVATE /W4 /sdl /utf-8)
-  else()
-    target_compile_options(kaskad_studio_k3_workspace_tests PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
-  endif()
-  add_test(NAME kaskad_studio_k3_workspace COMMAND kaskad_studio_k3_workspace_tests)
+    add_executable(kaskad_studio_repository_tests tests/test_repository_contract.c)
+    target_link_libraries(kaskad_studio_repository_tests PRIVATE kaskad_studio_catalog)
+    add_test(NAME kaskad_studio_repository_contract COMMAND kaskad_studio_repository_tests)
 endif()
