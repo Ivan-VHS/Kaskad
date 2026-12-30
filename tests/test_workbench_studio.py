@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -10,6 +12,7 @@ sys.path.insert(0, str(ROOT / "desktop"))
 
 from workbench_studio import evaluate_k3_operation
 from kaskad_k3 import K3SyntaxError, parse_k3
+from kaskad_k3.workbench_studio import load_claim_registry
 
 
 class K3WorkbenchOperationTests(unittest.TestCase):
@@ -58,6 +61,47 @@ class K3WorkbenchOperationTests(unittest.TestCase):
     def test_input_length_limit_is_reported(self) -> None:
         with self.assertRaises(ValueError):
             evaluate_k3_operation("1" * 121, "1", "add")
+
+
+class CanonicalClaimRegistryTests(unittest.TestCase):
+    def test_main_workbench_loads_canonical_claims_and_review_frontier(self) -> None:
+        registry_path = ROOT / "docs" / "K3_CLAIM_REGISTRY.json"
+        registry, frontier = load_claim_registry(registry_path)
+
+        claims = registry["claims"]
+        self.assertEqual(registry["project"], "Kaskad")
+        self.assertGreaterEqual(len(claims), 140)
+        self.assertEqual(len({claim["id"] for claim in claims}), len(claims))
+        self.assertEqual(frontier["claim_count"], len(claims))
+        self.assertEqual(
+            frontier["semantics"],
+            "Review ordering aid only. It does not prove claims, validate proof texts, or upgrade any mathematical evidence status.",
+        )
+        self.assertTrue(all(claim["evidence_status"] in registry["status_vocabulary"] for claim in claims))
+
+    def test_claim_registry_loader_rejects_missing_dependency_targets(self) -> None:
+        registry = {
+            "schema_version": "1.0.0",
+            "schema": "schemas/k3-claim-registry.v1.schema.json",
+            "project": "Kaskad",
+            "theory": "Vyunenko K3",
+            "status_vocabulary": ["definition"],
+            "claims": [{
+                "id": "K3-DEF-X",
+                "kind": "definition",
+                "statement": "A sufficiently long test statement.",
+                "source": "docs/test.md",
+                "proof_reference": "Test fixture",
+                "dependencies": ["K3-DEF-MISSING"],
+                "evidence_status": "definition",
+                "independent_review": "not_recorded",
+            }],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "claims.json"
+            path.write_text(json.dumps(registry), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "unknown claim"):
+                load_claim_registry(path)
 
 
 if __name__ == "__main__":
