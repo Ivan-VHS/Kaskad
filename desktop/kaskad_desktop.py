@@ -251,7 +251,10 @@ class KaskadWorkbench(tk.Tk):
             "TNotebook.Tab",
             background=[("selected", palette["active"])],
             foreground=[("selected", palette["accent"])],
-        )\n        style.configure("TSpinbox", fieldbackground=palette["raised"], foreground=palette["text"], arrowcolor=palette["accent"], bordercolor=palette["border"], padding=(8, 7))
+        )
+        apply_concept_tk(self, style, "chronos")
+
+        style.configure("TSpinbox", fieldbackground=palette["raised"], foreground=palette["text"], arrowcolor=palette["accent"], bordercolor=palette["border"], padding=(8, 7))
         style.map("TSpinbox", fieldbackground=[("readonly", palette["raised"]), ("focus", palette["raised"])], bordercolor=[("focus", palette["accent"])])
         style.configure("TCheckbutton", background=palette["surface"], foreground=palette["text"], padding=(4, 6))
         style.map("TCheckbutton", foreground=[("disabled", palette["muted"]), ("active", palette["accent"])], background=[("active", palette["surface"])])
