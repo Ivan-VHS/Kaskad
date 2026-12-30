@@ -71,10 +71,37 @@ ctest --test-dir build --output-on-failure
 
 ## Documentation and citations
 
-- [Vyunenko Theory K3](docs/VYUNENKO_THEORY.md)
-- [Documentation index](docs/README.md)
-- [Citation metadata](CITATION.cff) and [BibTeX](CITATION.bib)
-- [Authorship and provenance](AUTHORS.md)
+## How to interpret evidence
+
+| Record type | What it establishes |
+|---|---|
+| Definition | Meaning of a mathematical object or term |
+| Postulate / assumption | A declared premise used by an argument |
+| Theorem with proof | A consequence derived under stated assumptions |
+| Hypothesis / conjecture | An open statement requiring proof or counterexample |
+| Independent review | An assessment of a particular argument or claim |
+| Finite computational test | Behavior for the cases actually executed |
+
+A passing software test is not a mathematical proof. A proof draft is not automatically independently reviewed. A finite computation can support or challenge a statement, but its scope is limited to its inputs and procedure. Read each claim's canonical record rather than inferring its status from a summary or diagram.
+
+## Research documentation
+
+- [Full research index](docs/INDEX.md)
+- [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
+- [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md)
+- [K3 composite radix arithmetic](docs/K3_COMPOSITE_RADIX_ARITHMETIC.md)
+- [K3 scientific consolidation](docs/K3_SCIENTIFIC_CONSOLIDATION.md)
+- [K3 claim registry](docs/K3_CLAIM_REGISTRY.json)
+- [K3 scientific consolidation](docs/K3_SCIENTIFIC_CONSOLIDATION.md)
+- [K3 reference vectors](docs/K3_REFERENCE_VECTORS.json)
+- [K3 original cascade formulas](docs/K3_ORIGINAL_CASCADE_FORMULAS.md)
+- [Cascade exponent-to-digit classification](docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md) — general-base proof, decimal classification, K3 base-1000 coefficient set, modular cross-checks, cardinality and syntax/value semantics.
+- [K3 biprime geometry and carry law](docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md)
+- [K3 composite radix arithmetic](docs/K3_COMPOSITE_RADIX_ARITHMETIC.md)
+- [Formal epistemic and proof framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
+- [Counterexamples and boundaries](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)
+- [Implementation traceability](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md)
+- [Books and distribution](book/README.md)
 
 ## Contributing and license
 
