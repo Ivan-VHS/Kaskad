@@ -141,4 +141,9 @@ This repository uses the shared [COMMERCIAL 66 palette](design-system/COMMERCIAL
 
 ## Ivan-VHS brand standard
 
-Kaskad follows the shared Ivan-VHS portfolio identity. The canonical project lockup is [`assets/ivan-vhs-brand.svg`](assets/ivan-vhs-brand.svg); research notation, claims, evidence and mathematical content remain repository-specific.
+Kaskad follows the shared Ivan-VHS portfolio identity. The canonical project lockup is [`docs/uiux/hero.svg`](docs/uiux/hero.svg); research notation, claims, evidence and mathematical content remain repository-specific.
+
+
+## Product core audit
+
+The selected main-application modules, observed implementation status, source paths and productization gates are recorded in [PRODUCT_CORE_AUDIT_V1.json](product-core/PRODUCT_CORE_AUDIT_V1.json). The manifest is an audited selection and integration contract; its status labels do not claim runtime or release verification.
