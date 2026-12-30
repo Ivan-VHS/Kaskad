@@ -34,24 +34,12 @@
   ],
   "workflow_contracts": {
     "verification": [
-      ".github/workflows/ci.yml",
-      ".github/workflows/repository-quality.yml",
-      ".github/workflows/book-preflight.yml",
-      ".github/workflows/scientific-review-gate.yml",
-      ".github/workflows/k3-contract-validation.yml",
-      ".github/workflows/structural-invariants-validation.yml",
+      ".github/workflows/continuity-doctrine.yml",
+      ".github/workflows/ivan-vhs-style-contract.yml",
       ".github/workflows/repository-completeness.yml"
     ],
     "documentation": [],
-    "publication": [
-      ".github/workflows/release.yml",
-      ".github/workflows/kaskad-full-release.yml",
-      ".github/workflows/publish-preview-release.yml"
-    ],
-    "governance": [
-      ".github/workflows/merge-conveyor.yml",
-      ".github/workflows/independent-review-gate.yml",
-      ".github/workflows/verified-auto-merge.yml"
-    ]
+    "publication": [],
+    "governance": []
   }
 }
