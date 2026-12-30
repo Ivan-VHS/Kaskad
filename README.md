@@ -1,6 +1,11 @@
 # Kaskad: Vyunenko Theory K3 Research Corpus
 
-<p align="center"><strong>Ivan-VHS</strong> · <a href="https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_BRAND_STANDARD_V1.md">Ivan-VHS Portfolio Brand Standard v1</a></p>
+<!-- README_LANGUAGE_SWITCHER -->
+**Read this in:** [English](README.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
+<!-- /README_LANGUAGE_SWITCHER -->
+
+![Kaskad — project visual preview](docs/uiux/hero.svg)
+## Repository map
 
 <p align="center"><strong>Mathematical research corpus and K3 positional system.</strong></p>
 <p align="center">[English](README.en.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)</p>
