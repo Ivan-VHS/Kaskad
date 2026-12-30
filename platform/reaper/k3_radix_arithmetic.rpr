@@ -275,6 +275,10 @@ export craft k3_evaluate_coefficients(coefficients) {
     yield total
 }
 
+export craft k3_equal(left, right) {
+    yield k3_compare(left, right) == 0
+}
+
 assert(k3_parse("0") == 0 and k3_format(0) == "0",
     "K3-T001: canonical zero")
 assert(k3_parse("1k") == 1000 and k3_format(1000) == "1k",
