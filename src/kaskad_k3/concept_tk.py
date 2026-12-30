@@ -83,7 +83,16 @@ def apply_concept_tk(root: tk.Misc, style: ttk.Style, family: str) -> None:
         pass
 
     # Custom named styles let new surfaces opt into the same material language.
+    page_color = style.lookup("Page.TFrame", "background") or style.lookup("TFrame", "background")
+    surface_color = style.lookup("Panel.TFrame", "background") or style.lookup("TFrame", "background")
+    raised_color = style.lookup("Raised.TFrame", "background") or surface_color
     try:
+        style.configure("CV.Glass.TFrame", background=raised_color,
+                        borderwidth=1, relief="solid", padding=(14, 11))
+        style.configure("CV.Recessed.TFrame", background=surface_color,
+                        borderwidth=1, relief="sunken", padding=(10, 8))
+        style.configure("CV.PageHero.TFrame", background=page_color,
+                        borderwidth=1, relief="solid", padding=(16, 13))
         style.configure(
             "CV.Card.TFrame",
             borderwidth=1,
