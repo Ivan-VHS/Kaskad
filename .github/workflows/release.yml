@@ -217,6 +217,15 @@ jobs:
             }
           }
 
+      - name: Sign Kaskad Workbench executable for tagged releases
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          WINDOWS_SIGNING_CERT_BASE64: ${{ secrets.WINDOWS_SIGNING_CERT_BASE64 }}
+          WINDOWS_SIGNING_CERT_PASSWORD: ${{ secrets.WINDOWS_SIGNING_CERT_PASSWORD }}
+          WINDOWS_SIGNING_TIMESTAMP_URL: ${{ vars.WINDOWS_SIGNING_TIMESTAMP_URL }}
+        run: ./.github/scripts/sign_windows_artifacts.ps1 -Paths 'dist/Kaskad-Workbench.exe'
+
       - name: Prepare standalone application payload
         shell: pwsh
         run: |
@@ -239,14 +248,22 @@ jobs:
         shell: pwsh
         run: choco install innosetup --yes --no-progress
 
-      - name: Compile Windows x64 setup installer
+      - name: Compile and sign Windows x64 setup installer
         shell: pwsh
+        env:
+          WINDOWS_SIGNING_CERT_BASE64: ${{ secrets.WINDOWS_SIGNING_CERT_BASE64 }}
+          WINDOWS_SIGNING_CERT_PASSWORD: ${{ secrets.WINDOWS_SIGNING_CERT_PASSWORD }}
+          WINDOWS_SIGNING_TIMESTAMP_URL: ${{ vars.WINDOWS_SIGNING_TIMESTAMP_URL }}
         run: |
           $compiler = (Get-Command ISCC.exe -ErrorAction Stop).Source
           & $compiler /DAppVersion=0.2.0 "/DRepoRoot=$env:GITHUB_WORKSPACE" "packaging/windows/KaskadWorkbench.iss"
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed." }
           $setup = "dist/installer/Kaskad-Workbench-0.2.0-Setup-x64.exe"
           if (-not (Test-Path $setup)) { throw "The Windows setup executable was not produced." }
+          if ($env:GITHUB_REF_TYPE -eq "tag") {
+            ./.github/scripts/sign_windows_artifacts.ps1 -Paths $setup
+            if ($LASTEXITCODE -ne 0) { throw "Authenticode signing failed for the Windows setup installer." }
+          }
           $hash = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  Kaskad-Workbench-0.2.0-Setup-x64.exe" | Set-Content "$setup.sha256" -Encoding ascii
 
