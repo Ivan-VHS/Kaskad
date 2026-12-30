@@ -1366,13 +1366,13 @@
       "independent_review": "not_recorded",
       "witness": "For every initial state, the solution of xdot=-y, ydot=x is (x(t),y(t))=(x0 cos t-y0 sin t, x0 sin t+y0 cos t), so x(t)^2+y(t)^2=x0^2+y0^2. The origin is Lyapunov-stable; every nonzero trajectory is periodic and does not converge to the origin.",
       "scope": {
-        "domain": "The planar linear ordinary differential equation xdot=-y, ydot=x on R^2.",
+        "domain": "The planar autonomous linear system xdot=-y, ydot=x on R^2, with candidate equilibrium at the origin and forward time t>=0.",
         "assumptions": [
-          "Time t is nonnegative.",
-          "The vector field is autonomous and has no damping term.",
-          "The initial state (x0,y0) is nonzero."
+          "The initial state (x0,y0) is a finite point in R^2.",
+          "The state norm is the standard Euclidean norm.",
+          "The solution is the classical differentiable solution of the stated constant-coefficient ODE."
         ],
-        "boundary": "This counterexample rejects the implication from Lyapunov stability to convergence to the origin; it does not rule out convergence for systems with additional dissipative terms."
+        "boundary": "This is a counterexample only to the implication that Lyapunov stability alone guarantees convergence to the origin. It does not imply instability; the origin is Lyapunov-stable and nonzero trajectories are periodic."
       }
     },
     {

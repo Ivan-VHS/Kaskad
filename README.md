@@ -96,7 +96,44 @@ The **Repository Atlas** GitHub Actions workflow publishes both reports as a dow
 
 ## Visual help and quick reference
 
-Open the [Visual Help Atlas](VISUAL_HELP_ATLAS.md) for a compact project overview, the relevant visual reference or screenshot, a workflow diagram, first steps, and troubleshooting links.
+## How to read research evidence
+
+| Record | Meaning |
+|---|---|
+| Definition | Declares the meaning of an object or term |
+| Assumption / postulate | States a premise used by an argument |
+| Theorem with proof | Gives a derivation under stated assumptions |
+| Hypothesis / conjecture | An open statement requiring proof or counterexample |
+| Independent review | An assessment of a specific argument or claim |
+| Finite computation | Evidence limited to the inputs and procedure actually run |
+
+A passing software test is not a mathematical proof. A draft proof is not independently reviewed merely because it is written down. Read the canonical record and its stated assumptions before relying on a claim.
+
+## Research navigation
+
+- [Documentation index](docs/README.md) — mathematical topics, research evidence and implementation references.
+- [Documentation control](docs/DOCUMENTATION_CONTROL.md) — mathematical notation, proof status and provenance gates.
+- [Compression and integrity standard](docs/DOCUMENTATION_COMPRESSION_STANDARD.md) — lossless documentation maintenance without removing proof obligations.
+- [Research index](docs/INDEX.md)
+- [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
+- [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md)
+- [K3 claim registry](docs/K3_CLAIM_REGISTRY.json)
+- [K3 scientific consolidation](docs/K3_SCIENTIFIC_CONSOLIDATION.md) — consolidated definitions, dependencies and evidence boundaries.
+- [K3 reference vectors](docs/K3_REFERENCE_VECTORS.json) — finite, reproducible notation and arithmetic fixtures.
+- [Original cascade formulas](docs/K3_ORIGINAL_CASCADE_FORMULAS.md) — source formulas with stated interpretation boundaries.
+- [Biprime geometry and carry law](docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md) — factorization and carry-related derivations.
+- [Composite-radix arithmetic](docs/K3_COMPOSITE_RADIX_ARITHMETIC.md) — exact arithmetic and CRT structure for radix 1000.
+- [Formal epistemic and proof framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
+- [Counterexamples and boundaries](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)
+- [Implementation traceability](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md)
+- [Scientific documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)
+- [Book index](book/README.md)
+
+Preserve author attribution, source citations and third-party notices. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [ATTRIBUTION_AND_RIGHTS.md](docs/ATTRIBUTION_AND_RIGHTS.md) before changing primary research material. Kaskad is distributed under [Apache-2.0](LICENSE).
+
+## Shared visual system
+
+This repository follows the [IVHS Triad 22 color system](design-system/IVHS_COLOR_SYSTEM_V1.md). Validate the canonical 22-color token contract with `python design-system/validate_palette.py`.
 
 
 ## Research visibility and public communication
