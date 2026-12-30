@@ -1,40 +1,38 @@
-# Kaskad Studio — Native Desktop
+# Kaskad Studio Desktop v1
 
-Kaskad Studio is a native Windows application built with C++17, Win32 controls and GDI. It has no embedded web browser, WebView, JavaScript or Python UI runtime.
+This is the first native desktop host target for Kaskad Studio.
 
-## Build
+## Native desktop surfaces
 
-From the Kaskad repository root on Windows with Visual Studio 2022 and CMake 3.16+. Kaskad Exact arithmetic and Kaskad reference tests require Python 3.11+; Reaper reference CLI actions require that checkout's supported Python interpreter/package. Use CMake 3.21+ when building the DAK or VentuSample companion checkouts; OPlague requires Rust 1.85+.
+- Project navigator / source entry list.
+- Reaper source editor with open and save.
+- Run action that invokes the installed Reaper CLI and captures stdout/stderr.
+- Bounded numeric CSV preview (first two numeric columns).
+- Plot view that draws validated series through the portable Plot Engine.
+- Status and console area.
 
-```powershell
-cmake -S . -B build/studio -A x64
-cmake --build build/studio --config Release --target kaskad_studio
-ctest --test-dir build/studio/native/studio -C Release --output-on-failure
-```
+The UI uses Win32 controls and GDI; there is no embedded browser. Reaper owns scientific operations. C11 host code owns windowing, process integration, CSV preview and plot viewport geometry.
 
-The executable is generated at `build/studio/native/studio/Release/kaskad_studio.exe`.
+## Reaper process contract
 
-On non-Windows hosts, CMake builds the portable C++17 catalog/search core and its tests, but does not create a non-native substitute for the Win32 application.
+The desktop host invokes the Reaper command installed on the machine. The default command is py.exe -3 -m reaper --engine treewalk --steps 1000000. Install the Reaper CLI and Python launcher, then open a saved .rpr file and press RUN / F5. The currently documented Reaper reference runtime is a compatibility execution path; this does not imply native AOT parity.
 
-## Local integrations
+## CSV import v1
 
-Use WORKSPACE to select the parent folder containing the local Ivan-VHS checkouts. LINK REPO attaches one repository folder when checkouts are stored separately. A linked checkout must already exist and contain `.git` metadata. Studio does not clone automatically; remote fetch is an explicit command-deck action.
+The import path is bounded to UTF-8/ASCII-compatible numeric text up to 4 MiB and 100,000 rows. It reads the first two comma- or semicolon-separated numeric columns, skips headers and non-numeric rows, previews up to 24 entries, and creates a line series. Quoted CSV, dates, categories, multiple files, streaming and data joins are not in this increment.
 
-The repository selector exposes Kaskad, Reaper, Pytyliki, DAK, VentuSample, OPlague, Ynifed and MEMENTO. CONFIGURE, BUILD and TEST call each upstream repository's CMake or Cargo profile. The Git command deck can inspect status/branches/diffs/history, create a branch or switch to an existing one, stage all changes and commit, fetch/prune, fast-forward-only pull and push the current branch. Commit, pull and push require explicit confirmation; force-push and arbitrary shell execution are not exposed.
+## Plot Engine
 
-REAPER TOOLS runs the built `reaper-c.exe` version, C17 capabilities, framework catalog and source tokens, plus Reaper's read-only token/plugin/product/embedded-target/language/architecture/ecosystem catalogs. REAPER CHECK performs the Reaper reference static check for a selected saved `.rpr` without execution. REAPER RUN requires explicit confirmation and executes the source through the repository-owned reference runtime under step/item/text/heap/resource limits. PYTYLIKI PROFILE runs the read-only host profile and a three-repeat bounded CPU/memory suite. The K3 panel has two explicitly separate engines: KASKAD EXACT invokes the official `kaskad_k3` package (`add`, `subtract`, `multiply`, `parse_k3`) through Python 3.11+ for arbitrary-precision finite K3 arithmetic; PYTYLIKI BOUNDED invokes `pytyliki-k3.exe` for an independent strict-canonical signed-int64 cross-check. The latter is not arbitrary-precision Kaskad semantics. Neither engine is a theorem prover.
+plot_engine.h exposes finite-value validation, automatic bounds, degenerate-range expansion, coordinate transforms, hit-testing and nice axis ticks. It does not mutate source arrays. The desktop uses the geometry API to draw a 2D line chart. 3D rendering, linked brushing, scene serialization, zoom/pan and export formats remain follow-on work.
 
-## Search, source and evidence
+## Build and verification
 
-- Source discovery supports `.rpr`/`.ka`, Markdown, JSON, C/C++, Rust, Swift, Assembly, XML/HTML/CSS, Python/JavaScript/TypeScript legacy sources, YAML/TOML, CMake, shell and PowerShell text sources.
-- The explorer skips VCS, build, dependency, cache and generated output folders.
-- Files above 4 MiB are not enumerated; the editor accepts UTF-8 files up to 1 MiB.
-- Files outside the selected linked checkout are opened read-only; SAVE is explicit and atomic, and is enabled only for files inside that checkout.
-- Workspace search reuses Kaskad's native C11 single-file search contract; it scans at most 5,000 source files and stores at most 250 hits.
-- Search is offline and does not index binary files, build outputs or external network content.
+Configure and run tests on any C11 host:
 
-## Scientific and product boundaries
+~~~sh
+cmake -S native/studio -B build/studio
+cmake --build build/studio --parallel
+ctest --test-dir build/studio --output-on-failure
+~~~
 
-Kaskad documents and claim records remain authoritative. Reaper owns language semantics and compiler/runtime behaviour. Pytyliki owns its native bounded validators and computational kernels. Finite computation remains computational evidence only. A passing software test, bounded calculation or CLI exit status is never promoted to proof status by Studio.
-
-Kaskad's own Configure/Build/Test action uses `build/studio-workspace`, not the directory containing the running Studio executable. Kaskad BUILD compiles the Python source/test trees and Kaskad TEST runs the full Python unittest suite alongside native CTest. Pytyliki's focused K3 test action uses the separate `build/studio-tests` directory. See [Kaskad Native Studio v1](../../docs/KASKAD_STUDIO_NATIVE_V1.md) for the repository integration matrix, exact upstream profiles and unavailable capabilities.
+On Windows, CMake additionally builds the kaskad_studio GUI executable. A successful Windows Scientific Studio workflow uploads the executable as the kaskad-studio-windows-x64 artifact. The CI build is the compiler gate for that target; this session has not run the binary on an interactive Windows desktop.
