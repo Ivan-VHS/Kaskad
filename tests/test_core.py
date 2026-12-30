@@ -112,6 +112,35 @@ class K3SyntaxTests(unittest.TestCase):
 
 
 
+class K3PaddedImportTests(unittest.TestCase):
+    def test_padded_groups_and_explicit_low_zero_follow_the_import_contract(self):
+        cases = {
+            "005k007": 5_007,
+            "5k0": 5_000,
+            "5k00": 5_000,
+            "5k000": 5_000,
+            "5k00k": 5_000_000,
+            "-5k0": -5_000,
+        }
+        for word, expected in cases.items():
+            with self.subTest(word=word):
+                value = syntax.parse_k3_pad(word)
+                self.assertEqual(value, expected)
+                self.assertEqual(format_k3(value), {
+                    "005k007": "5k7",
+                    "5k0": "5k",
+                    "5k00": "5k",
+                    "5k000": "5k",
+                    "5k00k": "5k0k",
+                    "-5k0": "-5k",
+                }[word])
+
+    def test_strict_canonical_parser_still_rejects_padded_words(self):
+        for word in ("005k007", "5k0", "5k00", "5k000"):
+            with self.subTest(word=word), self.assertRaises(K3SyntaxError):
+                parse_k3(word)
+
+
 class K3PositionDepthTests(unittest.TestCase):
     def test_depth_is_exact_radix_1000_position_count(self):
         cases = {
