@@ -50,3 +50,19 @@ The Windows build requires the work-surface brush token C_WORK. Build and verify
 The Windows shell is a native Win32/GDI application (no embedded HTML/CSS/JS runtime). Its workspace follows the Kaskad Studio v2 reference layout: custom dark header and window controls, nine white/yellow mode tiles, a full-width command strip, project/workspace/module navigator, multi-tab Reaper editor, native Lotka–Volterra chart, console/history, results table, help pane, and a segmented status footer. The sample workspace is included as an editable starting point; Open, Save, Run/F5 and CSV import remain native actions.
 
 The Win32 target is installed by CMake to the package root so the Windows workflow can create Kaskad-Studio-windows-x64.zip after the Release build and CTest gates pass.
+
+## Kaskad Mat Studio — exact K3 workspace
+
+The native Studio v2 shell includes an exact K3 calculation strip below the command
+bar. It is backed by the canonical native radix-1000 integer engine in
+`native/k3` and supports addition, subtraction, multiplication and comparison
+of canonical K3 integer words. Inputs are ASCII-first (for example `1k`,
+`1k1` and `50k0k1`); malformed and non-canonical words are rejected.
+
+The portable `kaskad_studio_k3_workspace` adapter is built on all C11 hosts and
+has a focused CTest target. The Windows GUI links this adapter while keeping the
+existing Studio v2 navigation, editor tabs, data workspace, plot view, results,
+history, help and status footer intact.
+
+A calculator result is a finite computation, not a mathematical proof, an
+independent review or a change to any Kaskad claim status.
