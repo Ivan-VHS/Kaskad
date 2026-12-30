@@ -11,12 +11,13 @@
   "allow_fork_prs": false,
   "required_workflows": [
     "K3 reference checks",
-    "Independent Review Gate",
-    "Scientific review gate",
-    "CodeQL Security Analysis",
-    "Secret history scan",
+    "Repository Governance",
     "Fast Feedback Quality Gate",
-    "Orchestration Contract"
+    "CodeQL Security Analysis",
+    "Design Review Gate",
+    "Workflow Static Analysis",
+    "Polyglot Fabric Bootstrap",
+    "Reaper native UI coverage"
   ],
   "require_copilot_approval": true,
   "require_branch_protection": true,

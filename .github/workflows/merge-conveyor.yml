@@ -8,10 +8,14 @@ on:
     types: [submitted, edited, dismissed]
   workflow_run:
     workflows:
-      - "Repository structure"
-      - "Independent Review Gate"
-      - "Scientific review gate"
-      - "Orchestration Contract"
+      - "K3 reference checks"
+      - "Repository Governance"
+      - "Fast Feedback Quality Gate"
+      - "CodeQL Security Analysis"
+      - "Design Review Gate"
+      - "Workflow Static Analysis"
+      - "Polyglot Fabric Bootstrap"
+      - "Reaper native UI coverage"
     types: [completed]
   push:
     branches-ignore: [main]
