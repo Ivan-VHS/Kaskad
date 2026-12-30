@@ -1,5 +1,8 @@
 # Kaskad: Vyunenko Theory K3 Research Corpus
 
+> **Shared style canon:** [Ivan-VHS / Infernal Systems](IVAN_VHS_STYLE_MANIFESTO.md) · [AI context](SYSTEM_CONTEXT.prompt)
+
+
 > A mathematical research repository and exact reference implementation for finite base-1000 cascade numbers, their algebraic operations and related computational models.
 
 **English** · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
