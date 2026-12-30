@@ -37,11 +37,21 @@ The installed executable is dist/kaskad-studio/kaskad_studio.exe. See [Kaskad St
 
 ### Kaskad Workbench — finite K3 calculator
 
-[**Download Kaskad Workbench — Windows x64**](https://github.com/Ivan-VHS/Kaskad/releases)
+**Kaskad Studio — native Windows x64 desktop**
 
-Workbench is the separate finite K3 calculation and positional-inspection utility. Its outputs are calculations, not proofs of conjectures. It is not the full-repository Studio environment.
+The native Studio is implemented in `native/studio` with C++17 and the Win32 API. It brings local Kaskad, Reaper, Pytyliki, DAK, VentuSample, OPlague, Ynifed and MEMENTO checkouts into one research/repository workspace. Source editing is local-first; configure/build/test, companion tools and confirmed local Git branch/commit/fetch/pull/push actions run through each repository's own build system and CLI. The K3 panel separates Kaskad's arbitrary-precision exact reference package from Pytyliki's independent signed-int64 bounded check.
 
-The legacy Python desktop preview can still be started from source with python desktop/kaskad_desktop.py; it is not the native Kaskad Studio target.
+Build from a Windows x64 developer shell with Visual Studio 2022 and CMake:
+
+~~~powershell
+cmake -S . -B build/studio -A x64
+cmake --build build/studio --config Release --target kaskad_studio
+ctest --test-dir build/studio/native/studio -C Release --output-on-failure
+~~~
+
+The executable is generated at `build/studio/native/studio/Release/kaskad_studio.exe`. Release packaging is kept separate from this source-build milestone until the Windows runtime acceptance and release workflow are complete.
+
+The previous `desktop/kaskad_desktop.py` file is a legacy Python/Tkinter K3 prototype; it is not Kaskad Studio and is not used by the native Studio executable.
 
 
 > **Experience system:** [IVHS Design System 2027](https://github.com/Ivan-VHS/Reaper/blob/chore/ivhs-experience-system-2026-12/docs/IVHS_DESIGN_SYSTEM_2027.md) · [Local product profile](docs/IVHS_EXPERIENCE_PROFILE.md)
@@ -105,22 +115,29 @@ python -m pytest
 
 ## Research integrity
 
-~~~bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+**Requirements:** Python 3 and a modern browser.
+
+~~~sh
+python -m http.server 8080 --directory site
+~~~
+
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The static site is a presentation layer. Its diagrams and summaries are not mathematical proofs.
+
+## Build native utilities
+
+The root CMake project contains native C11 research-search/function-access targets and a C++17 Studio core (plus the Win32 Studio application on Windows):
+
+~~~sh
+cmake -S . -B build
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ~~~
 
-**Explore:** [Research corpus](book/) · [Documentation](docs/) · [K3 package](https://pypi.org/project/kaskad-k3/) · [Releases](https://github.com/Ivan-VHS/Kaskad/releases) · [License](LICENSE)
-## Repository Atlas
+The Python reference package and native utilities are independent implementations. A successful native build does not establish the truth of a mathematical claim. Kaskad Studio exposes two explicitly separate K3 arithmetic engines: the arbitrary-precision `kaskad_k3` reference package and Pytyliki's independent signed-int64 bounded C11 cross-check.
 
-A generated map of the product surfaces, module roots, architecture registries, entry points, tests and CI delivery paths.
+### Native research workbench
 
-Run `python tools/repository_atlas.py` to create `ATLAS.html` (interactive dashboard) and `ATLAS.md` (GitHub-renderable map). Run `python tools/repository_atlas.py --check` to validate discovered architecture JSON files.
-
-The **Repository Atlas** GitHub Actions workflow publishes both reports as a downloadable artifact on pushes to `main`; it can also be started manually from Actions.
-
-## Visual help and quick reference
+The earlier C11/Win32 Workbench remains a focused read-only document viewer and function registry browser. Kaskad Studio is the broader multi-repository research and development environment. See [Kaskad Studio — Native Desktop v1](docs/KASKAD_STUDIO_NATIVE_V1.md) for the integration matrix, build profiles and boundaries.
 
 ## How to read research evidence
 
