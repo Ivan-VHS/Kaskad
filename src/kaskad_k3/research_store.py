@@ -39,7 +39,11 @@ def load_ledger(path: Path) -> ResearchLedger:
             raise ResearchStoreError(f"Invalid payload at event {index}.")
         try:
             if kind == "hypothesis.created":
-                ledger.add_hypothesis(**data)
+                hypothesis_data = dict(data)
+                # Revision is persisted in the immutable event payload but is
+                # reconstructed by the ordered review events during replay.
+                hypothesis_data.pop("revision", None)
+                ledger.add_hypothesis(**hypothesis_data)
             elif kind == "evidence.attached":
                 ledger.add_evidence(**data)
             elif kind == "hypothesis.reviewed":
