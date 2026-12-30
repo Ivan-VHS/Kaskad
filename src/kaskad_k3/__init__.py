@@ -44,10 +44,15 @@ from .review_frontier import build_review_frontier, build_proof_frontier
 from .research_workspace import build_research_workspace
 from .batch import K3BatchError, MAX_BATCH_OPERATIONS, evaluate_batch
 
+from .batch import K3BatchError, MAX_BATCH_OPERATIONS, evaluate_batch
+
 __version__ = "0.2.0"
 
 __all__ = [
     "GROUP_MAX",
+    "K3BatchError",
+    "MAX_BATCH_OPERATIONS",
+    "evaluate_batch",
     "GROUP_MIN",
     "K3SyntaxError",
     "RADIX",
