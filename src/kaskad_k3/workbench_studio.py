@@ -717,6 +717,7 @@ class KaskadWorkbench(tk.Tk):
                 hypothesis.hypothesis_id, status.strip().lower(),
                 reason=reason, reviewed_at_utc=now,
             )
+            self._persist_research_mutation()
             self._refresh_research_view(hypothesis.hypothesis_id)
         except (TypeError, ValueError) as exc:
             messagebox.showerror("Review rejected", str(exc), parent=self)
