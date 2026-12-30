@@ -1,6 +1,11 @@
 # Kaskad — mathematical research corpus and K3 positional system
 
-## Language editions
+<!-- README_LANGUAGE_SWITCHER -->
+**Read this in:** [English](README.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
+<!-- /README_LANGUAGE_SWITCHER -->
+
+![Kaskad — project visual preview](docs/uiux/hero.svg)
+## Repository map
 
 > **Shared experience system:** [IVHS Modern Editorial 2027](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVHS_MODERN_EDITORIAL_2027.md).
 

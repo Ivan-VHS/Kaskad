@@ -1,12 +1,9 @@
 # Kaskad: дослідницький корпус теорії В'юненка K3
 
-![Kaskad — Ivan-VHS portfolio hero](docs/uiux/hero.svg)
-
-**IVAN-VHS / IMPERIAL NOIR & GLASS.** Проєкти портфеля мають спільну візуальну оболонку; призначення, технічні межі, зрілість і власна ідентичність кожного продукту залишаються визначальними.
-
-![Kaskad — Ivan-VHS portfolio hero](docs/uiux/hero.svg)
-
-**IVAN-VHS / IMPERIAL NOIR & GLASS.** Проєкт є частиною інженерного портфеля зі спільною візуальною оболонкою; дослідницька ідентичність Kaskad, математична нотація та семантика наукових даних зберігаються. [Стандарт бренду портфеля](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_BRAND_STANDARD_V1.md).
+<!-- README_LANGUAGE_SWITCHER -->
+**Мови:** [English](README.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
+<!-- /README_LANGUAGE_SWITCHER -->
+> Мапа проєктів: [єдиний каталог проєктів Ivan-VHS](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_INDEX.md).
 
 ![Kaskad — Ivan-VHS portfolio hero](docs/uiux/hero.svg)
 
