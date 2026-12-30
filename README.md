@@ -6,7 +6,15 @@
 
 ## Research subject
 
-Kaskad develops and documents the Vyunenko Theory K3. Its base positional object is a finite sequence of integer coefficients over the radix:
+## Language editions and research governance
+
+- [English edition](README.en.md)
+- [Ukrainian edition](README.uk.md)
+- [Chinese edition](README.zh-CN.md)
+- [Normative Cascade scientific and mathematical documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)
+- [Kaskad Institute Charter](docs/KASKAD_INSTITUTE_CHARTER.md)
+
+## Research corpus
 
 \[
 B = 1000 = 10^3,\qquad N = \sum_{i=0}^{m} a_i B^i.

@@ -111,6 +111,33 @@
         "boundary",
         "deterministic_replay"
       ]
+    },
+    {
+      "name": "C++ interop",
+      "extensions": [
+        "cpp",
+        "hpp"
+      ],
+      "owner": "Existing native bridge interfaces and cross-language verification; no parallel domain runtime",
+      "required_evidence": [
+        "positive",
+        "negative",
+        "boundary",
+        "deterministic_replay"
+      ]
+    },
+    {
+      "name": "C# interop",
+      "extensions": [
+        "cs"
+      ],
+      "owner": "Existing managed/native contract adapters and examples; no parallel domain runtime",
+      "required_evidence": [
+        "positive",
+        "negative",
+        "boundary",
+        "deterministic_replay"
+      ]
     }
   ]
 }
