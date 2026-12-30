@@ -15,18 +15,12 @@
 > **Shared experience system:** [IVHS Modern Editorial 2027](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVHS_MODERN_EDITORIAL_2027.md).
 
 <p align="center">
-  <img src="docs/uiux/hero.svg" alt="Kaskad mathematical research corpus and K3 positional system" width="800">
+  <img src="docs/uiux/concept-board.svg" alt="Kaskad mathematical research corpus and K3 positional system" width="800">
 </p>
 
-## Research subject
+> **Visual concept:** [Open board](docs/uiux/concept-board.svg) · [Refresh specification](docs/uiux/CONCEPT_REFRESH_2026.md) — concept reference, not a live build screenshot.
 
-## Language editions and research governance
-
-- [English edition](README.en.md)
-- [Ukrainian edition](README.uk.md)
-- [Chinese edition](README.zh-CN.md)
-- [Normative Cascade scientific and mathematical documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)
-- [Kaskad Institute Charter](docs/KASKAD_INSTITUTE_CHARTER.md)
+> **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
 
 ## Research corpus
 
