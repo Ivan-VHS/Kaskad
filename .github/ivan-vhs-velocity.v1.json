@@ -1,0 +1,86 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Ivan-VHS/Builder-UPT/main/schemas/ivan-vhs-velocity-profile.v1.schema.json",
+  "schema": "ivan-vhs.velocity-profile.v1",
+  "version": 1,
+  "project": {
+    "id": "kaskad",
+    "repository": "Ivan-VHS/Kaskad",
+    "role": "Mathematical research corpus and exact reference implementation for finite base-1000 cascade numbers.",
+    "primary_lane": "Research & Exact Computation"
+  },
+  "style": {
+    "signature": "Ivan-VHS / VHS Signal Architect",
+    "operating_mode": [
+      "high-agency",
+      "low-ceremony",
+      "evidence-led",
+      "research-first"
+    ],
+    "code": "Small, exact, reproducible support tools; preserve research notation, source provenance and authored language.",
+    "visual": "Quiet black/white/yellow research workbench with precise typesetting and no decorative noise.",
+    "interaction": "Fast navigation between definitions, claims, proof obligations, computation and cited sources."
+  },
+  "autonomy": {
+    "default_required_approvals_for_routine_changes": 0,
+    "do_not_forge_github_reviews": true,
+    "fast_lane": {
+      "enabled": false,
+      "opt_in_marker": "[VHS-FASTLANE]",
+      "label": "vhs:auto-merge",
+      "merge_method": "squash",
+      "requires_same_repository_branch": true,
+      "requires_all_workflows_success": true,
+      "requires_all_check_runs_success": true,
+      "docs_only": true,
+      "allowed_prefixes": [
+        "docs/"
+      ],
+      "allowed_root_files": [
+        "README.md",
+        "README.ru.md",
+        "README.uk.md",
+        "README.zh-CN.md",
+        "CHANGELOG.md"
+      ],
+      "blocked_prefixes": [
+        ".github/",
+        "research/",
+        "formal/",
+        "book/",
+        "src/",
+        "tests/",
+        "data/",
+        "schemas/",
+        "docs/theory/",
+        "docs/proofs/",
+        "docs/research/",
+        "docs/claims/",
+        "docs/conjectures/",
+        "docs/citations/"
+      ],
+      "max_changed_files": 25,
+      "max_changed_lines": 500
+    },
+    "human_review_required_for": [
+      "Definitions, axioms, theorem statements, proof text, conjectures and research status.",
+      "Citations, authorship, provenance and source attribution.",
+      "Changes that could promote finite computational evidence into an unrestricted mathematical claim."
+    ]
+  },
+  "delivery": {
+    "build_orchestrator": "Builder-UPT",
+    "manifest": "builder-upt.json",
+    "fast_feedback": [
+      "python -m pytest -q",
+      "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release",
+      "cmake --build build --parallel",
+      "ctest --test-dir build --output-on-failure"
+    ],
+    "verification_status": "partial-unverified-on-this-run"
+  },
+  "boundaries": [
+    "Kaskad remains mathematics-first and documentation-first.",
+    "Finite computation supports only the tested domain and never replaces proof.",
+    "New executable support logic remains within the Reaper/Pytyliki ownership contract."
+  ]
+}
