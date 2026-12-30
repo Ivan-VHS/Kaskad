@@ -1,87 +1,31 @@
 # Kaskad: дослідницький корпус теорії В'юненка K3
 
-<!-- README_LANGUAGE_SWITCHER -->
-**Мови:** [English](README.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
-<!-- /README_LANGUAGE_SWITCHER -->
-> Мапа проєктів: [єдиний каталог проєктів Ivan-VHS](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_INDEX.md).
+<p align="center"><strong>Математичний дослідницький корпус і позиційна система K3.</strong></p>
+<p align="center">[English](README.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)</p>
 
-![Kaskad — Ivan-VHS portfolio hero](docs/uiux/hero.svg)
+<p align="center"><img src="assets/screenshots/kaskad-live-site.png" alt="Прев’ю сайту математичних досліджень Kaskad" width="100%"></p>
 
-**IVAN-VHS / IMPERIAL NOIR & GLASS.** Проєкт є частиною інженерного портфеля зі спільною візуальною оболонкою; дослідницька ідентичність Kaskad, математична нотація та семантика наукових даних зберігаються. [Стандарт бренду портфеля](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_BRAND_STANDARD_V1.md).
+## Про проєкт
 
-**Математичне дослідження позиційної системи K3 з формальними, обчислювальними та пояснювальними матеріалами.**
+Kaskad організовує математичні дослідження у простежувані записи означень, припущень, тверджень, доведень, контрприкладів і відтворюваних обчислювальних свідчень. Проєкт також розвиває позиційний запис K3 та інструменти для роботи з ним.
 
-[English](README.md) · **Українська** · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
+## Можливості
 
-## Предмет дослідження
+- Структуровані дослідницькі записи зі стабільними ідентифікаторами та залежностями.
+- Чітке розділення припущень, тверджень, доказів і контрприкладів.
+- Підтримка точної арифметики та скінченних обчислень там, де це доречно.
+- Публікації для читачів і вебсайт із навігацією матеріалами.
 
-Kaskad розвиває та документує теорію В'юненка K3. Її базовий позиційний об'єкт — скінченна послідовність цілих коефіцієнтів із основою:
+## Локальний перегляд сайту
 
-\[
-B = 1000 = 10^3,\qquad N = \sum_{i=0}^{m} a_i B^i.
-\]
-
-Символ 'k' розділяє сусідні позиційні групи тисяч. Це роздільник груп, а не знак множення.
-
-## Вміст репозиторію
-
-- Формальний дослідницький корпус із визначеннями, припущеннями, твердженнями та зобов'язаннями щодо доведень.
-- Точна скінченна арифметика та довідкова реалізація на Python.
-- Алгебраїчні, теоретико-числові, комбінаторні, ймовірнісні й топологічні розширення.
-- Нативні компоненти C11/C++ та інструменти дослідницького середовища.
-- Відтворювані обчислювальні експерименти, тести, приклади й метадані цитування.
-
-## Доказовість і математичний статус
-
-Репозиторій розрізняє визначення, гіпотези, запропоновані твердження, доведення, рецензовані результати та обчислювальні свідчення. Успішний тест або скінченний розрахунок підтверджує лише перевірену область і сам по собі не доводить математичну теорему без обмежень. Наукові твердження потрібно оцінювати за наведеними припущеннями й матеріалами доведення.
-
-## Швидкий старт
-
-Потрібен Python 3.11 або новіший.
-
-~~~bash
-python -m pip install -e ".[test]"
-python -m pytest
+~~~sh
+python -m http.server 8080 --directory site
 ~~~
 
-## Нативні компоненти
+Потім відкрий http://localhost:8080.
 
-Репозиторій також містить нативні компоненти на основі CMake. Потрібні CMake 3.16 або новіший та компілятори C/C++ для налаштованих цілей.
+## Наукова строгість
 
-~~~bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure
-~~~
+Обчислення може перевірити скінченний випадок або підтримати спостереження, але не замінює математичного доведення. Гіпотези, оцінки та доведені результати зберігають різні статуси.
 
-## Документація та цитування
-
-- [Теорія В'юненка K3](docs/VYUNENKO_THEORY.md)
-- [Покажчик документації](docs/README.md)
-- [Метадані цитування](CITATION.cff) і [BibTeX](CITATION.bib)
-- [Авторство та походження матеріалів](AUTHORS.md)
-
-## Участь і ліцензія
-
-Успішний програмний тест не є математичним доведенням. Чернетка доведення не стає незалежно перевіреною лише через наявність тексту. Перед використанням твердження прочитайте канонічний запис і припущення.
-
-## Навігація та ліцензія
-
-- [Research index](docs/INDEX.md)
-- [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
-- [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md)
-- [K3 claim registry](docs/K3_CLAIM_REGISTRY.json)
-- [Formal proof framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
-- [Counterexamples and boundaries](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)
-- [Implementation traceability](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md)
-- [Scientific documentation standard](docs/SCIENTIFIC_MATHEMATICAL_DOCUMENTATION_STANDARD.md)
-
-Зберігайте авторство, посилання на джерела й notices сторонніх компонентів. Див. [CONTRIBUTING.md](CONTRIBUTING.md) і [ATTRIBUTION_AND_RIGHTS.md](docs/ATTRIBUTION_AND_RIGHTS.md). Ліцензія: [Apache-2.0](LICENSE).
-
-## Матеріали для нових учасників
-
-- [Початок роботи](GETTING_STARTED.uk.md)
-- [Поширені запитання](FAQ.uk.md)
-
-## Повнота інженерної організації репозиторію
-Карта приймання проєкту за шкалою 0→100: [профіль інженерної повноти](docs/REPOSITORY_ENGINEERING_COMPLETENESS_V1.md). Машинний контракт шляхів і workflow: [repository-completeness.v1.json](repository-completeness.v1.json). Перевірка запускається командою `python tools/verify_repository_completeness.py`.
+**Докладніше:** [Дослідницький корпус](book/) · [Документація](docs/) · [Пакет K3](https://pypi.org/project/kaskad-k3/) · [Релізи](https://github.com/Ivan-VHS/Kaskad/releases) · [Ліцензія](LICENSE)

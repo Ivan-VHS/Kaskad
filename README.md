@@ -1,167 +1,31 @@
-# Kaskad — mathematical research corpus and K3 positional system
+# Kaskad
 
-<!-- README_LANGUAGE_SWITCHER -->
-**Read this in:** [English](README.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
-<!-- /README_LANGUAGE_SWITCHER -->
+<p align="center"><strong>Mathematical research corpus and K3 positional system.</strong></p>
+<p align="center">[English](README.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)</p>
 
-![Kaskad — project visual preview](docs/uiux/hero.svg)
-## Repository map
+<p align="center"><img src="assets/screenshots/kaskad-live-site.png" alt="Kaskad research website preview" width="100%"></p>
 
-> **Shared experience system:** [IVHS Modern Editorial 2027](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVHS_MODERN_EDITORIAL_2027.md).
+## Overview
 
-> **Shared experience system:** [IVHS Modern Editorial 2027](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVHS_MODERN_EDITORIAL_2027.md).
+Kaskad organizes mathematical research into traceable definitions, assumptions, claims, proofs, counterexamples, and reproducible computational evidence. It also develops the K3 positional notation and supporting tools.
 
-<p align="center">
-  <img src="docs/uiux/hero.svg" alt="Kaskad mathematical research corpus and K3 positional system" width="800">
-</p>
+## Highlights
 
-> **Product system:** [PRODUCT_SYSTEM.md](PRODUCT_SYSTEM.md)
+- Structured research records with stable identifiers and dependencies.
+- Explicit separation of assumptions, claims, proof material, and counterexamples.
+- Exact-arithmetic and finite-computation support where applicable.
+- Reader-facing research publications and a browsable project site.
 
-## Research corpus
+## Preview the site
 
-Kaskad organizes mathematical work into connected, inspectable records:
+~~~sh
+python -m http.server 8080 --directory site
+~~~
 
-- **Definitions and assumptions:** objects, notation, domains and prerequisites.
-- **Claim registry:** stable identifiers, dependencies and epistemic states.
-- **Proof material:** arguments and obligations tied to their assumptions.
-- **Counterexamples and boundaries:** conditions that restrict or refute a statement.
-- **Computational evidence:** reproducible inputs, finite checks and implementation traces.
-- **Research publications:** reader-facing material derived from primary sources.
-
-
-> **Shared experience system:** [IVHS Modern Editorial 2027](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVHS_MODERN_EDITORIAL_2027.md).
-
-The K3 positional system uses the fixed radix:
-
-`B = 1000 = 10^3`
-
-A finite K3 integer is represented by positional groups whose canonical coefficients are integers from 0 through 999. The value of a finite coefficient sequence is the sum of each coefficient multiplied by the corresponding power of 1000. The separator `k` separates groups; it is not a multiplication operator. Positional zeroes are significant to canonical representation.
-
-The Python reference package implements parsing, formatting, normalization, exact integer arithmetic, comparison, serialization and related finite K3 operations.
-
-## Predicate graph engine
-
-The separate `kaskad_core` package provides typed predicate graphs, deterministic SCC stratification, bounded fixed-point rounds, modular residue gates and transactional snapshots. It does not replace the canonical radix-1000 `kaskad_k3` package or the `kaskad_chirva` structure generator. The C17 library currently validates DAGs and supplies overflow-safe modular ring arithmetic; cyclic SCC execution remains Python-reference-only.
-
-- [Predicate Engine v1](docs/PREDICATE_ENGINE_V1.md)
-- Python regression suite: `python -m unittest tests.test_predicates`
-- Native target: `kaskad_predicate_native` in `native/predicates/`
-
-## Install the Python reference package
-
-**IVAN-VHS / IMPERIAL NOIR & GLASS.** This repository is part of an evidence-led engineering portfolio. The shared parent layer unifies contrast and typography while preserving Kaskad's research identity, mathematical notation and scientific data semantics. [Portfolio brand standard](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_BRAND_STANDARD_V1.md).
-
-```sh
-python -m pip install -e .
-```
-
-Use the public package API:
-
-```python
-from kaskad_k3 import add, parse_k3, format_k3
-
-## Documentation index
-
-print(total)          # 1k1
-print(value)          # 1001
-print(format_k3(1001))  # 1k1
-```
-
-The implementation uses Python integers and exact rational arithmetic in the K3-TI finite-measure API. Continuous integrals and floating-point approximations are outside that exact reference API.
+Then open http://localhost:8080.
 
 ## Research integrity
 
-**Requirements:** Python 3 for the local static server and a modern browser.
+A computation can check a finite case or support an observation; it does not replace a mathematical proof. Conjectures, estimates, and proven results retain distinct statuses.
 
-```sh
-python -m http.server 8080 --directory site
-```
-
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The website is a static presentation layer; canonical definitions, claims, research documents and computational evidence remain in the repository.
-
-<figure>
-  <img src="assets/screenshots/kaskad-live-site.png" alt="Fresh Chromium capture of the current Kaskad research site at a standard desktop viewport" width="100%">
-  <figcaption>Live site capture from the current PR source.</figcaption>
-</figure>
-
-This image is generated by the repository's Playwright screenshot workflow from the current site source.
-
-## Native C11 utilities
-
-The root CMake project exposes the native research-search and function-access targets. Configure and build them with:
-
-```sh
-cmake -S . -B build
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure
-```
-
-The Python K3 reference package and the native utilities are separate implementation surfaces. Native utility builds do not establish mathematical proof status.
-
-## How to interpret evidence
-
-The C11/Win32 desktop target provides a three-zone research workspace over canonical local documents and the existing native function registry. The central editor is writable, and **SAVE DRAFT** persists an editable user-owned copy through a separate save dialog; the opened source is protected from overwrite. Native search operates on the saved source/draft selected in the workspace. This target does not add a proof engine, recursively index the corpus, or replace the static research site.
-
-~~~powershell
-cmake -S . -B build/native -A x64
-cmake --build build/native --config Release --target kaskad_research_workbench
-ctest --test-dir build/native/native/research_workbench -C Release --output-on-failure
-~~~
-
-See [Native Research Workbench](docs/KASKAD_NATIVE_WORKBENCH.md) for its supported operations and boundaries. The executable is emitted under `build/native/native/research_workbench/Release/` with Visual Studio generators.
-
-## How to read research evidence
-
-| Record | Meaning |
-|---|---|
-| Definition | Meaning of a mathematical object or term |
-| Postulate / assumption | A declared premise used by an argument |
-| Theorem with proof | A consequence derived under stated assumptions |
-| Hypothesis / conjecture | An open statement requiring proof or counterexample |
-| Independent review | An assessment of a particular argument or claim |
-| Finite computational test | Behavior for the cases actually executed |
-
-A passing software test is not a mathematical proof. A proof draft is not automatically independently reviewed. A finite computation can support or challenge a statement, but its scope is limited to its inputs and procedure. Read each claim's canonical record rather than inferring its status from a summary or diagram.
-
-## Research documentation
-
-- [Full research index](docs/INDEX.md)
-- [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
-- [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md)
-- [K3 composite radix arithmetic](docs/K3_COMPOSITE_RADIX_ARITHMETIC.md)
-- [K3 scientific consolidation](docs/K3_SCIENTIFIC_CONSOLIDATION.md)
-- [K3 claim registry](docs/K3_CLAIM_REGISTRY.json)
-- [K3 scientific consolidation](docs/K3_SCIENTIFIC_CONSOLIDATION.md)
-- [K3 reference vectors](docs/K3_REFERENCE_VECTORS.json)
-- [K3 original cascade formulas](docs/K3_ORIGINAL_CASCADE_FORMULAS.md)
-- [K3 biprime geometry and carry law](docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md)
-- [K3 composite radix arithmetic](docs/K3_COMPOSITE_RADIX_ARITHMETIC.md)
-- [Formal epistemic and proof framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
-- [Counterexamples and boundaries](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)
-- [Implementation traceability](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md)
-- [Books and distribution](book/README.md)
-
-Preserve author attribution, source citations and third-party notices. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [ATTRIBUTION_AND_RIGHTS.md](docs/ATTRIBUTION_AND_RIGHTS.md) before changing primary research material. Kaskad is distributed under [Apache-2.0](LICENSE).
-
-## Commercial 66 visual system
-
-This repository uses the shared [COMMERCIAL 66 palette](design-system/COMMERCIAL_66_COLOR_SYSTEM_V1.md) with [machine-readable tokens](design-system/commercial-66.json). Visual balance target: **60% neutral surfaces / 25% structural contrast / 10% primary accent / 5% supporting and status accents**. Kaskad identity accent: **Natural Green** (`#5E9C6A`). Mathematical plots, symbolic annotations and proof/status semantics retain their domain colors.
-## New contributor resources
-
-- [Getting started](GETTING_STARTED.md) — build, run, and verify the first supported workflow.
-- [FAQ](FAQ.md) — answers to common beginner questions and project boundaries.
-
-
-## Ivan-VHS brand standard
-
-Kaskad follows the shared Ivan-VHS portfolio identity. The canonical project lockup is [`docs/uiux/hero.svg`](docs/uiux/hero.svg); research notation, claims, evidence and mathematical content remain repository-specific.
-
-
-## Product core audit
-
-The selected main-application modules, observed implementation status, source paths and productization gates are recorded in [PRODUCT_CORE_AUDIT_V1.json](product-core/PRODUCT_CORE_AUDIT_V1.json). The manifest is an audited selection and integration contract; its status labels do not claim runtime or release verification.
-
-
-## Desktop Workbench
-
-The native three-pane K3 Studio UI and its exact coefficient laboratory are documented in [Kaskad Workbench Studio UI v1](docs/uiux/KASKAD_WORKBENCH_STUDIO_V1.md).
+**Explore:** [Research corpus](book/) · [Documentation](docs/) · [K3 package](https://pypi.org/project/kaskad-k3/) · [Releases](https://github.com/Ivan-VHS/Kaskad/releases) · [License](LICENSE)
