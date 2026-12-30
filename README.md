@@ -85,59 +85,11 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ~~~
 
-## Documentation and citations
+**Explore:** [Research corpus](book/) · [Documentation](docs/) · [K3 package](https://pypi.org/project/kaskad-k3/) · [Releases](https://github.com/Ivan-VHS/Kaskad/releases) · [License](LICENSE)
+## Repository Atlas
 
-## How to interpret evidence
+A generated map of the product surfaces, module roots, architecture registries, entry points, tests and CI delivery paths.
 
-| Record type | What it establishes |
-|---|---|
-| Definition | Meaning of a mathematical object or term |
-| Postulate / assumption | A declared premise used by an argument |
-| Theorem with proof | A consequence derived under stated assumptions |
-| Hypothesis / conjecture | An open statement requiring proof or counterexample |
-| Independent review | An assessment of a particular argument or claim |
-| Finite computational test | Behavior for the cases actually executed |
+Run `python tools/repository_atlas.py` to create `ATLAS.html` (interactive dashboard) and `ATLAS.md` (GitHub-renderable map). Run `python tools/repository_atlas.py --check` to validate discovered architecture JSON files.
 
-A passing software test is not a mathematical proof. A proof draft is not automatically independently reviewed. A finite computation can support or challenge a statement, but its scope is limited to its inputs and procedure. Read each claim's canonical record rather than inferring its status from a summary or diagram.
-
-## Research documentation
-
-- [Full research index](docs/INDEX.md)
-- [V'yunenko Theory](docs/VYUNENKO_THEORY.md)
-- [K3 canonical syntax](docs/K3_CANONICAL_SYNTAX.md)
-- [K3 composite radix arithmetic](docs/K3_COMPOSITE_RADIX_ARITHMETIC.md)
-- [K3 scientific consolidation](docs/K3_SCIENTIFIC_CONSOLIDATION.md)
-- [K3 claim registry](docs/K3_CLAIM_REGISTRY.json)
-- [K3 scientific consolidation](docs/K3_SCIENTIFIC_CONSOLIDATION.md)
-- [K3 reference vectors](docs/K3_REFERENCE_VECTORS.json)
-- [K3 original cascade formulas](docs/K3_ORIGINAL_CASCADE_FORMULAS.md)
-- [Cascade exponent-to-digit classification](docs/CASCADE_EXPONENT_DIGIT_CLASSIFICATION.md) — general-base proof, decimal classification, K3 base-1000 coefficient set, modular cross-checks, cardinality and syntax/value semantics.
-- [K3 biprime geometry and carry law](docs/K3_BIPRIME_GEOMETRY_AND_CARRY_LAW.md)
-- [K3 composite radix arithmetic](docs/K3_COMPOSITE_RADIX_ARITHMETIC.md)
-- [Formal epistemic and proof framework](docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md)
-- [Counterexamples and boundaries](docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md)
-- [Implementation traceability](docs/08-computational-evidence/IMPLEMENTATION_TRACEABILITY.md)
-- [Books and distribution](book/README.md)
-
-## Contributing and license
-
-## Shared visual system
-
-The deployed research website loads the portfolio-wide black / chalk / signal-yellow presentation adapter after its existing identity layer. See [Kaskad visual system 2027](docs/uiux/KASKAD_VISUAL_SYSTEM_2027.md) for the covered site surfaces and semantic boundaries.
-
-This repository follows the [IVHS Triad 22 color system](design-system/IVHS_COLOR_SYSTEM_V1.md). Validate the canonical 22-color token contract with `python design-system/validate_palette.py`.
-
-
-## New contributor resources
-
-- [Getting started](GETTING_STARTED.md) — build, run, and verify the first supported workflow.
-- [FAQ](FAQ.md) — answers to common beginner questions and project boundaries.
-
-
-## Ivan-VHS brand standard
-
-Kaskad follows the shared Ivan-VHS portfolio identity. The canonical project lockup is [`docs/uiux/hero.svg`](docs/uiux/hero.svg); research notation, claims, evidence and mathematical content remain repository-specific.
-
-## Polyglot Native
-
-Optional native interop module: [ABI, build instructions and project-specific boundaries](modules/polyglot-native/README.md) · [C ABI header](modules/polyglot-native/include/ivhs_polyglot.h) · [smoke test](modules/polyglot-native/tests/polyglot_smoke.c).
+The **Repository Atlas** GitHub Actions workflow publishes both reports as a downloadable artifact on pushes to `main`; it can also be started manually from Actions.
