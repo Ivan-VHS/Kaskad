@@ -22,7 +22,7 @@
 | 3 | Remove duplicate K3 library ownership in Studio | Root graph registers `kaskad_k3_native` once; standalone Studio configure still creates it | Standalone CMake may need a follow-up include-path adjustment | High | Implemented |
 | 4 | Make Python CI execute the real pytest suite | CI command is `python -m pytest -q`; unittest classes remain pytest-discoverable | Existing tests may expose latent failures | High | Implemented |
 | 5 | Add full portable native configure/build/test gate | `cmake -S . -B build`, `cmake --build`, `ctest` all pass | Linux build failures are surfaced as genuine follow-up defects | High | Implemented |
-| 6 | Validate the PR CI result and repair root causes | All Python and native jobs green on the branch | Hosted-runner or third-party action outages; retain failing logs and report | Medium | Ready |
+| 6 | Validate the PR CI result and repair root causes | PR #623 opened; K3 reference checks and repository governance run IDs were created but remained queued at the last inspection | Hosted-runner queue or third-party action outages; retain failing logs and report | Medium | In progress |
 | 7 | Check arithmetic boundary and canonical-encoding regression coverage | Existing K3 tests cover signed arithmetic, canonical syntax, bounds and round trips; extend only where uncovered | Do not alter mathematical definitions or promote computation to proof | Medium | Predicted |
 | 8 | Check K3/Studio single-owner linking and target graph | Build output and target list show one K3 implementation linked into workspace | Platform-specific Win32 path requires Windows CI evidence | Medium | Predicted |
 | 9 | Review performance and memory bounds in native hot paths | Existing benchmark target plus source inspection; measurements carry machine/compiler context | No claim of hard real-time behavior without measurement | Low | Predicted |
@@ -36,4 +36,4 @@
 
 ## Verification
 
-The GitHub Actions PR run is the executable acceptance gate. No local build or test result is claimed by this planning record.
+The GitHub Actions PR run is the executable acceptance gate. PR #623: https://github.com/Ivan-VHS/Kaskad/pull/623. At the latest inspection, run 52815771161 (K3 reference checks) and run 52815771481 (Repository Governance) were queued. The TOML structure was separately parsed locally with Python 3.11 `tomllib`; no package install, pytest suite, CMake build or CTest result is claimed yet.
