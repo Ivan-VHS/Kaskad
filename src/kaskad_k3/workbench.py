@@ -34,13 +34,15 @@ def calculate(left_text: str, right_text: str, operation: str) -> dict[str, Any]
         raise WorkbenchInputError("K3-WB-E001", "both operands must be text values")
     left_word = left_text.strip()
     right_word = right_text.strip()
+    if not left_word or not right_word:
+        raise WorkbenchInputError("K3-WB-E001", "both K3 operands must be non-empty text values")
     if len(left_word) > MAX_OPERAND_CHARS or len(right_word) > MAX_OPERAND_CHARS:
         raise WorkbenchInputError(
             "K3-WB-E002",
             f"each operand is limited to {MAX_OPERAND_CHARS} characters",
         )
     if operation not in OPERATIONS:
-        raise WorkbenchInputError("K3-WB-E003", f"unsupported operation: {operation}")
+        raise WorkbenchInputError("K3-WB-E003", f"Unsupported operation: {operation}")
 
     try:
         left = parse_k3(left_word)
