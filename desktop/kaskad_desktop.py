@@ -121,24 +121,21 @@ class KaskadWorkbench(tk.Tk):
     def _build(self) -> None:
         page = ttk.Frame(self, padding=22)
         page.pack(fill="both", expand=True)
-        header = ttk.Frame(page)
-        header.pack(fill="x")
-        ttk.Label(header, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(side="left")
-        self.theme_choice = ttk.Combobox(header, state="readonly", width=28, values=THEME_LABELS)
-        selected_label = next((label for label, key in THEME_OPTIONS.items()
-                               if key == self._theme_mode), THEME_LABELS[2])
-        self.theme_choice.set(selected_label)
-        self.theme_choice.pack(side="right")
-        self.theme_choice.bind("<<ComboboxSelected>>", self._select_theme)
-        ttk.Label(page, text="K3 · EXACT FINITE ARITHMETIC", font=("Segoe UI", 9)).pack(anchor="w", pady=(0, 18))
+        ttk.Label(page, text="KASKAD", font=("Segoe UI Semibold", 22)).pack(anchor="w")
+        ttk.Label(page, text="K3 · EXACT FINITE ARITHMETIC", font=("Segoe UI", 9)).pack(anchor="w", pady=(0, 10))
+        self.visual = tk.Canvas(
+            page, height=84, background="#101010", highlightthickness=1,
+            highlightbackground="#4A4A4A", borderwidth=0,
+        )
+        self.visual.pack(fill="x", pady=(0, 16))
+        self.visual.bind("<Configure>", self._draw_k3_lattice)
+        self.after_idle(self._draw_k3_lattice)
         form = ttk.LabelFrame(page, text="Operands", padding=14)
         form.pack(fill="x")
         ttk.Label(form, text="Left K3 value").grid(row=0, column=0, sticky="w")
-        self.left_entry = ttk.Entry(form, textvariable=self.left_value, width=42, takefocus=True)
-        self.left_entry.grid(row=1, column=0, sticky="ew", padx=(0, 14), pady=(4, 10))
+        ttk.Entry(form, textvariable=self.left_value, width=42).grid(row=1, column=0, sticky="ew", padx=(0, 14), pady=(4, 10))
         ttk.Label(form, text="Right K3 value").grid(row=0, column=1, sticky="w")
-        self.right_entry = ttk.Entry(form, textvariable=self.right_value, width=42, takefocus=True)
-        self.right_entry.grid(row=1, column=1, sticky="ew", pady=(4, 10))
+        ttk.Entry(form, textvariable=self.right_value, width=42).grid(row=1, column=1, sticky="ew", pady=(4, 10))
         form.columnconfigure(0, weight=1)
         form.columnconfigure(1, weight=1)
         controls = ttk.Frame(form)
@@ -163,54 +160,38 @@ class KaskadWorkbench(tk.Tk):
             wraplength=900,
         ).pack(anchor="w", pady=(12, 0))
 
-        self.bind_all("<F5>", lambda event: self._run_shortcut(event, self.calculate), add="+")
-        self.bind_all("<Control-Return>", lambda event: self._run_shortcut(event, self.calculate), add="+")
-        self.bind_all("<Control-l>", lambda event: self._run_shortcut(event, self._focus_left), add="+")
-        self.bind_all("<Control-Shift-L>", lambda event: self._run_shortcut(event, self._focus_right), add="+")
-        self.left_entry.focus_set()
-
-    def _run_shortcut(self, event: tk.Event, action: object) -> str | None:
-        """Dispatch shortcuts only for this workbench, not another Tk dialog."""
-        try:
-            if event.widget.winfo_toplevel() is not self:
-                return None
-        except tk.TclError:
-            return None
-        if callable(action):
-            action()
-        return "break"
-
-    def _focus_left(self) -> None:
-        self.left_entry.focus_set()
-        self.left_entry.selection_range(0, "end")
-
-    def _focus_right(self) -> None:
-        self.right_entry.focus_set()
-        self.right_entry.selection_range(0, "end")
+    def _draw_k3_lattice(self, _event: object | None = None) -> None:
+        canvas = self.visual
+        canvas.delete("all")
+        width = max(canvas.winfo_width(), 520)
+        height = max(canvas.winfo_height(), 70)
+        center_x = width * 0.72
+        center_y = height * 0.60
+        points = []
+        for row in range(4):
+            for column in range(row + 1):
+                x = center_x + (column - row / 2) * 34
+                y = center_y - row * 16
+                points.append((x, y))
+        for index, (x, y) in enumerate(points):
+            for other_x, other_y in points[index + 1:]:
+                if abs(other_y - y) <= 17 and abs(other_x - x) <= 35:
+                    canvas.create_line(x, y, other_x, other_y, fill="#454545", width=1)
+        for index, (x, y) in enumerate(points):
+            radius = 4 if index == 0 else 3
+            canvas.create_oval(x - radius, y - radius, x + radius, y + radius,
+                               fill="#FFE600" if index == 0 else "#777777", outline="")
+        canvas.create_text(18, 18, anchor="w", fill="#FFE600",
+                           font=("Segoe UI", 8, "bold"), text="K3 / POSITIONAL STRUCTURE")
+        canvas.create_text(18, 43, anchor="w", fill="#D4D4D4",
+                           font=("Cascadia Mono", 8), text="EXACT INTEGER SPACE  ·  CANONICAL GROUPS")
+        canvas.create_line(18, height - 10, width - 18, height - 10, fill="#343434")
 
     def _show_details(self, text: str) -> None:
         self.details.configure(state="normal")
         self.details.delete("1.0", "end")
         self.details.insert("1.0", text)
         self.details.configure(state="disabled")
-
-    def copy_result(self) -> None:
-        """Copy the current summary and full exact-result detail."""
-        detail = self.details.get("1.0", "end-1c").strip()
-        summary = self.result_text.get().strip()
-        payload = summary if not detail else f"{summary}\n\n{detail}"
-        if not payload:
-            return
-        self.clipboard_clear()
-        self.clipboard_append(payload)
-        self.update_idletasks()
-
-    def clear_inputs(self) -> None:
-        """Reset operands and clear the previous result without changing data."""
-        self.left_value.set("")
-        self.right_value.set("")
-        self.result_text.set("Enter two canonical K3 integers and calculate.")
-        self._show_details("")
 
     def calculate(self) -> None:
         try:
