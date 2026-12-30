@@ -8,12 +8,9 @@ on:
     types: [submitted, edited, dismissed]
   workflow_run:
     workflows:
-      - "K3 reference checks"
+      - "Repository structure"
       - "Independent Review Gate"
       - "Scientific review gate"
-      - "CodeQL Security Analysis"
-      - "Secret history scan"
-      - "Fast Feedback Quality Gate"
       - "Orchestration Contract"
     types: [completed]
   push:

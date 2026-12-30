@@ -42,7 +42,7 @@ from .terminal import (
 from .right_zero_words import Word, right_zero_word
 from .review_frontier import build_review_frontier, build_proof_frontier
 from .research_workspace import build_research_workspace
-from .facade import FacadeError, execute
+from .batch import K3BatchError, MAX_BATCH_OPERATIONS, evaluate_batch
 
 __version__ = "0.2.0"
 
@@ -87,6 +87,7 @@ __all__ = [
     "MAX_BATCH_OPERATIONS",
     "evaluate_batch",
     "build_research_workspace",
-    "FacadeError",
-    "execute",
+    "K3BatchError",
+    "MAX_BATCH_OPERATIONS",
+    "evaluate_batch",
 ]
