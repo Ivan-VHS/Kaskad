@@ -1,9 +1,11 @@
-# Kaskad / section_count
-# Compatibility facade over the shared declarative finite-metric engine.
-import "../metric_engine.rpr" as metrics
-
+# Kaskad / publication / section_count
+# Pure Reaper reference contract for finite exact K3 arithmetic, research and evidence contracts.
+# Accepted integer range: 1..1000. Host adapters must supply verified values.
 export craft validate_section_count(value) {
-    yield metrics["evaluate"]("section_count", value, 1, 1000)
+    when kind(value) != "number" { yield "REJECT_TYPE" }
+    when value % 1 != 0 { yield "REJECT_INTEGER" }
+    when value < 1 or value > 1000 { yield "REJECT_RANGE" }
+    yield "ACCEPT"
 }
 
 assert(validate_section_count(1) == "ACCEPT", "lower boundary must be accepted")

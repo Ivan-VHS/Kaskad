@@ -1,9 +1,11 @@
-# Kaskad / decimal_digits_per_group
-# Compatibility facade over the shared declarative finite-metric engine.
-import "../metric_engine.rpr" as metrics
-
+# Kaskad / word_bounds / decimal_digits_per_group
+# Pure Reaper reference contract for finite exact K3 arithmetic, research and evidence contracts.
+# Accepted integer range: 3..3. Host adapters must supply verified values.
 export craft validate_decimal_digits_per_group(value) {
-    yield metrics["evaluate"]("decimal_digits_per_group", value, 3, 3)
+    when kind(value) != "number" { yield "REJECT_TYPE" }
+    when value % 1 != 0 { yield "REJECT_INTEGER" }
+    when value < 3 or value > 3 { yield "REJECT_RANGE" }
+    yield "ACCEPT"
 }
 
 assert(validate_decimal_digits_per_group(3) == "ACCEPT", "lower boundary must be accepted")

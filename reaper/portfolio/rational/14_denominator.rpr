@@ -1,9 +1,11 @@
-# Kaskad / denominator
-# Backwards-compatible facade over the shared finite-metric engine.
-import "../metric_engine.rpr" as metrics
-
+# Kaskad / rational / denominator
+# Pure Reaper reference contract for finite exact K3 arithmetic, research and evidence contracts.
+# Accepted integer range: 1..9007199254740991. Host adapters must supply verified values.
 export craft validate_denominator(value) {
-    yield metrics["evaluate"]("denominator", value, 1, 9007199254740991)
+    when kind(value) != "number" { yield "REJECT_TYPE" }
+    when value % 1 != 0 { yield "REJECT_INTEGER" }
+    when value < 1 or value > 9007199254740991 { yield "REJECT_RANGE" }
+    yield "ACCEPT"
 }
 
 assert(validate_denominator(1) == "ACCEPT", "lower boundary must be accepted")

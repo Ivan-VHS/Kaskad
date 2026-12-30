@@ -1,9 +1,11 @@
-# Kaskad / obligation_count
-# Compatibility facade over the shared declarative finite-metric engine.
-import "../metric_engine.rpr" as metrics
-
+# Kaskad / proof_obligations / obligation_count
+# Pure Reaper reference contract for finite exact K3 arithmetic, research and evidence contracts.
+# Accepted integer range: 0..100000. Host adapters must supply verified values.
 export craft validate_obligation_count(value) {
-    yield metrics["evaluate"]("obligation_count", value, 0, 100000)
+    when kind(value) != "number" { yield "REJECT_TYPE" }
+    when value % 1 != 0 { yield "REJECT_INTEGER" }
+    when value < 0 or value > 100000 { yield "REJECT_RANGE" }
+    yield "ACCEPT"
 }
 
 assert(validate_obligation_count(0) == "ACCEPT", "lower boundary must be accepted")
