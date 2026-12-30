@@ -1,0 +1,68 @@
+{
+  "schema": "vhs.polyglot-project.v1",
+  "version": "1.0.0",
+  "repository": "Ivan-VHS/Kaskad",
+  "languages": [
+    {
+      "id": "python",
+      "role": "Canonical K3 syntax, parser, exact finite arithmetic and proof-frontier reference package",
+      "maturity": "implemented",
+      "extensions": [
+        ".py"
+      ],
+      "execution": "python-reference-runtime"
+    },
+    {
+      "id": "c11",
+      "role": "Native research search and function-access utilities",
+      "maturity": "implemented",
+      "extensions": [
+        ".c",
+        ".h"
+      ],
+      "execution": "native-c-abi"
+    },
+    {
+      "id": "reaper",
+      "role": "Research-workspace and cross-language contract fixtures only",
+      "maturity": "specification",
+      "extensions": [
+        ".rpr"
+      ],
+      "execution": "reaper-owned-runtime"
+    },
+    {
+      "id": "json",
+      "role": "Versioned computational evidence, claim and research-ledger data",
+      "maturity": "implemented",
+      "extensions": [
+        ".json"
+      ],
+      "execution": "data-contract"
+    }
+  ],
+  "interop": [
+    {
+      "id": "vhs-polyglot-abi-v1",
+      "status": "contracted",
+      "purpose": "Optional C/C++/C# native boundary with explicit ownership and ABI checks",
+      "authority": "Kaskad host"
+    },
+    {
+      "id": "k3-evidence-contract",
+      "status": "implemented",
+      "purpose": "Typed research evidence and claim records; finite computations are not proof of conjectures",
+      "authority": "Kaskad mathematical contract"
+    }
+  ],
+  "runtime": {
+    "execution": "on-demand",
+    "max_parallel_tasks": 6,
+    "auto_install_toolchains": false,
+    "always_on_processes": false,
+    "shell": false,
+    "unknown_toolchain": "blocked",
+    "source_container": "vhs.loom.v1"
+  },
+  "tasks": []
+}
