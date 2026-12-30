@@ -44,9 +44,18 @@ The native Win32 shell uses the shared black, white and yellow workspace hierarc
 
 The Windows build requires the work-surface brush token C_WORK. Build and verify the executable through the Windows job in .github/workflows/scientific-studio.yml.
 
+## Kaskad Mat Studio — exact K3 workspace
 
-## Scientific Studio v2 desktop layout
+The native Studio includes a dedicated K3 calculation strip backed by the canonical
+native radix-1000 library in `native/k3`. It supports exact addition, subtraction,
+multiplication and comparison over canonical K3 integer words. Inputs are ASCII-first
+(for example `1k`, `1k1` and `50k0k1`); malformed and non-canonical words are
+rejected by the native parser.
 
-The Windows shell is a native Win32/GDI application (no embedded HTML/CSS/JS runtime). Its workspace follows the Kaskad Studio v2 reference layout: custom dark header and window controls, nine white/yellow mode tiles, a full-width command strip, project/workspace/module navigator, multi-tab Reaper editor, native Lotka–Volterra chart, console/history, results table, help pane, and a segmented status footer. The sample workspace is included as an editable starting point; Open, Save, Run/F5 and CSV import remain native actions.
+The portable `kaskad_studio_k3_workspace` adapter is built with the Studio and has
+a focused CTest target. On Windows the adapter is linked into the current native
+Win32 application, preserving the existing owner-drawn command bar, research
+navigator, editor, CSV data preview and plot viewport.
 
-The Win32 target is installed by CMake to the package root so the Windows workflow can create Kaskad-Studio-windows-x64.zip after the Release build and CTest gates pass.
+A calculator result is a finite computation, not a mathematical proof, an
+independent review or a change to any Kaskad claim status.

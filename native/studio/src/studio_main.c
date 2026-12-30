@@ -18,11 +18,9 @@
 enum {
     ID_PROJECT=2001, ID_EDITOR=2002, ID_CONSOLE=2003, ID_DATA=2004,
     ID_OPEN=2010, ID_SAVE=2011, ID_RUN=2012, ID_CSV=2013, ID_DEMO=2014,
-    ID_STATUS=2015, ID_CLEAR=2016, ID_PLOT=2017, ID_WORKSPACE=2018, ID_MODULES=2019,
-    ID_HISTORY=2020, ID_RESULTS=2021, ID_HELP=2022, ID_DOC_ODE=2030, ID_DOC_REGRESSION=2031,
-    ID_DOC_PDE=2032, ID_DOC_NEW=2033, ID_PLOT_TAB=2034, ID_CONSOLE_TAB=2035, ID_HISTORY_TAB=2036,
-    ID_CAT_BASE=2100, ID_TOOL_BASE=2200, ID_WIN_MIN=2300, ID_WIN_MAX=2301, ID_WIN_CLOSE=2302,
-    WM_APP_RUN_DONE=WM_APP+31
+    ID_STATUS=2015, ID_CLEAR=2016, ID_PLOT=2017,
+    ID_K3_LEFT=2020, ID_K3_OPERATION=2021, ID_K3_RIGHT=2022,
+    ID_K3_RUN=2023, ID_K3_OUTPUT=2024, WM_APP_RUN_DONE=WM_APP+31
 };
 #define APP_CLASS L"KaskadScientificStudio"
 #define PLOT_CLASS L"KaskadPlotSurface"
@@ -30,17 +28,14 @@ enum {
 #define MAX_POINTS 100000u
 #define MAX_LOG (2u*1024u*1024u)
 
-static const COLORREF C_PAGE=RGB(5,5,5), C_HEADER=RGB(8,8,8);
-static const COLORREF C_PANEL=RGB(17,17,17), C_RAISED=RGB(36,36,36), C_WORK=RGB(8,8,8);
-static const COLORREF C_TEXT=RGB(248,248,248), C_WHITE=RGB(247,247,247), C_MUTED=RGB(178,178,178);
-static const COLORREF C_BORDER=RGB(90,90,90), C_GRID=RGB(67,67,67), C_YELLOW=RGB(255,229,0);
-static const COLORREF C_GREEN=RGB(80,205,72);
-typedef struct pane_rect { int x,y,w,h; } pane_rect;
-static HWND g_main,g_nav,g_editor,g_console,g_data,g_plot,g_status,g_modules,g_history,g_results,g_help;
-static HWND g_open,g_save,g_run,g_csv,g_demo,g_clear,g_stop,g_new;
-static HWND g_categories[9],g_tools[13],g_doc_tabs[3],g_doc_new,g_plot_tab,g_console_tab,g_history_tab;
-static HWND g_win_min,g_win_max,g_win_close;
-static HFONT g_ui_font,g_heading_font,g_mono_font,g_small_font,g_title_font;
+static const COLORREF C_PAGE=RGB(5,5,5), C_HEADER=RGB(10,10,10);
+static const COLORREF C_PANEL=RGB(20,20,20), C_RAISED=RGB(31,31,31), C_WORK=RGB(8,8,8);
+static const COLORREF C_TEXT=RGB(255,255,255), C_MUTED=RGB(175,175,175);
+static const COLORREF C_BORDER=RGB(74,74,74), C_YELLOW=RGB(255,230,0);
+static HWND g_main,g_nav,g_editor,g_console,g_data,g_plot,g_status;
+static HWND g_open,g_save,g_run,g_csv,g_demo,g_clear;
+static HWND g_k3_left,g_k3_operation,g_k3_right,g_k3_run,g_k3_output;
+static HFONT g_ui_font,g_heading_font,g_mono_font;
 static HBRUSH g_page_brush,g_panel_brush,g_work_brush,g_header_brush;
 static wchar_t g_source_path[32768];
 static double *g_x,*g_y;
@@ -491,57 +486,38 @@ static void draw_footer(HDC dc,int width,int height)
 }
 static void layout_controls(HWND window)
 {
-    RECT r;int w,h,content_h,left_w,center_w,right_w,upper_h,lower_y,lower_h;
-    int project_h,workspace_h,lower_total,console_w,results_w,help_w;
-    int i,x,cat_w,tool_x,tool_total=0;int tool_widths[13]={72,82,88,92,70,88,88,96,78,86,92,76,100};
-    GetClientRect(window,&r);w=r.right;h=r.bottom;if(w<900||h<500)return;
-    x=12;cat_w=(w-24-8*7)/9;
-    for(i=0;i<9;i++){if(g_categories[i])MoveWindow(g_categories[i],x,56,cat_w,58,TRUE);x+=cat_w+7;}
-    for(i=0;i<13;i++)tool_total+=tool_widths[i];
-    tool_x=12;
-    for(i=0;i<13;i++){
-        int tw=(tool_widths[i]*(w-24-12*5))/tool_total;
-        if(i==12)tw=(w-12)-tool_x;
-        if(g_tools[i])MoveWindow(g_tools[i],tool_x,122,tw,52,TRUE);
-        tool_x+=tw+5;
-    }
-    content_h=h-36-182-8;
-    left_w=w*195/1000;if(left_w<280)left_w=280;
-    right_w=w*395/1000;if(right_w<480)right_w=480;
-    center_w=w-left_w-right_w-32-24;
-    if(center_w<350){left_w=(w-56)*22/100;right_w=(w-56)*39/100;center_w=w-left_w-right_w-56;}
-    upper_h=(content_h-8)*58/100;if(upper_h<300)upper_h=300;if(upper_h>content_h-170)upper_h=content_h-170;
-    lower_y=182+upper_h+8;lower_h=content_h-upper_h-8;
-    project_h=content_h*31/100;workspace_h=(content_h-project_h)*38/100;
-    lower_total=center_w+right_w;console_w=lower_total*41/100;results_w=lower_total*29/100;help_w=lower_total-console_w-results_w-16;
-    p_project=make_pane(12,182,left_w,project_h);
-    p_workspace=make_pane(12,182+project_h+8,left_w,workspace_h);
-    p_modules=make_pane(12,182+project_h+workspace_h+16,left_w,content_h-project_h-workspace_h-16);
-    p_editor=make_pane(12+left_w+8,182,center_w,upper_h);
-    p_plot=make_pane(12+left_w+16+center_w,182,right_w,upper_h);
-    p_console=make_pane(12+left_w+8,lower_y,console_w,lower_h);
-    p_results=make_pane(p_console.x+console_w+8,lower_y,results_w,lower_h);
-    p_help=make_pane(p_results.x+results_w+8,lower_y,help_w,lower_h);
-    if(g_nav)MoveWindow(g_nav,p_project.x+8,p_project.y+42,p_project.w-16,p_project.h-50,TRUE);
-    if(g_data)MoveWindow(g_data,p_workspace.x+8,p_workspace.y+42,p_workspace.w-16,p_workspace.h-50,TRUE);
-    if(g_modules)MoveWindow(g_modules,p_modules.x+8,p_modules.y+42,p_modules.w-16,p_modules.h-50,TRUE);
-    for(i=0;i<3;i++)if(g_doc_tabs[i])MoveWindow(g_doc_tabs[i],p_editor.x+8+i*154,p_editor.y+39,148,30,TRUE);
-    if(g_doc_new)MoveWindow(g_doc_new,p_editor.x+8+3*154,p_editor.y+39,42,30,TRUE);
-    if(g_editor)MoveWindow(g_editor,p_editor.x+8,p_editor.y+74,p_editor.w-16,p_editor.h-82,TRUE);
-    if(g_plot_tab)MoveWindow(g_plot_tab,p_plot.x+8,p_plot.y+39,144,30,TRUE);
-    if(g_plot)MoveWindow(g_plot,p_plot.x+8,p_plot.y+74,p_plot.w-16,p_plot.h-82,TRUE);
-    if(g_console_tab)MoveWindow(g_console_tab,p_console.x+8,p_console.y+39,112,30,TRUE);
-    if(g_history_tab)MoveWindow(g_history_tab,p_console.x+124,p_console.y+39,112,30,TRUE);
-    if(g_console)MoveWindow(g_console,p_console.x+8,p_console.y+74,p_console.w-16,p_console.h-82,TRUE);
-    if(g_history)MoveWindow(g_history,p_console.x+8,p_console.y+74,p_console.w-16,p_console.h-82,TRUE);
-    if(g_results)MoveWindow(g_results,p_results.x+8,p_results.y+42,p_results.w-16,p_results.h-50,TRUE);
-    if(g_help)MoveWindow(g_help,p_help.x+8,p_help.y+42,p_help.w-16,p_help.h-50,TRUE);
-    if(g_csv)MoveWindow(g_csv,p_workspace.x+p_workspace.w-116,p_workspace.y+3,104,28,TRUE);
-    if(g_demo)MoveWindow(g_demo,p_plot.x+p_plot.w-124,p_plot.y+3,112,28,TRUE);
-    if(g_clear)MoveWindow(g_clear,p_console.x+p_console.w-100,p_console.y+3,88,28,TRUE);
-    if(g_win_min)MoveWindow(g_win_min,w-150,8,42,32,TRUE);
-    if(g_win_max)MoveWindow(g_win_max,w-104,8,42,32,TRUE);
-    if(g_win_close)MoveWindow(g_win_close,w-58,8,42,32,TRUE);
+    RECT r;
+    int w,h,left=194,bottom=198,gap=10,content_w,half,work_top=142;
+    int k3_x=left+gap;
+    int output_x=k3_x+610;
+    int output_width;
+
+    GetClientRect(window,&r); w=r.right; h=r.bottom;
+    output_width=w-output_x-12;
+    if(output_width<120) output_width=120;
+
+    MoveWindow(g_open,12,56,76,34,TRUE); MoveWindow(g_save,94,56,76,34,TRUE);
+    MoveWindow(g_run,176,56,96,34,TRUE); MoveWindow(g_csv,278,56,112,34,TRUE);
+    MoveWindow(g_demo,396,56,110,34,TRUE); MoveWindow(g_clear,512,56,76,34,TRUE);
+    MoveWindow(g_status,602,56,(w>620?w-614:100),34,TRUE);
+
+    MoveWindow(g_k3_left,k3_x,101,164,31,TRUE);
+    MoveWindow(g_k3_operation,k3_x+171,101,122,160,TRUE);
+    MoveWindow(g_k3_right,k3_x+300,101,164,31,TRUE);
+    MoveWindow(g_k3_run,k3_x+471,101,130,31,TRUE);
+    MoveWindow(g_k3_output,output_x,101,output_width,31,TRUE);
+
+    MoveWindow(g_nav,12,work_top,left,h-work_top-12,TRUE);
+    content_w=w-left-3*gap; half=(content_w-2*gap)/2;
+    MoveWindow(g_editor,left+gap,work_top,half,h-bottom-work_top,TRUE);
+    MoveWindow(g_plot,left+2*gap+half,work_top,half,h-bottom-work_top,TRUE);
+    MoveWindow(g_data,left+gap,h-bottom+gap,half,bottom-gap-14,TRUE);
+    MoveWindow(g_console,left+2*gap+half,h-bottom+gap,half,bottom-gap-14,TRUE);
+}
+static HWND make_edit(HWND parent,int id,DWORD style)
+{
+    return CreateWindowExW(WS_EX_CLIENTEDGE,L"EDIT",L"",WS_CHILD|WS_VISIBLE|style,
+        0,0,100,100,parent,(HMENU)(INT_PTR)id,GetModuleHandleW(NULL),NULL);
 }
 static int read_ascii_k3_word(HWND control,char *output,size_t capacity)
 {
@@ -618,117 +594,82 @@ static void run_k3_calculation(void)
         status_text(L"K3 rejected the input. No result was produced.");
     }
 }
-static HWND make_edit(HWND parent,int id,DWORD style)
-{
-    return CreateWindowExW(WS_EX_CLIENTEDGE,L"EDIT",L"",WS_CHILD|WS_VISIBLE|style,
-        0,0,100,100,parent,(HMENU)(INT_PTR)id,GetModuleHandleW(NULL),NULL);
-}
+
 static void create_controls(HWND window)
 {
-    static const wchar_t *cats[9]={L"▦  Рабочая среда",L"Σ  Вычисления",L"∿  Графики",L"[A]  Линейная алгебра",L"▥  Статистика",L"◎  Оптимизация",L"∂  ODE/PDE",L"{x}  Символика",L"◇  Приложения ▾"};
-    static const wchar_t *tools[13]={L"＋ Новый",L"▱ Открыть",L"▣ Сохранить",L"▶ Запуск",L"■ Стоп",L"▤ Редактор",L"▣ Консоль",L"▤ Переменные",L"▱ Файлы",L"⌁ Графики",L"▦ Приложения",L"? Справка",L"▣ Документация"};
-    int i;
-    for(i=0;i<9;i++){g_categories[i]=make_button(window,ID_CAT_BASE+i,cats[i]);SendMessageW(g_categories[i],WM_SETFONT,(WPARAM)g_heading_font,TRUE);}
-    for(i=0;i<13;i++){g_tools[i]=make_button(window,ID_TOOL_BASE+i,tools[i]);SendMessageW(g_tools[i],WM_SETFONT,(WPARAM)g_heading_font,TRUE);}
-    g_new=g_tools[0];g_open=g_tools[1];g_save=g_tools[2];g_run=g_tools[3];g_stop=g_tools[4];
-    g_doc_tabs[0]=make_button(window,ID_DOC_ODE,L"ode_system.rpr");
-    g_doc_tabs[1]=make_button(window,ID_DOC_REGRESSION,L"regression.rpr");
-    g_doc_tabs[2]=make_button(window,ID_DOC_PDE,L"pde_heat.rpr");
-    g_doc_new=make_button(window,ID_DOC_NEW,L"＋");
-    g_plot_tab=make_button(window,ID_PLOT_TAB,L"▥  График 1");
-    g_console_tab=make_button(window,ID_CONSOLE_TAB,L"▣ Консоль");
-    g_history_tab=make_button(window,ID_HISTORY_TAB,L"История");
-    g_win_min=make_button(window,ID_WIN_MIN,L"—");g_win_max=make_button(window,ID_WIN_MAX,L"□");g_win_close=make_button(window,ID_WIN_CLOSE,L"×");
+    HINSTANCE instance=GetModuleHandleW(NULL);
+    g_open=CreateWindowW(L"BUTTON",L"OPEN",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,0,0,76,34,window,(HMENU)(INT_PTR)ID_OPEN,instance,NULL);
+    g_save=CreateWindowW(L"BUTTON",L"SAVE",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,0,0,76,34,window,(HMENU)(INT_PTR)ID_SAVE,instance,NULL);
+    g_run=CreateWindowW(L"BUTTON",L"RUN F5",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,0,0,96,34,window,(HMENU)(INT_PTR)ID_RUN,instance,NULL);
+    g_csv=CreateWindowW(L"BUTTON",L"IMPORT CSV",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,0,0,112,34,window,(HMENU)(INT_PTR)ID_CSV,instance,NULL);
+    g_demo=CreateWindowW(L"BUTTON",L"DEMO PLOT",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,0,0,110,34,window,(HMENU)(INT_PTR)ID_DEMO,instance,NULL);
+    g_clear=CreateWindowW(L"BUTTON",L"CLEAR LOG",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,0,0,76,34,window,(HMENU)(INT_PTR)ID_CLEAR,instance,NULL);
+    g_status=CreateWindowW(L"STATIC",L"KASKAD STUDIO / READY",WS_CHILD|WS_VISIBLE|SS_CENTERIMAGE,0,0,100,34,window,(HMENU)(INT_PTR)ID_STATUS,instance,NULL);
+    g_k3_left=make_edit(window,ID_K3_LEFT,ES_AUTOHSCROLL);
+    g_k3_operation=CreateWindowW(L"COMBOBOX",L"",WS_CHILD|WS_VISIBLE|CBS_DROPDOWNLIST|WS_VSCROLL,0,0,122,160,window,(HMENU)(INT_PTR)ID_K3_OPERATION,instance,NULL);
+    g_k3_right=make_edit(window,ID_K3_RIGHT,ES_AUTOHSCROLL);
+    g_k3_run=CreateWindowW(L"BUTTON",L"RUN K3",WS_CHILD|WS_VISIBLE|BS_OWNERDRAW,0,0,130,31,window,(HMENU)(INT_PTR)ID_K3_RUN,instance,NULL);
+    g_k3_output=make_edit(window,ID_K3_OUTPUT,ES_AUTOHSCROLL|ES_READONLY);
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Add (+)");
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Subtract (-)");
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Multiply (*)");
+    (void)SendMessageW(g_k3_operation,CB_ADDSTRING,0,(LPARAM)L"Compare");
+    (void)SendMessageW(g_k3_operation,CB_SETCURSEL,0,0);
+    SetWindowTextW(g_k3_left,L"1k");
+    SetWindowTextW(g_k3_right,L"1");
+    SetWindowTextW(g_k3_output,L"Exact radix-1000 arithmetic");
     g_nav=make_edit(window,ID_PROJECT,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
     g_data=make_edit(window,ID_WORKSPACE,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
     g_modules=make_edit(window,ID_MODULES,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
     g_editor=make_edit(window,ID_EDITOR,ES_MULTILINE|ES_AUTOVSCROLL|ES_WANTRETURN|WS_VSCROLL|WS_HSCROLL);
     g_console=make_edit(window,ID_CONSOLE,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
-    g_history=make_edit(window,ID_HISTORY,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
-    g_results=make_edit(window,ID_RESULTS,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
-    g_help=make_edit(window,ID_HELP,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
-    g_plot=CreateWindowExW(0,PLOT_CLASS,L"",WS_CHILD|WS_VISIBLE|WS_CLIPSIBLINGS,0,0,100,100,window,(HMENU)(INT_PTR)ID_PLOT,GetModuleHandleW(NULL),NULL);
-    g_csv=make_button(window,ID_CSV,L"↥ CSV");g_demo=make_button(window,ID_DEMO,L"▶ Demo");g_clear=make_button(window,ID_CLEAR,L"× Очистить");
-    SetWindowTextW(g_nav,L"▾  📁 examples\r\n    ▤  ode_system.rpr\r\n    ▤  regression.rpr\r\n    ▤  pde_heat.rpr\r\n    ▸  📁 data/\r\n    ▸  📁 results/\r\n");
-    SetWindowTextW(g_data,L"Имя                 Размер       Тип\r\n──────────────────────────────\r\n▤  A                 1000×1000    sparse\r\n▤  x                 201×1        double\r\n▤  t                 201×1        double\r\n▤  y                 201×1        double\r\n▤  beta              2×1          double\r\n");
-    SetWindowTextW(g_modules,L"☑  LinearAlgebra                      ✓\r\n☑  Sparse                             ✓\r\n☑  Statistics                         ✓\r\n☑  Optimization                       ✓\r\n☑  ODE                                ✓\r\n☑  PDE                                ✓\r\n☑  Symbolic                           ✓\r\n☑  Plot                               ✓\r\n");
-    SetWindowTextW(g_editor,L"# Kaskad Script — решение системы ОДУ (Лотка–Вольтерра)\r\nuse Kaskad.ODE;\r\nuse Kaskad.Plot;\r\n\r\nf := (t, y) -> [\r\n    1.5 * y[1] - 1.0 * y[1] * y[2],\r\n   -3.0 * y[2] + 1.0 * y[1] * y[2]\r\n];\r\n\r\ny0 := [10.0, 5.0];\r\ntspan := [0.0, 20.0];\r\nsol := ode45(f, tspan, y0);\r\nplot(sol.t, sol.y[:,1], label=\"x (добыча)\");\r\nplot(sol.t, sol.y[:,2], label=\"y (хищник)\");\r\ngrid(true); legend(); title(\"Модель Лотка–Вольтерра\");\r\n");
-    SetWindowTextW(g_console,L">> run(\"ode_system.rpr\")\r\nODE45: шагов = 2 341, f-вычислений = 14 046\r\n\r\n>> size(sol.y)\r\nans = 201 × 2\r\n\r\n>> max(sol.y[:,1])\r\nans = 12.9784\r\n\r\n>>");
-    SetWindowTextW(g_history,L"История вычислений\r\n\r\n12:46:08  ode_system.rpr — выполнен\r\n12:45:51  regression.rpr — выполнен\r\n12:44:02  pde_heat.rpr — сохранён\r\n");
-    SetWindowTextW(g_results,L"Показатель                 Значение\r\n──────────────────────────────\r\nmax(x)                       12.9784\r\nmin(x)                        2.4871\r\nmax(y)                        6.4139\r\nmin(y)                        1.9375\r\nпериод (≈)                    5.2812\r\n");
-    SetWindowTextW(g_help,L"ode45\r\nРешение задачи Коши для системы ОДУ методом Дормана–Принса (5,4).\r\n\r\n▸ Синтаксис\r\nsol := ode45(f, tspan, y0, options);\r\n\r\n▸ Параметры\r\ntspan — интервал интегрирования\r\ny0 — начальное состояние\r\noptions — допуски и ограничения шага\r\n");
-    {
-        HWND edits[8]={g_nav,g_data,g_modules,g_editor,g_console,g_history,g_results,g_help};
-        for(i=0;i<8;i++)SendMessageW(edits[i],WM_SETFONT,(WPARAM)((i==3||i==4||i==5||i==6)?g_mono_font:g_ui_font),TRUE);
-        for(i=0;i<9;i++)SendMessageW(g_categories[i],WM_SETFONT,(WPARAM)g_heading_font,TRUE);
-        for(i=0;i<13;i++)SendMessageW(g_tools[i],WM_SETFONT,(WPARAM)g_heading_font,TRUE);
-        SendMessageW(g_editor,EM_SETLIMITTEXT,(WPARAM)MAX_SOURCE,0);
-    }
-    ShowWindow(g_history,SW_HIDE);EnableWindow(g_stop,FALSE);
+    g_data=make_edit(window,ID_DATA,ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL|WS_VSCROLL);
+    g_plot=CreateWindowExW(WS_EX_CLIENTEDGE,PLOT_CLASS,L"",WS_CHILD|WS_VISIBLE,0,0,100,100,window,(HMENU)(INT_PTR)ID_PLOT,instance,NULL);
+    SetWindowTextW(g_nav,L"KASKAD MAT STUDIO\r\n\r\nRESEARCH\r\n  K3 Exact Arithmetic\r\n  Reaper Workspace\r\n  Datasets\r\n  Experiments\r\n  Figures\r\n  Reports\r\n\r\nCOMPUTE\r\n  Typed Arrays\r\n  Dense Matrices\r\n  Sparse CSR\r\n  Statistics\r\n  Adaptive ODE\r\n  Optimization\r\n\r\nVISUALIZATION\r\n  Plot Engine / 2D\r\n\r\nFinite computation is evidence, not proof.");
+    SetWindowTextW(g_editor,L"# Kaskad Mat Studio / Reaper\r\n# ASCII-first source. Research records remain canonical in Kaskad.\r\n# A passing computation does not promote a claim to a theorem.\r\n\r\nmake values := [1, 2, 3, 4, 5]\r\nemit values :: sum\r\n");
+    SetWindowTextW(g_data,L"COMPUTATIONAL EVIDENCE\r\n\r\nImport a bounded CSV file to preview the first two numeric columns and plot them.\r\nKeep datasets, units and source provenance with the research record.\r\n");
+    SetWindowTextW(g_console,L"REAPER OUTPUT\r\n\r\nF5 / RUN executes the saved .rpr source through the installed Reaper CLI.\r\nThis compatibility execution path is separate from mathematical proof status.\r\n");
+    SendMessageW(g_editor,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
+    SendMessageW(g_console,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
+    SendMessageW(g_data,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
+    SendMessageW(g_nav,WM_SETFONT,(WPARAM)g_ui_font,TRUE);
+    SendMessageW(g_open,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
+    SendMessageW(g_save,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
+    SendMessageW(g_run,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
+    SendMessageW(g_csv,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
+    SendMessageW(g_demo,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
+    SendMessageW(g_clear,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
+    SendMessageW(g_k3_left,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
+    SendMessageW(g_k3_operation,WM_SETFONT,(WPARAM)g_ui_font,TRUE);
+    SendMessageW(g_k3_right,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
+    SendMessageW(g_k3_run,WM_SETFONT,(WPARAM)g_heading_font,TRUE);
+    SendMessageW(g_k3_output,WM_SETFONT,(WPARAM)g_mono_font,TRUE);
 }
 static void draw_command_button(const DRAWITEMSTRUCT *item)
 {
-    RECT r,focus;HBRUSH fill,line;COLORREF bg,fg;HFONT old;wchar_t label[128];
-    int id,selected=0,toolbar=0,category=0,tab=0,run=0;
-    if(!item||!item->hwndItem||!item->hDC)return;
-    id=(int)item->CtlID;r=item->rcItem;focus=r;
-    if(id>=ID_CAT_BASE&&id<ID_CAT_BASE+9){category=1;selected=(id-ID_CAT_BASE)==g_active_category;}
-    if(id>=ID_TOOL_BASE&&id<ID_TOOL_BASE+13)toolbar=1;
-    if(id==ID_TOOL_BASE+3)run=1;
-    if(id==ID_DOC_ODE||id==ID_DOC_REGRESSION||id==ID_DOC_PDE){
-        tab=1;selected=((id==ID_DOC_ODE&&g_active_doc==0)||(id==ID_DOC_REGRESSION&&g_active_doc==1)||(id==ID_DOC_PDE&&g_active_doc==2));
-    }
-    if(id==ID_CONSOLE_TAB){tab=1;selected=1;}
-    if(id==ID_WIN_CLOSE)run=1;
-    bg=(selected||run)?C_YELLOW:(category?C_WHITE:C_RAISED);
-    fg=(selected||run||category)?C_PAGE:C_TEXT;
-    if(tab&&!selected){bg=C_WHITE;fg=C_PAGE;}
-    if(toolbar){bg=run?C_YELLOW:C_WHITE;fg=C_PAGE;}
-    if(id==ID_TOOL_BASE+4){bg=RGB(220,220,220);fg=C_MUTED;}
-    if(item->itemState&ODS_SELECTED)bg=(selected||run)?RGB(222,198,0):RGB(190,190,190);
-    if(item->itemState&ODS_DISABLED){bg=RGB(45,45,45);fg=C_MUTED;}
-    fill=CreateSolidBrush(bg);line=CreateSolidBrush((selected||run)?C_YELLOW:C_BORDER);
-    if(fill){FillRect(item->hDC,&r,fill);DeleteObject(fill);}
-    if(line){FrameRect(item->hDC,&r,line);DeleteObject(line);}
-    SetBkMode(item->hDC,TRANSPARENT);SetTextColor(item->hDC,fg);
-    old=(HFONT)SelectObject(item->hDC,(category||toolbar)?g_heading_font:g_ui_font);
-    (void)GetWindowTextW(item->hwndItem,label,128);InflateRect(&r,-5,-2);
-    DrawTextW(item->hDC,label,-1,&r,DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_END_ELLIPSIS);
-    if(item->itemState&ODS_FOCUS){InflateRect(&focus,-4,-4);DrawFocusRect(item->hDC,&focus);}
-    if(old)SelectObject(item->hDC,old);
-}
-static void set_document(int index)
-{
-    static const wchar_t *code[3]={
-        L"# Kaskad Script — решение системы ОДУ (Лотка–Вольтерра)\r\nuse Kaskad.ODE;\r\nuse Kaskad.Plot;\r\n\r\nf := (t, y) -> [\r\n    1.5 * y[1] - 1.0 * y[1] * y[2],\r\n   -3.0 * y[2] + 1.0 * y[1] * y[2]\r\n];\r\ny0 := [10.0, 5.0];\r\ntspan := [0.0, 20.0];\r\nsol := ode45(f, tspan, y0);\r\nplot(sol.t, sol.y[:,1], label=\"x (добыча)\");\r\nplot(sol.t, sol.y[:,2], label=\"y (хищник)\");\r\n",
-        L"# Regression — оценка линейной модели\r\nuse Kaskad.Statistics;\r\nx := [1, 2, 3, 4, 5, 6];\r\ny := [2.1, 3.8, 6.2, 7.9, 10.1, 11.8];\r\nfit := linear_regression(x, y);\r\nprint(fit.slope); print(fit.intercept); print(fit.r_squared);\r\n",
-        L"# PDE heat — уравнение теплопроводности\r\nuse Kaskad.PDE;\r\nlength := 1.0; alpha := 0.01;\r\nx := linspace(0.0, length, 101);\r\nu0 := sin(pi * x);\r\nsolution := heat1d(alpha, x, [0.0, 2.0], u0);\r\nfigure(solution);\r\n"
-    };
-    int i;if(index<0||index>2)return;
-    g_active_doc=index;SetWindowTextW(g_editor,code[index]);g_source_path[0]=L'\0';
-    for(i=0;i<3;i++)InvalidateRect(g_doc_tabs[i],NULL,TRUE);
-    status_text(index==0?L"Открыта вкладка ode_system.rpr":(index==1?L"Открыта вкладка regression.rpr":L"Открыта вкладка pde_heat.rpr"));
-}
-static void show_history(int history)
-{
-    ShowWindow(g_console,history?SW_HIDE:SW_SHOW);ShowWindow(g_history,history?SW_SHOW:SW_HIDE);
-    InvalidateRect(g_console_tab,NULL,TRUE);InvalidateRect(g_history_tab,NULL,TRUE);
-}
-static void activate_category(int index)
-{
-    int i;if(index<0||index>=9)return;g_active_category=index;
-    for(i=0;i<9;i++)InvalidateRect(g_categories[i],NULL,TRUE);
-    switch(index){
-    case 0:SetFocus(g_editor);status_text(L"Рабочая среда: проект, редактор и график.");break;
-    case 1:SetFocus(g_console);status_text(L"Вычисления: запуск Reaper и вывод.");break;
-    case 2:SetFocus(g_plot);status_text(L"Графики: нативная поверхность построения.");break;
-    case 3:SetFocus(g_data);status_text(L"Линейная алгебра: матрицы и sparse CSR.");break;
-    case 4:SetFocus(g_results);status_text(L"Статистика: сводка параметров и регрессия.");break;
-    case 5:SetFocus(g_results);status_text(L"Оптимизация: поиск минимума.");break;
-    case 6:SetFocus(g_help);status_text(L"ODE/PDE: интеграторы и модели.");break;
-    case 7:SetFocus(g_editor);status_text(L"Символика: выражения и аналитические операции.");break;
-    default:SetFocus(g_modules);status_text(L"Приложения и вычислительные модули.");break;
-    }
+    RECT rect,focus;
+    HBRUSH fill,border;
+    COLORREF background,foreground;
+    HFONT old_font;
+    wchar_t label[96];
+    int pressed;
+    if(!item||!item->hwndItem||!item->hDC) return;
+    rect=item->rcItem; focus=rect;
+    pressed=(item->itemState&ODS_SELECTED)!=0;
+    background=(item->CtlID==ID_RUN||item->CtlID==ID_K3_RUN)?C_YELLOW:C_RAISED;
+    foreground=(item->CtlID==ID_RUN||item->CtlID==ID_K3_RUN)?C_PAGE:C_TEXT;
+    if(pressed) background=(item->CtlID==ID_RUN||item->CtlID==ID_K3_RUN)?RGB(220,195,0):C_BORDER;
+    if((item->itemState&ODS_DISABLED)!=0) { background=C_PANEL; foreground=C_MUTED; }
+    fill=CreateSolidBrush(background);
+    border=CreateSolidBrush((item->CtlID==ID_RUN||item->CtlID==ID_K3_RUN)?C_YELLOW:C_BORDER);
+    if(fill) { FillRect(item->hDC,&rect,fill); DeleteObject(fill); }
+    if(border) { FrameRect(item->hDC,&rect,border); DeleteObject(border); }
+    SetBkMode(item->hDC,TRANSPARENT); SetTextColor(item->hDC,foreground);
+    old_font=(HFONT)SelectObject(item->hDC,g_heading_font);
+    (void)GetWindowTextW(item->hwndItem,label,(int)(sizeof(label)/sizeof(label[0])));
+    DrawTextW(item->hDC,label,-1,&rect,DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_END_ELLIPSIS);
+    if((item->itemState&ODS_FOCUS)!=0) { InflateRect(&focus,-4,-4); DrawFocusRect(item->hDC,&focus); }
+    if(old_font) SelectObject(item->hDC,old_font);
 }
 static LRESULT CALLBACK app_proc(HWND window,UINT message,WPARAM wparam,LPARAM lparam)
 {
@@ -765,17 +706,8 @@ static LRESULT CALLBACK app_proc(HWND window,UINT message,WPARAM wparam,LPARAM l
         case ID_RUN:run_source();return 0;
         case ID_CSV:if(!import_csv())status_text(L"CSV: ожидались два числовых столбца.");return 0;
         case ID_DEMO:load_demo_plot();return 0;
-        case ID_CLEAR:console_text(L"Консоль очищена.\r\n");return 0;
-        case ID_DOC_ODE:set_document(0);return 0;
-        case ID_DOC_REGRESSION:set_document(1);return 0;
-        case ID_DOC_PDE:set_document(2);return 0;
-        case ID_DOC_NEW:g_source_path[0]=L'\0';SetWindowTextW(g_editor,L"# Новый Reaper документ\r\n\r\n");status_text(L"Создана новая вкладка исходника.");return 0;
-        case ID_PLOT_TAB:SetFocus(g_plot);return 0;
-        case ID_CONSOLE_TAB:show_history(0);return 0;
-        case ID_HISTORY_TAB:show_history(1);return 0;
-        case ID_WIN_MIN:ShowWindow(window,SW_MINIMIZE);return 0;
-        case ID_WIN_MAX:ShowWindow(window,IsZoomed(window)?SW_RESTORE:SW_MAXIMIZE);return 0;
-        case ID_WIN_CLOSE:SendMessageW(window,WM_CLOSE,0,0);return 0;
+        case ID_CLEAR:console_text(L"Console cleared.\r\n");return 0;
+        case ID_K3_RUN:run_k3_calculation();return 0;
         default:break;
         }
         break;
@@ -793,12 +725,12 @@ static LRESULT CALLBACK app_proc(HWND window,UINT message,WPARAM wparam,LPARAM l
         }
         return 0;
     }
-    case WM_DRAWITEM:{const DRAWITEMSTRUCT *item=(const DRAWITEMSTRUCT*)lparam;if(item){draw_command_button(item);return TRUE;}break;}
-    case WM_CTLCOLORSTATIC:{HDC dc=(HDC)wparam;SetTextColor(dc,C_MUTED);SetBkColor(dc,C_HEADER);return (LRESULT)g_header_brush;}
-    case WM_CTLCOLOREDIT:{
-        HDC dc=(HDC)wparam;HWND ctl=(HWND)lparam;SetTextColor(dc,C_TEXT);
-        if(ctl==g_editor){SetBkColor(dc,C_WORK);return (LRESULT)g_work_brush;}
-        SetBkColor(dc,C_PANEL);return (LRESULT)g_panel_brush;
+    case WM_DRAWITEM: {
+        const DRAWITEMSTRUCT *item=(const DRAWITEMSTRUCT*)lparam;
+        if(item&&(item->CtlID==ID_OPEN||item->CtlID==ID_SAVE||item->CtlID==ID_RUN||item->CtlID==ID_CSV||item->CtlID==ID_DEMO||item->CtlID==ID_CLEAR||item->CtlID==ID_K3_RUN)) {
+            draw_command_button(item); return TRUE;
+        }
+        break;
     }
     case WM_PAINT:{
         PAINTSTRUCT ps;HDC dc=BeginPaint(window,&ps);RECT r;GetClientRect(window,&r);FillRect(dc,&r,g_page_brush);
@@ -844,9 +776,7 @@ int WINAPI WinMain(HINSTANCE instance,HINSTANCE previous,LPSTR command_line,int 
     if(!RegisterClassW(&plot_class))return 2;
     ZeroMemory(&app_class,sizeof(app_class));app_class.lpfnWndProc=app_proc;app_class.hInstance=instance;app_class.hCursor=LoadCursorW(NULL,IDC_ARROW);app_class.hbrBackground=g_page_brush;app_class.lpszClassName=APP_CLASS;
     if(!RegisterClassW(&app_class))return 2;
-    g_main=CreateWindowExW(WS_EX_APPWINDOW,APP_CLASS,L"Kaskad | Scientific Studio v2.0",
-        WS_POPUP|WS_THICKFRAME|WS_MINIMIZEBOX|WS_MAXIMIZEBOX|WS_SYSMENU|WS_CLIPCHILDREN,
-        CW_USEDEFAULT,CW_USEDEFAULT,1680,1020,NULL,NULL,instance,NULL);
+    g_main=CreateWindowExW(0,APP_CLASS,L"Kaskad Mat Studio 2027 | Scientific Research",WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN,CW_USEDEFAULT,CW_USEDEFAULT,1500,960,NULL,NULL,instance,NULL);
     if(!g_main)return 2;
     {
         ACCEL accel[3]={{FVIRTKEY,VK_F5,ID_RUN},{FVIRTKEY|FCONTROL,'O',ID_OPEN},{FVIRTKEY|FCONTROL,'S',ID_SAVE}};
