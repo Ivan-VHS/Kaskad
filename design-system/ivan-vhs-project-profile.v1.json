@@ -15,10 +15,10 @@
     "Reaper research contracts"
   ],
   "visual_contract": {
-    "structure_dark": "#171513",
-    "editorial_light": "#FAF7F0",
+    "structure_dark": "#11162A",
+    "editorial_light": "#F4F5FC",
     "signal_yellow": "#FFE600",
-    "product_accent": "#A77A4D",
+    "product_accent": "#91A4FF",
     "material": [
       "layered surfaces",
       "glass edge highlights",
@@ -50,7 +50,13 @@
         260,
         380
       ]
-    }
+    },
+    "default_appearance": "dark",
+    "rules": [
+      "Preserve the product's existing palette and default appearance as the canonical visual identity.",
+      "Signal yellow is a shared Ivan-VHS semantic and must not replace the product accent.",
+      "Never recolor measured, diagnostic, waveform, proof or game-state data as brand chrome."
+    ]
   },
   "product_focus": [
     "Proof and computation kept as different evidence classes",
