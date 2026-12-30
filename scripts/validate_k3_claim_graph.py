@@ -10,11 +10,11 @@ import argparse
 import json
 import sys
 from collections import deque
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 
-def validate_claim_graph(document: Any) -> tuple[list[str], int, int]:
+def validate_claim_graph(document: Any, repository_root: Path | None = None) -> tuple[list[str], int, int]:
     errors: list[str] = []
     if not isinstance(document, dict):
         return ["registry root must be an object"], 0, 0
@@ -22,18 +22,39 @@ def validate_claim_graph(document: Any) -> tuple[list[str], int, int]:
     if not isinstance(claims, list):
         return ["claims must be an array"], 0, 0
 
+    status_vocabulary = document.get("status_vocabulary")
+    valid_statuses: set[str] | None = None
+    if status_vocabulary is not None:
+        if (not isinstance(status_vocabulary, list)
+                or not status_vocabulary
+                or not all(isinstance(item, str) and item.strip() for item in status_vocabulary)):
+            errors.append("status_vocabulary must be a non-empty array of strings")
+        elif len(status_vocabulary) != len(set(status_vocabulary)):
+            errors.append("status_vocabulary contains duplicate values")
+        else:
+            valid_statuses = set(status_vocabulary)
+
     by_id: dict[str, dict[str, Any]] = {}
     for index, claim in enumerate(claims):
         if not isinstance(claim, dict):
             errors.append(f"claims[{index}] must be an object")
             continue
         claim_id = claim.get("id")
-        if not isinstance(claim_id, str) or not claim_id:
-            errors.append(f"claims[{index}].id must be a non-empty string")
+        if (not isinstance(claim_id, str) or not claim_id.strip()
+                or claim_id != claim_id.strip()):
+            errors.append(f"claims[{index}].id must be a trimmed non-empty string")
             continue
         if claim_id in by_id:
             errors.append(f"duplicate claim id: {claim_id}")
             continue
+        if valid_statuses is not None:
+            for field in ("kind", "statement", "source", "proof_reference", "independent_review"):
+                value = claim.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    errors.append(f"{claim_id}.{field} must be a non-empty string")
+            status = claim.get("evidence_status")
+            if not isinstance(status, str) or status not in valid_statuses:
+                errors.append(f"{claim_id}.evidence_status is not in status_vocabulary")
         by_id[claim_id] = claim
 
     edge_count = 0
@@ -47,8 +68,9 @@ def validate_claim_graph(document: Any) -> tuple[list[str], int, int]:
             continue
         seen: set[str] = set()
         for dependency in dependencies:
-            if not isinstance(dependency, str) or not dependency:
-                errors.append(f"{claim_id} has a non-string or empty dependency id")
+            if (not isinstance(dependency, str) or not dependency.strip()
+                    or dependency != dependency.strip()):
+                errors.append(f"{claim_id} has a non-string, empty or untrimmed dependency id")
                 continue
             if dependency in seen:
                 errors.append(f"{claim_id} repeats dependency {dependency}")
@@ -78,6 +100,28 @@ def validate_claim_graph(document: Any) -> tuple[list[str], int, int]:
         cyclic = sorted(claim_id for claim_id, degree in indegree.items() if degree > 0)
         errors.append("dependency cycle detected among: " + ", ".join(cyclic))
 
+    if repository_root is not None:
+        root = repository_root.resolve()
+        for claim_id, claim in by_id.items():
+            source = claim.get("source")
+            if not isinstance(source, str) or not source.strip():
+                continue
+            windows_relative = PureWindowsPath(source)
+            path_parts = source.split("/")
+            relative = Path(source)
+            if (
+                "\\" in source
+                or relative.is_absolute()
+                or windows_relative.is_absolute()
+                or windows_relative.drive
+                or any(part in ("", ".", "..") for part in path_parts)
+            ):
+                errors.append(f"{claim_id}.source must be a canonical repository-relative path")
+                continue
+            resolved = (root / relative).resolve()
+            if root not in resolved.parents or not resolved.is_file():
+                errors.append(f"{claim_id}.source does not resolve to a tracked project file: {source}")
+
     return errors, len(by_id), edge_count
 
 
@@ -96,7 +140,7 @@ def main() -> int:
         print(f"claim graph: cannot read registry: {error}", file=sys.stderr)
         return 2
 
-    errors, claim_count, edge_count = validate_claim_graph(document)
+    errors, claim_count, edge_count = validate_claim_graph(document, Path.cwd())
     if errors:
         for error in errors:
             print(f"claim graph: {error}", file=sys.stderr)

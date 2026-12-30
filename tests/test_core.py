@@ -4,6 +4,7 @@ import math
 import unittest
 
 from kaskad_k3 import core, syntax
+from kaskad_k3.syntax import MAX_GROUPS
 from kaskad_k3 import (
     K3SyntaxError,
     add,
@@ -141,6 +142,24 @@ class K3PositionDepthTests(unittest.TestCase):
             with self.subTest(value=value):
                 with self.assertRaises(TypeError):
                     k3_depth(value)  # type: ignore[arg-type]
+
+
+class K3FiniteBudgetTests(unittest.TestCase):
+    def test_coefficient_vectors_and_words_obey_group_limit(self):
+        with self.assertRaisesRegex(ValueError, "coefficient vector exceeds"):
+            evaluate_coefficients(iter([0] * (MAX_GROUPS + 1)))
+        with self.assertRaisesRegex(K3SyntaxError, "group input limit"):
+            parse_k3("1k" * MAX_GROUPS + "1")
+        with self.assertRaisesRegex(K3SyntaxError, "group input limit"):
+            parse_k3("1k" * (MAX_GROUPS - 1) + "1k")
+
+    def test_radix_power_and_materialization_helpers_are_bounded(self):
+        with self.assertRaisesRegex(ValueError, "depth must be between"):
+            residue(123, MAX_GROUPS + 1)
+        with self.assertRaisesRegex(ValueError, "count must be between"):
+            low_groups(123, MAX_GROUPS + 1)
+        with self.assertRaisesRegex(ValueError, "shifted vector"):
+            core.shift_coefficients((1,), MAX_GROUPS)
 
 
 class K3NormalizationTests(unittest.TestCase):

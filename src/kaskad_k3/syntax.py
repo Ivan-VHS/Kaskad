@@ -8,6 +8,8 @@ import re
 RADIX = 1000
 GROUP_MIN = 0
 GROUP_MAX = RADIX - 1
+MAX_GROUPS = 4096
+MAX_WORD_LENGTH = MAX_GROUPS * 4 + 1
 
 _GROUP_PATTERN = re.compile(r"(?:0|[1-9][0-9]{0,2})\Z")
 
@@ -26,13 +28,17 @@ def _coerce_coefficients(values: Iterable[int]) -> tuple[int, ...]:
     if isinstance(values, (str, bytes)):
         raise TypeError("coefficients must be an iterable of integers")
     try:
-        result = tuple(values)
+        iterator = iter(values)
     except TypeError as exc:
         raise TypeError("coefficients must be an iterable of integers") from exc
 
-    for index, coefficient in enumerate(result):
+    result: list[int] = []
+    for index, coefficient in enumerate(iterator):
+        if index >= MAX_GROUPS:
+            raise ValueError(f"coefficient vector exceeds the {MAX_GROUPS}-group limit")
         _require_int(coefficient, f"coefficients[{index}]")
-    return result
+        result.append(coefficient)
+    return tuple(result)
 
 
 def evaluate_coefficients(coefficients: Iterable[int]) -> int:
@@ -49,6 +55,8 @@ def to_groups(value: int) -> tuple[int, ...]:
 
     groups: list[int] = []
     while number:
+        if len(groups) >= MAX_GROUPS:
+            raise ValueError(f"K3 value exceeds the {MAX_GROUPS}-group limit")
         number, group = divmod(number, RADIX)
         groups.append(group)
     return tuple(groups)
@@ -96,6 +104,8 @@ def parse_k3(word: str) -> int:
         raise TypeError("word must be a string")
     if not word:
         raise K3SyntaxError("an empty string is not a K3 word")
+    if len(word) > MAX_WORD_LENGTH:
+        raise K3SyntaxError(f"K3 word exceeds the {MAX_GROUPS}-group input limit")
 
     negative = word.startswith("-")
     body = word[1:] if negative else word
@@ -110,6 +120,8 @@ def parse_k3(word: str) -> int:
     explicit = body[:-1] if has_implicit_zero else body
     parts = explicit.split("k")
 
+    if len(parts) + int(has_implicit_zero) > MAX_GROUPS:
+        raise K3SyntaxError(f"K3 word exceeds the {MAX_GROUPS}-group input limit")
     if not parts or any(not part for part in parts):
         raise K3SyntaxError("empty groups and repeated separators are forbidden")
 
@@ -150,6 +162,8 @@ def parse_k3_pad(word: str) -> int:
         raise TypeError("word must be a string")
     if not word:
         raise K3SyntaxError("an empty string is not a K3-PAD word")
+    if len(word) > MAX_WORD_LENGTH:
+        raise K3SyntaxError(f"K3-PAD word exceeds the {MAX_GROUPS}-group input limit")
 
     negative = word.startswith("-")
     body = word[1:] if negative else word
@@ -163,6 +177,8 @@ def parse_k3_pad(word: str) -> int:
     has_implicit_zero = body.endswith("k")
     explicit = body[:-1] if has_implicit_zero else body
     parts = explicit.split("k")
+    if len(parts) + int(has_implicit_zero) > MAX_GROUPS:
+        raise K3SyntaxError(f"K3-PAD word exceeds the {MAX_GROUPS}-group input limit")
     if not parts or any(not part for part in parts):
         raise K3SyntaxError("empty groups and repeated separators are forbidden")
 
@@ -201,10 +217,14 @@ def parse_k3_raw(word: str) -> tuple[int, ...]:
         raise TypeError("word must be a string")
     if not word:
         raise K3SyntaxError("an empty string is not a K3-RAW operand")
+    if len(word) > MAX_WORD_LENGTH:
+        raise K3SyntaxError(f"K3-RAW operand exceeds the {MAX_GROUPS}-group input limit")
     if word.startswith("-"):
         raise K3SyntaxError("K3-RAW operands are nonnegative group sequences")
 
     parts = word.split("k")
+    if len(parts) > MAX_GROUPS:
+        raise K3SyntaxError(f"K3-RAW operand exceeds the {MAX_GROUPS}-group input limit")
     if any(not part for part in parts):
         raise K3SyntaxError("K3-RAW requires nonempty explicit groups")
 
