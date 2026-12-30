@@ -135,3 +135,13 @@ The project-wide Scientific Studio workflow pins the Reaper toolchain revision, 
 ## Engineering rule
 
 Do not market Kaskad as faster or more capable than MATLAB, Julia, Python/NumPy or other scientific platforms until a reproducible workload suite supports the comparison. The target is to exceed them in an integrated workflow and selected measurable workloads, not to replace evidence with slogans.
+
+
+## 2026-12 engine increment
+
+The current Reaper reference implementation adds [Sparse CSR Engine v1](reaper/sparse_csr_engine.rpr) and [Statistics Engine v1](reaper/statistics_engine.rpr). See [the increment record](../docs/KASKAD_SCIENTIFIC_STUDIO_ENGINE_INCREMENT_V2.md) for descriptor invariants, supported operations, numerical boundaries and verification status. Both modules are listed as added-unverified until the pinned runtime workflow passes.
+
+
+## Additional numerical tools
+
+The Reaper reference layer now includes [Adaptive ODE Engine v1](reaper/adaptive_ode_engine.rpr) (scalar Dormand-Prince 5(4), explicit error control and accepted/rejected step accounting) and [Bounded Optimization Engine v1](reaper/optimization_engine.rpr) (golden-section minimization over a supplied unimodal interval). Their runtime smoke cases are part of the pinned Scientific Studio workflow. These are bounded first implementations, not a general-purpose stiff/vector ODE suite or multidimensional optimization toolbox.
