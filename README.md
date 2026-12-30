@@ -1,13 +1,8 @@
 # Kaskad: Vyunenko Theory K3 Research Corpus
 
-<!-- README_LANGUAGE_SWITCHER -->
-**Read this in:** [English](README.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
-<!-- /README_LANGUAGE_SWITCHER -->
+![Kaskad — Ivan-VHS portfolio hero](docs/uiux/hero.svg)
 
-![Kaskad — project visual preview](docs/uiux/hero.svg)
-## Repository map
-
-> **Project Atlas:** [Interactive module explorer](PROJECT_ATLAS.html) · [Architecture map](PROJECT_ATLAS.md) · [Control Center](control-center/index.html)
+**IVAN-VHS / IMPERIAL NOIR & GLASS.** This repository is part of an evidence-led engineering portfolio. The shared parent layer unifies contrast, typography and a restrained gold signal; the product's own identity, technical scope and maturity remain authoritative. [Portfolio brand standard](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_BRAND_STANDARD_V1.md).
 
 
 <p align="center"><strong>Mathematical research corpus and K3 positional system.</strong></p>

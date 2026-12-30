@@ -1,9 +1,10 @@
 # Kaskad: дослідницький корпус теорії В'юненка K3
 
-<!-- README_LANGUAGE_SWITCHER -->
-**Мови:** [English](README.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
-<!-- /README_LANGUAGE_SWITCHER -->
-> Мапа проєктів: [єдиний каталог проєктів Ivan-VHS](https://github.com/Ivan-VHS/Reaper/blob/main/docs/IVAN_VHS_PORTFOLIO_INDEX.md).
+![Kaskad — Ivan-VHS portfolio hero](docs/uiux/hero.svg)
+
+**IVAN-VHS / IMPERIAL NOIR & GLASS.** Проєкти портфеля мають спільну візуальну оболонку; призначення, технічні межі, зрілість і власна ідентичність кожного продукту залишаються визначальними.
+
+**Математичне дослідження позиційної системи K3 з формальними, обчислювальними та пояснювальними матеріалами.**
 
 [English](README.md) · **Українська** · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
