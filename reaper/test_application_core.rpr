@@ -1,0 +1,22 @@
+# Kaskad Research Workbench application-core checks.
+import "application_core.rpr" as app
+
+assert(app["application_identity"]()["application"] == "kaskad.k3-research-workbench",
+       "Kaskad Workbench identity is stable")
+assert(app["workspace_open_decision"]("k3-main", true, true) ==
+       "allow-offline-research-workspace",
+       "valid offline research workspace is admitted")
+assert(app["workspace_open_decision"]("k3-main", true, false) ==
+       "deny-network-dependent-workspace",
+       "network dependency is not required for the research corpus")
+make report := app["research_integrity_report"](
+    [["claim-1", []]],
+    [["claim-1", "proven", ["proof-1"]]],
+    [["proof-1", "proof"]]
+)
+assert(report["graph"]["valid_references"], "research graph references validate")
+assert(not report["evidence"]["review_required"], "sourced proof evidence passes review")
+assert(not app["computation_can_promote_claim"](),
+       "computation cannot promote a claim to a theorem")
+
+emit "KASKAD_APPLICATION_CORE: PASS"
