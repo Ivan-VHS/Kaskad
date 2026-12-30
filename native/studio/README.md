@@ -36,3 +36,19 @@ ctest --test-dir build/studio --output-on-failure
 ~~~
 
 On Windows, CMake additionally builds the kaskad_studio GUI executable. A successful Windows Scientific Studio workflow uploads the executable as the kaskad-studio-windows-x64 artifact. The CI build is the compiler gate for that target; this session has not run the binary on an interactive Windows desktop.
+
+## Kaskad Mat Studio — exact K3 workspace
+
+The native Studio includes a dedicated K3 calculation strip backed by the canonical
+native radix-1000 library in `native/k3`. It supports exact addition, subtraction,
+multiplication and comparison over canonical K3 integer words. Inputs are ASCII-first
+(for example `1k`, `1k1` and `50k0k1`); malformed and non-canonical words are
+rejected by the native parser.
+
+The portable `kaskad_studio_k3_workspace` adapter is built with the Studio and has
+a focused CTest target. On Windows the adapter is linked into the Win32 application.
+The existing Reaper editor, bounded CSV preview and Plot Engine remain separate
+research-support surfaces.
+
+A calculator result is a finite computation, not a mathematical proof, an
+independent review or a change to any Kaskad claim status.
