@@ -191,7 +191,7 @@ ivhs_status ivhs_register_module(
     return ivhs_register_internal(context, module, NULL, error);
 }
 
-ivhs_status ivhs_load_module(
+ivhs_status ivhs_load_module_pinned(
     ivhs_context *context,
     const char *absolute_library_path,
     const char *expected_sha256,
@@ -265,6 +265,17 @@ ivhs_status ivhs_load_module(
     }
     return status;
 #endif
+}
+
+ivhs_status ivhs_load_module(
+    ivhs_context *context, const char *library_path, ivhs_error *error)
+{
+    (void)context;
+    (void)library_path;
+    ivhs_set_error(error, IVHS_STATUS_LIBRARY_FAILURE,
+        "Unpinned native module loading is disabled; use ivhs_load_module_pinned "
+        "with an absolute path and SHA-256 digest.");
+    return IVHS_STATUS_LIBRARY_FAILURE;
 }
 
 ivhs_status ivhs_unload_module(
