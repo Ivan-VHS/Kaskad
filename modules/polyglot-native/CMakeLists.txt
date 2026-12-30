@@ -5,22 +5,22 @@ set(IVHS_POLYGLOT_REAPER_SOURCE_DIR "" CACHE PATH
     "Optional Reaper source checkout providing the hash-pinned native-module loader")
 
 if(IVHS_POLYGLOT_REAPER_SOURCE_DIR)
-  get_filename_component(_ivhs_reaper_source "\${IVHS_POLYGLOT_REAPER_SOURCE_DIR}" REALPATH)
-  if(NOT EXISTS "\${_ivhs_reaper_source}/src/native_module.c"
-      OR NOT EXISTS "\${_ivhs_reaper_source}/src/sha256.c"
-      OR NOT EXISTS "\${_ivhs_reaper_source}/include/reaper/native_module.h")
+  get_filename_component(_ivhs_reaper_source "${IVHS_POLYGLOT_REAPER_SOURCE_DIR}" REALPATH)
+  if(NOT EXISTS "${_ivhs_reaper_source}/src/native_module.c"
+      OR NOT EXISTS "${_ivhs_reaper_source}/src/sha256.c"
+      OR NOT EXISTS "${_ivhs_reaper_source}/include/reaper/native_module.h")
     message(FATAL_ERROR
       "IVHS_POLYGLOT_REAPER_SOURCE_DIR must contain Reaper's native_module.c, sha256.c and public headers")
   endif()
   if(NOT TARGET reaper_sha256)
-    add_library(reaper_sha256 STATIC "\${_ivhs_reaper_source}/src/sha256.c")
-    target_include_directories(reaper_sha256 PUBLIC "\${_ivhs_reaper_source}/include")
+    add_library(reaper_sha256 STATIC "${_ivhs_reaper_source}/src/sha256.c")
+    target_include_directories(reaper_sha256 PUBLIC "${_ivhs_reaper_source}/include")
     set_target_properties(reaper_sha256 PROPERTIES C_STANDARD 17 C_STANDARD_REQUIRED ON)
   endif()
   if(NOT TARGET reaper_native_module)
-    add_library(reaper_native_module STATIC "\${_ivhs_reaper_source}/src/native_module.c")
-    target_include_directories(reaper_native_module PUBLIC "\${_ivhs_reaper_source}/include")
-    target_link_libraries(reaper_native_module PUBLIC reaper_sha256 \${CMAKE_DL_LIBS})
+    add_library(reaper_native_module STATIC "${_ivhs_reaper_source}/src/native_module.c")
+    target_include_directories(reaper_native_module PUBLIC "${_ivhs_reaper_source}/include")
+    target_link_libraries(reaper_native_module PUBLIC reaper_sha256 ${CMAKE_DL_LIBS})
     set_target_properties(reaper_native_module PROPERTIES C_STANDARD 17 C_STANDARD_REQUIRED ON)
   endif()
   set(IVHS_POLYGLOT_HAS_REAPER_LOADER 1)
@@ -30,10 +30,10 @@ endif()
 
 add_library(ivhs_polyglot_native STATIC src/ivhs_polyglot.c)
 add_library(IVHS::PolyglotNative ALIAS ivhs_polyglot_native)
-target_include_directories(ivhs_polyglot_native PUBLIC \${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(ivhs_polyglot_native PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(ivhs_polyglot_native PUBLIC c_std_11)
 target_compile_definitions(ivhs_polyglot_native PRIVATE
-  IVHS_POLYGLOT_HAS_REAPER_LOADER=\${IVHS_POLYGLOT_HAS_REAPER_LOADER})
+  IVHS_POLYGLOT_HAS_REAPER_LOADER=${IVHS_POLYGLOT_HAS_REAPER_LOADER})
 set_target_properties(ivhs_polyglot_native PROPERTIES POSITION_INDEPENDENT_CODE ON)
 if(IVHS_POLYGLOT_HAS_REAPER_LOADER)
   target_link_libraries(ivhs_polyglot_native PUBLIC reaper_native_module)
@@ -44,7 +44,7 @@ if(IVHS_POLYGLOT_BUILD_TESTS)
   if(IVHS_POLYGLOT_HAS_REAPER_LOADER)
     add_library(ivhs_example_plugin MODULE tests/polyglot_smoke.c)
     target_compile_definitions(ivhs_example_plugin PRIVATE IVHS_POLYGLOT_BUILD_PLUGIN=1)
-    target_include_directories(ivhs_example_plugin PRIVATE \${CMAKE_CURRENT_SOURCE_DIR}/include)
+    target_include_directories(ivhs_example_plugin PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
     target_compile_features(ivhs_example_plugin PRIVATE c_std_11)
     set_target_properties(ivhs_example_plugin PROPERTIES PREFIX "")
 
