@@ -24,12 +24,10 @@ set_target_properties(kaskad_predicate_native PROPERTIES
 )
 
 kaskad_apply_warnings(kaskad_predicate_native STRICT)
-kaskad_apply_warnings(kaskad_predicate_native STRICT)
 
 if(BUILD_TESTING)
     add_executable(kaskad-predicate-native-tests tests/test_predicate_graph.c)
     target_link_libraries(kaskad-predicate-native-tests PRIVATE kaskad_predicate_native)
-    kaskad_apply_warnings(kaskad-predicate-native-tests)
     kaskad_apply_warnings(kaskad-predicate-native-tests TEST)
     add_test(NAME kaskad-native-predicate-graph-v1 COMMAND kaskad-predicate-native-tests)
 endif()
