@@ -1,5 +1,7 @@
 # Kaskad: Vyunenko Theory K3 Research Corpus
 
+**Windows release trust:** tag builds can Authenticode-sign Kaskad Workbench and its setup installer before packaging and preserve existing GitHub provenance attestations. See [release trust guidance](docs/RELEASE_TRUST.md); this does not bypass SmartScreen or antivirus scanning.
+
 <!-- README_LANGUAGE_SWITCHER -->
 **Read this in:** [English](README.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
 <!-- /README_LANGUAGE_SWITCHER -->
