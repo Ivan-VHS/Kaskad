@@ -21,6 +21,7 @@ import tkinter as tk
 from .concept_tk import apply_concept_tk
 from .research_ledger import ResearchLedger
 from .research_store import ResearchStoreError, load_ledger, save_ledger
+from .review_frontier import build_review_frontier
 
 from kaskad_k3 import (
     RADIX,
@@ -38,6 +39,66 @@ from kaskad_k3 import (
 _MAX_OPERAND_LENGTH = 120
 _PREFERENCES_VERSION = 2
 _TOKEN_FILE = Path(str(resource_files("kaskad_k3").joinpath("ivhs-color-system-v1.json")))
+CLAIM_REGISTRY_RELATIVE_PATH = Path("docs") / "K3_CLAIM_REGISTRY.json"
+
+
+def _discover_repository_root() -> Path | None:
+    """Find a local Kaskad checkout without network access."""
+    candidates = (
+        Path(__file__).resolve().parents[2],
+        Path.cwd(),
+        Path.cwd().parent,
+    )
+    for candidate in candidates:
+        try:
+            root = candidate.resolve()
+            if (root / CLAIM_REGISTRY_RELATIVE_PATH).is_file():
+                return root
+        except OSError:
+            continue
+    return None
+
+
+def load_claim_registry(path: Path | None = None) -> tuple[dict[str, object], dict[str, object]]:
+    """Load canonical K3 claims and a read-only review frontier.
+
+    The review frontier validates claim IDs and dependency integrity. It is a
+    planning projection only: it never changes evidence statuses or proves a claim.
+    """
+    registry_path = path
+    if registry_path is None:
+        root = _discover_repository_root()
+        if root is None:
+            raise FileNotFoundError(
+                "Kaskad repository not found; select a checkout containing docs/K3_CLAIM_REGISTRY.json."
+            )
+        registry_path = root / CLAIM_REGISTRY_RELATIVE_PATH
+    try:
+        payload = json.loads(Path(registry_path).read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read the Kaskad claim registry: {registry_path}") from exc
+
+    if not isinstance(payload, dict):
+        raise ValueError("Kaskad claim registry root must be an object.")
+    if payload.get("project") != "Kaskad" or payload.get("theory") != "Vyunenko K3":
+        raise ValueError("Claim registry identity does not match Kaskad / Vyunenko K3.")
+    if payload.get("schema_version") != "1.0.0" or payload.get("schema") != "schemas/k3-claim-registry.v1.schema.json":
+        raise ValueError("Kaskad claim registry has an unsupported schema contract.")
+    claims = payload.get("claims")
+    if not isinstance(claims, list) or not claims:
+        raise ValueError("Kaskad claim registry must contain a non-empty claims list.")
+    for index, claim in enumerate(claims):
+        if not isinstance(claim, dict):
+            raise ValueError(f"Claim record {index} must be an object.")
+        for key in ("id", "kind", "statement", "source", "proof_reference", "dependencies", "evidence_status"):
+            if key not in claim:
+                raise ValueError(f"Claim record {index} is missing {key}.")
+    try:
+        frontier = build_review_frontier(payload)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"Kaskad claim dependency graph is invalid: {exc}") from exc
+    return payload, frontier
+
 
 
 @dataclass(frozen=True)
@@ -131,6 +192,7 @@ def _load_preferences() -> dict[str, object]:
         "version": _PREFERENCES_VERSION,
         "theme": "dark",
         "font_size": 10,
+        "repository_root": None,
     }
     try:
         data = json.loads(_ui_preferences_path().read_text(encoding="utf-8"))
@@ -141,6 +203,9 @@ def _load_preferences() -> dict[str, object]:
         font_size = data.get("font_size")
         if isinstance(font_size, int) and not isinstance(font_size, bool) and 9 <= font_size <= 16:
             defaults["font_size"] = font_size
+        repository_root = data.get("repository_root")
+        if isinstance(repository_root, str) and repository_root.strip():
+            defaults["repository_root"] = repository_root
     except (OSError, json.JSONDecodeError, TypeError, ValueError):
         pass
     return defaults
@@ -241,6 +306,16 @@ class KaskadWorkbench(tk.Tk):
             pass
 
         self._preferences = _load_preferences()
+        saved_root = self._preferences.get("repository_root")
+        if isinstance(saved_root, str) and saved_root.strip():
+            candidate_root = Path(saved_root).expanduser()
+            self.repository_root = candidate_root.resolve() if candidate_root.is_dir() else _discover_repository_root()
+        else:
+            self.repository_root = _discover_repository_root()
+        self.claim_registry: dict[str, object] = {}
+        self.claim_frontier: dict[str, object] = {}
+        self.claim_registry_error: str | None = None
+        self._reload_claim_registry()
         self._theme_mode = str(self._preferences["theme"])
         self._font_size = int(self._preferences["font_size"])
         self._palette = _palette_for(self._theme_mode)
