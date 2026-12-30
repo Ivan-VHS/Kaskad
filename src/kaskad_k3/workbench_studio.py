@@ -1391,4 +1391,8 @@ def main() -> int:
     return 0
 
 
-__all__ = ["K3WorkbenchResult", "KaskadWorkbench", "evaluate_k3_operation", "main"]
+__all__ = ["K3WorkbenchResult", "KaskadWorkbench", "evaluate_k3_operation", "load_claim_registry", "main"]
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
