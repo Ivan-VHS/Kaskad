@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: kaskad-ci-${{ github.workflow }}-${{ github.ref }}
+  group: kaskad-ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:

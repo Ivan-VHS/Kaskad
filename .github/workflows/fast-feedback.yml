@@ -4,7 +4,14 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   push:
-    branches: [main]
+    branches:
+      - main
+      - "feat/**"
+      - "feature/**"
+      - "fix/**"
+      - "bugfix/**"
+      - "integration/**"
+      - "chore/**"
   workflow_dispatch:
 
 permissions:
@@ -33,7 +40,6 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.sha }}
         run: |
-          # shellcheck disable=SC2016
           set -Eeuo pipefail
 
           if [[ -z "${BASE_SHA}" || "${BASE_SHA}" =~ ^0+$ ]]; then
@@ -77,14 +83,13 @@ jobs:
             esac
 
             if [[ -f "${path}" && "${path}" == *.json ]]; then
-              # shellcheck disable=SC2016
               node -e '
                 const fs = require("node:fs");
                 const path = process.argv[1];
                 try {
                   JSON.parse(fs.readFileSync(path, "utf8"));
                 } catch (error) {
-                  console.error("Invalid JSON in " + path + ": " + error.message);
+                  console.error(`Invalid JSON in ${path}: ${error.message}`);
                   process.exit(1);
                 }
               ' "${path}"
