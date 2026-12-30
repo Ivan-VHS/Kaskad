@@ -37,9 +37,11 @@ class KaskadMathLabs(ttk.Frame):
         tabs.add(self.matrix_page, text="Matrix Lab")
         tabs.add(self.plot_page, text="Plot Studio")
 
-    def _status(self, parent: ttk.Frame) -> tk.StringVar:
+    def _status(self, parent: ttk.Frame, row: int) -> tk.StringVar:
         variable = tk.StringVar(value="Ready · exact K3 arithmetic")
-        ttk.Label(parent, textvariable=variable, style="Muted.TLabel").pack(anchor="w", pady=(7, 0))
+        ttk.Label(parent, textvariable=variable, style="Muted.TLabel").grid(
+            row=row, column=0, sticky="ew", pady=(7, 0)
+        )
         return variable
 
     def _build_worksheet(self, parent: ttk.Frame) -> None:
@@ -89,7 +91,7 @@ class KaskadMathLabs(ttk.Frame):
         self.sheet_table.bind("<<TreeviewSelect>>", self._select_sheet_row)
         self.sheet_table.bind("<ButtonRelease-1>", self._select_sheet_cell)
         self.sheet_table.bind("<Double-1>", self._edit_sheet_cell)
-        self.sheet_status = self._status(parent)
+        self.sheet_status = self._status(parent, row=3)
         self._refresh_sheet()
 
     def _select_sheet_row(self, _event: object) -> None:
@@ -134,6 +136,8 @@ class KaskadMathLabs(ttk.Frame):
         editor.focus_set()
 
         def commit(_event: object | None = None) -> None:
+            if not editor.winfo_exists():
+                return
             try:
                 self.worksheet.set_cell(self.selected_cell, editor.get())
                 editor.destroy()
@@ -251,7 +255,7 @@ class KaskadMathLabs(ttk.Frame):
         ttk.Button(controls, text="Calculate exact matrix", command=self._calculate_matrix).pack(side="left", padx=8)
         self.matrix_result = tk.Text(parent, height=7, wrap="word", state="disabled")
         self.matrix_result.grid(row=3, column=0, sticky="ew", pady=(8, 0))
-        self.matrix_status = self._status(parent)
+        self.matrix_status = self._status(parent, row=4)
 
     def _calculate_matrix(self) -> None:
         try:
@@ -292,7 +296,7 @@ class KaskadMathLabs(ttk.Frame):
         controls = ttk.Frame(parent, style="Page.TFrame")
         controls.grid(row=3, column=0, sticky="ew", pady=(8, 0))
         ttk.Button(controls, text="Plot exact sequence", command=self._draw_plot).pack(side="left")
-        self.plot_status = self._status(parent)
+        self.plot_status = self._status(parent, row=4)
         self._draw_plot()
 
     def _draw_plot(self) -> None:
