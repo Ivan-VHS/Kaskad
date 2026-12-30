@@ -38,6 +38,30 @@ python -m pip install -e ".[test]"
 python -m pytest
 ~~~
 
+## Kaskad Research Workbench
+
+Launch the native desktop application from a repository checkout:
+
+~~~bash
+python -m kaskad_k3.workbench_studio
+~~~
+
+Or install the project and use the registered GUI command:
+
+~~~bash
+python -m pip install -e .
+kaskad-studio
+~~~
+
+The Workbench brings three authoritative surfaces into one local application:
+
+- **Arithmetic:** exact K3 operations, canonical output, coefficient decomposition and session history.
+- **Research Ledger:** local, hash-chained hypotheses, evidence and sample-assessment records.
+- **Claim Registry:** read-only search over `docs/K3_CLAIM_REGISTRY.json`, preserved evidence statuses, dependency-aware review frontier and safe local source-document viewing.
+
+The claim registry remains canonical in the repository; the UI does not create a second editable copy. A packaged launch without a repository checkout asks the user to select a local Kaskad folder. The review frontier is an ordering aid, not a proof checker. Finite computation, tests and CI never promote claims to theorems.
+
+
 ## Native components
 
 The repository also contains CMake-based native components. Requirements: CMake 3.16 or newer and C/C++ toolchains suitable for the configured targets.
