@@ -359,7 +359,7 @@ class KaskadWorkbench(tk.Tk):
         workspace.columnconfigure(2, weight=3, minsize=245)
         workspace.rowconfigure(0, weight=1)
 
-        inputs = ttk.Frame(workspace, style="Panel.TFrame", padding=17)
+        inputs = ttk.Frame(workspace, style="CV.Glass.TFrame", padding=17)
         inputs.grid(row=0, column=0, sticky="nsew", padx=(0, 10))
         ttk.Label(inputs, text="CALCULATION INPUT", style="Eyebrow.TLabel").pack(anchor="w")
         ttk.Label(inputs, text="Точная операция K3", style="PanelTitle.TLabel").pack(anchor="w", pady=(4, 6))
@@ -391,7 +391,7 @@ class KaskadWorkbench(tk.Tk):
         ttk.Label(inputs, text="Вычислительная проверка не является математическим доказательством.",
                   style="Muted.TLabel", wraplength=290).pack(anchor="w", side="bottom", pady=(12, 0))
 
-        center = ttk.Frame(workspace, style="Panel.TFrame", padding=16)
+        center = ttk.Frame(workspace, style="CV.Glass.TFrame", padding=16)
         center.grid(row=0, column=1, sticky="nsew", padx=(0, 10))
         center.columnconfigure(0, weight=1)
         center.rowconfigure(3, weight=1)
@@ -400,7 +400,7 @@ class KaskadWorkbench(tk.Tk):
         ttk.Label(result_header, text="RESULT INSPECTOR", style="Eyebrow.TLabel").pack(side="left")
         ttk.Label(result_header, text="EXACT RESULT  /  GROUP PROFILE",
                   style="Muted.TLabel").pack(side="right")
-        result_card = ttk.Frame(center, style="Raised.TFrame", padding=(14, 12))
+        result_card = ttk.Frame(center, style="CV.PageHero.TFrame", padding=(14, 12))
         result_card.grid(row=1, column=0, sticky="ew", pady=(0, 12))
         ttk.Label(result_card, textvariable=self.result_text, style="Result.TLabel",
                   wraplength=820).pack(anchor="w", fill="x")
@@ -413,7 +413,7 @@ class KaskadWorkbench(tk.Tk):
         ttk.Label(chart_header, text="K3 COEFFICIENT MAP", style="Eyebrow.TLabel").pack(side="left")
         ttk.Label(chart_header, text="LSG ←  ·  коэффициенты 0–999",
                   style="Muted.TLabel").pack(side="right")
-        chart_frame = ttk.Frame(center, style="Panel.TFrame")
+        chart_frame = ttk.Frame(center, style="CV.Recessed.TFrame")
         chart_frame.grid(row=3, column=0, sticky="nsew")
         chart_frame.columnconfigure(0, weight=1)
         chart_frame.rowconfigure(0, weight=1)
@@ -448,7 +448,7 @@ class KaskadWorkbench(tk.Tk):
         table_scroll.grid(row=0, column=1, sticky="ns")
         self.group_table.configure(yscrollcommand=table_scroll.set)
 
-        inspector = ttk.Frame(workspace, style="Panel.TFrame", padding=15)
+        inspector = ttk.Frame(workspace, style="CV.Glass.TFrame", padding=15)
         inspector.grid(row=0, column=2, sticky="nsew")
         ttk.Label(inspector, text="VARIABLE & PARAMETER INSPECTOR",
                   style="Eyebrow.TLabel", wraplength=220).pack(anchor="w")
@@ -469,7 +469,7 @@ class KaskadWorkbench(tk.Tk):
 
         ttk.Separator(inspector).pack(fill="x", pady=12)
         ttk.Label(inspector, text="SESSION HISTORY", style="Eyebrow.TLabel").pack(anchor="w")
-        history_frame = ttk.Frame(inspector, style="Panel.TFrame")
+        history_frame = ttk.Frame(inspector, style="CV.Recessed.TFrame")
         history_frame.pack(fill="both", expand=True, pady=(7, 0))
         self.history_list = tk.Listbox(
             history_frame, height=7, activestyle="none",
