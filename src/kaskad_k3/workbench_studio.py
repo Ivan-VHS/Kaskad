@@ -19,6 +19,7 @@ from tkinter import messagebox, simpledialog, ttk
 import tkinter as tk
 
 from .concept_tk import apply_concept_tk
+from .lab_views import KaskadMathLabs
 from .research_ledger import ResearchLedger
 from .research_store import ResearchStoreError, load_ledger, save_ledger
 
@@ -350,7 +351,9 @@ class KaskadWorkbench(tk.Tk):
         workspace_tabs.grid(row=1, column=0, sticky="nsew")
         arithmetic_page = ttk.Frame(workspace_tabs, style="Page.TFrame", padding=(0, 8, 0, 0))
         research_page = ttk.Frame(workspace_tabs, style="Page.TFrame", padding=(0, 8, 0, 0))
+        math_labs_page = ttk.Frame(workspace_tabs, style="Page.TFrame", padding=(0, 8, 0, 0))
         workspace_tabs.add(arithmetic_page, text="Arithmetic")
+        workspace_tabs.add(math_labs_page, text="Math Labs")
         workspace_tabs.add(research_page, text="Research Ledger")
         workspace = ttk.Frame(arithmetic_page, style="Page.TFrame")
         workspace.pack(fill="both", expand=True)
@@ -489,6 +492,8 @@ class KaskadWorkbench(tk.Tk):
         ttk.Label(footer, textvariable=self.status_text, style="Muted.TLabel").pack(side="right")
 
         self._build_research_page(research_page)
+        self.math_labs = KaskadMathLabs(math_labs_page, self._palette)
+        self.math_labs.pack(fill="both", expand=True)
         self._refresh_research_view()
         self._refresh_history()
         self._draw_group_chart()
