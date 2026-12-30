@@ -1,6 +1,7 @@
 # Kaskad scientific workbench UI profile v1.
 # Reaper owns workflow policy; Kaskad owns mathematical source, claims and research evidence.
 
+import "exact_compute_governor.rpr" as governor
 export craft ui_profile() {
     yield {
         "schema": "ivan-vhs.ui-profile.v1",
@@ -64,4 +65,21 @@ export craft action_decision(action, capability_granted, confirmed) {
         yield "deny-confirmation"
     }
     yield "dispatch-kaskad-research-service"
+}
+
+
+# Bounded exact-compute controls exposed to the research workbench.
+export craft exact_compute_queue_decision(jobs, remaining_work_budget) {
+    yield governor["kaskad_select_exact_job"](jobs, remaining_work_budget)
+}
+
+export craft exact_result_cache_decision(canonical_key, exact_result,
+                                         result_bytes, remaining_bytes) {
+    yield governor["kaskad_cache_admission"](
+        canonical_key, exact_result, result_bytes, remaining_bytes
+    )
+}
+
+export craft research_progress_pulse_ms() {
+    yield governor["kaskad_local_pulse_interval_ms"]()
 }
