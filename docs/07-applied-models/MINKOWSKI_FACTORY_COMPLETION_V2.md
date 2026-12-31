@@ -198,7 +198,7 @@ P_{\Omega}(v)=\{-,0,+\},\qquad
 Команда локального запуска:
 
 ```bash
-python -m unittest tests.test_minkowski_factory -v
+python -m unittest discover -s tests -p 'test_minkowski_factory.py' -v
 ```
 
 Дополнительно Reaper fixture проверяет уже существующий built-in. Если Reaper runner отсутствует в конкретной среде, это остаётся непроверенным слоем, а не заявляется как пройденный тест.

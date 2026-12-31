@@ -68,4 +68,4 @@
 | Family signature spectrum | v2 §4 | `DiagonalMetricBox.signature_spectrum` | Dynamic-programming tests through dimension 32 | Exact for independent diagonal coefficient intervals only |
 | Request validation | `schemas/minkowski_factory_request.v1.schema.json` | Runtime validation in the module | JSON shape contract plus symmetry/dimension checks | JSON Schema does not itself prove matrix symmetry or cross-field dimension equality |
 
-Focused local test command: `python -m unittest tests.test_minkowski_factory -v`. The passing test run is implementation evidence only. It does not prove the general statements, establish independent review, or establish scientific novelty.
+Focused local test command: `python -m unittest discover -s tests -p 'test_minkowski_factory.py' -v`. The passing test run is implementation evidence only. It does not prove the general statements, establish independent review, or establish scientific novelty.

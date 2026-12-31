@@ -1,10 +1,12 @@
 from fractions import Fraction
 import unittest
 
+import kaskad_k3
 from kaskad_k3.minkowski_factory import (
     AffineQuadraticFamily,
     DiagonalMetricBox,
     MinkowskiFactoryError,
+    SignSpectrum,
     inertia_signature,
     minkowski_interval_exact,
 )
@@ -105,6 +107,17 @@ class MinkowskiFactoryTests(unittest.TestCase):
     def test_concrete_inertia_with_mixed_pivots(self):
         matrix = [[0, 1, 0], [1, 0, 0], [0, 0, 3]]
         self.assertEqual(inertia_signature(matrix), (2, 1, 0))
+
+    def test_two_by_two_pivot_with_coupled_residual(self):
+        matrix = [[0, 1, 2], [1, 0, 3], [2, 3, 0]]
+        self.assertEqual(inertia_signature(matrix), (1, 2, 0))
+
+    def test_public_package_exports(self):
+        self.assertIs(kaskad_k3.AffineQuadraticFamily, AffineQuadraticFamily)
+        self.assertIs(kaskad_k3.DiagonalMetricBox, DiagonalMetricBox)
+        self.assertIs(kaskad_k3.SignSpectrum, SignSpectrum)
+        self.assertIs(kaskad_k3.inertia_signature, inertia_signature)
+        self.assertIs(kaskad_k3.minkowski_interval_exact, minkowski_interval_exact)
 
     def test_inertia_rejects_asymmetric_matrix(self):
         with self.assertRaises(MinkowskiFactoryError):

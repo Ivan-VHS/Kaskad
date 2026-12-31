@@ -37,7 +37,7 @@ The exact range formula and connected-box no-gap lemma are proved in the v2 math
 ## Reproduction
 
 ```bash
-python -m unittest tests.test_minkowski_factory -v
+python -m unittest discover -s tests -p 'test_minkowski_factory.py' -v
 ```
 
 The Reaper fixture is `tests/reaper/minkowski_factory_baseline.rpr`; it must be executed by the existing Reaper test runner before marking that host integration as verified.
