@@ -29,15 +29,15 @@ The earlier conversational association with Augustine and al-Ghazali should not 
 
 Let:
 
-- \(a\) be the agent;
-- \(s\) be the proposed stone;
-- \(t_0\) be the time before creation;
-- \(t_1\) be the time after creation;
-- \(O(a,t)\) mean that \(a\) is omnipotent at time \(t\);
-- \(C(a,s,t_0)\) mean that \(a\) can create \(s\) at \(t_0\);
-- \(L(a,s,t_1)\) mean that \(a\) can lift \(s\) at \(t_1\).
+- $a$ be the agent;
+- $s$ be the proposed stone;
+- $t_0$ be the time before creation;
+- $t_1$ be the time after creation;
+- $O(a,t)$ mean that $a$ is omnipotent at time $t$;
+- $C(a,s,t_0)$ mean that $a$ can create $s$ at $t_0$;
+- $L(a,s,t_1)$ mean that $a$ can lift $s$ at $t_1$.
 
-The challenge is not merely whether a very heavy stone can exist. It asks for a stone whose defining property is relational: after its creation by \(a\), \(a\) cannot lift it.
+The challenge is not merely whether a very heavy stone can exist. It asks for a stone whose defining property is relational: after its creation by $a$, $a$ cannot lift it.
 
 The profile of omnipotence has at least four independent choices:
 
