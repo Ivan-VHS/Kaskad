@@ -16,50 +16,50 @@ It is not a computer algebra system for differential geometry, not a formal proo
 
 Let `M` be an `n`-dimensional coordinate chart with coordinates `x^1, ..., x^n`. A field of endomorphisms of the tangent bundle is represented locally by a matrix `L = (L^i_j)`. We use
 
-\[
+$$
 N_L(X,Y)=L^2[X,Y]+[LX,LY]-L[LX,Y]-L[X,LY].
-\]
+$$
 
 For coordinate vector fields, the tested components are
 
-\[
+$$
 N^k{}_{ij}=
 L^p{}_i\,\partial_p L^k{}_j
 -L^p{}_j\,\partial_p L^k{}_i
 +L^k{}_p\bigl(\partial_jL^p{}_i-\partial_iL^p{}_j\bigr),
 \qquad i<j.
-\]
+$$
 
 Repeated indices are summed. Matrix row `k` is the output component and column `i` is the input component. Returned dictionary indices are zero-based. This convention is recorded explicitly to avoid sign and transpose ambiguity.
 
 The torsion is quadratic in `L`. Therefore, for two fields `L` and `A`, its polarization
 
-\[
+$$
 B_L(A):=N_{L+A}-N_L-N_A
-\]
+$$
 
 is exactly the coefficient of `\varepsilon` in
 
-\[
+$$
 N_{L+\varepsilon A}=N_L+\varepsilon B_L(A)+\varepsilon^2N_A.
-\]
+$$
 
 If `N_L=0`, the first-order deformation condition is `B_L(A)=0`. This is only a first-order condition: extension to second and higher orders requires separate obstruction analysis.
 
 For a skew bivector matrix `P`, the Jacobiator coefficients use the convention
 
-\[
+$$
 J^{ijk}=P^{i\ell}\partial_\ell P^{jk}
 +P^{j\ell}\partial_\ell P^{ki}
 +P^{k\ell}\partial_\ell P^{ij},
 \qquad i<j<k.
-\]
+$$
 
 For a pencil `P_\lambda=P_0+\lambda P_1`, the mixed coefficient is
 
-\[
+$$
 B_P(P_0,P_1)=J(P_0+P_1)-J(P_0)-J(P_1).
-\]
+$$
 
 If both endpoint bivectors are Poisson, the pencil is Poisson for every scalar parameter exactly when this mixed coefficient vanishes.
 
@@ -88,11 +88,11 @@ The test suite currently contains 22 automated test cases. The main coverage cat
 5. Agreement of the expanded coordinate formula with a separate Lie-bracket computation on a non-diagonal three-dimensional polynomial matrix.
 6. A compatible Nijenhuis pencil checked with a symbolic parameter.
 7. The diagonal two-dimensional formula
-   \[
+   $$
    N^1{}_{12}=(a-b)\partial_y a,
    \qquad
    N^2{}_{12}=(a-b)\partial_x b.
-   \]
+   $$
 8. A counterexample showing that two Nijenhuis operators need not be compatible: `L=x I` and `A=diag(1,0)` each have zero torsion, while the mixed component of `N_{L+A}` is exactly `1`.
 9. A compatible diagonal pair `diag(x,0)` and `diag(0,y)`.
 10. A scalar identity deformation with vanishing first variation.
