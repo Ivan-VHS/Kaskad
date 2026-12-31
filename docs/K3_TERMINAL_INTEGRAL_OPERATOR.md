@@ -40,7 +40,7 @@ K3-TI вводит постфиксную интегральную запись:
 | $F$ | выражение-функция, целиком закрываемое оператором |
 | $x$ | переменная интегрирования, входящая в объявленную функцию и меру |
 | $\dashv$ | маркер терминального положения; не арифметическая операция |
-| $\operatorname{TI}^{\dashv}_{\Omega,\mu}$ | типизированный постфиксный интегральный оператор |
+| $\text{TI}^{\dashv}_{\Omega,\mu}$ | типизированный постфиксный интегральный оператор |
 
 Для конечного вещественного результата требуется $F\in L^1(\Omega,\mu)$. В иных классах функций и для расширенных значений домен должен быть указан отдельно.
 
@@ -49,7 +49,7 @@ K3-TI вводит постфиксную интегральную запись:
 **Определение 3.1.** Для $\mu$-интегрируемой функции $F$ зададим
 
 $$
-\operatorname{TI}^{\dashv}_{\Omega,\mu}(F)
+\text{TI}^{\dashv}_{\Omega,\mu}(F)
 :=
 \int_\Omega F(x)\,d\mu(x).
 $$
@@ -93,9 +93,9 @@ $$
 Семантика:
 
 $$
-\llbracket [E]\operatorname{TI}^{\dashv}_{\Omega,\mu}\rrbracket
+\llbracket [E]\text{TI}^{\dashv}_{\Omega,\mu}\rrbracket
 =
-\operatorname{TI}^{\dashv}_{\Omega,\mu}(\llbracket E\rrbracket).
+\text{TI}^{\dashv}_{\Omega,\mu}(\llbracket E\rrbracket).
 $$
 
 Правила:
@@ -111,7 +111,7 @@ $$
 Для вещественных функций:
 
 $$
-\operatorname{TI}^{\dashv}_{\Omega,\mu}:
+\text{TI}^{\dashv}_{\Omega,\mu}:
 L^1(\Omega,\mu;\mathbb R)\longrightarrow\mathbb R.
 $$
 
@@ -146,14 +146,14 @@ u''=\sin u,
 u(-\infty)=0,\quad u(+\infty)=2\pi.
 $$
 
-Предполагается $u\in AC_{\mathrm{loc}}(\mathbb R)$, достаточная гладкость для уравнения и конечность энергии.
+Предполагается $u\in AC_{\text{loc}}(\mathbb R)$, достаточная гладкость для уравнения и конечность энергии.
 
 ### 6.2. Синопсис синуса
 
 Определим последовательность частичных сумм
 
 $$
-\operatorname{Syn}(\sin)=(S_0,S_1,\ldots),
+\text{Syn}(\sin)=(S_0,S_1,\ldots),
 \qquad
 S_n(x)=\sum_{k=0}^{n}
 \frac{(-1)^k x^{2k+1}}{(2k+1)!}.
@@ -252,7 +252,7 @@ $$
 Чтобы буквально замкнуть всю формулу одним интегральным знаком справа, построим пространство с выделенной точкой:
 
 $$
-\Omega_{\mathrm{SG}}
+\Omega_{\text{SG}}
 =
 (-\infty,0)\sqcup\{\star\}\sqcup(0,\infty).
 $$
@@ -287,7 +287,7 @@ $$
 \mathcal E[u]
 =
 \left[F_u(z)\right]\;
-\mathop{\int}\limits_{\Omega_{\mathrm{SG}},\,\nu_8}^{\dashv}
+\mathop{\int}\limits_{\Omega_{\text{SG}},\,\nu_8}^{\dashv}
 }
 $$
 
@@ -327,22 +327,22 @@ $$
 $$
 u_\star(x)=4\arctan(e^x),
 \qquad
-u_\star'(x)=2\operatorname{sech}x.
+u_\star'(x)=2\text{sech}x.
 $$
 
 Для него
 
 $$
-\sin\frac{u_\star(x)}2=\operatorname{sech}x,
+\sin\frac{u_\star(x)}2=\text{sech}x,
 $$
 
-поэтому плотность энергии равна $4\operatorname{sech}^2x$ и
+поэтому плотность энергии равна $4\text{sech}^2x$ и
 
 $$
 \mathcal E[u_\star]
 =
 \int_{-\infty}^{\infty}
-4\operatorname{sech}^2x\,dx
+4\text{sech}^2x\,dx
 =8.
 $$
 
@@ -404,7 +404,7 @@ $$
 
 Для конечного горизонта $n$ зададим расширенно-вещественный логарифмический бюджет выживания. Для конечного множества индексов $J_n=\{0,\ldots,n-1\}$ отдельно от обычного интеграла на $L^1$ определим конечный расширенно-вещественный постфиксный оператор:
 $$
-\operatorname{TI}^{\dashv,\mathrm{ext}}_{J_n,\#}(g)
+\text{TI}^{\dashv,\text{ext}}_{J_n,\#}(g)
 :=
 \sum_{k\in J_n}g(k),
 \qquad
@@ -416,7 +416,7 @@ $$
 \Lambda_n
 =
 \left[\log h_k\right]\;
-\mathop{\int}\limits_{\{0,\ldots,n-1\},\,\#}^{\dashv,\mathrm{ext}},
+\mathop{\int}\limits_{\{0,\ldots,n-1\},\,\#}^{\dashv,\text{ext}},
 \qquad
 \log0:=-\infty,\quad \log1:=0,
 $$
@@ -437,7 +437,7 @@ S_n
 =
 \exp\!\left(
 \left[\log\mathbf 1_{\mathcal H}(D_k)\right]
-\mathop{\int}\limits_{\{0,\ldots,n-1\},\,\#}^{\dashv,\mathrm{ext}}
+\mathop{\int}\limits_{\{0,\ldots,n-1\},\,\#}^{\dashv,\text{ext}}
 \right)
 =
 \prod_{k=0}^{n-1}\mathbf 1_{\mathcal H}(D_k)
@@ -522,7 +522,7 @@ $$
 6. Классификация $K_m$ как нулевого канторова множества опирается на классический результат для $x^2-m$, $m>2$; это не обобщение на произвольные дискретные каскады.
 7. Взаимная информация определена только после задания случайных переменных и их совместного распределения.
 8. Конечные вычислительные тесты проверяют реализацию конкретных примеров, но не доказывают непрерывные или бесконечные теоремы.
-9. Базовые $B=1000$, коэффициенты $0..999$, символ $k$, позиционные нули и функция $\operatorname{Val}_{K3}$ не меняются.
+9. Базовые $B=1000$, коэффициенты $0..999$, символ $k$, позиционные нули и функция $\text{Val}_{K3}$ не меняются.
 
 ## 10. Статус
 

@@ -513,7 +513,7 @@ $$
 **Доказательство.** Поскольку $p_i\ge0$ и $\sum p_i=1$, имеем $\sum p_i^2\le(\sum p_i)^2=1$, откуда $R_2\ge1$. По неравенству Коши:
 
 $$
-1=(\sum_{i\in\operatorname{supp}}p_i)^2
+1=(\sum_{i\in\text{supp}}p_i)^2
 \le s(a)\sum_i p_i^2,
 $$
 
@@ -561,7 +561,7 @@ $$
 
 $$
 \widehat a_j=
-\sum_{i=0}^{n-1}a_i e^{-2\pi\mathrm i ji/n},
+\sum_{i=0}^{n-1}a_i e^{-2\pi\text i ji/n},
 \qquad 0\le j<n.
 $$
 
@@ -585,14 +585,14 @@ $$
 $$
 \widehat R_j
 =\sum_s\sum_i a_i a_{i+s}
-e^{-2\pi\mathrm i js/n}.
+e^{-2\pi\text i js/n}.
 $$
 
 После замены $t=i+s$ получаем произведение
 
 $$
-\left(\sum_ta_t e^{-2\pi\mathrm i jt/n}\right)
-\left(\sum_i a_i e^{2\pi\mathrm i ji/n}\right)
+\left(\sum_ta_t e^{-2\pi\text i jt/n}\right)
+\left(\sum_i a_i e^{2\pi\text i ji/n}\right)
 =|\widehat a_j|^2.
 $$
 
@@ -611,7 +611,7 @@ $$
 
 $$
 \sum_{j=0}^{n-1}
-e^{2\pi\mathrm i j(i-t)/n}
+e^{2\pi\text i j(i-t)/n}
 =
 \begin{cases}
 n,&i=t,\\
@@ -660,7 +660,7 @@ $$
 Для $a=b$ полагаем $\ell=d$. При фиксированном $0<\rho<1$ определим
 
 $$
-d_{\mathrm{pref}}(a,b)=
+d_{\text{pref}}(a,b)=
 \begin{cases}
 0,&a=b,\\
 \rho^{\ell(a,b)},&a\ne b.
@@ -671,9 +671,9 @@ $$
 
 $$
 \boxed{
-d_{\mathrm{pref}}(a,c)
+d_{\text{pref}}(a,c)
 \le
-\max\{d_{\mathrm{pref}}(a,b),d_{\mathrm{pref}}(b,c)\}.
+\max\{d_{\text{pref}}(a,b),d_{\text{pref}}(b,c)\}.
 }
 $$
 
@@ -904,7 +904,7 @@ $$
 Верхняя группа у обоих профилей равна 50, а следующая старшая группа различается, поэтому при фиксированной глубине 3
 
 $$
-\ell(a,b)=1,\qquad d_{\mathrm{pref}}(a,b)=\rho.
+\ell(a,b)=1,\qquad d_{\text{pref}}(a,b)=\rho.
 $$
 
 Сырая свёртка равна
@@ -945,7 +945,7 @@ $$
 | V. Транспортный | $W_{K3}$ | метрика перераспределения массы | III, VI |
 | VI. Информационный | $R_2,H$ | концентрация и эффективная поддержка | I, IV |
 | VII. Спектральный | $\widehat a,R_r$ | Парсеваль и Винер — Хинчин | IV, X |
-| VIII. Префиксный | $d_{\mathrm{pref}}$ | ультраметрия старшего совпадения | базовая 1000-адическая геометрия |
+| VIII. Префиксный | $d_{\text{pref}}$ | ультраметрия старшего совпадения | базовая 1000-адическая геометрия |
 | IX. Динамический | $c_i,P_q$ | ограниченность переноса и конечная цепь состояний | базовый баланс |
 | X. Смешанный | $C_r,M_r$ | лаговые моменты равны комбинациям позиционных моментов | I, VII |
 
