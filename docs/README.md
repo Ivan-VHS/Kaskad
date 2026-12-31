@@ -1,5 +1,16 @@
 # Kaskad — mathematical documentation
 
+## Unified theory entry point
+
+- [KASKAD-UCT — Unified Cascade Theory](KASKAD_UNIFIED_THEORY.md) — the metatheory connecting local mathematical theories through typed entities, explicit bridge contracts, evidence and provenance.
+- [Theory registry](KASKAD_UNIFIED_THEORY_REGISTRY.v1.json) — canonical IDs, scopes, source links and maturity boundaries.
+- [Architecture](../assets/kaskad-uct-architecture.svg) — overview of the unified corpus.
+- [Library import manifest](library-import/2026-12-31/manifest.json) — dated Library snapshots and source precedence rules.
+- [Volume 2 edition passport](../book/edition.v2.json) — book identity, source map and controlled publication state.
+
+KASKAD-UCT unifies the research architecture; it does not collapse independent theories into one axiom set or promote a specification, test or implementation claim into a theorem.
+
+
 ## Scientific-computing platform
 
 - [Kaskad Scientific Studio architecture v1](KASKAD_SCIENTIFIC_STUDIO_ARCHITECTURE_V1.md) — integrated scientific-computing product architecture, desktop workspace, numerical/data/visualization layers, reproducibility and performance gates.
