@@ -22,96 +22,96 @@ Kaskad становится канонической точкой, где мат
 ## 2. Единое представление математического объекта
 
 Любой извлекаемый объект фиксируется как:
-\[
+$$
 M=(D,C,Pre,F,Post,I,Fail,E,Prov),
-\]
-где \(D,C\) — области входов/выходов, \(Pre\) — предусловия, \(F\) — операция/переход, \(Post\) — постусловия, \(I\) — инварианты, \(Fail\) — отказные состояния, \(E\) — свидетельства, \(Prov\) — происхождение.
+$$
+где $D,C$ — области входов/выходов, $Pre$ — предусловия, $F$ — операция/переход, $Post$ — постусловия, $I$ — инварианты, $Fail$ — отказные состояния, $E$ — свидетельства, $Prov$ — происхождение.
 
 Для программы:
-\[
+$$
 \forall x\in D:\ Pre(x)\Rightarrow Post(F(x))\land I(F(x)).
-\]
-Для теста конечного набора \(S\):
-\[
+$$
+Для теста конечного набора $S$:
+$$
 \forall x\in S:\ observed(x)=expected(x).
-\]
-Последняя формула не даёт универсального результата за пределами \(S\). Для схемы задаётся предикат допустимости; для CI — конъюнкция проверок конкретного commit/target/toolchain; для UI — автомат состояний и ограничения геометрии/доступности; для внешних зависимостей — provenance и license boundary.
+$$
+Последняя формула не даёт универсального результата за пределами $S$. Для схемы задаётся предикат допустимости; для CI — конъюнкция проверок конкретного commit/target/toolchain; для UI — автомат состояний и ограничения геометрии/доступности; для внешних зависимостей — provenance и license boundary.
 
 ## 3. Пять предметных теорий
 
 ### ECO-THEORY-002 — точные конечные вычисления (Pytyliki)
 
-Ключевые объекты: \(\mathbb Z\), конечные множества, индексные диапазоны, веса, квоты, векторы, матрицы и измерения.
+Ключевые объекты: $\mathbb Z$, конечные множества, индексные диапазоны, веса, квоты, векторы, матрицы и измерения.
 
-\[
+$$
 a=bq+r,\quad 0\le r<|b|;\qquad
 q=\lfloor n/k\rfloor,\ r=n-kq.
-\]
-\[
+$$
+$$
 x_i=\lfloor Tw_i/W\rfloor+\mathbf1_{i\in Top_L},\quad\sum_i x_i=T.
-\]
-\[
+$$
+$$
 \langle x,y\rangle=\sum_i x_i y_i,\quad
 \|x\|_2=\sqrt{\langle x,x\rangle}.
-\]
+$$
 Память: границы stride-view, checked arithmetic и отсутствие переполнения; аудиоанализ: peak, RMS, crest factor, DC.
 
 ### ECO-THEORY-003 — семантика и компиляторные преобразования (Reaper)
 
 Типовое суждение и вычисление:
-\[
+$$
 \Gamma\vdash e:\tau\ !\ \varepsilon,\qquad
 \langle e,\sigma\rangle\Downarrow\langle v,\sigma'\rangle.
-\]
+$$
 IR и CFG:
-\[
+$$
 Module=(tag,name,entry,Blocks),\quad
 \forall(b,t)\in E_{CFG}:t\in BlockIDs.
-\]
-\[
+$$
+$$
 0\le span.start\le span.end\le sourceLength.
-\]
+$$
 Корректность компилятора требует равенства наблюдаемого поведения source/target на объявленном подмножестве. Три существующих пути IR/VM/native lowering не считаются единым завершённым pipeline без адаптеров и conformance evidence.
 
 ### ECO-THEORY-005 — идентификация и доверие (OPlague)
 
-\[
+$$
 N(N(x))=N(x),\qquad
 (d,p)\in E\iff N(IDs(d))\cap N(Models(p))\ne\varnothing.
-\]
-\[
+$$
+$$
 digest=SHA256(CanonicalJSON(payload\setminus\{digest\})).
-\]
-\[
+$$
+$$
 sensorValue\in\mathbb R\cup\{\bot\}.
-\]
+$$
 Integrity, authenticity, architecture match, device match, OS compatibility, safety и authorization — независимые координаты. Кандидатное ребро и digest не разрешают установку.
 
 ### ECO-THEORY-006 — дискретные сигналы и DSP (VentuSample)
 
-\[
+$$
 Peak=\max|x_n|,\quad RMS=\sqrt{N^{-1}\sum x_n^2},\quad
 M=(L+R)/2,\ S=(L-R)/2.
-\]
-\[
+$$
+$$
 y=(1-m)x+mT(x),\quad
 X[k]=\sum_{n=0}^{N-1}x[n]e^{-i2\pi kn/N}.
-\]
+$$
 Жанровый профиль задаёт envelope над tempo, swing, density, energy и другими feature dimensions. Транзакционная цепочка меняет внешний буфер только после успешного завершения всех стадий. Offline seeded rendering не равен realtime или межплатформенной битовой идентичности.
 
 ### ECO-THEORY-004 — переходные системы Duck OS (DAK)
 
-\[
+$$
 \mathcal M=(S,A,\delta,s_0,I,R,F),\quad
 Free+Used+Reserved=Managed.
-\]
-\[
+$$
+$$
 C_{child}\subseteq C_{parent},\quad
 |Q|\le C,\quad seq_i=i.
-\]
-\[
+$$
+$$
 R=[b,e),\quad align_q(x)\bmod q=0.
-\]
+$$
 Формализуются scheduler budgets, wait-for graphs, monotonic clocks, boot automata, MMIO/DMA checks, IPC payload bounds, CRDT merge, journal recovery, UI state and physical platform profiles. Hardware-specific thresholds are never universal constants without a device profile.
 
 ## 4. Формульный каталог
@@ -145,7 +145,7 @@ Coverage map назначает формальный маршрут каждом
 
 ## 7. Неизменяемые границы
 
-- K3 сохраняет \(B=1000\), коэффициенты 0…999 и каноническую синтаксическую семантику.
+- K3 сохраняет $B=1000$, коэффициенты 0…999 и каноническую синтаксическую семантику.
 - Reaper остаётся языком системной семантики/оркестрации; Pytyliki — вычислительным C11 ядром существующих проектов.
 - OPlague остаётся read-only evidence workbench.
 - VentuSample остаётся offline audio workstation.

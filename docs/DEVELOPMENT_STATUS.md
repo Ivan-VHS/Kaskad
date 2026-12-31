@@ -82,7 +82,7 @@ New status values require a coordinated update of the registry schema, documenta
 
 ### 4.4. Mathematical status of the K3 core
 
-The canonical finite positional construction is specified by radix \(B=1000\), canonical coefficients in \(0,\ldots,999\), explicit group positions and the polynomial evaluation map. The primary source is [Vyunenko Theory K3](VYUNENKO_THEORY.md), supported by the canonical syntax, arithmetic, classical crosswalk and claim registry.
+The canonical finite positional construction is specified by radix $B=1000$, canonical coefficients in $0,\ldots,999$, explicit group positions and the polynomial evaluation map. The primary source is [Vyunenko Theory K3](VYUNENKO_THEORY.md), supported by the canonical syntax, arithmetic, classical crosswalk and claim registry.
 
 The theory document contains proof texts and a growing set of extensions. That fact does not mean every extension has been independently reviewed, formally verified by a proof assistant or accepted as a novel result by the external mathematical community. Each theorem must be assessed through its own claim record, assumptions, dependencies and evidence.
 
