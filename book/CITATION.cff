@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this Kaskad-UCT manuscript as a digital research edition. No ISBN or DOI has been assigned."
+title: "Каскад. Единая теория взаимосвязанных математических структур"
+type: book
+authors:
+  - name: "Ivan-VHS"
+version: "0.1.0"
+date-released: 2026-12-31
+repository-code: "https://github.com/Ivan-VHS/Kaskad"
