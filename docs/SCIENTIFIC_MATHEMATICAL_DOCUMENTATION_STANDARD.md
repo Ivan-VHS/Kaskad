@@ -18,15 +18,15 @@ Kaskad — математический исследовательский ко�
 
 | Обозначение | Формальное значение | Роль |
 |---|---|---|
-| \(B\) | \(1000=10^3=2^3\cdot5^3\) | Числовое основание |
-| \(k\) | Лексический разделитель соседних групп | Символ грамматики; не основание |
-| \(S_B\) | Отдельно определяемый оператор позиционного сдвига | Сдвиг на одну позицию основания \(B\) |
-| \(a_i\) | \(0\le a_i\le999\) в канонической форме | Коэффициент позиции \(i\) |
-| \(\text{Val}_{K3}(a)\) | \(\sum_{i=0}^{m}a_iB^i\) | Числовая оценка конечного каскада |
+| $B$ | $1000=10^3=2^3\cdot5^3$ | Числовое основание |
+| $k$ | Лексический разделитель соседних групп | Символ грамматики; не основание |
+| $S_B$ | Отдельно определяемый оператор позиционного сдвига | Сдвиг на одну позицию основания $B$ |
+| $a_i$ | $0\le a_i\le999$ в канонической форме | Коэффициент позиции $i$ |
+| $\text{Val}_{K3}(a)$ | $\sum_{i=0}^{m}a_iB^i$ | Числовая оценка конечного каскада |
 
-Индексы коэффициентного вектора возрастают от младшей позиции к старшей; текстовая запись определяется грамматикой K3 в документе K3_CANONICAL_SYNTAX.md. Записи \(k=1000\) и \(k\equiv1000\) запрещены: они смешивают разделитель и основание.
+Индексы коэффициентного вектора возрастают от младшей позиции к старшей; текстовая запись определяется грамматикой K3 в документе K3_CANONICAL_SYNTAX.md. Записи $k=1000$ и $k\equiv1000$ запрещены: они смешивают разделитель и основание.
 
-Пример: **50k0k** кодирует \(50\cdot1000^2=50\,000\,000\), а вектор от младшей позиции к старшей равен \((0,0,50)\). Умножение **50k0k × 25** даёт \(1\,250\,000\,000\), каноническая запись — **1k250k0k**. Для **999k999 + 1** результат равен \(1\,000\,000\) и записывается **1k0k**; запись **1k0k0k** этому результату не эквивалентна.
+Пример: **50k0k** кодирует $50\cdot1000^2=50\,000\,000$, а вектор от младшей позиции к старшей равен $(0,0,50)$. Умножение **50k0k × 25** даёт $1\,250\,000\,000$, каноническая запись — **1k250k0k**. Для **999k999 + 1** результат равен $1\,000\,000$ и записывается **1k0k**; запись **1k0k0k** этому результату не эквивалентна.
 
 ## Русский
 
@@ -44,7 +44,7 @@ Kaskad — математический исследовательский ко�
 
 До сложных выводов размещаются таблица символов и соглашения об индексах, типах объектов, областях значений, нормах, размерностях, единицах и нормировках. Смысл символа не меняется внутри документа. Для новых терминов указывается классический математический аналог и границы соответствия. Многоязычный глоссарий закрепляет одинаковое математическое значение на китайском, английском, русском и украинском языках.
 
-Для K3 обязательно сохранять \(B=1000\), **k** как лексический разделитель и \(S_B\) как отдельный оператор. Сырые целочисленные векторы и канонические коэффициенты \(0,\ldots,999\) — разные объекты. Ноль, пустая последовательность, пустое множество, отсутствующее и неопределённое значения не отождествляются.
+Для K3 обязательно сохранять $B=1000$, **k** как лексический разделитель и $S_B$ как отдельный оператор. Сырые целочисленные векторы и канонические коэффициенты $0,\ldots,999$ — разные объекты. Ноль, пустая последовательность, пустое множество, отсутствующее и неопределённое значения не отождествляются.
 
 ### 4. Теоремы, доказательства и эпистемический статус
 
@@ -109,7 +109,7 @@ Python, NumPy, SymPy, pytest, Docker, Nix и GPU не являются обяз�
 
 本标准适用于 Kaskad 的全部科学文档：README、数学章节、形式化规范、研究综述、方法论文档、模板、数据表和图形。它是科研编辑与方法规范，不是 K3 公理，也不构成数学证明。不适用的要求必须标记为“不适用”；尚未核实的内容必须标记为“未核实”或“尚未确定”。
 
-**K3 符号约定：** \(B=1000=10^3=2^3\cdot5^3\) 是数值基数；符号 **k** 是相邻分组之间的词法分隔符；\(S_B\) 是单独定义的位置移位算子。禁止写作 \(k=1000\) 或 \(k\equiv1000\)。系数向量的索引从最低位递增到最高位，规范系数满足 \(0\le a_i\le999\)，数值定义为 \(\text{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i\)。**50k0k** 表示 \(50\cdot1000^2=50\,000\,000\)，其低位到高位系数向量为 \((0,0,50)\)。
+**K3 符号约定：** $B=1000=10^3=2^3\cdot5^3$ 是数值基数；符号 **k** 是相邻分组之间的词法分隔符；$S_B$ 是单独定义的位置移位算子。禁止写作 $k=1000$ 或 $k\equiv1000$。系数向量的索引从最低位递增到最高位，规范系数满足 $0\le a_i\le999$，数值定义为 $\text{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i$。**50k0k** 表示 $50\cdot1000^2=50\,000\,000$，其低位到高位系数向量为 $(0,0,50)$。
 
 ### 十项强制规则
 
@@ -117,7 +117,7 @@ Python, NumPy, SymPy, pytest, Docker, Nix и GPU не являются обяз�
 
 2. **形式化问题、范围与假设。** 数学文档开头应说明研究对象、全集、定义域、目标映射或泛函、量词、约束及所有必要假设，并明确适用边界。公理、定义、假设、猜想和定理必须严格区分。综述、路线图和类比必须明确其文档类型，不得伪装成证明论文。
 
-3. **统一符号、索引和术语。** 在复杂推导之前提供符号表，说明索引起点、对象类型、值域、范数、维数、单位和归一化方式。符号在同一文档中不得改变含义。新术语必须注明经典数学对应关系及其边界，并通过中英俄乌术语表保持语义一致。K3 中不得混淆 \(B\)、**k** 和 \(S_B\)；原始整数系数向量与规范系数必须分开；零、空序列、空集、缺失值和未定义值不得混为一谈。
+3. **统一符号、索引和术语。** 在复杂推导之前提供符号表，说明索引起点、对象类型、值域、范数、维数、单位和归一化方式。符号在同一文档中不得改变含义。新术语必须注明经典数学对应关系及其边界，并通过中英俄乌术语表保持语义一致。K3 中不得混淆 $B$、**k** 和 $S_B$；原始整数系数向量与规范系数必须分开；零、空序列、空集、缺失值和未定义值不得混为一谈。
 
 4. **定理、证明与认识状态。** 每个非平凡数学命题必须具有精确陈述、定义域、量词、前提和依赖关系。定理必须给出证明，外部结果必须引用。猜想、开放问题、条件结果、反例、有限穷举验证、计算观察、经验观察、数值估计、启发式和隐喻必须分别标记。有限验证只支持完全列举的有限范围。测试样例一致或大量数值运行不能自动证明一般命题。状态变化必须记录理由和历史。
 
@@ -143,7 +143,7 @@ Python, NumPy, SymPy, pytest, Docker, Nix и GPU не являются обяз�
 
 This standard governs the entire Kaskad research corpus: README files, mathematical chapters, formal specifications, research reviews, methodological documents, templates, tables and figures. It is a scholarly editorial and methodological standard, not an axiom system for K3 and not a mathematical proof. A non-applicable requirement must be marked “not applicable”; missing evidence must be marked “not verified” or “not established.”
 
-**Canonical K3 notation:** \(B=1000=10^3=2^3\cdot5^3\) is the numerical radix; **k** is the lexical separator between adjacent groups; \(S_B\) is a separately defined positional-shift operator. The forms \(k=1000\) and \(k\equiv1000\) are prohibited. Coefficient-vector indices increase from the least significant position to the most significant position; canonical coefficients satisfy \(0\le a_i\le999\), and \(\text{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i\). **50k0k** denotes \(50\cdot1000^2=50\,000\,000\), with low-to-high coefficient vector \((0,0,50)\).
+**Canonical K3 notation:** $B=1000=10^3=2^3\cdot5^3$ is the numerical radix; **k** is the lexical separator between adjacent groups; $S_B$ is a separately defined positional-shift operator. The forms $k=1000$ and $k\equiv1000$ are prohibited. Coefficient-vector indices increase from the least significant position to the most significant position; canonical coefficients satisfy $0\le a_i\le999$, and $\text{Val}_{K3}(a)=\sum_{i=0}^{m}a_iB^i$. **50k0k** denotes $50\cdot1000^2=50\,000\,000$, with low-to-high coefficient vector $(0,0,50)$.
 
 ### Ten mandatory rules
 
@@ -151,7 +151,7 @@ This standard governs the entire Kaskad research corpus: README files, mathemati
 
 2. **Formal problem, scope and assumptions.** State the mathematical objects, universe, domain, target maps or functionals, quantifiers, constraints and all assumptions required by later claims at the beginning. State applicability boundaries. Axiom, definition, assumption, conjecture and theorem are distinct statuses. A review, roadmap or analogy must identify itself as such rather than imitate a proof paper.
 
-3. **Unified notation, indexing and terminology.** Before complex derivations, provide a symbol table and conventions for index origins, object types, codomains, norms, dimensions, units and normalization. A symbol must not change meaning within a document. New terms require a bounded crosswalk to classical mathematics and consistent Chinese, English, Russian and Ukrainian terminology. Preserve the distinct K3 roles of \(B\), **k** and \(S_B\); distinguish raw integer coefficient vectors from canonical coefficients; never identify zero, an empty sequence, the empty set, a missing value and an undefined value.
+3. **Unified notation, indexing and terminology.** Before complex derivations, provide a symbol table and conventions for index origins, object types, codomains, norms, dimensions, units and normalization. A symbol must not change meaning within a document. New terms require a bounded crosswalk to classical mathematics and consistent Chinese, English, Russian and Ukrainian terminology. Preserve the distinct K3 roles of $B$, **k** and $S_B$; distinguish raw integer coefficient vectors from canonical coefficients; never identify zero, an empty sequence, the empty set, a missing value and an undefined value.
 
 4. **Theorems, proofs and epistemic status.** Every nontrivial mathematical claim needs a precise statement, domain, quantifiers, assumptions and dependencies. A theorem requires a proof and citations for external results. Conjectures, open problems, conditional results, counterexamples, exhaustive finite verification, computational observations, empirical observations, numerical estimates, heuristics and metaphors must be labeled separately. Finite verification supports only the fully enumerated finite domain. Agreement with examples or repeated numerical runs does not establish a universal theorem. Status changes require a reason and an audit trail.
 
@@ -181,7 +181,7 @@ Each document should include, as applicable, a scholarly record: title, type, au
 
 2. **Формальна постановка.** На початку фіксують об'єкт, область, квантори, відображення, обмеження, припущення та межі застосовності. Аксіома, означення, припущення, гіпотеза й теорема мають різні статуси.
 
-3. **Нотація.** До формул наводять символи, індекси, типи, норми, розмірності та одиниці. У K3 основа — \(B=1000\); \(k\) — роздільник; \(S_B\) — оператор зсуву. Запис \(k=1000\) заборонений. Нуль, порожня послідовність, порожня множина, відсутність і невизначеність розрізняються.
+3. **Нотація.** До формул наводять символи, індекси, типи, норми, розмірності та одиниці. У K3 основа — $B=1000$; $k$ — роздільник; $S_B$ — оператор зсуву. Запис $k=1000$ заборонений. Нуль, порожня послідовність, порожня множина, відсутність і невизначеність розрізняються.
 
 4. **Доведення та статус.** Теореми мають точні передумови й доведення. Гіпотези, відкриті задачі, контрприклади, скінченні перевірки, обчислювальні та емпіричні спостереження, числові оцінки й евристики позначаються окремо. Скінченний перебір не доводить нескінченне твердження.
 
@@ -200,7 +200,7 @@ Each document should include, as applicable, a scholarly record: title, type, au
 
 ## Нормативное дополнение: доказательность целочисленных кратностей
 
-Любое нетривиальное утверждение о целых множителях, делимости, степенях основания, кратностях простых факторов, повторениях элементов или целочисленных масштабах дополнительно оформляется по [K3-IME 1.0.0](K3_INTEGER_MULTIPLICITY_EVIDENCE_STANDARD.md). Необходимо различать точное целое частное, рациональное отношение, показатель простого множителя, дивизорную глубину составного основания и число повторений. Для K3 сохраняются оба канала \(2\) и \(5\), явные нулевые позиции, точный остаток и объявленный эпистемический статус. Настоящее дополнение не меняет Cascade Edition 1.0.0 и не добавляет аксиом к теории.
+Любое нетривиальное утверждение о целых множителях, делимости, степенях основания, кратностях простых факторов, повторениях элементов или целочисленных масштабах дополнительно оформляется по [K3-IME 1.0.0](K3_INTEGER_MULTIPLICITY_EVIDENCE_STANDARD.md). Необходимо различать точное целое частное, рациональное отношение, показатель простого множителя, дивизорную глубину составного основания и число повторений. Для K3 сохраняются оба канала $2$ и $5$, явные нулевые позиции, точный остаток и объявленный эпистемический статус. Настоящее дополнение не меняет Cascade Edition 1.0.0 и не добавляет аксиом к теории.
 
 
 ## Дополнительный обязательный цикл NTSR / КНФ-20
