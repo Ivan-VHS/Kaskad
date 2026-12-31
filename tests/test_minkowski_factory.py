@@ -39,15 +39,23 @@ class MinkowskiFactoryTests(unittest.TestCase):
         self.assertEqual((result.minimum, result.maximum), (Fraction(-1, 2), Fraction(1)))
         self.assertEqual(result.marker, "?")
 
-    def test_positive_and_positive_null_spectra(self):
+    def test_single_sign_and_positive_null_spectra(self):
         positive = AffineQuadraticFamily(
             base=[[0]], directions=[[[1]]], bounds=[["1/2", 2]]
         ).sign_spectrum([1])
         positive_with_zero = AffineQuadraticFamily(
             base=[[0]], directions=[[[1]]], bounds=[[0, 2]]
         ).sign_spectrum([1])
+        negative = AffineQuadraticFamily(
+            base=[[0]], directions=[[[1]]], bounds=[[-2, -1]]
+        ).sign_spectrum([1])
+        zero = AffineQuadraticFamily(
+            base=[[0]], directions=[[[1]]], bounds=[[0, 0]]
+        ).sign_spectrum([1])
         self.assertEqual(positive.signs, frozenset({"+"}))
         self.assertEqual(positive_with_zero.signs, frozenset({"0", "+"}))
+        self.assertEqual(negative.signs, frozenset({"-"}))
+        self.assertEqual(zero.signs, frozenset({"0"}))
 
     def test_negative_with_zero_spectrum(self):
         result = AffineQuadraticFamily(
