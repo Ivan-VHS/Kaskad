@@ -11,7 +11,8 @@ const ROOT = process.cwd();
 const SKIP = new Set([".git", "node_modules", "build", "dist", ".venv", "__pycache__"]);
 const MARKDOWN = /\.md$/i;
 const FORBIDDEN = /\\(?:operatorname\*?|DeclareMathOperator|mathrm)(?=\s|\{|$)/g;
-const MATH_SPAN = /\$\$[\s\S]*?\$\$|\$[^$\r\n]+\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g;
+const MATH_SPAN = /\$\$[\s\S]*?\$\$|\$(?!\$)[^$\r\n]+\$/g;
+const LEGACY_DELIMITER = /\\\\(?:\[|\]|\(|\))/g;
 const BACKTICK = String.fromCharCode(96);
 const INLINE_CODE = new RegExp(BACKTICK + "+[^\\r\\n]*?" + BACKTICK + "+", "g");
 
@@ -72,6 +73,14 @@ const files = walk(ROOT).sort();
 for (const file of files) {
   const source = fs.readFileSync(file, "utf8");
   const visible = stripCode(source);
+  for (const match of visible.matchAll(LEGACY_DELIMITER)) {
+    errors.push(
+      path.relative(ROOT, file) + ":" +
+      lineNumber(source, match.index) + ": legacy math delimiter " +
+      match[0] + "; use $...$ for display math or $...$ for inline math"
+    );
+  }
+
   for (const span of visible.matchAll(MATH_SPAN)) {
     const formula = span[0];
     for (const match of formula.matchAll(FORBIDDEN)) {
