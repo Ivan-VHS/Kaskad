@@ -101,10 +101,13 @@ def test_known_native_and_web_workspaces_keep_their_product_geometry():
         assert "self.aspect(16, 9, 16, 9)" in source
         assert "DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2" in source
 
-    kaskad = ROOT / "desktop" / "kaskad_desktop.py"
+    kaskad = ROOT / "desktop" / "workbench_studio.py"
     if kaskad.is_file():
         source = kaskad.read_text(encoding="utf-8")
+        assert "self.minsize(1120, 630)" in source
         assert "self.aspect(16, 9, 16, 9)" in source
+        assert "target_height = round(target_width * 9 / 16)" in source
+        assert "screen_height * 0.90 * 16 / 9" in source
 
     ventu = ROOT / "src" / "mainwindow.cpp"
     if ventu.is_file():
