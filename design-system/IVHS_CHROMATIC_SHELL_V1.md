@@ -14,17 +14,17 @@ The repository has no `.ka` parser, compiler or runtime. A new unexecutable lang
 
 The 22 canonical tokens are transformed to OKLCH coordinates from the unchanged v1 JSON anchors. The new generator has no HEX or encoded-RGB color literals. Encoded sRGB values are not stored as the palette basis; RGB is computed in linear light only for gamut and contrast verification.
 
-For OKLCH \((L,C,h)\), with \(a=C\cos(h)\) and \(b=C\sin(h)\), the inverse OKLab transform is:
+For OKLCH $(L,C,h)$, with $a=C\cos(h)$ and $b=C\sin(h)$, the inverse OKLab transform is:
 
-\[
+$$
 \begin{aligned}
 l' &= L + 0.3963377774a + 0.2158037573b\\
 m' &= L - 0.1055613458a - 0.0638541728b\\
 s' &= L - 0.0894841775a - 1.2914855480b
 \end{aligned}
-\]
+$$
 
-Cube \(l',m',s'\), then apply the linear-sRGB inverse matrix. The trigonometric helper reduces hue to \([-\pi,\pi]\) and uses eight deterministic Taylor terms; its analytic approximation bound on this interval is below \(1.4\times10^{-7}\). Out-of-gamut colors are compressed by a fixed 20-iteration chroma bisection against strict linear-sRGB bounds. Lightness and hue remain invariant; only chroma is reduced. Because sRGB is contained in Display-P3, the accepted output is also within Display-P3.
+Cube $l',m',s'$, then apply the linear-sRGB inverse matrix. The trigonometric helper reduces hue to $[-\pi,\pi]$ and uses eight deterministic Taylor terms; its analytic approximation bound on this interval is below $1.4\times10^{-7}$. Out-of-gamut colors are compressed by a fixed 20-iteration chroma bisection against strict linear-sRGB bounds. Lightness and hue remain invariant; only chroma is reduced. Because sRGB is contained in Display-P3, the accepted output is also within Display-P3.
 
 The generated set contains exactly 22 anchors. Derived harmony is kept in a separate expansion and never mutates the canonical basis.
 
@@ -32,7 +32,7 @@ The generated set contains exactly 22 anchors. Derived harmony is kept in a sepa
 
 `adjudicate_harmony` derives a counterpoint at a 90-degree OKLab chromatic-axis rotation and checks the dot product against a bounded numerical tolerance. This is a geometric relation in the a/b plane, not a claim that every palette pair is aesthetically optimal.
 
-`verify_lyapunov_contraction` checks a declared scalar potential \(V(x)=(x-x^*)^2\) across a supplied finite transition and accepts only \(V(x_{n+1}) \leq \rho V(x_n)\), \(0 \leq \rho < 1\). This is a checkable contraction obligation for the declared step, not a universal proof of convergence for arbitrary future theme generators.
+`verify_lyapunov_contraction` checks a declared scalar potential $V(x)=(x-x^*)^2$ across a supplied finite transition and accepts only $V(x_{n+1}) \leq \rho V(x_n)$, $0 \leq \rho < 1$. This is a checkable contraction obligation for the declared step, not a universal proof of convergence for arbitrary future theme generators.
 
 The spectral functions create bounded analytic Lorentzian control envelopes over 380–730 nm. They are deterministic spectral descriptors, not measured reflectance/emission curves and not a CIE standard-observer colorimetric conversion. A physically based spectral renderer still requires measured spectral data and a declared observer/illuminant.
 
@@ -53,7 +53,7 @@ The browser adapter applies glass only to transient chrome (the site header). It
 
 ## Geometry, typography and motion
 
-The geometry descriptor preserves the established 4 px spacing base, 44 px minimum target, 2 px focus ring and existing 10/16/20 px control/card/window radii. Motion tiers are derived from an 80 ms base multiplied by powers of \(\varphi\); reduced-motion outputs are exactly zero. Typography weight is computed from declared information density.
+The geometry descriptor preserves the established 4 px spacing base, 44 px minimum target, 2 px focus ring and existing 10/16/20 px control/card/window radii. Motion tiers are derived from an 80 ms base multiplied by powers of $\varphi$; reduced-motion outputs are exactly zero. Typography weight is computed from declared information density.
 
 ## Shell contract and certificate
 
