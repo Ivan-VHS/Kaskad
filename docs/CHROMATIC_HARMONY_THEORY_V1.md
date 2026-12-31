@@ -26,7 +26,7 @@ $$
 
 - $L$ — светлота OKLab;
 - $C$ — цветность $\sqrt{a^2+b^2}$;
-- $h$ — циклический угол $\operatorname{atan2}(b,a)$.
+- $h$ — циклический угол $\text{atan2}(b,a)$.
 
 Точки $h=0$ и $h=2\pi$ тождественны. При $C\to0$ оттенок становится неопределённым, поэтому угловое влияние должно затухать. Реальный цветовой охват устройства — ограниченная область в координатах, а не идеальный цилиндр.
 
@@ -73,7 +73,7 @@ $$
 Палитра оценивается энергетической функцией $E(P)$. Меньшее значение означает лучшее соответствие формализованным требованиям. Оптимальная палитра:
 
 $$
-P^*=\operatorname*{arg\,min}_{P\in\mathcal F}E(P),
+P^*=\text{arg\,min}_{P\in\mathcal F}E(P),
 $$
 
 где $\mathcal F$ — допустимое множество. Существование, единственность и алгоритмическая находимость оптимума — разные свойства и проверяются отдельно.
@@ -112,7 +112,7 @@ $$
 $$
 $$
 C_{ij}=\frac{2C_iC_j}{C_i+C_j+\varepsilon},\quad
-d_h=2\left|\sin\frac{\operatorname{wrap}(h_i-h_j)}2\right|.
+d_h=2\left|\sin\frac{\text{wrap}(h_i-h_j)}2\right|.
 $$
 
 Базовое расстояние:
@@ -140,13 +140,13 @@ $$
 | M02 | Линейный RGB → XYZ | $XYZ=M_{sRGB\to XYZ}RGB_{lin}$, D65 | ch_m02_linear_rgb_to_xyz |
 | M03 | Линейный RGB → OKLab | Стандартная кубокорневая матрица OKLab для D65 | ch_m03_linear_rgb_to_oklab |
 | M04 | Цветность | $C=\sqrt{a^2+b^2}$ | ch_m04_chroma |
-| M05 | Оттенок | $h=\operatorname{atan2}(b,a)\bmod2\pi$; при $C\approx0$ возвращается 0 | ch_m05_hue |
-| M06 | Циклическая разность | $\Delta h=\operatorname{atan2}(\sin(h_1-h_2),\cos(h_1-h_2))$ | ch_m06_delta_hue |
+| M05 | Оттенок | $h=\text{atan2}(b,a)\bmod2\pi$; при $C\approx0$ возвращается 0 | ch_m05_hue |
+| M06 | Циклическая разность | $\Delta h=\text{atan2}(\sin(h_1-h_2),\cos(h_1-h_2))$ | ch_m06_delta_hue |
 | M07 | Доверие к углу | $q(C)=C^2/(C^2+C_0^2)$ | ch_m07_hue_confidence |
 | M08 | Нормализация долей | $\alpha_i=w_i/\sum_jw_j$, $w_i\geq0,\sum w_i>0$ | ch_m08_normalize_weights |
 | M09 | Горизонтальный результирующий вектор | $U=\sum_i\alpha_iq_i\cos h_i$ | ch_m09_horizontal_resultant |
 | M10 | Вертикальный результирующий вектор | $V=\sum_i\alpha_iq_i\sin h_i$ | ch_m10_vertical_resultant |
-| M11 | Средний оттенок | $\bar h=\operatorname{atan2}(V,U)\bmod2\pi$, если результирующий вектор ненулевой | ch_m11_mean_hue |
+| M11 | Средний оттенок | $\bar h=\text{atan2}(V,U)\bmod2\pi$, если результирующий вектор ненулевой | ch_m11_mean_hue |
 | M12 | Концентрация оттенка | $R_h=\sqrt{U^2+V^2}/(\sum_i\alpha_iq_i+\varepsilon)$ | ch_m12_hue_concentration |
 | M13 | Радиальный запас gamut | $C_{\max}(L,h)-C$, где $C_{\max}$ найден двоичным поиском на луче фиксированных $L,h$ | ch_m13_radial_gamut_margin |
 
@@ -161,7 +161,7 @@ M13 — **радиальный запас цветового охвата** пр
 | M16 | Парная гармоническая цветность | $C_{ij}=2C_iC_j/(C_i+C_j+\varepsilon)$ | ch_m16_pair_chroma |
 | M17 | Хордальное расстояние оттенков | $d_h=2|\sin(\Delta h/2)|$ | ch_m17_hue_chord |
 | M18 | Перцептивная дистанция | $D_{ij}=\sqrt{w_L\Delta L^2+w_C\Delta C^2+w_H(C_{ij}d_h)^2}$ | ch_m18_perceptual_distance |
-| M19 | Тензор метрики | $G=\operatorname{diag}(w_L,w_C,w_H C^2q(C))$ | ch_m19_metric_tensor |
+| M19 | Тензор метрики | $G=\text{diag}(w_L,w_C,w_H C^2q(C))$ | ch_m19_metric_tensor |
 | M20 | Элемент длины | $ds=\sqrt{w_LdL^2+w_CdC^2+w_HC^2q(C)dh^2}$ | ch_m20_metric_line_element |
 | M21 | Длина заданного пути | 32-точечная средняя прямоугольная квадратура интеграла $ds$ по кратчайшему прямолинейному пути в $(L,C,h)$ | ch_m21_geodesic_path_length |
 | M22 | Матрица соседства | $A_{ij}=A_{ji}=1$ для заданных неориентированных рёбер, иначе 0 | ch_m22_adjacency_matrix |
@@ -199,10 +199,10 @@ M34 использует круговое среднее для предвари
 |---|---|---|---|
 | M39 | Светлотная энергия | $E_L=\sum_i\alpha_i\lambda_{L_i}(L_i-L_i^*)^2$ | ch_m39_lightness_energy |
 | M40 | Энергия цветности | $E_C=\sum_i\alpha_i\lambda_{C_i}(C_i-C_i^*)^2$ | ch_m40_chroma_energy |
-| M41 | Энергия оттенков | $E_H=\sum_{i<j}A_{ij}\lambda_{ij}q_iq_j\,\operatorname{wrap}(\Delta h_{ij}-\theta_{ij}^*)^2$ | ch_m41_hue_energy |
+| M41 | Энергия оттенков | $E_H=\sum_{i<j}A_{ij}\lambda_{ij}q_iq_j\,\text{wrap}(\Delta h_{ij}-\theta_{ij}^*)^2$ | ch_m41_hue_energy |
 | M42 | Энергия контраста | $E_K=\sum_{(i,j)\in\mathcal B}\lambda_{ij}\max(0,\kappa_{ij}-CR_{ij})^2$ | ch_m42_contrast_energy |
 | M43 | Энергия баланса | $E_B=\|(\sum_i\alpha_iq_i\cos h_i,\sum_i\alpha_iq_i\sin h_i)-b^*\|^2$ | ch_m43_balance_energy |
-| M44 | Энергия gamut | $E_G=\sum_i\alpha_i\,\operatorname{dist}_{RGB_l}(c_i,[0,1]^3)^2$ | ch_m44_gamut_energy |
+| M44 | Энергия gamut | $E_G=\sum_i\alpha_i\,\text{dist}_{RGB_l}(c_i,[0,1]^3)^2$ | ch_m44_gamut_energy |
 | M45 | Штраф минимального разделения | $E_R=\sum_{(i,j)}\rho_{ij}\max(0,D_{\min,ij}-D_{ij})^2$ | ch_m45_minimum_separation_energy |
 | M46 | Контекстная энергия | $E_S=-\ln p$, $0<p\leq1$; недопустимое p получает большой штраф | ch_m46_context_energy |
 | M47 | Суммарная энергия | $E=\sum_{r=1}^{8}\lambda_r E_r$ | ch_m47_total_energy |
@@ -218,7 +218,7 @@ M44 измеряет сумму квадратов выхода линейных
 | M50 | Проецируемый градиентный спуск | $x_{t+1}=\Pi_{\mathcal F}(x_t-\eta\nabla f(x_t))$; градиент оценивается центральной конечной разностью | ch_m50_projected_descent |
 | M51 | Проверка положительной определённости | Проверка симметрии и ведущих главных миноров по критерию Сильвестра для матриц размера 1–3 | ch_m51_positive_definite |
 | M52 | Парето-фронт | $x$ сохраняется, если нет другого вектора критериев, доминирующего его по всем координатам и строго по одной | ch_m52_pareto_frontier |
-| M53 | Робастная конечная оценка | $\bar E+\mu\,\operatorname{Var}(E)$ по явно заданному конечному набору сценариев | ch_m53_robust_objective |
+| M53 | Робастная конечная оценка | $\bar E+\mu\,\text{Var}(E)$ по явно заданному конечному набору сценариев | ch_m53_robust_objective |
 
 M49 гарантирует минимум только на переданном конечном наборе. M50 — локальный численный метод без общей гарантии сходимости для произвольной функции. M51 применяет критерий Сильвестра; для ограниченной задачи проверять надо гессиан, ограниченный на касательное пространство допустимых направлений. M53 — оценка по конечной выборке сценариев, а не точное математическое ожидание случайной среды.
 

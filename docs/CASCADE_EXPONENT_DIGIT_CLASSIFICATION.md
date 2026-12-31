@@ -77,7 +77,7 @@ $$
 Поэтому формула $x=z^2+c^0$ не превращает сам печатный знак «x» в графему «1», «2» или «5». Корректное утверждение относится к значению переменной:
 
 $$
-\operatorname{val}(x)\in D_b.
+\text{val}(x)\in D_b.
 $$
 
 Далее, ради компактности, символ $x$ обозначает именно вычисленное значение, если отдельно не сказано, что речь идёт о графическом знаке.
@@ -258,7 +258,7 @@ $$
 
 $$
 \boxed{
-\operatorname{val}(x)=z^2+c^0\in D_{10}
+\text{val}(x)=z^2+c^0\in D_{10}
 \quad\text{при}\quad
 z\in\{-2,-1,0,1,2\},\ c\ne0.
 }
@@ -412,14 +412,14 @@ f_b:\{0,1,\ldots,N_b\}\longrightarrow D_b,
 \qquad f_b(s)=1+s^2.
 $$
 
-Множество достижимых цифровых значений — образ $\operatorname{Im}(f_b)$.
+Множество достижимых цифровых значений — образ $\text{Im}(f_b)$.
 
 ### Лемма 11.1. Строгая возрастаемость и инъективность
 
 Функция $f_b$ строго возрастает на своей области определения и потому инъективна. Следовательно:
 
 $$
-|\operatorname{Im}(f_b)|=N_b+1.
+|\text{Im}(f_b)|=N_b+1.
 $$
 
 **Доказательство через разность соседних значений.** Для каждого $s\ge0$:
@@ -461,7 +461,7 @@ $$
 Отображение
 
 $$
-\overline f_b:Z_b/{\sim}\longrightarrow\operatorname{Im}(f_b),
+\overline f_b:Z_b/{\sim}\longrightarrow\text{Im}(f_b),
 \qquad
 [z]\longmapsto1+z^2
 $$
@@ -512,30 +512,30 @@ $$
 
 Зафиксируем две разные функции классификации:
 
-- $\operatorname{GlyphClass}$ классифицирует графический знак в записи;
-- $\operatorname{ValueClass}_b$ классифицирует числовое значение в основании $b$.
+- $\text{GlyphClass}$ классифицирует графический знак в записи;
+- $\text{ValueClass}_b$ классифицирует числовое значение в основании $b$.
 
 Для буквенного идентификатора x:
 
 $$
-\operatorname{GlyphClass}(\texttt{x})=\text{Letter}.
+\text{GlyphClass}(\texttt{x})=\text{Letter}.
 $$
 
 Для вычисленного значения:
 
 $$
-\operatorname{ValueClass}_b(\operatorname{val}(x))
+\text{ValueClass}_b(\text{val}(x))
 =
 \begin{cases}
-\text{Digit},&\operatorname{val}(x)\in D_b,\\
-\text{NotDigit},&\operatorname{val}(x)\notin D_b.
+\text{Digit},&\text{val}(x)\in D_b,\\
+\text{NotDigit},&\text{val}(x)\notin D_b.
 \end{cases}
 $$
 
 При десятичном целочисленном случае с $c\ne0$:
 
 $$
-\operatorname{val}(x)\in\{1,2,5\}
+\text{val}(x)\in\{1,2,5\}
 \iff
 z\in\{-2,-1,0,1,2\}.
 $$

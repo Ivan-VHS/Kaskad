@@ -16,7 +16,7 @@ The engine is not a theorem that one palette is universally beautiful. It comput
 The public sRGB entry point accepts three finite encoded channel values in [0,1]:
 
 $$
-\mathrm{RGB}_{sRGB}=(R_s,G_s,B_s).
+\text{RGB}_{sRGB}=(R_s,G_s,B_s).
 $$
 
 The canonical internal color representation is:
@@ -144,7 +144,7 @@ $$
 6. **M06 — Shortest angular difference**
 
 $$
-\Delta h=\operatorname{atan2}(\sin(h_1-h_2),\cos(h_1-h_2)).
+\Delta h=\text{atan2}(\sin(h_1-h_2),\cos(h_1-h_2)).
 $$
 
 7. **M07 — Hue salience**
@@ -169,7 +169,7 @@ $$
 11. **M11 — Circular mean**
 
 $$
-\bar h=\operatorname{atan2}(V,U)\bmod2\pi.
+\bar h=\text{atan2}(V,U)\bmod2\pi.
 $$
 
 Undefined when the resultant vector vanishes within the engine tolerance.
@@ -322,7 +322,7 @@ $$
 
 $$
 E_H=\sum_{i<j}A_{ij}w_{ij}q_iq_j
-\operatorname{wrap}(\Delta h_{ij}-\theta^*_{ij})^2.
+\text{wrap}(\Delta h_{ij}-\theta^*_{ij})^2.
 $$
 
 42. **M42 — Contrast shortfall:**

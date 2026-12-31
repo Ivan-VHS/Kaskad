@@ -84,7 +84,7 @@ $$
 Здесь левая группа является старшей, правая — младшей. Значение вычисляется как полином по основанию `B`:
 
 $$
-\operatorname{val}(a_n k \cdots k a_0)
+\text{val}(a_n k \cdots k a_0)
 = a_nB^n + a_{n-1}B^{n-1}+\cdots+a_1B+a_0.
 $$
 
@@ -241,13 +241,13 @@ $$
 Для каждого допустимого значения `N`:
 
 $$
-\operatorname{parse}(\operatorname{format}(N))=N.
+\text{parse}(\text{format}(N))=N.
 $$
 
 Для каждого текста `s`, успешно разобранного Normalize profile:
 
 $$
-\operatorname{parse}(s)=\operatorname{parse}(\operatorname{format}(\operatorname{parse}(s))).
+\text{parse}(s)=\text{parse}(\text{format}(\text{parse}(s))).
 $$
 
 Канонизация идемпотентна на строках: `format(parse(format(parse(s)))) = format(parse(s))`. Смысловой round-trip не должен зависеть от исходного количества нулевых групп.
@@ -781,17 +781,17 @@ K3 записывает числовое значение; суффикс еди
 Для случайных значений в проверяемом диапазоне тестируются следующие инварианты:
 
 $$
-\operatorname{parse}(\operatorname{format}(x))=x,
+\text{parse}(\text{format}(x))=x,
 $$
 
 $$
-\operatorname{format}(\operatorname{parse}(\operatorname{format}(x)))=\operatorname{format}(x),
+\text{format}(\text{parse}(\text{format}(x)))=\text{format}(x),
 $$
 
 а для `op ∈ {+, −, ×}`, если результат укладывается в выбранный целевой тип:
 
 $$
-\operatorname{parse}(\operatorname{format}(x\;op\;y))=x\;op\;y.
+\text{parse}(\text{format}(x\;op\;y))=x\;op\;y.
 $$
 
 Дополнительно сравнение K3 обязано совпадать с порядком математических значений; сложение и умножение должны удовлетворять проверяемым алгебраическим законам на выбранном диапазоне; `divmod` должен удовлетворять `a=bq+r` и `0≤r<|b|`. Ошибки overflow проверяются отдельными соседними значениями за каждой границей целевого типа. Эти проверки должны использовать независимый эталон арифметики и не подменять тесты реальной реализации парсера/форматтера.
