@@ -1,5 +1,9 @@
 #include "kaskad/k3.h"
 
+#ifdef KASKAD_USE_ZIG_MUL_ADD_ABI
+#include "ivhs_kaskad_zig.h"
+#endif
+
 #include <limits.h>
 #include <stdio.h>
 #include <string.h>
@@ -384,7 +388,21 @@ k3_status k3_multiply(const k3_value *left, const k3_value *right,
     uint64_t accum[K3_MAX_GROUPS * 2U] = {0U};
     for (size_t i = 0U; i < left->length; ++i) {
         for (size_t j = 0U; j < right->length; ++j) {
+#ifdef KASKAD_USE_ZIG_MUL_ADD_ABI
+            uint64_t next_accumulator = 0u;
+            if (ivhs_kaskad_checked_mul_add_u64(
+                    (uint64_t)left->groups[i],
+                    (uint64_t)right->groups[j],
+                    accum[i + j],
+                    &next_accumulator
+                ) != 0u) {
+                return set_error(error, K3_CAPACITY_EXCEEDED,
+                                 "checked Zig multiply-add overflowed the K3 accumulator");
+            }
+            accum[i + j] = next_accumulator;
+#else
             accum[i + j] += (uint64_t)left->groups[i] * (uint64_t)right->groups[j];
+#endif
         }
     }
     for (size_t index = 0U; index < K3_MAX_GROUPS * 2U - 1U; ++index) {
