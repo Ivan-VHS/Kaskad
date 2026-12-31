@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "import_id": "KASKAD-LIBRARY-SNAPSHOT-2026-12-31",
+  "imported_at": "2026-12-31",
+  "destination": "docs/library-import/2026-12-31/",
+  "source_surface": "ChatGPT Library",
+  "purpose": "Preserve user-library research documents inside the Kaskad repository with explicit source provenance; imports are historical snapshots, not automatic replacements for repository canon.",
+  "precedence_policy": [
+    "Repository canonical source files remain authoritative when they cover the same scope and are newer or explicitly designated canonical.",
+    "Library snapshots preserve exact source history and must not overwrite repository canon without a separate reviewed migration.",
+    "The KASKAD-UCT book is a synthesis layer; it does not promote hypotheses, tests, or specifications into theorems."
+  ],
+  "sources": [
+    {
+      "repository_path": "docs/library-import/2026-12-31/KASKAD_MATHEMATICAL_STANDARD_RU_v1.1.md",
+      "source": "Library/KASKAD_MATHEMATICAL_STANDARD_RU_v1.1.md",
+      "role": "canonical standard source snapshot",
+      "source_status": "Library snapshot; imported for provenance"
+    },
+    {
+      "repository_path": "docs/library-import/2026-12-31/KASKAD_CHANGE_REGISTER_v1.1.json",
+      "source": "Library/KASKAD_CHANGE_REGISTER_v1.1.json",
+      "role": "change register source snapshot",
+      "source_status": "Library snapshot; imported for provenance"
+    },
+    {
+      "repository_path": "docs/library-import/2026-12-31/KASKAD_K3_ERRATA_v2.1.md",
+      "source": "Library/KASKAD_K3_ERRATA_v2.1.md",
+      "role": "K3 corrections source snapshot",
+      "source_status": "Library snapshot; imported for provenance"
+    },
+    {
+      "repository_path": "docs/library-import/2026-12-31/KASKAD_OKS_NEWTON_REGULATION_v0.2.md",
+      "source": "Library/Каскад_ОКС_Регламент_Ньютона_v0.2.md",
+      "role": "OCS/Newton regulation source snapshot",
+      "source_status": "Library snapshot; imported for provenance"
+    },
+    {
+      "repository_path": "docs/library-import/2026-12-31/VALIDATION_REPORT_RU.md",
+      "source": "Library/VALIDATION_REPORT_RU.md",
+      "role": "bounded validation report",
+      "source_status": "Library snapshot; imported for provenance"
+    },
+    {
+      "repository_path": "docs/library-import/2026-12-31/REPOSITORY_ADOPTION_MATRIX_RU.md",
+      "source": "Library/REPOSITORY_ADOPTION_MATRIX_RU.md",
+      "role": "repository adoption proposal",
+      "source_status": "Library snapshot; imported for provenance"
+    },
+    {
+      "repository_path": "docs/library-import/2026-12-31/KASKAD_CROSS_DOMAIN_RESEARCH_RU.md",
+      "source": "Library/KASKAD_CROSS_DOMAIN_RESEARCH_RU.md",
+      "role": "cross-domain research dossier",
+      "source_status": "Library snapshot; imported for provenance"
+    },
+    {
+      "repository_path": "docs/library-import/2026-12-31/KASKAD_MATHEMATICAL_AUDIT_2026-12-02.md",
+      "source": "Library/KASKAD_MATHEMATICAL_AUDIT_2026-12-02.md",
+      "role": "documentary mathematical audit",
+      "source_status": "Library snapshot; imported for provenance"
+    },
+    {
+      "repository_path": "docs/library-import/2026-12-31/VYUNENKO_K3_REVISED.md",
+      "source": "Library/VYUNENKO_K3_REVISED.md",
+      "role": "K3 revision 2.1 snapshot",
+      "source_status": "Library snapshot; imported for provenance"
+    },
+    {
+      "repository_path": "docs/library-import/2026-12-31/TOPK_formalnaya_teoriya_v1.md",
+      "source": "Library/TOPK_formalnaya_teoriya_v1.md",
+      "role": "TOPK formal theory source",
+      "source_status": "Library snapshot; imported for provenance"
+    },
+    {
+      "repository_path": "docs/library-import/2026-12-31/Library_KASKAD_3X_UPLIFT_v1.1.md",
+      "source": "Library/KASKAD_3X_UPLIFT_v1.1.md",
+      "role": "full Uplift 1.1 historical snapshot",
+      "source_status": "Library snapshot; imported for provenance"
+    },
+    {
+      "repository_path": "docs/library-import/2026-12-31/Library_KASKAD_SENIOR_FORMULA_SPEC_v1.0.md",
+      "source": "Library/KASKAD_SENIOR_FORMULA_SPEC_v1.0.md",
+      "role": "SeniorFormula spec snapshot",
+      "source_status": "Library snapshot; imported for provenance"
+    },
+    {
+      "repository_path": "docs/library-import/2026-12-31/README_KASKAD_3X_UPLIFT_v1.1.md",
+      "source": "Library/README.md (Kaskad 3X Uplift package)",
+      "role": "source package README",
+      "source_status": "Library snapshot; imported for provenance"
+    },
+    {
+      "repository_path": "docs/library-import/2026-12-31/K3_DIGIT_NUMBER_METADATA_CPDG.md",
+      "source": "Library/K3_DIGIT_NUMBER_METADATA_CPDG.md",
+      "role": "CPDG source specification",
+      "source_status": "Library snapshot; imported for provenance"
+    },
+    {
+      "repository_path": "docs/library-import/2026-12-31/Library_Kaskad.md",
+      "source": "Library/Kaskad.md",
+      "role": "Kaskad research-corpus overview",
+      "source_status": "Library snapshot; imported for provenance"
+    }
+  ],
+  "repository_canonical_links": [
+    "docs/VYUNENKO_THEORY.md",
+    "docs/KASKAD_3X_UPLIFT_v1.1.md",
+    "docs/KASKAD_CENTRAL_CONSOLIDATION.md",
+    "docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md",
+    "docs/K3_COUNTEREXAMPLES_AND_BOUNDARIES.md",
+    "docs/ECOSYSTEM_FULL_FORMALIZATION_ATLAS.md"
+  ],
+  "book": {
+    "edition": "book/edition.v2.json",
+    "canonical_text": "docs/KASKAD_UNIFIED_THEORY.md"
+  }
+}
