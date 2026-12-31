@@ -2,7 +2,7 @@
 
 > Cascade Edition 1.0.0 · Нормативная карта организации научных материалов.
 > **Статус:** архитектурная спецификация репозитория, не математическое доказательство.
-> **Канон K3:** \(B=1000\); \(k\) — лексический разделитель; \(S_B\) — отдельный оператор позиционного сдвига.
+> **Канон K3:** $B=1000$; $k$ — лексический разделитель; $S_B$ — отдельный оператор позиционного сдвига.
 
 ## 1. Правило разделения
 
@@ -194,7 +194,9 @@ Kaskad/
 
 KASKAD-RFM описывает снимок репозитория как типизированный набор версионированных артефактов, возможностей, зависимостей, инвариантов, ресурсных ограничений, свидетельств и provenance:
 
-\[\mathsf R_v=(A_v,\tau_v,\nu_v,\Delta_v,\mathcal C_v,\mathcal D_v,\mathcal I_v,\mathcal B_v,\mathcal E_v,\mathcal P_v).\]
+$$
+\mathsf R_v=(A_v,\tau_v,\nu_v,\Delta_v,\mathcal C_v,\mathcal D_v,\mathcal I_v,\mathcal B_v,\mathcal E_v,\mathcal P_v).
+$$
 
 Нормативный источник — [математическая модель функциональности](REPOSITORY_FUNCTIONAL_MATHEMATICS.md); машиночитаемый реестр — [REPOSITORY_FUNCTIONAL_MODEL.v1.json](REPOSITORY_FUNCTIONAL_MODEL.v1.json); схема — [kaskad-repository-functional-model.v1.schema.json](../schemas/kaskad-repository-functional-model.v1.schema.json).
 

@@ -10,12 +10,16 @@ KASKAD-RFM (Kaskad Repository Functional Mathematics) задаёт матема�
 
 ## 2. Базовый объект
 Для точной ревизии v зададим:
-\[\mathsf R_v=(A_v,\tau_v,\nu_v,\Delta_v,\mathcal C_v,\mathcal D_v,\mathcal I_v,\mathcal B_v,\mathcal E_v,\mathcal P_v).\tag{RFM-1}\]
+$$
+\mathsf R_v=(A_v,\tau_v,\nu_v,\Delta_v,\mathcal C_v,\mathcal D_v,\mathcal I_v,\mathcal B_v,\mathcal E_v,\mathcal P_v).\tag{RFM-1}
+$$
 Здесь A — конечное множество артефактов; τ — типизация; ν — версия и commit; Δ — допустимые изменения; C — возможности; D — типизированные зависимости; I — инварианты; B — бюджеты ресурсов и полномочий; E — свидетельства; P — происхождение и авторство.
 Функция возможностей задаётся частичным отображением:
-\[c_i=(id_i,X_i,Y_i,f_i,Pre_i,Post_i,Dep_i,Auth_i,B_i,E_i,s_i),\quad f_i:X_i\rightharpoonup Y_i.\tag{RFM-2}\]
+$$
+c_i=(id_i,X_i,Y_i,f_i,Pre_i,Post_i,Dep_i,Auth_i,B_i,E_i,s_i),\quad f_i:X_i\rightharpoonup Y_i.\tag{RFM-2}
+$$
 Частичность не позволяет трактовать несовместимый вход, отсутствующее полномочие или невыполненное предусловие как успех.
-Архитектура задаётся типизированным ориентированным мультиграфом \(A_v=(V_v,E_v,s,t,\tau_V,\tau_E,\partial,\lambda)\). Рёбра различают requires, implements, documents, tests, validates, derived_from, supersedes, builds_before, publishes и references. Ацикличность требуется для строгого предшествования, а не для любого графа ссылок.
+Архитектура задаётся типизированным ориентированным мультиграфом $A_v=(V_v,E_v,s,t,\tau_V,\tau_E,\partial,\lambda)$. Рёбра различают requires, implements, documents, tests, validates, derived_from, supersedes, builds_before, publishes и references. Ацикличность требуется для строгого предшествования, а не для любого графа ссылок.
 
 ## 3. Двадцать функционально-теоретических координат
 | № | Функциональная формулировка | Теоретическая опора | Формула |
@@ -58,26 +62,34 @@ KASKAD-RFM (Kaskad Repository Functional Mathematics) задаёт матема�
 Это нормативные предпосылки KASKAD-RFM, а не универсальные эмпирические законы всех репозиториев.
 
 ## 5. Композиция, динамика и операционная готовность
-Композиция \(c_j\circ c_i\) допустима, если кодомен/домен совместимы и \(Post_i\Rightarrow Pre_j\). Для сохранения инварианта механизма требуется \(I(s)\land Pre(u)\Rightarrow I(T_R(s,u))\); это не доказывает завершение или сходимость.
+Композиция $c_j\circ c_i$ допустима, если кодомен/домен совместимы и $Post_i\Rightarrow Pre_j$. Для сохранения инварианта механизма требуется $I(s)\land Pre(u)\Rightarrow I(T_R(s,u))$; это не доказывает завершение или сходимость.
 Для исполняемой возможности:
-\[Ready(c_i,R_v)=Impl_i\land Contract_i\land Dependencies_i\land RequiredTests_i\land Authority_i\land Budget_i.\tag{RFM-3}\]
+$$
+Ready(c_i,R_v)=Impl_i\land Contract_i\land Dependencies_i\land RequiredTests_i\land Authority_i\land Budget_i.\tag{RFM-3}
+$$
 Каждый член требует собственного свидетельства. Для документальных и математических возможностей задаётся свой критерий без искусственного runtime.
-Уточнение реализации спецификации на объявленной области наблюдений: \(I_k\sqsubseteq S_k\iff Traces(I_k)\subseteq Traces(S_k)\). Конечные тесты не доказывают включение всех трасс.
+Уточнение реализации спецификации на объявленной области наблюдений: $I_k\sqsubseteq S_k\iff Traces(I_k)\subseteq Traces(S_k)$. Конечные тесты не доказывают включение всех трасс.
 
 ## 6. Вектор полноты
 Восемь измерений: инвентаризация, спецификация, реализация, тесты, документация, безопасность/полномочия, эксплуатация и provenance.
-\[K_j(R_v)=\frac{|\{x\in Required_j:status(x)=DONE\}|}{|Required_j|},\quad |Required_j|>0.\tag{RFM-4}\]
-\[\mathbf K(R_v)=(K_{inventory},K_{specification},K_{implementation},K_{tests},K_{documentation},K_{security},K_{operations},K_{provenance}).\tag{RFM-5}\]
+$$
+K_j(R_v)=\frac{|\{x\in Required_j:status(x)=DONE\}|}{|Required_j|},\quad |Required_j|>0.\tag{RFM-4}
+$$
+$$
+\mathbf K(R_v)=(K_{inventory},K_{specification},K_{implementation},K_{tests},K_{documentation},K_{security},K_{operations},K_{provenance}).\tag{RFM-5}
+$$
 MISSING и UNASSESSED входят в знаменатель, но не числитель. N/A исключается только с обоснованием. DEPRECATED исключается после formal retirement и supersession. Пустой знаменатель — NOT_APPLICABLE, а не ноль или единица. Единый scalar score не используется по умолчанию; веса требуют публикации заранее.
 
 ## 7. Потенциал и свидетельства
-\[Pot(R_v)=Ext(R_v)\setminus Realized(R_v).\tag{RFM-6}\]
-План, идея или спецификация не дают статус реализации без артефакта и критериев приёмки. Свидетельства разделены: \(E_R=E_{proof}\sqcup E_{test}\sqcup E_{experiment}\sqcup E_{review}\sqcup E_{runtime}\). Один класс не повышает автоматически другой.
+$$
+Pot(R_v)=Ext(R_v)\setminus Realized(R_v).\tag{RFM-6}
+$$
+План, идея или спецификация не дают статус реализации без артефакта и критериев приёмки. Свидетельства разделены: $E_R=E_{proof}\sqcup E_{test}\sqcup E_{experiment}\sqcup E_{review}\sqcup E_{runtime}$. Один класс не повышает автоматически другой.
 
 ## 8. Следствия
-**P1.** Для каждого непустого Required_j: \(0\leq K_j\leq1\). Доказательство: DONE — подмножество Required_j.
+**P1.** Для каждого непустого Required_j: $0\leq K_j\leq1$. Доказательство: DONE — подмножество Required_j.
 **P2.** Если Ready(c_i)=1 и c_i требует c_j, то Ready(c_j)=1. Доказательство: готовность включает все обязательные зависимости.
-**P3.** \(Pot(R_v)\cap Realized(R_v)=\varnothing\). Доказательство: Pot определено как разность Ext и Realized.
+**P3.** $Pot(R_v)\cap Realized(R_v)=\varnothing$. Доказательство: Pot определено как разность Ext и Realized.
 **P4.** Конечный ациклический граф строгого предшествования допускает топологическую сортировку. Основание — импортируемый классический результат для конечных DAG, не новая теорема Kaskad.
 
 ## 9. Текущая оценка и открытые обязательства
