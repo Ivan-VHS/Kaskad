@@ -11,9 +11,9 @@
 
 Kaskad develops and documents the Vyunenko Theory K3. Its base positional object is a finite sequence of integer coefficients over the radix:
 
-\[
+$$
 B = 1000 = 10^3,\qquad N = \sum_{i=0}^{m} a_i B^i.
-\]
+$$
 
 The symbol 'k' separates adjacent thousand-based positional groups. It is a group separator, not a multiplication sign.
 
