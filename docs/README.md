@@ -31,6 +31,7 @@ Start with the [root README](../README.md) for the project purpose, K3 foundatio
 
 - [K3-BTA-01 · Bipolar trajectory alignment](07-applied-models/K3_BIPOLAR_TRAJECTORY_ALIGNMENT_AND_SIGNALIZING_ANALYSIS.md) — two-anchor equalization, localized Gaussian projection, symmetry diagnostics, discrete stability and variational formulation.
 - [Minkowski Factory — formal applied spacetime model v1](07-applied-models/MINKOWSKI_FACTORY_MODEL_V1.md) — event stations, world-lines, causal production routes, proper-time clocks, four-momentum, stress-energy flows and a bounded K3 coordinate-encoding bridge; status: proposed_formal_research_model.
+- [Minkowski Factory v2 — incomplete metric completion](07-applied-models/MINKOWSKI_FACTORY_COMPLETION_V2.md) — exact-rational metric families, attainable sign spectra, inertia and degeneracy transitions; implementation status and open research boundaries are explicit.
 - [Red Barrel Set Theory](RED_BARREL_SET_THEORY.md) — an independent geometric and dynamical model with 100 numbered formulas; it does not modify K3 axioms or positional semantics.
 - [Research index](INDEX.md) — complete navigation to theory, algebra, topology, open problems, applications and computational evidence.
 - [Kaskad system architecture](KASKAD_MATHEMATICAL_SYSTEM_ARCHITECTURE_V1.md) — claim, proof, formula and research-artifact lifecycle.
@@ -101,6 +102,7 @@ Start with the [root README](../README.md) for the project purpose, K3 foundatio
 
 - [K3-BTA-01 · Bipolar trajectory alignment](07-applied-models/K3_BIPOLAR_TRAJECTORY_ALIGNMENT_AND_SIGNALIZING_ANALYSIS.md) — two-anchor equalization, localized Gaussian projection, symmetry diagnostics, discrete stability and variational formulation.
 - [Minkowski Factory — formal applied spacetime model v1](07-applied-models/MINKOWSKI_FACTORY_MODEL_V1.md) — event stations, world-lines, causal production routes, proper-time clocks, four-momentum, stress-energy flows and a bounded K3 coordinate-encoding bridge; status: proposed_formal_research_model.
+- [Minkowski Factory v2 — incomplete metric completion](07-applied-models/MINKOWSKI_FACTORY_COMPLETION_V2.md) — exact-rational metric families, attainable sign spectra, inertia and degeneracy transitions; implementation status and open research boundaries are explicit.
 - [Red Barrel Set Theory](RED_BARREL_SET_THEORY.md) — an independent geometric and dynamical model with 100 numbered formulas; it does not modify K3 axioms or positional semantics.
 - [Research index](INDEX.md) — complete navigation to theory, algebra, topology, open problems, applications and computational evidence.
 - [Kaskad system architecture](KASKAD_MATHEMATICAL_SYSTEM_ARCHITECTURE_V1.md) — claim, proof, formula and research-artifact lifecycle.

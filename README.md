@@ -51,7 +51,8 @@ ctest --test-dir build --output-on-failure
 ## Documentation and citations
 
 - [Vyunenko Theory K3](docs/VYUNENKO_THEORY.md)
-- [Minkowski Factory — applied spacetime model](docs/07-applied-models/MINKOWSKI_FACTORY_MODEL_V1.md)
+- [Minkowski Factory — applied spacetime model v1](docs/07-applied-models/MINKOWSKI_FACTORY_MODEL_V1.md)
+- [Minkowski Factory v2 — incomplete metric completion](docs/07-applied-models/MINKOWSKI_FACTORY_COMPLETION_V2.md)
 - [Documentation index](docs/README.md)
 - [Citation metadata](CITATION.cff) and [BibTeX](CITATION.bib)
 - [Authorship and provenance](AUTHORS.md)

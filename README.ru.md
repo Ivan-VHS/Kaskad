@@ -48,7 +48,8 @@ ctest --test-dir build --output-on-failure
 ## Документация и цитирование
 
 - [Теория Вьюненко K3](docs/VYUNENKO_THEORY.md)
-- [Завод Минковского — прикладная модель пространства-времени](docs/07-applied-models/MINKOWSKI_FACTORY_MODEL_V1.md)
+- [Завод Минковского v1 — прикладная модель пространства-времени](docs/07-applied-models/MINKOWSKI_FACTORY_MODEL_V1.md)
+- [Завод Минковского v2 — теория неполной метрики](docs/07-applied-models/MINKOWSKI_FACTORY_COMPLETION_V2.md)
 - [Указатель документации](docs/README.md)
 - [Метаданные цитирования](CITATION.cff) и [BibTeX](CITATION.bib)
 - [Авторство и происхождение материалов](AUTHORS.md)

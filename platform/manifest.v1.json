@@ -262,6 +262,22 @@
         "platform/reaper/optimization_engine.rpr",
         "platform/reaper/scientific_studio_smoke.rpr"
       ]
+    },
+    {
+      "id": "minkowski-family-analysis",
+      "name": "Minkowski Factory v2 — exact metric-family and sign-spectrum analysis",
+      "domain": "applied-mathematics",
+      "status": "added_unverified",
+      "owner": "Kaskad exact-rational reference package",
+      "source": "src/kaskad_k3/minkowski_factory.py",
+      "evidence": [
+        "docs/07-applied-models/MINKOWSKI_FACTORY_COMPLETION_V2.md",
+        "src/kaskad_k3/minkowski_factory.py",
+        "tests/test_minkowski_factory.py",
+        "tests/reaper/minkowski_factory_baseline.rpr",
+        "schemas/minkowski_factory_request.v1.schema.json"
+      ],
+      "boundary": "Exact rational bounded affine quadratic families, attainable sign sets, exact inertia for concrete symmetric matrices, and complete signature spectra for independent diagonal boxes. General non-diagonal family signature spectra, curved spacetime, and a new physical theory are not implemented or claimed. Focused tests passed locally; repository CI and Reaper host execution remain external gates."
     }
   ]
 }
