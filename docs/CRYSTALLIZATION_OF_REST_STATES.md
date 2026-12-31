@@ -24,7 +24,7 @@ $$
 Допустимое поле $u$ предполагается локально абсолютно непрерывным:
 
 $$
-u\in AC_{\mathrm{loc}}(\mathbb R),
+u\in AC_{\text{loc}}(\mathbb R),
 $$
 
 с конечной энергией и граничными условиями
@@ -233,7 +233,7 @@ $$
 $$
 u_\star'(x)
 =\frac{4e^{x-x_0}}{1+e^{2(x-x_0)}}
-=2\,\operatorname{sech}(x-x_0),
+=2\,\text{sech}(x-x_0),
 $$
 
 а также
@@ -243,7 +243,7 @@ $$
 =
 \sin\left(2\arctan e^{x-x_0}\right)
 =
-\operatorname{sech}(x-x_0).
+\text{sech}(x-x_0).
 $$
 
 Следовательно,

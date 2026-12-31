@@ -56,9 +56,9 @@ $$
 и доказать
 
 $$
-\Psi_{K3}\circ\Phi_{K3}=\operatorname{id}_{\mathbb N_0},
+\Psi_{K3}\circ\Phi_{K3}=\text{id}_{\mathbb N_0},
 \qquad
-\Phi_{K3}\circ\Psi_{K3}=\operatorname{id}_{\mathcal W_{K3}}.
+\Phi_{K3}\circ\Psi_{K3}=\text{id}_{\mathcal W_{K3}}.
 $$
 
 **Статус:** базовая теорема уже доказана в трактате.
@@ -100,7 +100,7 @@ $$
 Определить интерпретацию канонических слов:
 
 $$
-I_{K3}:L_{K3}^{\mathrm{can}}\to\mathbb N_0.
+I_{K3}:L_{K3}^{\text{can}}\to\mathbb N_0.
 $$
 
 Задать порядок групп, соответствие индексов и правило завершающего $k$. Образ функции — вся $\mathbb N_0$, а биективность следует из теоремы единственности.
@@ -197,9 +197,9 @@ $$
 Для $R=\mathbb Z/1000\mathbb Z$ и $M_D=R^D$ определить
 
 $$
-\operatorname{End}_R(M_D)\cong M_D(R),
+\text{End}_R(M_D)\cong M_D(R),
 \qquad
-\operatorname{Aut}_R(M_D)\cong GL_D(R).
+\text{Aut}_R(M_D)\cong GL_D(R).
 $$
 
 Уточнить, какие матрицы сохраняют выбранные инварианты и какие сохраняют числовую оценку. Не объединять в одном «кольце операторов» все преобразования без проверки замкнутости.
