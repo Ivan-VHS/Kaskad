@@ -7,6 +7,7 @@
 > Cascade Edition 1.0.0 · Междоменные модели.
 
 - [K3-BTA-01 · Сигназилизирующий анализ траекторий](K3_BIPOLAR_TRAJECTORY_ALIGNMENT_AND_SIGNALIZING_ANALYSIS.md) — двухузловая проекция, локальная гауссова коррекция, чётная симметризация, динамический и вариационный подходы; статус research_candidate.
+- [Завод Минковского / Minkowski Factory v1](MINKOWSKI_FACTORY_MODEL_V1.md) — формальная прикладная модель событий-станций, мировых линий, причинных маршрутов, собственного времени, четырёхимпульса и потоков энергии-импульса; статус proposed_formal_research_model.
 
 - [Межпроектный мост Reaper ↔ Pytyliki](../REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md#блок-iii--межпроектный-мост-reaper--pytyliki) — телеметрия, bounded policy и Lyapunov/ISS обязательства.
 - [Верификация межпроектных контрактов](../REAPER_PYTYLIKI_FOUR_BLOCK_MATHEMATICAL_PROGRAM.md#блок-iv--спецификация-верификации-инварианты-и-эталонные-алгоритмы) — property-based свойства, IEEE 754, AVX/SSE и PCM16.
