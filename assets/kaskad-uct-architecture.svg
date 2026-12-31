@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500" role="img" aria-labelledby="title desc">
+<title id="title">Архитектура Единой теории Каскада KASKAD-UCT</title>
+<desc id="desc">Метатеория объединяет числовое и доменное ядро, аналитические и структурные теории, прикладные модели и доказательную инфраструктуру; книга является производной издательской проекцией.</desc>
+<defs>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11 z" fill="#555"/></marker>
+  <style>
+    .title { font-family: 'Liberation Serif', Georgia, serif; font-size: 30px; fill: #202020; }
+    .head { font-family: 'Liberation Serif', Georgia, serif; font-size: 21px; font-weight: bold; fill: #222; }
+    .body { font-family: 'Liberation Serif', Georgia, serif; font-size: 18px; fill: #222; }
+    .light { fill: #fff; }
+    .box { stroke: #343434; stroke-width: 2; rx: 22; ry: 22; }
+    .arrow { fill: none; stroke: #555; stroke-width: 2.5; marker-end: url(#arrow); }
+  </style>
+</defs>
+<rect x="0" y="0" width="1000" height="1500" fill="#fff"/>
+<text class="title" x="500" y="52" text-anchor="middle">ЕДИНАЯ ТЕОРИЯ КАСКАДА · KASKAD-UCT</text>
+<rect class="box" x="70" y="92" width="860" height="128" fill="#202020" stroke="#C9A227" stroke-width="4"/>
+<text class="head light" x="500" y="140" text-anchor="middle">KASKAD-UCT</text>
+<text class="body light" x="500" y="174" text-anchor="middle">Единая каскадная метатеория</text>
+<text class="body light" x="500" y="202" text-anchor="middle">Типы · мосты · композиция · доказательства · происхождение</text>
+<path class="arrow" d="M500 220 V258"/>
+<rect class="box" x="70" y="270" width="860" height="118" fill="#F1E5BE"/>
+<text class="head" x="500" y="314" text-anchor="middle">ОБЩИЙ МЕТАУРОВЕНЬ</text>
+<text class="body" x="500" y="348" text-anchor="middle">Паспорта локальных теорий · типизированный граф сущностей и зависимостей</text>
+<text class="body" x="500" y="376" text-anchor="middle">Контракты межтеоретических мостов · реестры · версии · provenance</text>
+<path class="arrow" d="M500 388 V428"/>
+<rect class="box" x="70" y="440" width="860" height="150" fill="#E5EEE9"/>
+<text class="head" x="500" y="480" text-anchor="middle">ЧИСЛОВОЕ И ДОМЕННОЕ ЯДРО</text>
+<text class="body" x="500" y="518" text-anchor="middle">K3 — точные позиционные целые, основание 1000, арифметика и ультраметрия</text>
+<text class="body" x="500" y="550" text-anchor="middle">KMM — Integer · Quantity · Linear · Statistics · Signal · System · Formal</text>
+<text class="body" x="500" y="578" text-anchor="middle">CPDG — метаданные · предикаты · зависимости · инвалидация</text>
+<path class="arrow" d="M500 590 V630"/>
+<rect class="box" x="70" y="642" width="860" height="150" fill="#E8EDF2"/>
+<text class="head" x="500" y="682" text-anchor="middle">АНАЛИТИЧЕСКИЕ И ФОРМАЛЬНЫЕ ТЕОРИИ</text>
+<text class="body" x="500" y="720" text-anchor="middle">ОКС / Регламент Ньютона — операторы, тензоры, комплексы и когомологии</text>
+<text class="body" x="500" y="752" text-anchor="middle">ТОПК — типизированное постоянное отображение и границы метауровня</text>
+<text class="body" x="500" y="780" text-anchor="middle">SeniorFormula — обобщение, специализация и критерии улучшения</text>
+<path class="arrow" d="M500 792 V832"/>
+<rect class="box" x="70" y="844" width="860" height="118" fill="#EEE8F3"/>
+<text class="head" x="500" y="888" text-anchor="middle">СТРУКТУРНЫЕ И НЕЗАВИСИМЫЕ НАПРАВЛЕНИЯ</text>
+<text class="body" x="500" y="924" text-anchor="middle">KASKAD-SIT · K3-ETM-25 · K3-Ω · KFW · Gauss Sea · Red Barrel</text>
+<text class="body" x="500" y="950" text-anchor="middle">Социоинформационные модели и отдельные аксиоматики</text>
+<path class="arrow" d="M500 962 V1002"/>
+<rect class="box" x="70" y="1014" width="860" height="126" fill="#E2EEE9"/>
+<text class="head" x="500" y="1056" text-anchor="middle">ПРИКЛАДНЫЕ МОДЕЛИ И МЕЖДОМЕННЫЕ МОСТЫ</text>
+<text class="body" x="500" y="1092" text-anchor="middle">Reaper · Pytyliki · Duck OS · OPlague · VentuSample · Kaskad × Leibniz</text>
+<text class="body" x="500" y="1124" text-anchor="middle">Математические контракты не равны сертификатам корректности кода</text>
+<path class="arrow" d="M500 1140 V1180"/>
+<rect class="box" x="70" y="1192" width="860" height="150" fill="#DDE8EF"/>
+<text class="head" x="500" y="1232" text-anchor="middle">ДОКАЗАТЕЛЬНАЯ И ВЕРСИОННАЯ ИНФРАСТРУКТУРА</text>
+<text class="body" x="500" y="1270" text-anchor="middle">Определения · теоремы · гипотезы · контрпримеры · доказательства</text>
+<text class="body" x="500" y="1302" text-anchor="middle">Тесты · эксперименты · реализации · независимый review</text>
+<text class="body" x="500" y="1334" text-anchor="middle">Источники · граф зависимостей · инвалидация после изменений</text>
+<path class="arrow" d="M500 1342 V1372"/>
+<rect class="box" x="70" y="1384" width="860" height="96" fill="#202020" stroke="#C9A227" stroke-width="4"/>
+<text class="head light" x="500" y="1420" text-anchor="middle">МАТЕМАТИЧЕСКАЯ БИБЛИОТЕКА KASKAD</text>
+<text class="body light" x="500" y="1452" text-anchor="middle">Том 1 — Теория Вьюненко K3 · Том 2 — Единая теория Каскада</text>
+</svg>
