@@ -13,7 +13,7 @@ add_library(kaskad_k3_native STATIC
     include/kaskad/k3.h
 )
 target_include_directories(kaskad_k3_native PUBLIC
-    \${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
 if(MSVC)
