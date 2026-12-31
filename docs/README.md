@@ -30,6 +30,7 @@ Start with the [root README](../README.md) for the project purpose, K3 foundatio
 - [Legacy ecosystem adoption](LEGACY_ECOSYSTEM_ADOPTION_V1.md) — recovered K3 research lineage, evidence hierarchy and cross-repository ownership.
 
 - [K3-BTA-01 · Bipolar trajectory alignment](07-applied-models/K3_BIPOLAR_TRAJECTORY_ALIGNMENT_AND_SIGNALIZING_ANALYSIS.md) — two-anchor equalization, localized Gaussian projection, symmetry diagnostics, discrete stability and variational formulation.
+- [Minkowski Factory — formal applied spacetime model v1](07-applied-models/MINKOWSKI_FACTORY_MODEL_V1.md) — event stations, world-lines, causal production routes, proper-time clocks, four-momentum, stress-energy flows and a bounded K3 coordinate-encoding bridge; status: proposed_formal_research_model.
 - [Red Barrel Set Theory](RED_BARREL_SET_THEORY.md) — an independent geometric and dynamical model with 100 numbered formulas; it does not modify K3 axioms or positional semantics.
 - [Research index](INDEX.md) — complete navigation to theory, algebra, topology, open problems, applications and computational evidence.
 - [Kaskad system architecture](KASKAD_MATHEMATICAL_SYSTEM_ARCHITECTURE_V1.md) — claim, proof, formula and research-artifact lifecycle.
