@@ -28,6 +28,12 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+      - name: Set up Node for documentation checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check canonical math rendering in every Markdown file
+        run: node scripts/check-math-rendering.mjs
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
