@@ -53,7 +53,7 @@
 - Адреса и размеры должны иметь явно назначенную ширину; нельзя смешивать signed и unsigned интерпретации без преобразования.
 - Для интервалов верхняя граница исключительная.
 - Для арены используется выравнивание 64 байта; для страниц — 4096 байт. Значения и единицы сохраняются раздельно.
-- В x86-64-профиле пользовательская верхняя граница адреса записана как \(2^{47}\); в проверке диапазона учитывается сама граница, а не десятичная длина строки адреса.
+- В x86-64-профиле пользовательская верхняя граница адреса записана как $2^{47}$; в проверке диапазона учитывается сама граница, а не десятичная длина строки адреса.
 - В AArch64 модель гранулы допускает 4 KiB и 16 KiB. Это отдельная архитектурная ветвь, не перенумерация x86-64 страниц.
 - Модель атомарного порядка различает relaxed, acquire, release, acq_rel и seq_cst. Их нельзя сортировать по простой числовой «силе» без таблицы совместимости для конкретной операции.
 
@@ -88,9 +88,9 @@
 
 Для доказательства join-свойств должен существовать полный порядок на значениях. Рекомендуемый ключ:
 
-\[
+$$
 K(r)=(clock(r),actor(r),valueKey(r)).
-\]
+$$
 
 Операция merge задаётся как максимум по этому ключу. Требуется:
 1. valueKey детерминирован и инъективен на семантических значениях;
@@ -118,12 +118,12 @@ K(r)=(clock(r),actor(r),valueKey(r)).
 
 Для 16-битных слов заголовка вычисляется one’s-complement сумма с переносом старших разрядов обратно в младшие:
 
-\[
+$$
 s_{n+1}=(s_n+w_n)\bmod 2^{16}
 +\left\lfloor\frac{s_n+w_n}{2^{16}}\right\rfloor.
-\]
+$$
 
-После обработки заголовка валидная сумма равна \(2^{16}-1\). Должны быть отдельно проверены длина заголовка и заявленная полная длина пакета.
+После обработки заголовка валидная сумма равна $2^{16}-1$. Должны быть отдельно проверены длина заголовка и заявленная полная длина пакета.
 
 ### 5.3. TCP sequence arithmetic
 
@@ -157,10 +157,10 @@ s_{n+1}=(s_n+w_n)\bmod 2^{16}
 Источники: duckos/security/capabilities.rpr, capability_broker.rpr, mac.rpr, trust.rpr.
 
 Формальная модель:
-- множество грантов \(G\);
-- требуемое действие \(a\);
-- субъект \(p\);
-- объект \(o\);
+- множество грантов $G$;
+- требуемое действие $a$;
+- субъект $p$;
+- объект $o$;
 - разрешение истинно только при точном совпадении тройки;
 - множество прав потомка является подмножеством родительского;
 - deny-default применяется при отсутствии соответствующего правила.
@@ -208,7 +208,7 @@ BAV имеет отдельные объекты:
 | duckos/ui/config.rpr | Типизированная конфигурация UI | Значение проверяется против допустимого набора/диапазона | Настройка сама не изменяет kernel |
 | duckos/ui/theme.rpr | Семантические design tokens | Token role и значение различаются; system identity сохраняется | Токены не являются рендерером |
 | duckos/ui/motion.rpr | Состояние motion/reduced-motion и frame budget | Reduced motion переводит spatial motion в static | Policy |
-| duckos/ui/physics.rpr | Дискретная пружинная динамика | \(dt\) ограничен 0.032 s; mass/stiffness/damping допустимы | Нужна отдельная stability proof |
+| duckos/ui/physics.rpr | Дискретная пружинная динамика | $dt$ ограничен 0.032 s; mass/stiffness/damping допустимы | Нужна отдельная stability proof |
 | duckos/ui/canvas.rpr | Приоритет доступных canvas backend | WebGPU → DirectX 12 → Metal → CPU fallback | Только selection, нет draw submission |
 | duckos/ui/native_bridge.rpr | Versioned event envelope | sequence строго следующий; event name перечислен; payload size bounded | Аутентификация и транспорт внешние |
 | duckos/ui/shell_policy.rpr | Политика оболочки и capability-bound actions | UI-origin не получает привилегии автоматически | Не kernel security |
@@ -234,9 +234,9 @@ BAV имеет отдельные объекты:
 
 Модель игровой сессии — конечный автомат:
 
-\[
+$$
 idle\to starting\to active/background\to restoring\to idle.
-\]
+$$
 
 Переходы должны быть идемпотентными, а результат policy transition — декларативным планом. План не означает, что операционная система изменила CPU affinity, приоритет, power plan, fan curve, GPU clocks, process state, interrupt routing или network queues.
 
@@ -250,17 +250,17 @@ idle\to starting\to active/background\to restoring\to idle.
 
 Разделять три функции:
 
-\[
+$$
 Parse:Bytes\rightharpoonup HeaderMetadata,
-\]
+$$
 
-\[
+$$
 Plan:HeaderMetadata\times Profile\rightharpoonup LaunchPlan,
-\]
+$$
 
-\[
+$$
 Execute:LaunchPlan\times Runtime\times Authority\rightharpoonup Process.
-\]
+$$
 
 Успех Parse не влечёт успех Plan, а Plan не влечёт Execute. Статические imports, секции, subsystem, machine type, префикс и путь DLL — предметы анализа и проверки границ. Без mapping, relocation, import resolution, TLS, SEH/VEH, ABI и kernel process model нельзя говорить о native execution compatibility.
 
@@ -293,9 +293,9 @@ Execute:LaunchPlan\times Runtime\times Authority\rightharpoonup Process.
 
 Общая форма отчёта:
 
-\[
+$$
 R=(schema,tool,version,commit,inputDigest,platform,result,limitations).
-\]
+$$
 
 Результат остаётся во владении исходного инструмента; общий envelope добавляет только происхождение и ограничения. SHA-256 digest доказывает byte identity, но не подпись, авторство, правдивость вывода или цепочку хранения. Если версия неизвестна, используется явное unknown, а не догадка.
 
@@ -403,7 +403,7 @@ R=(schema,tool,version,commit,inputDigest,platform,result,limitations).
 4. **TCP sequence wrap:** заменить нециклическое сравнение на корректную serial arithmetic для 32-битного пространства.
 5. **DMA lifecycle:** доказать ownership handoff, completion, cancellation и release under device failure.
 6. **Journal durability:** определить filesystem/block-device flush ordering, atomic sector assumptions and recovery certificates.
-7. **Spring stability:** описать области устойчивости по параметрам \(k,c,m,\Delta t\), а не только ограничения входа.
+7. **Spring stability:** описать области устойчивости по параметрам $k,c,m,\Delta t$, а не только ограничения входа.
 8. **Atomic ordering:** связать contract table с выбранным compiler/ISA mapping и тестами litmus.
 9. **MMIO and interrupt safety:** определить права и lifetime region mapping, memory ordering, IRQ context and teardown.
 10. **Syscall refinement:** построить refinement proof от DABI64 descriptor до native syscall dispatch and return.

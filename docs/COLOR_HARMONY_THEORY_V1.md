@@ -15,15 +15,15 @@ The engine is not a theorem that one palette is universally beautiful. It comput
 
 The public sRGB entry point accepts three finite encoded channel values in [0,1]:
 
-\[
+$$
 \mathrm{RGB}_{sRGB}=(R_s,G_s,B_s).
-\]
+$$
 
 The canonical internal color representation is:
 
-\[
+$$
 \mathbf c=(L,C,h),
-\]
+$$
 
 where L is OKLab lightness, C = sqrt(a²+b²) is OKLab chroma, and h = atan2(b,a) mod 2π is hue in radians.
 
@@ -33,16 +33,16 @@ Angles are radians throughout the .rpr API. A UI may display degrees, but must c
 
 ### PILLAR 01 — Cyclic Chromatic Manifold (CCM)
 
-\[
+$$
 \mathcal M=\mathbb R\times\bigl([0,\infty)\times S^1\bigr)/\sim,\qquad
 (0,h)\sim(0,h')\ \text{for all }h,h'\in S^1.
-\]
+$$
 
 For C > 0, hue belongs to S¹, so 0 and 2π are the same point. At C = 0 all hue labels are identified as one neutral point. Away from that neutral stratum the coordinate space is a 3D manifold; the neutral point is the polar-coordinate singular stratum. Hue salience tends to zero with chroma:
 
-\[
+$$
 q(C)=\frac{C^2}{C^2+C_0^2},\qquad \lim_{C\to0}q(C)=0.
-\]
+$$
 
 The manifold is a coordinate model, not a claim that device gamut is a perfect cylinder. The actual display gamut is an irregular constrained subset.
 
@@ -50,14 +50,14 @@ The manifold is a coordinate model, not a claim that device gamut is a perfect c
 
 A local diagonal metric is:
 
-\[
+$$
 G(L,C,h)=
 \begin{bmatrix}
 w_L&0&0\\
 0&w_C&0\\
 0&0&w_H C^2 q(C)
 \end{bmatrix}.
-\]
+$$
 
 For strictly positive weights and C > 0, the tensor is positive definite. At C = 0, the hue component vanishes intentionally: hue is not perceptually identifiable for a neutral color under this model. Thus this is a Riemannian metric on the non-neutral stratum and a degenerate extension at the neutral stratum.
 
@@ -67,15 +67,15 @@ The line element is ds² = d𝒙ᵀGd𝒙. The implemented finite pair metric an
 
 Cyclic rotations act by:
 
-\[
+$$
 \rho_\varphi(h)=(h+\varphi)\bmod2\pi,
-\]
+$$
 
 and reflections act by:
 
-\[
+$$
 \sigma_\alpha(h)=(2\alpha-h)\bmod2\pi.
-\]
+$$
 
 A finite group orbit is O_G(h) = {g(h) : g ∈ G}. Complementary, triadic and tetradic schemes are special cases. User-defined offsets permit asymmetric schemes that are not restricted to regular polygons.
 
@@ -83,9 +83,9 @@ A finite group orbit is O_G(h) = {g(h) : g ∈ G}. Complementary, triadic and te
 
 For a palette P = (c₁,…,cₙ), define a nonnegative cost as a weighted sum of explicit terms:
 
-\[
+$$
 E(P)=\sum_{r=1}^{m}\lambda_r E_r(P),\qquad \lambda_r\geq0.
-\]
+$$
 
 The terms can encode lightness/chroma targets, angular relationships, contrast constraints, balance, gamut limits, redundancy and context. Different design briefs use different terms and weights. The engine exposes energy components instead of asserting one universal aesthetic law.
 
@@ -97,17 +97,17 @@ The identifiers M01–M53 are stable public API identifiers. The catalogue in mo
 
 1. **M01 — sRGB decoding**
 
-\[
+$$
 f(x)=
 \begin{cases}
 x/12.92,&x\leq0.04045\\
 ((x+0.055)/1.055)^{2.4},&x>0.04045.
 \end{cases}
-\]
+$$
 
 2. **M02 — Linear sRGB to XYZ D65**
 
-\[
+$$
 \begin{bmatrix}X\\Y\\Z\end{bmatrix}=
 \begin{bmatrix}
 .4124564&.3575761&.1804375\\
@@ -115,18 +115,18 @@ x/12.92,&x\leq0.04045\\
 .0193339&.1191920&.9503041
 \end{bmatrix}
 \begin{bmatrix}R\\G\\B\end{bmatrix}.
-\]
+$$
 
 3. **M03 — XYZ to OKLab**
 
-\[
+$$
 (l,m,s)=M_1(X,Y,Z)^{1/3},\qquad
 (L,a,b)=M_2(l,m,s),
-\]
+$$
 
 with the D65 coefficients:
 
-\[
+$$
 \begin{aligned}
 l&=\sqrt[3]{.8189330101X+.3618667424Y-.1288597137Z},\\
 m&=\sqrt[3]{.0329845436X+.9293118715Y+.0361456387Z},\\
@@ -135,7 +135,7 @@ L&=.2104542553l+.7936177850m-.0040720468s,\\
 a&=1.9779984951l-2.4285922050m+.4505937099s,\\
 b&=.0259040371l+.7827717662m-.8086757660s.
 \end{aligned}
-\]
+$$
 
 4. **M04 — Chroma:** C = sqrt(a²+b²).
 
@@ -143,54 +143,54 @@ b&=.0259040371l+.7827717662m-.8086757660s.
 
 6. **M06 — Shortest angular difference**
 
-\[
+$$
 \Delta h=\operatorname{atan2}(\sin(h_1-h_2),\cos(h_1-h_2)).
-\]
+$$
 
 7. **M07 — Hue salience**
 
-\[
+$$
 q(C)=\frac{C^2}{C^2+C_0^2}.
-\]
+$$
 
 8. **M08 — Composition-weight normalization**
 
-\[
+$$
 \alpha_i=\frac{w_i}{\sum_jw_j},\quad w_i\geq0,\quad \sum_jw_j>0.
-\]
+$$
 
 9–10. **M09/M10 — Hue resultant components**
 
-\[
+$$
 U=\sum_i\alpha_iq_i\cos h_i,\qquad
 V=\sum_i\alpha_iq_i\sin h_i.
-\]
+$$
 
 11. **M11 — Circular mean**
 
-\[
+$$
 \bar h=\operatorname{atan2}(V,U)\bmod2\pi.
-\]
+$$
 
 Undefined when the resultant vector vanishes within the engine tolerance.
 
 12. **M12 — Hue concentration**
 
-\[
+$$
 R_h=\frac{\sqrt{U^2+V^2}}{\sum_i\alpha_iq_i}.
-\]
+$$
 
 Returns zero when all hue salience is negligible.
 
 13. **M13 — Sampled gamut margin**
 
-\[
+$$
 m(\mathbf c)=s\min_{\mathbf g\in B}d_G(\mathbf c,\mathbf g),
 \quad s=
 \begin{cases}
 +1&\text{declared inside}\\-1&\text{declared outside}.
 \end{cases}
-\]
+$$
 
 This is distance to supplied boundary samples, not an exact point-to-polytope distance or automatic gamut classifier. The caller supplies boundary samples and the inside/outside classification.
 
@@ -202,37 +202,37 @@ This is distance to supplied boundary samples, not an exact point-to-polytope di
 
 16. **M16 — Pair harmonic chroma:**
 
-\[
+$$
 C_{12}=\frac{2C_1C_2}{C_1+C_2},
-\]
+$$
 
 with zero for a zero denominator.
 
 17. **M17 — Hue chord:**
 
-\[
+$$
 d_h=2\left|\sin\frac{\Delta h}{2}\right|.
-\]
+$$
 
 18. **M18 — Pair distance:**
 
-\[
+$$
 D_{12}^2=w_L(\Delta L)^2+w_C(\Delta C)^2+w_H C_{12}^2d_h^2.
-\]
+$$
 
 19. **M19 — Anisotropic metric tensor:** diagonal G(L,C,h) defined in Pillar 02.
 
 20. **M20 — Local line element:**
 
-\[
+$$
 ds=\sqrt{\max(0,d\mathbf x^\top Gd\mathbf x)}.
-\]
+$$
 
 21. **M21 — Polyline geodesic estimate:**
 
-\[
+$$
 \widehat d_G(\gamma)=\sum_{k=0}^{N-1}D(\gamma_k,\gamma_{k+1}).
-\]
+$$
 
 This is a discretized path-length estimate; accuracy depends on path sampling.
 
@@ -240,9 +240,9 @@ This is a discretized path-length estimate; accuracy depends on path sampling.
 
 23. **M23 — Graph-weighted mean squared distance:**
 
-\[
+$$
 D_P=\frac{\sum_{i<j}A_{ij}D_{ij}^2}{\sum_{i<j}A_{ij}},
-\]
+$$
 
 with zero when no pair is connected.
 
@@ -250,15 +250,15 @@ with zero when no pair is connected.
 
 25. **M25 — Luminance contrast ratio:**
 
-\[
+$$
 CR=\frac{\max(Y_1,Y_2)+0.05}{\min(Y_1,Y_2)+0.05}.
-\]
+$$
 
 26. **M26 — CVD-transformed minimum pair distance:**
 
-\[
+$$
 D_{\min}^{CVD}=\min_{T\in\mathcal T}D(T(c_1),T(c_2)).
-\]
+$$
 
 The caller supplies transformation matrices acting on linear sRGB values. This model does not claim that one fixed matrix family captures every observer or viewing condition.
 
@@ -266,15 +266,15 @@ The caller supplies transformation matrices acting on linear sRGB values. This m
 
 27. **M27 — Regular n-fold scheme:**
 
-\[
+$$
 h_k=(h_0+2\pi k/n)\bmod2\pi.
-\]
+$$
 
 28. **M28 — Asymmetric offset scheme:**
 
-\[
+$$
 h_k=(h_0+\varphi_k)\bmod2\pi.
-\]
+$$
 
 29. **M29 — Complement:** {h, h+π}.
 
@@ -292,15 +292,15 @@ h_k=(h_0+\varphi_k)\bmod2\pi.
 
 36. **M36 — Gap variance:**
 
-\[
+$$
 V_g=\frac1n\sum_k(g_k-2\pi/n)^2.
-\]
+$$
 
 37. **M37 — Gap entropy:**
 
-\[
+$$
 H_g=-\sum_k p_k\ln p_k,\qquad p_k=g_k/(2\pi).
-\]
+$$
 
 38. **M38 — Phase alignment:** maximum mean cosine alignment over a 360-point phase grid.
 
@@ -308,48 +308,48 @@ H_g=-\sum_k p_k\ln p_k,\qquad p_k=g_k/(2\pi).
 
 39. **M39 — Lightness energy:**
 
-\[
+$$
 E_L=\sum_i\alpha_i\lambda_i(L_i-L_i^*)^2.
-\]
+$$
 
 40. **M40 — Chroma energy:**
 
-\[
+$$
 E_C=\sum_i\alpha_i\mu_i(C_i-C_i^*)^2.
-\]
+$$
 
 41. **M41 — Hue energy:**
 
-\[
+$$
 E_H=\sum_{i<j}A_{ij}w_{ij}q_iq_j
 \operatorname{wrap}(\Delta h_{ij}-\theta^*_{ij})^2.
-\]
+$$
 
 42. **M42 — Contrast shortfall:**
 
-\[
+$$
 E_K=\sum_{(i,j)}\lambda_{ij}\max(0,\kappa_{ij}-CR_{ij})^2.
-\]
+$$
 
 43. **M43 — Chromatic-balance energy:**
 
-\[
+$$
 E_B=\left\|
 \sum_i\alpha_iC_i(\cos h_i,\sin h_i)-b^*
 \right\|^2.
-\]
+$$
 
 44. **M44 — Gamut violation energy:**
 
-\[
+$$
 E_G=\sum_i\lambda_i\max(0,-m_i)^2.
-\]
+$$
 
 45. **M45 — Redundancy energy:**
 
-\[
+$$
 E_R=\sum_{i<j}\rho_{ij}\max(0,D_{\min}-D_{ij})^2.
-\]
+$$
 
 46. **M46 — Semantic potential:** E_S = −ln p, defined only for 0 < p ≤ 1. The probability is supplied by a context model or human-authored configuration; it is not inferred by this kernel.
 
@@ -357,9 +357,9 @@ E_R=\sum_{i<j}\rho_{ij}\max(0,D_{\min}-D_{ij})^2.
 
 48. **M48 — Normalized energy index:**
 
-\[
+$$
 H=\exp(-E/E_0),\qquad E\geq0,\ E_0>0.
-\]
+$$
 
 The returned number is a normalized model index, not a validated universal psychometric beauty scale.
 
@@ -369,9 +369,9 @@ The returned number is a normalized model index, not a validated universal psych
 
 50. **M50 — Projected diagonal-metric step:**
 
-\[
+$$
 x_{t+1}=\Pi_{[l,u]}(x_t-\eta M^{-1}\nabla E(x_t)).
-\]
+$$
 
 The routine performs one step; convergence requires an external bounded iteration policy.
 
@@ -381,9 +381,9 @@ The routine performs one step; convergence requires an external bounded iteratio
 
 53. **M53 — Mean-variance robust sample objective:**
 
-\[
+$$
 J=\bar E+\mu\frac1N\sum_{k=1}^N(E_k-\bar E)^2,\qquad\mu\geq0.
-\]
+$$
 
 The result is a finite-sample robustness statistic, not a worst-case guarantee.
 
@@ -410,28 +410,28 @@ The low-level M01–M53 exports are available for custom workflows. Inputs are e
 
 The implementation also converts polar OKLab coordinates back to sRGB. For a = C cos(h), b = C sin(h), it computes:
 
-\[
+$$
 \begin{aligned}
 l'&=L+.3963377774a+.2158037573b,\\
 m'&=L-.1055613458a-.0638541728b,\\
 s'&=L-.0894841775a-1.2914855480b,\\
 (l,m,s)&=((l')^3,(m')^3,(s')^3).
 \end{aligned}
-\]
+$$
 
 Then the inverse OKLab matrix gives XYZ:
 
-\[
+$$
 \begin{aligned}
 X&=1.2270138511l-.5577999807m+.2812561490s,\\
 Y&=-.0405801784l+1.1122568696m-.0716766787s,\\
 Z&=-.0763812845l-.4214819784m+1.5861632204s.
 \end{aligned}
-\]
+$$
 
 The inverse of the M02 D65 matrix gives linear sRGB:
 
-\[
+$$
 \begin{bmatrix}R\\G\\B\end{bmatrix}=
 \begin{bmatrix}
 3.24045484&-1.53713885&-.49853155\\
@@ -439,7 +439,7 @@ The inverse of the M02 D65 matrix gives linear sRGB:
 .05564342&-.20402585&1.05722516
 \end{bmatrix}
 \begin{bmatrix}X\\Y\\Z\end{bmatrix}.
-\]
+$$
 
 The standard sRGB encoding transfer function is then applied. color_to_srgb rejects channels outside [0,1] by more than a small numerical tolerance; it only clamps floating-point overshoot within that tolerance.
 
@@ -465,9 +465,9 @@ The following are conditional mathematical statements about the formal model. Th
 **CH-THM-002 — common hue rotation.** Suppose each angular term is a function only of wrapped pairwise differences. Under hᵢ' = hᵢ + φ, each difference becomes (hᵢ+φ)−(hⱼ+φ)=hᵢ−hⱼ. Its wrapped value and every pairwise angular term are unchanged. Their finite sum is unchanged. The complete objective is invariant only when its non-angular terms and feasible set are also invariant under the same rotation.
 
 **CH-THM-003 — neutral hue salience.** For C₀>0,
-\[
+$$
 0\leq q(C)=\frac{C^2}{C^2+C_0^2}\leq\frac{C^2}{C_0^2}.
-\]
+$$
 The upper bound tends to zero as C→0, so by the squeeze theorem q(C)→0. This proves the declared salience limit, not a universal model of human color perception.
 
 **CH-THM-004 — strict local minimum.** Let x* be a stationary feasible point of a twice continuously differentiable objective. Assume the Hessian restricted to the feasible tangent space is positive definite. Then there is m>0 such that the restricted quadratic form is at least m‖v‖² for every tangent direction v. Taylor expansion gives E(x*+v)−E(x*) = ½vᵀHv + o(‖v‖²), which is positive for every sufficiently small nonzero feasible displacement. Thus x* is a strict local minimum. For equality-constrained problems, regularity and the correct restricted (Lagrangian) Hessian must be used. The implementation check expects the caller to supply the gradient and Hessian in the relevant local coordinates (or tangent basis).
@@ -484,9 +484,9 @@ The implementation checks some finite predicates and numerical conditions; it is
 **CH-THM-002 — common hue rotation.** Suppose each angular term is a function only of wrapped pairwise differences. Under hᵢ' = hᵢ + φ, each difference becomes (hᵢ+φ)−(hⱼ+φ)=hᵢ−hⱼ. Its wrapped value and every pairwise angular term are unchanged. Their finite sum is unchanged. The complete objective is invariant only when its non-angular terms and feasible set are also invariant under the same rotation.
 
 **CH-THM-003 — neutral hue salience.** For C₀>0,
-\[
+$$
 0\leq q(C)=\frac{C^2}{C^2+C_0^2}\leq\frac{C^2}{C_0^2}.
-\]
+$$
 The upper bound tends to zero as C→0, so by the squeeze theorem q(C)→0. This proves the declared salience limit, not a universal model of human color perception.
 
 **CH-THM-004 — strict local minimum.** Let x* be a stationary feasible point of a twice continuously differentiable objective. Assume the Hessian restricted to the feasible tangent space is positive definite. Then there is m>0 such that the restricted quadratic form is at least m‖v‖² for every tangent direction v. Taylor expansion gives E(x*+v)−E(x*) = ½vᵀHv + o(‖v‖²), which is positive for every sufficiently small nonzero feasible displacement. Thus x* is a strict local minimum. For equality-constrained problems, regularity and the correct restricted (Lagrangian) Hessian must be used.
