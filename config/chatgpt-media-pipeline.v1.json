@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "project": "Kaskad",
+  "role": "Mathematical visualization and research communication pipeline",
+  "asset_domains": [
+    "Finite base-1000 cascade arithmetic and positional group separators",
+    "Formal definitions, assumptions, theorem statements and proof obligations",
+    "Exact finite examples, reproducible computations and typed theory bridges"
+  ],
+  "visual_identity": "minimal mathematical film graphics; clear typesetting; deliberate transitions between finite groups",
+  "continuity_locks": [
+    "Preserve mathematical definitions, symbols, assumptions and quantifiers exactly.",
+    "The symbol k is a group separator in the documented notation, not a multiplication sign.",
+    "Never animate an unproven claim as if it were a proved theorem."
+  ],
+  "quality_gates": [
+    "Every formula is checked against the source definition and typeset legibly.",
+    "Computational evidence is distinguished from a general proof.",
+    "Use exact finite values and identify the range of any experiment."
+  ],
+  "generation": {
+    "gif": {
+      "default_duration_seconds": 4,
+      "max_duration_seconds": 8,
+      "default_fps": 12,
+      "default_aspect_ratio": "1:1",
+      "aspect_ratios": [
+        "1:1",
+        "4:5",
+        "9:16",
+        "16:9"
+      ]
+    },
+    "video": {
+      "default_duration_seconds": 30,
+      "max_duration_seconds": 180,
+      "default_fps": 24,
+      "default_aspect_ratio": "16:9",
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:5",
+        "21:9"
+      ]
+    }
+  },
+  "limits": {
+    "max_frames": 2400,
+    "max_dimension": 4096,
+    "max_output_bytes": 1073741824
+  }
+}
