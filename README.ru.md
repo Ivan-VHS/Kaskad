@@ -41,11 +41,11 @@ KASKAD-UCT — типизированная метатеория для соед
 
 ## Быстрый старт
 
-Требуется Python 3.11+.
+Требуется Reaper CLI/runtime для исследовательских модулей `.rpr`; нативные вычислительные инструменты устанавливаются отдельно.
 
 ```bash
-python -m pip install -e ".[test]"
-python -m pytest
+reaper reaper/k3_radix_arithmetic.rpr
+reaper reaper/k3_radix_arithmetic_tests.rpr
 ```
 
 Нативные компоненты конфигурируются отдельно через CMake 3.16+ и совместимый инструментальный набор C/C++:
