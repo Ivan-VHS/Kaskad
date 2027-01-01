@@ -16,6 +16,7 @@ add_library(kaskad_k3_native STATIC
 )
 target_include_directories(kaskad_k3_native PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../sdk/reaper/include
 )
 
 kaskad_apply_warnings(kaskad_k3_native STRICT)
