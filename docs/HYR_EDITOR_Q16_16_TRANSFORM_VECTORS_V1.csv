@@ -1,0 +1,15 @@
+case,input_decimal,scaled_value,expected_i32,valid,rule
+zero,0,0,0,true,exact zero
+one,1,65536,65536,true,exact unit
+minus_one,-1,-65536,-65536,true,exact negative unit
+half,0.5,32768,32768,true,exact binary fraction
+minus_half,-0.5,-32768,-32768,true,exact negative binary fraction
+positive_half_lsb,0.00000762939453125,0.5,1,true,round midpoint away from zero
+negative_half_lsb,-0.00000762939453125,-0.5,-1,true,round midpoint away from zero
+positive_max,32767.9999847412109375,2147483647,2147483647,true,largest representable signed Q16.16 value
+positive_overflow,32768,2147483648,,false,exceeds signed int32 after scaling
+positive_round_overflow,32767.99999237060546875,2147483647.5,,false,rounding would exceed signed int32
+negative_min,-32768,-2147483648,-2147483648,true,smallest representable signed Q16.16 value
+negative_overflow,-32768.0000152587890625,-2147483649,,false,below signed int32 after scaling
+not_a_number,NaN,,,false,non-finite input rejected
+positive_infinity,Infinity,,,false,non-finite input rejected
