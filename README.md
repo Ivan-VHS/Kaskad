@@ -44,8 +44,8 @@ Formulate a definition → state assumptions → record a claim → identify pro
 Requirements: the Reaper CLI/runtime for `.rpr` research modules; CMake and a native compiler are optional for native compute providers.
 
 ```bash
-python -m pip install -e ".[test]"
-python -m pytest
+reaper reaper/k3_radix_arithmetic.rpr
+reaper reaper/k3_radix_arithmetic_tests.rpr
 ```
 
 Native components can be configured separately with CMake 3.16+ and a compatible C/C++ toolchain:
