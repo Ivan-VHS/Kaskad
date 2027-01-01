@@ -6,8 +6,8 @@
 
 The following documents are domain-specific research specifications and evidence guides, not competing portfolio roadmaps. They may define terminology, mathematical hypotheses, proof obligations, experimental protocols and computational infrastructure requirements, but their priority and implementation status are taken from Kaskad tasks KAS-001 through KAS-004 in the sovereign roadmap.
 
-- [Constructive research scope and proof obligations](CONSTRUCTIVE_RESEARCH_ROADMAP.md)
-- [Research platform technical design](RESEARCH_PLATFORM_ROADMAP.md)
+- [Constructive research scope and proof obligations](research/CONSTRUCTIVE_RESEARCH_SCOPE_SPEC.md)
+- [Research platform technical design](research/RESEARCH_PLATFORM_ARCHITECTURE_SPEC.md)
 - [Vyunenko Theory extension programme](VYUNENKO_EXPANSION_PROGRAM.md)
 - [Research record template](RESEARCH_RECORD_TEMPLATE.md)
 - [Development status and evidence](DEVELOPMENT_STATUS.md)
