@@ -1,11 +1,23 @@
 {
   "schema_version": 1,
-  "task_id": "2027-01-01-hyr-reaper-runtime-expansion-v2",
+  "task_id": "2027-01-01-duck-zero-na-portfolio-gate",
   "repository": "Ivan-VHS/Kaskad",
-  "contribution": "Specify exact deterministic properties for negative-coordinate grid floor mapping, half-open AABBs, rational animation stepping, rollback sequence order and acyclic asset dependency ordering.",
+  "contribution": "Define exact finite-state invariants for portfolio evidence claims, including the implication that verified work requires a passing global gate and that missing or unobserved checks cannot be coerced into success.",
   "deliverables": [
-    "docs/HYR_RUNTIME_V2_DETERMINISM_PROPERTIES.md"
+    "docs/portfolio/evidence-state-invariants.v1.schema.json"
   ],
-  "evidence": "GitHub commit a5823208563710b7a9530696b0c40a2ea6babc26 adds the runtime-v2 determinism profile. Finite fixtures are described; no exhaustive proof or cross-target certification is claimed.",
+  "evidence": "Artifact commit 7025acd203378b3e43d944efb3aae3402c205f2d on feat/2027-01-01-duck-zero-na-portfolio-gate; Draft 2020-12 schema validation command executed: python3 -c \"import json; from jsonschema import Draft202012Validator; s=json.load(open('docs/portfolio/evidence-state-invariants.v1.schema.json', encoding='utf-8')); Draft202012Validator.check_schema(s)\"; local schema structure and declared invariants checked.",
+  "verification": {
+    "source_commit": "7025acd203378b3e43d944efb3aae3402c205f2d",
+    "branch": "feat/2027-01-01-duck-zero-na-portfolio-gate",
+    "checks": [
+      {
+        "name": "JSON Schema Draft 2020-12 validation",
+        "command": "python3 -c \"import json; from jsonschema import Draft202012Validator; s=json.load(open('docs/portfolio/evidence-state-invariants.v1.schema.json', encoding='utf-8')); Draft202012Validator.check_schema(s)\"",
+        "result": "passed"
+      }
+    ],
+    "portfolio_gate": "pending"
+  },
   "status": "implemented"
 }
