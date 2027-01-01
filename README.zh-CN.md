@@ -42,8 +42,8 @@ N = Σ(aᵢ × 1000ⁱ)
 运行 `.rpr` 研究模块需要 Reaper CLI/runtime。CMake 3.16+ 和兼容的原生编译器为可选项，仅供原生计算提供程序使用。
 
 ```bash
-reaper reaper/k3_radix_arithmetic.rpr
-reaper reaper/k3_radix_arithmetic_tests.rpr
+reaper src/reaper/k3_radix_arithmetic.rpr
+reaper src/reaper/k3_radix_arithmetic_tests.rpr
 ```
 
 ## 证据规范
@@ -58,8 +58,8 @@ Reaper `.rpr` 负责研究工作流、验证与可复现执行。数学定义、
 
 - [Unified theory and second-volume manuscript](docs/KASKAD_UNIFIED_THEORY.md)
 - [Research corpus](docs/)
-- [Reaper research modules](reaper/)
-- [Tests and computational evidence](tests/)
+- [Reaper research modules](src/reaper/)
+- [Tests and computational evidence](src/reaper/k3_radix_arithmetic_tests.rpr)
 - [Contributing](docs/CONTRIBUTING.md)
 - [License](LICENSE)
 
