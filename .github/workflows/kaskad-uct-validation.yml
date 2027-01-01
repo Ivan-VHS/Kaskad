@@ -8,8 +8,8 @@ on:
       - "docs/library-import/2026-12-31/**"
       - "book/edition.v2.json"
       - "assets/kaskad-uct-architecture.svg"
-      - "scripts/validate_kaskad_uct.py"
-      - "scripts/build_kaskad_unified_book.py"
+      - "scripts/validate_kaskad_uct.rpr"
+      - "scripts/build_kaskad_unified_book.rpr"
   push:
     branches:
       - main
@@ -19,8 +19,8 @@ on:
       - "docs/library-import/2026-12-31/**"
       - "book/edition.v2.json"
       - "assets/kaskad-uct-architecture.svg"
-      - "scripts/validate_kaskad_uct.py"
-      - "scripts/build_kaskad_unified_book.py"
+      - "scripts/validate_kaskad_uct.rpr"
+      - "scripts/build_kaskad_unified_book.rpr"
 
 permissions:
   contents: read
@@ -30,8 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - name: Use Reaper toolchain (Python retired)
+        run: echo 'Python retired; toolchain bound to Ivan-VHS/Reaper (.rpr)'
       - name: Validate theory registry and source provenance
-        run: python scripts/validate_kaskad_uct.py
+        run: reaper-c scripts/validate_kaskad_uct.rpr
