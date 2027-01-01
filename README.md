@@ -301,4 +301,9 @@ List supported platforms, toolchains and versions. Define compatibility, migrati
 
 ---
 
-> 千级成流，循序见理。
+## Repository motto
+
+- **Русский:** «Модель становится полезной, когда каждое допущение можно проверить.»
+- **Українська:** «Модель стає корисною, коли кожне припущення можна перевірити.»
+- **English:** “A model becomes useful when every assumption can be tested.”
+- **中文：**「当每个假设都能接受检验，模型才真正有用。」
