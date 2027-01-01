@@ -64,3 +64,47 @@ Kaskad is one authoritative mathematical research corpus and one coherent Workbe
 - Consolidate source records or tools only after identifier/link/provenance checks, exact-arithmetic fixtures, proof-review checks and generated-publication parity pass.
 
 A unification change is complete only when every reader-facing surface resolves to the same versioned research source and every computational result retains its bounded domain, precision and evidence status.
+
+
+## Implementation map and verification evidence
+
+**Document status:** mathematical research and computation architecture. Software tests verify implementation behavior over their exercised inputs; they do not, by themselves, prove unrestricted mathematical claims.
+
+| Concern | Implementation | Test or validation source |
+|---|---|---|
+| Native K3 representation and operations | [native/k3/include/kaskad/k3.h](native/k3/include/kaskad/k3.h), [native/k3/src/k3.c](native/k3/src/k3.c) | [native/k3/tests/test_k3.c](native/k3/tests/test_k3.c) |
+| Predicate graph support | [native/predicates](native/predicates/) | [native/predicates/tests/test_predicate_graph.c](native/predicates/tests/test_predicate_graph.c) |
+| Native research/workbench services | [native/research_workbench](native/research_workbench/), [native/research_search](native/research_search/) | [native/research_workbench/tests/test_catalog.c](native/research_workbench/tests/test_catalog.c), [native/research_search/tests/test_search.c](native/research_search/tests/test_search.c) |
+| Python package and test entry | [pyproject.toml](pyproject.toml) | [README.md](README.md) documents the Python test entry; native targets are defined by [CMakeLists.txt](CMakeLists.txt). |
+
+The source and test paths were confirmed in the repository tree on 2026-12-30. The editorial pass did not run pytest or native tests. Each result must retain its algorithm version, input domain, precision and finite bounds; do not describe a passing implementation test as a proof of a theorem.
+
+## Claim-state model and proof obligations
+
+```mermaid
+stateDiagram-v2
+    [*] --> Draft
+    Draft --> Definition: notation and assumptions fixed
+    Draft --> Conjecture: testable mathematical claim stated
+    Conjecture --> Open: proof obligation recorded
+    Open --> Proved: complete proof reviewed
+    Open --> Refuted: counterexample established
+    Open --> Conditional: additional assumptions required
+    Open --> ComputedFinite: bounded domain exhaustively checked
+    ComputedFinite --> Open: general proof still required
+    Proved --> [*]
+    Refuted --> [*]
+    Conditional --> [*]
+```
+
+A finite-computation result must state the exact domain and cannot automatically advance to the proved state. A conjecture is not a theorem because it agrees with selected examples; a numerical approximation is not an exact result; a counterexample refutes only the claim whose assumptions it satisfies.
+
+## Mathematical and computational edge cases
+
+- Define the radix, coefficient domain, index direction, normalization and treatment of leading or trailing zero groups before using positional notation.
+- Keep the separator **k** distinct from multiplication; for K3 the positional base is (B = 1000 = 10^3).
+- State whether operations are exact integer operations, rational operations, floating-point approximations or finite enumerations.
+- Document overflow/underflow, precision loss, non-normalized values, empty sequences, negative inputs and invalid domains wherever the specific operation admits them.
+- Preserve counterexamples and unresolved proof obligations; do not delete them during consolidation simply because a newer document uses different terminology.
+
+When a formula, claim or proof changes, update its canonical research record, dependent references and relevant exact-arithmetic fixtures together. The Workbench and publication surfaces must remain projections of the reviewed mathematical source.
