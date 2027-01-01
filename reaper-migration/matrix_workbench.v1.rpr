@@ -1,0 +1,63 @@
+# Kaskad — Reaper-owned bounded matrix and evidence contract.
+export make MATRIX_SCHEMA := "kaskad.matrix.v1"
+export make OPERATION_SCHEMA := "kaskad.matrix-operation.v1"
+export make EVIDENCE_SCHEMA := "kaskad.computation-evidence.v1"
+export make MAX_DIMENSION := 128
+export make MAX_CELLS := 16384
+make OPERATIONS := ["add", "multiply", "transpose"]
+
+export craft matrix_shape(matrix) {
+    when kind(matrix) != "list" or size(matrix) < 1 or size(matrix) > MAX_DIMENSION {
+        yield [false, 0, 0, "row-count"]
+    }
+    make columns := size(matrix[0])
+    when columns < 1 or columns > MAX_DIMENSION or size(matrix) * columns > MAX_CELLS {
+        yield [false, 0, 0, "column-count"]
+    }
+    each row in matrix {
+        when kind(row) != "list" or size(row) != columns {
+            yield [false, 0, 0, "ragged-matrix"]
+        }
+        each value in row {
+            when kind(value) != "number" or value != value {
+                yield [false, 0, 0, "non-finite-cell"]
+            }
+        }
+    }
+    yield [true, size(matrix), columns, "ok"]
+}
+
+export craft operation(operation, left, right) {
+    when not contains(OPERATIONS, operation) { yield [false, [], "unsupported-operation"] }
+    make a := matrix_shape(left)
+    when not a[0] { yield [false, [], "left-matrix-invalid:" ++ a[3]] }
+    when operation != "transpose" {
+        make b := matrix_shape(right)
+        when not b[0] { yield [false, [], "right-matrix-invalid:" ++ b[3]] }
+        when operation == "add" and (a[1] != b[1] or a[2] != b[2]) {
+            yield [false, [], "addition-dimension-mismatch"]
+        }
+        when operation == "multiply" and a[2] != b[1] {
+            yield [false, [], "multiplication-dimension-mismatch"]
+        }
+    }
+    yield [true, [
+        OPERATION_SCHEMA, operation, left, right,
+        [a[1], a[2]], "bounded-reference-computation"
+    ], "ready"]
+}
+
+export craft validate_evidence(operation_request, evidence) {
+    when kind(operation_request) != "list" or size(operation_request) != 6 or operation_request[0] != OPERATION_SCHEMA {
+        yield [false, [], "operation-request-invalid"]
+    }
+    when kind(evidence) != "list" or size(evidence) != 5 or evidence[0] != EVIDENCE_SCHEMA {
+        yield [false, [], "evidence-schema-invalid"]
+    }
+    when evidence[1] != operation_request[1] or kind(evidence[2]) != "text" or
+         kind(evidence[3]) != "text" or kind(evidence[4]) != "text" {
+        yield [false, [], "evidence-provenance-invalid"]
+    }
+    yield [true, [EVIDENCE_SCHEMA, evidence[1], evidence[2], evidence[3], evidence[4],
+        "finite-computation-is-not-a-proof"], "ok"]
+}

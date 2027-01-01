@@ -1,0 +1,22 @@
+import "../reaper-migration/matrix_workbench.v1.rpr" as kaskad
+
+make left := [[1, 2], [3, 4]]
+make right := [[5, 6], [7, 8]]
+assert(kaskad["matrix_shape"](left)[0], "rectangular bounded matrix validates")
+assert(not kaskad["matrix_shape"]([[1, 2], [3]])[0], "ragged matrices are rejected")
+assert(not kaskad["matrix_shape"]([[1, "x"]])[0], "non-numeric cells are rejected")
+
+make add := kaskad["operation"]("add", left, right)
+assert(add[0], "matrix addition dimensions validate")
+make multiply := kaskad["operation"]("multiply", left, [[1], [2]])
+assert(multiply[0], "matrix multiplication inner dimensions validate")
+assert(not kaskad["operation"]("multiply", left, right)[0], "dimension-mismatched matrix product is rejected")
+assert(not kaskad["operation"]("symbolic-proof", left, right)[0], "unknown operations are rejected")
+
+make evidence := kaskad["validate_evidence"](add[1], [
+    "kaskad.computation-evidence.v1", "add", "run:001", "finite-input", "reference-backend"
+])
+assert(evidence[0], "computation evidence is linked to operation")
+assert(evidence[1][5] == "finite-computation-is-not-a-proof", "computed output does not claim mathematical proof")
+
+emit "Kaskad Reaper matrix checks passed"

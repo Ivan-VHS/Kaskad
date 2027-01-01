@@ -1,0 +1,645 @@
+{
+  "schema": "reaper.web.source-inventory.v1",
+  "version": "1.0.0",
+  "repository": "Ivan-VHS/Kaskad",
+  "default_branch": "main",
+  "repository_role": "Mathematical research and matrix workbench",
+  "canonical_language": "Reaper",
+  "canonical_source_extension": ".rpr",
+  "source_extensions": [
+    ".html",
+    ".htm",
+    ".css",
+    ".js",
+    ".mjs",
+    ".webmanifest"
+  ],
+  "source_counts": {
+    "html": 10,
+    "htm": 0,
+    "css": 31,
+    "js": 1,
+    "mjs": 24,
+    "webmanifest": 0,
+    "total": 66
+  },
+  "sources": [
+    {
+      "path": ".github/scripts/browser-visual-regression.mjs",
+      "kind": "javascript",
+      "blob_sha": "5a02d40020efdbf27ab8e406a610906994a21c1a",
+      "target_path": "reaper-migration/sources/.github/scripts/browser-visual-regression.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": ".github/scripts/pno-independent-review.mjs",
+      "kind": "javascript",
+      "blob_sha": "c97c7c9ccc6f819e3f22c9590c63350338e43ed8",
+      "target_path": "reaper-migration/sources/.github/scripts/pno-independent-review.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": ".github/scripts/pno-independent-review.test.mjs",
+      "kind": "javascript",
+      "blob_sha": "f069756ecab7c668a4296fa3fa324526c8ede0cc",
+      "target_path": "reaper-migration/sources/.github/scripts/pno-independent-review.test.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "PROJECT_ATLAS.html",
+      "kind": "html",
+      "blob_sha": "da0827b1c2bfa65deadcb3e5c9699f92c187ab29",
+      "target_path": "reaper-migration/sources/PROJECT_ATLAS.html.rpr",
+      "status": "inventory",
+      "scope": "application",
+      "legacy_retained": true
+    },
+    {
+      "path": "assets/identity/tokens.css",
+      "kind": "css",
+      "blob_sha": "0fc83aefca9a5234e45695a687854c678b5a3846",
+      "target_path": "reaper-migration/sources/assets/identity/tokens.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "control-center/app.js",
+      "kind": "javascript",
+      "blob_sha": "c01627c7e5087737d7e072d1df8803beb7341dcb",
+      "target_path": "reaper-migration/sources/control-center/app.js.rpr",
+      "status": "inventory",
+      "scope": "application",
+      "legacy_retained": true
+    },
+    {
+      "path": "control-center/index.html",
+      "kind": "html",
+      "blob_sha": "1b30896fced112aa8f9e008c1e482ad15daf8780",
+      "target_path": "reaper-migration/sources/control-center/index.html.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    },
+    {
+      "path": "control-center/quality-2027.css",
+      "kind": "css",
+      "blob_sha": "b64687312e017eaf9c4d371369367444dd8fd157",
+      "target_path": "reaper-migration/sources/control-center/quality-2027.css.rpr",
+      "status": "inventory",
+      "scope": "application",
+      "legacy_retained": true
+    },
+    {
+      "path": "control-center/styles.css",
+      "kind": "css",
+      "blob_sha": "9cfa743fd1d4af79e3d2c1ecc8b7667bc3180c6d",
+      "target_path": "reaper-migration/sources/control-center/styles.css.rpr",
+      "status": "inventory",
+      "scope": "application",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/complete-surface-v1.css",
+      "kind": "css",
+      "blob_sha": "1ccdb74f61b0b773a0f82a15f676ad0648e72cf3",
+      "target_path": "reaper-migration/sources/design-system/complete-surface-v1.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/concept-polish-2027.css",
+      "kind": "css",
+      "blob_sha": "a130ff427f598732e8a7efd4bd00458be4123893",
+      "target_path": "reaper-migration/sources/design-system/concept-polish-2027.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/concept-refresh.v1.css",
+      "kind": "css",
+      "blob_sha": "9836f012f10e60ebd2cd62c939c7124f011d5550",
+      "target_path": "reaper-migration/sources/design-system/concept-refresh.v1.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/concept-visual-system.v1.css",
+      "kind": "css",
+      "blob_sha": "0a1ab4ddac3468cede1cb37d12ff1cbe0136723e",
+      "target_path": "reaper-migration/sources/design-system/concept-visual-system.v1.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/duck-yellow-2027.css",
+      "kind": "css",
+      "blob_sha": "59faf2db281ea982ecdfd95762a65b9c85983014",
+      "target_path": "reaper-migration/sources/design-system/duck-yellow-2027.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/future-luminous-functionalism-v1.css",
+      "kind": "css",
+      "blob_sha": "07e3f3d396703c36c5bdb7d3b8be7cdd2a410989",
+      "target_path": "reaper-migration/sources/design-system/future-luminous-functionalism-v1.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/ivhs-chromatic-shell-v1.css",
+      "kind": "css",
+      "blob_sha": "e2303eb2a2378aa71e58b4064c4ff2722eb24a2b",
+      "target_path": "reaper-migration/sources/design-system/ivhs-chromatic-shell-v1.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/ivhs-color-system-v1.css",
+      "kind": "css",
+      "blob_sha": "24586d821a2f0a5629236afa55247e186bfb3b71",
+      "target_path": "reaper-migration/sources/design-system/ivhs-color-system-v1.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/ivhs-concept-2027.css",
+      "kind": "css",
+      "blob_sha": "432d40bc4bc31b035de549ba78ce4b5f663444e3",
+      "target_path": "reaper-migration/sources/design-system/ivhs-concept-2027.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/ivhs-concept-surface.v2.css",
+      "kind": "css",
+      "blob_sha": "b34fffc7138ad32fc5e22123f563ec7919ba9176",
+      "target_path": "reaper-migration/sources/design-system/ivhs-concept-surface.v2.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/mini-apps-figma-native-v2.css",
+      "kind": "css",
+      "blob_sha": "0cd3957d5ab5bbf93adca3af1d5e436dddbc9d59",
+      "target_path": "reaper-migration/sources/design-system/mini-apps-figma-native-v2.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/portfolio-polish-2027.css",
+      "kind": "css",
+      "blob_sha": "d4b7ef198d8e35af39fc55f32bc94981550561f8",
+      "target_path": "reaper-migration/sources/design-system/portfolio-polish-2027.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/product-palette.v2.css",
+      "kind": "css",
+      "blob_sha": "5afecabb57f3daa0926bab490c1872c3a04b5063",
+      "target_path": "reaper-migration/sources/design-system/product-palette.v2.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/sovereign-depth.v2.css",
+      "kind": "css",
+      "blob_sha": "8821ed2e0d6617a266497940df1b592d4d3a00a7",
+      "target_path": "reaper-migration/sources/design-system/sovereign-depth.v2.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/sovereign-theme.css",
+      "kind": "css",
+      "blob_sha": "f3894a0b4bff6e78fec91d95525598bc4ea1b491",
+      "target_path": "reaper-migration/sources/design-system/sovereign-theme.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/sovereign/sovereign.css",
+      "kind": "css",
+      "blob_sha": "efd0520fd5285d18ace16119aca996cf714fffb7",
+      "target_path": "reaper-migration/sources/design-system/sovereign/sovereign.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/typography-v1.css",
+      "kind": "css",
+      "blob_sha": "cd28669401725389351472cb86d3b1ed85b07867",
+      "target_path": "reaper-migration/sources/design-system/typography-v1.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/ui-resolution-layout-v2.css",
+      "kind": "css",
+      "blob_sha": "e71e4483824ce1b0efae46cfa7d2a0ab6717a5bd",
+      "target_path": "reaper-migration/sources/design-system/ui-resolution-layout-v2.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/utka-noir-yellow.v1.css",
+      "kind": "css",
+      "blob_sha": "7bbc51fa5e33f0c5f0b5329b2b121d7ca176297d",
+      "target_path": "reaper-migration/sources/design-system/utka-noir-yellow.v1.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "design-system/utka-ui-2027-layer.css",
+      "kind": "css",
+      "blob_sha": "07ed97f057dd414adbd354df37253dd485f88d0b",
+      "target_path": "reaper-migration/sources/design-system/utka-ui-2027-layer.css.rpr",
+      "status": "inventory",
+      "scope": "design-system",
+      "legacy_retained": true
+    },
+    {
+      "path": "mini-apps/index.html",
+      "kind": "html",
+      "blob_sha": "4249454caea5153f9303dee218e7b091c9135344",
+      "target_path": "reaper-migration/sources/mini-apps/index.html.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    },
+    {
+      "path": "mini-apps/research-workbench.html",
+      "kind": "html",
+      "blob_sha": "7409c418b0a67b46fc1568d83dff7c8c40220fa4",
+      "target_path": "reaper-migration/sources/mini-apps/research-workbench.html.rpr",
+      "status": "inventory",
+      "scope": "application",
+      "legacy_retained": true
+    },
+    {
+      "path": "product-site/guides/alternatives.html",
+      "kind": "html",
+      "blob_sha": "e63819f18e1ac32d34b6c855ef172155807a9847",
+      "target_path": "reaper-migration/sources/product-site/guides/alternatives.html.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    },
+    {
+      "path": "product-site/guides/enterprise-evaluation.html",
+      "kind": "html",
+      "blob_sha": "90477944faf71f6f3d066ed71102c33807843039",
+      "target_path": "reaper-migration/sources/product-site/guides/enterprise-evaluation.html.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    },
+    {
+      "path": "product-site/guides/quick-start.html",
+      "kind": "html",
+      "blob_sha": "3326490b3179d233fd02ed36cce66d6e91dbfe0a",
+      "target_path": "reaper-migration/sources/product-site/guides/quick-start.html.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    },
+    {
+      "path": "product-site/index.html",
+      "kind": "html",
+      "blob_sha": "333d53ec847953e76585aece01ef8686d1833fa1",
+      "target_path": "reaper-migration/sources/product-site/index.html.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    },
+    {
+      "path": "product-site/site.css",
+      "kind": "css",
+      "blob_sha": "35198bdca1763b49fb8c62690e657b570a0c48e3",
+      "target_path": "reaper-migration/sources/product-site/site.css.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/check-math-rendering.mjs",
+      "kind": "javascript",
+      "blob_sha": "a8e2e9d111b57c3b5aac0dafb9578c97bfa54d79",
+      "target_path": "reaper-migration/sources/scripts/check-math-rendering.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/generate-k3-claim-dependency-graph.mjs",
+      "kind": "javascript",
+      "blob_sha": "20dfe064228cd04ec72abf60647a215914ef737c",
+      "target_path": "reaper-migration/sources/scripts/generate-k3-claim-dependency-graph.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/generate-structural-claim-dependency-graph.mjs",
+      "kind": "javascript",
+      "blob_sha": "695bf3696ba2556107745f49a3ee21fed341e72e",
+      "target_path": "reaper-migration/sources/scripts/generate-structural-claim-dependency-graph.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/sync-vyunenko-docs.mjs",
+      "kind": "javascript",
+      "blob_sha": "34cd726ef7d40affe298fe63e99c956d456394c1",
+      "target_path": "reaper-migration/sources/scripts/sync-vyunenko-docs.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/sync_vyunenko_docs.mjs",
+      "kind": "javascript",
+      "blob_sha": "32117d13824bafa9d98bfd113fdbebc8b8f01389",
+      "target_path": "reaper-migration/sources/scripts/sync_vyunenko_docs.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/validate-book-edition.mjs",
+      "kind": "javascript",
+      "blob_sha": "46a0ca79e807ceb58248fce9232465615f1c32ce",
+      "target_path": "reaper-migration/sources/scripts/validate-book-edition.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/validate-foundation.mjs",
+      "kind": "javascript",
+      "blob_sha": "48778819d544b13517ac9f8242bae09fce814215",
+      "target_path": "reaper-migration/sources/scripts/validate-foundation.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/validate-framework-mathematics.mjs",
+      "kind": "javascript",
+      "blob_sha": "83e740504f0979e84b4e30e3a3dc342277aa51b2",
+      "target_path": "reaper-migration/sources/scripts/validate-framework-mathematics.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/validate-gauss-sea.mjs",
+      "kind": "javascript",
+      "blob_sha": "ff71cc9e64639f7d78cab8521ecd17272dc0a5d0",
+      "target_path": "reaper-migration/sources/scripts/validate-gauss-sea.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/validate-integer-multiplicity-evidence.mjs",
+      "kind": "javascript",
+      "blob_sha": "931e5e053d7edcdc8e2cc5a24d5dd1082d6531c7",
+      "target_path": "reaper-migration/sources/scripts/validate-integer-multiplicity-evidence.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/validate-k3-contract.mjs",
+      "kind": "javascript",
+      "blob_sha": "cbbe25e228140ad09d27b04a43a8680d34790bbf",
+      "target_path": "reaper-migration/sources/scripts/validate-k3-contract.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/validate-kaskad-konyaev-crosswalk.mjs",
+      "kind": "javascript",
+      "blob_sha": "31d2f20c98f3f731774efe7734a0b3a31df44a03",
+      "target_path": "reaper-migration/sources/scripts/validate-kaskad-konyaev-crosswalk.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/validate-leibniz-kaskad-crosswalk.mjs",
+      "kind": "javascript",
+      "blob_sha": "9de346e98ae818958d0a8be4aab12776ceb4fe7b",
+      "target_path": "reaper-migration/sources/scripts/validate-leibniz-kaskad-crosswalk.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/validate-omega-framework.mjs",
+      "kind": "javascript",
+      "blob_sha": "93854adc295c442d4d226130de4229fa7b6835f7",
+      "target_path": "reaper-migration/sources/scripts/validate-omega-framework.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/validate-scientific-review-gate.mjs",
+      "kind": "javascript",
+      "blob_sha": "f84876e35d17bb7bde135220f7538909366aae1f",
+      "target_path": "reaper-migration/sources/scripts/validate-scientific-review-gate.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/validate-structural-claims.mjs",
+      "kind": "javascript",
+      "blob_sha": "25eb01e1fefe15ecad618f1f8a3a9f68cfa62405",
+      "target_path": "reaper-migration/sources/scripts/validate-structural-claims.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "scripts/validate_book_edition.mjs",
+      "kind": "javascript",
+      "blob_sha": "27ce5d4c7d79a6d4ec94e7fa60e1f59f233e27e3",
+      "target_path": "reaper-migration/sources/scripts/validate_book_edition.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "site/index.html",
+      "kind": "html",
+      "blob_sha": "da3d85ac42860b882aa76057d210e760b1045aea",
+      "target_path": "reaper-migration/sources/site/index.html.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    },
+    {
+      "path": "site/research-editorial-polish.css",
+      "kind": "css",
+      "blob_sha": "0967be4deb853d767fc6050bf3499ea5dc7aea3c",
+      "target_path": "reaper-migration/sources/site/research-editorial-polish.css.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    },
+    {
+      "path": "site/styles.css",
+      "kind": "css",
+      "blob_sha": "42926cf7107c5c37504cbdefe0b23b9c173a0769",
+      "target_path": "reaper-migration/sources/site/styles.css.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    },
+    {
+      "path": "site/technical-atlas.css",
+      "kind": "css",
+      "blob_sha": "e31f1e760c8a866bf2f234dd6e90e27f667d8cd8",
+      "target_path": "reaper-migration/sources/site/technical-atlas.css.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    },
+    {
+      "path": "site/uiux-v2.css",
+      "kind": "css",
+      "blob_sha": "2ecebfc77687b2244cd69561f21a5974402f70b7",
+      "target_path": "reaper-migration/sources/site/uiux-v2.css.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    },
+    {
+      "path": "site/utka-noir-yellow.css",
+      "kind": "css",
+      "blob_sha": "7bbc51fa5e33f0c5f0b5329b2b121d7ca176297d",
+      "target_path": "reaper-migration/sources/site/utka-noir-yellow.css.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    },
+    {
+      "path": "site/utka-ui-2027.css",
+      "kind": "css",
+      "blob_sha": "bdde6e79e42c9872481476be7cdf4e6c763f8f9f",
+      "target_path": "reaper-migration/sources/site/utka-ui-2027.css.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    },
+    {
+      "path": "site/visual-unification-2027.css",
+      "kind": "css",
+      "blob_sha": "afa5f43a667641772a335e43a25717085d5d1311",
+      "target_path": "reaper-migration/sources/site/visual-unification-2027.css.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    },
+    {
+      "path": "tests/framework-mathematics.test.mjs",
+      "kind": "javascript",
+      "blob_sha": "e59ae8fa20830ab2efee0aefb409618991e7b32c",
+      "target_path": "reaper-migration/sources/tests/framework-mathematics.test.mjs.rpr",
+      "status": "inventory",
+      "scope": "test",
+      "legacy_retained": true
+    },
+    {
+      "path": "tests/ivan-vhs-ecosystem-mesh-peer.test.mjs",
+      "kind": "javascript",
+      "blob_sha": "81a1affb2fa1d1e4e38ecc30b4d77b428038005b",
+      "target_path": "reaper-migration/sources/tests/ivan-vhs-ecosystem-mesh-peer.test.mjs.rpr",
+      "status": "inventory",
+      "scope": "test",
+      "legacy_retained": true
+    },
+    {
+      "path": "tools/validate_continuity_doctrine.mjs",
+      "kind": "javascript",
+      "blob_sha": "6d9bc68137ff687f96461cb44e1b5e9d0f1eb0e3",
+      "target_path": "reaper-migration/sources/tools/validate_continuity_doctrine.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "tools/validate_ivan_vhs_mesh_peer.mjs",
+      "kind": "javascript",
+      "blob_sha": "1af88eec30fa7d4399788ccb19f82c5ce7cc9358",
+      "target_path": "reaper-migration/sources/tools/validate_ivan_vhs_mesh_peer.mjs.rpr",
+      "status": "inventory",
+      "scope": "tooling",
+      "legacy_retained": true
+    },
+    {
+      "path": "ui/2027/index.html",
+      "kind": "html",
+      "blob_sha": "b245d79ed3602af3f9adf0a004adbf97eee69d09",
+      "target_path": "reaper-migration/sources/ui/2027/index.html.rpr",
+      "status": "inventory",
+      "scope": "site",
+      "legacy_retained": true
+    }
+  ],
+  "policy": {
+    "status": "inventory_only",
+    "old_sources_must_remain_until_parity_verified": true,
+    "target_paths_are_reserved_not_yet_materialized": true,
+    "required_retirement_evidence": [
+      "source_inventory",
+      "parse",
+      "typed_ui_ir",
+      "behavior_parity",
+      "renderer_parity",
+      "interaction_parity",
+      "accessibility_parity",
+      "capability_audit",
+      "differential_tests",
+      "target_build",
+      "rollback"
+    ]
+  },
+  "audit": {
+    "method": "GitHub recursive git tree",
+    "tree_sha": "e98603a4f8ca3f2c128c4e254a44f6d7ae8d7bdc",
+    "interpretation": "Includes screens, styles, JS/MJS, tests, tools, archives and vendored integrations; not a count of active UI screens."
+  }
+}
