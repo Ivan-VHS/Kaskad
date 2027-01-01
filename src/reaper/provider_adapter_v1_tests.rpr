@@ -2,4 +2,9 @@ import "provider_adapter_v1.rpr" as adapter
 assert(adapter["provider_call"]("research.workspace-admission", ["workspace-demo", true, true]) == "allow-offline-corpus-review")
 assert(adapter["provider_call"]("research.claim-promotion-allowed", []) == false)
 assert(adapter["provider_call"]("unknown.operation", []) == ["ERR", "KASKAD_PROVIDER_UNKNOWN_OPERATION"])
+# Every registered operation must be recognized and reject wrong arity before invoking project code.
+assert(adapter["provider_call"]("research.workspace-admission", [null, null, null, null]) == ["ERR", "KASKAD_PROVIDER_ARGUMENT_COUNT"])
+assert(adapter["provider_call"]("research.integrity-report", [null, null, null, null]) == ["ERR", "KASKAD_PROVIDER_ARGUMENT_COUNT"])
+assert(adapter["provider_call"]("research.computation-record-decision", [null, null]) == ["ERR", "KASKAD_PROVIDER_ARGUMENT_COUNT"])
+assert(adapter["provider_call"]("research.claim-promotion-allowed", [null]) == ["ERR", "KASKAD_PROVIDER_ARGUMENT_COUNT"])
 emit "Kaskad Reaper provider adapter tests: PASS"
