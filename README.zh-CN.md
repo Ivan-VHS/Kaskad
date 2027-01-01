@@ -1,10 +1,11 @@
 <!-- Kaskad README · 简体中文 · top-tier repository identity v1 -->
 <!-- Kaskad / editorial README identity 2027 -->
 <div align="center">
-<img src="docs/brand/readme-cover-2027.svg" alt="Kaskad editorial identity cover" width="100%" />
 <h1>Kaskad — Vyunenko Theory K3 研究资料库</h1>
 <p><strong>有限的千进制级联算术、形式化命题与可复现计算模型。</strong></p>
 <p><a href="README.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a></p>
+
+<img src="docs/readme-assets/identity-hero.svg" alt="Kaskad 数学研究项目视觉标识" width="100%" />
 </div>
 
 ## 项目概览
@@ -657,3 +658,143 @@ Contributions should preserve the distinction between definitions, conjectures, 
 ---
 
 > 千级成流，循序见理。
+
+
+<div align="center">
+<img src="config/assets/kaskad-uct-architecture.svg" alt="Kaskad Unified Cascade Theory architecture" width="100%" />
+</div>
+
+<sub>Research architecture diagram, not an application screenshot. Finite computational checks support finite cases; they do not replace a general proof.</sub>
+
+
+## undefined
+
+本工程手册定义仓库可靠运行、扩展与审查所需的规则。每项能力都要说明责任方、契约、状态、失败行为和验证路径。文档应区分已实现与提议、局部预览与发布证据、请求已接受与操作已确认。
+
+### 产品边界
+
+区分产品业务规则、宿主职责、本机机制、外部服务和生成产物。仓库是自身领域规则的权威来源。集成可以委托执行，但不能悄然改变责任归属或绕过领域验证。
+
+### 规范信息来源
+
+每个公共契约都应使用唯一的版本化定义。生成文件应注明来源与重新生成流程。文档冲突应通过权威模式、源模块或策略解决。视觉预览不能成为产品事实来源。
+
+### 输入规范
+
+所有外部数据都应视为不可信。处理前验证类型、范围、编码、标识符、路径、文件大小、记录数量和必填字段。默认值必须明确。状态改变之前拒绝含糊或格式错误的输入。
+
+### 状态与事务
+
+区分已提议、已接受、执行中、已完成和失败状态。API 接受请求不代表远程操作已经完成。可变状态必须有唯一责任方和生命周期；在领域允许时，重试应保持幂等。
+
+### 确定性与来源
+
+记录源代码修订、配置、运行时、平台、重要选项和随机种子。外部或硬件相关观察必须附带条件。保存截图、生成文件、清单、测试样例和发布产物的来源信息。
+
+### 错误处理与恢复
+
+错误应有稳定编号、准确阶段和安全恢复路径。保留部分结果，并说明状态是否发生变化。不要隐藏失败、降低必需检查的要求，也不要仅凭中间响应宣告成功。
+
+### 安全与最小权限
+
+修改状态必须获得明确授权。检查与修改分离，使用最小权限，验证目标并限制资源。检查阶段不要执行导入内容。敏感信息应脱敏；哈希只能证明字节一致性，不能证明发布者身份。
+
+### 性能与资源限制
+
+限制内存、队列、时间、重试和输出规模。测量真实负载并注明平台。避免隐式后台执行。缓存必须有明确的新鲜度规则和失效机制。
+
+### 测试与可观测性
+
+覆盖正常、空值、非法、边界、过期、重复、中断和部分完成场景。区分单元、集成、宿主和平台检查。结构化诊断与审计记录应支持复现，同时不泄露秘密。
+
+### 兼容性与发布
+
+为公共模式、格式和 ABI 制定版本。明确迁移和回退路径。构建后验证包内容、校验和与清单。没有专门证据时，不要声称可移植、已签名或可用于生产。
+
+### 文档、可访问性与视觉证据
+
+记录准确命令、版本、限制和证据链接。交互界面应支持键盘、足够对比度以及加载、空、错误和成功状态。截图必须来自已知修订中实际运行的产品；架构图应单独标注。
+
+### 项目工作流
+
+定义有限的千进制对象 → 明确假设与命题 → 列出证明义务 → 执行精确有限计算 → 发布带证明状态的证据. 此流程展示责任与证据关系，并不表示每个可选阶段都已在所有构建中启用。使用前请核对实际命令、目标、前置条件与平台说明。
+
+### 运维检查
+
+本项目应始终保持以下检查可见：
+
+- **01 · 配置 — finite base-1000 representation.** 验证finite base-1000 representation的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **02 · 输入边界 — cascade composition.** 验证cascade composition的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **03 · 输出契约 — assumption registry.** 验证assumption registry的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **04 · 责任归属 — claim status.** 验证claim status的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **05 · 状态转换 — proof obligation.** 验证proof obligation的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **06 · 幂等性 — exact integer arithmetic.** 验证exact integer arithmetic的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **07 · 重试策略 — finite enumeration.** 验证finite enumeration的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **08 · 资源预算 — reference implementation.** 验证reference implementation的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **09 · 路径处理 — independent cross-check.** 验证independent cross-check的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **10 · 编码 — counterexample search.** 验证counterexample search的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **11 · 版本管理 — boundary conditions.** 验证boundary conditions的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **12 · 兼容性 — induction structure.** 验证induction structure的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **13 · 确定性模式 — invariant preservation.** 验证invariant preservation的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **14 · 运行环境 — normalization rule.** 验证normalization rule的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **15 · 诊断 — canonical representation.** 验证canonical representation的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **16 · 日志 — overflow analysis.** 验证overflow analysis的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **17 · 隐私 — domain restrictions.** 验证domain restrictions的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **18 · 授权 — symbolic transformation.** 验证symbolic transformation的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **19 · 依赖健康 — proof dependency.** 验证proof dependency的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **20 · 测试隔离 — lemma registry.** 验证lemma registry的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **21 · 测试样例 — theorem statement.** 验证theorem statement的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **22 · 故障恢复 — conjecture status.** 验证conjecture status的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **23 · 部分结果 — open problem.** 验证open problem的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **24 · 性能基线 — reproducible experiment.** 验证reproducible experiment的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **25 · 可访问性 — seeded computation.** 验证seeded computation的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **26 · 本地化 — result checksum.** 验证result checksum的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **27 · 截图来源 — test vector.** 验证test vector的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **28 · 发布清单 — property check.** 验证property check的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **29 · 变更审查 — metamorphic check.** 验证metamorphic check的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **30 · 已知限制 — round-trip property.** 验证round-trip property的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **31 · 迁移 — input domain.** 验证input domain的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **32 · 扩展点 — output invariant.** 验证output invariant的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **33 · 缓存有效性 — complexity note.** 验证complexity note的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **34 · 并发 — precision statement.** 验证precision statement的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **35 · 关闭流程 — finite bound.** 验证finite bound的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **36 · 数据保留 — counterexample record.** 验证counterexample record的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **37 · 安全导出 — review trail.** 验证review trail的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **38 · 产物完整性 — source manuscript.** 验证source manuscript的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **39 · 文档漂移 — notation consistency.** 验证notation consistency的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **40 · 操作者反馈 — citation provenance.** 验证citation provenance的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **41 · 恢复检查点 — versioned definition.** 验证versioned definition的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **42 · 外部适配器 — schema compatibility.** 验证schema compatibility的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **43 · 宿主假设 — generated appendix.** 验证generated appendix的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **44 · 安全报告 — test fixture.** 验证test fixture的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **45 · 回归证据 — release snapshot.** 验证release snapshot的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **46 · 源代码来源 — proof review.** 验证proof review的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **47 · 可复现构建 — claim retraction.** 验证claim retraction的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **48 · 包结构 — known limitation.** 验证known limitation的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **49 · 安装边界 — reproduction guide.** 验证reproduction guide的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **50 · 升级路径 — research hand-off.** 验证research hand-off的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **51 · 弃用管理 — archive integrity.** 验证archive integrity的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **52 · 配置 — change log.** 验证change log的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **53 · 输入边界 — finite base-1000 representation.** 验证finite base-1000 representation的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **54 · 输出契约 — cascade composition.** 验证cascade composition的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **55 · 责任归属 — assumption registry.** 验证assumption registry的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **56 · 状态转换 — claim status.** 验证claim status的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **57 · 幂等性 — proof obligation.** 验证proof obligation的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **58 · 重试策略 — exact integer arithmetic.** 验证exact integer arithmetic的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **59 · 资源预算 — finite enumeration.** 验证finite enumeration的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **60 · 路径处理 — reference implementation.** 验证reference implementation的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **61 · 编码 — independent cross-check.** 验证independent cross-check的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **62 · 版本管理 — counterexample search.** 验证counterexample search的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **63 · 兼容性 — boundary conditions.** 验证boundary conditions的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **64 · 确定性模式 — induction structure.** 验证induction structure的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+- **65 · 运行环境 — invariant preservation.** 验证invariant preservation的输入、责任方、输出和错误边界；记录所用修订与运行环境，并保留可复现的检查结果。
+
+### 维护原则
+
+让每个边界清晰可见：明确责任方，验证输入，定义输出，并在进入下一阶段前保存证据。前一阶段成功不能证明后一阶段已经完成。
+
+---
+
+> “层层有据，数数归真。”
+>
+> undefined
