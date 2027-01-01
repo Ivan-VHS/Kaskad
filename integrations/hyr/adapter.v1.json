@@ -36,6 +36,7 @@
   ],
   "verification": [
     "python -m pytest",
-    "Run native CMake/CTest targets where enabled and record the exact fixture domain"
+    "Run native CMake/CTest targets where enabled and record the exact fixture domain",
+    "For a HopeYouRise runtime upgrade, pin the exact engine commit and attach CMake/CTest plus Zig 0.17.1 build-and-test receipts from that same source SHA; a descriptor alone is not a runtime qualification."
   ]
 }
