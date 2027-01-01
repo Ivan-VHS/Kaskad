@@ -42,8 +42,8 @@ State a definition → declare assumptions → record a claim → identify proof
 The Reaper CLI/runtime is required for `.rpr` research modules. CMake 3.16+ and a compatible native compiler are optional for native compute providers.
 
 ```bash
-reaper reaper/k3_radix_arithmetic.rpr
-reaper reaper/k3_radix_arithmetic_tests.rpr
+reaper src/reaper/k3_radix_arithmetic.rpr
+reaper src/reaper/k3_radix_arithmetic_tests.rpr
 ```
 
 ## Evidence discipline
@@ -58,8 +58,8 @@ Reaper `.rpr` owns research workflows, validation and reproducible execution. Ma
 
 - [Unified theory and second-volume manuscript](docs/KASKAD_UNIFIED_THEORY.md)
 - [Research corpus](docs/)
-- [Reaper research modules](reaper/)
-- [Tests and computational evidence](tests/)
+- [Reaper research modules](src/reaper/)
+- [Tests and computational evidence](src/reaper/k3_radix_arithmetic_tests.rpr)
 - [Contributing](docs/CONTRIBUTING.md)
 - [License](LICENSE)
 
