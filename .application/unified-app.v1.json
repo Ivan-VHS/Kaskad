@@ -1,0 +1,76 @@
+{
+  "schema": "ivhs.unified-application.v1",
+  "version": "1.0.0",
+  "repository": "Ivan-VHS/Kaskad",
+  "application": {
+    "id": "kaskad.research-workbench",
+    "name": "Kaskad Research Workbench",
+    "kind": "scientific-research-application",
+    "primary_entrypoint": "src/desktop/kaskad_desktop.rpr",
+    "surface": "native-desktop"
+  },
+  "architecture": {
+    "style": "modular-monolith",
+    "one_application_per_repository": true,
+    "composition_rule": "The primary application is the only product composition root. CLI, GUI, editor, automation and compatibility surfaces must delegate into its domain modules; they must not fork product state or duplicate capability ownership.",
+    "orchestration": [
+      "resolve",
+      "plan",
+      "execute",
+      "commit"
+    ],
+    "dependency_rule": "Acyclic dependencies: domain modules do not depend on desktop/CLI adapters; adapters depend inward on the application contracts."
+  },
+  "modules": [
+    {
+      "id": "desktop-workbench",
+      "path": "src/desktop",
+      "responsibility": "Single desktop composition root for research and knowledge workflows.",
+      "integration_state": "registered-not-yet-verified"
+    },
+    {
+      "id": "mathematical-core",
+      "path": "src/kaskad_core",
+      "responsibility": "Core mathematical models and shared domain contracts.",
+      "integration_state": "registered-not-yet-verified"
+    },
+    {
+      "id": "k3-engine",
+      "path": "src/kaskad_k3",
+      "responsibility": "K3 computation, predicates and formal research algorithms.",
+      "integration_state": "registered-not-yet-verified"
+    },
+    {
+      "id": "native-compute",
+      "path": "src/native",
+      "responsibility": "Native acceleration and bounded compute adapters.",
+      "integration_state": "registered-not-yet-verified"
+    },
+    {
+      "id": "ecosystem-integrations",
+      "path": "src/integrations",
+      "responsibility": "Versioned integrations with DAK, Reaper and other tools.",
+      "integration_state": "registered-not-yet-verified"
+    },
+    {
+      "id": "framework-adapters",
+      "path": "src/frameworks",
+      "responsibility": "UI and platform adapters.",
+      "integration_state": "registered-not-yet-verified"
+    }
+  ],
+  "capability_ownership": {
+    "rule": "Every capability has exactly one canonical module owner; cross-repository consumers use versioned contracts and adapters.",
+    "duplicates_allowed": false
+  },
+  "readiness": {
+    "stage": "composition-root-and-module-inventory-baseline",
+    "production_ready": false,
+    "blocking_gaps": [
+      "Wire every registered module into the primary composition root through explicit contracts.",
+      "Convert remaining standalone launchers and duplicated workflows into adapters of the same application state.",
+      "Run clean native builds, end-to-end workflows, failure-path tests and release packaging on supported targets."
+    ],
+    "release_evidence": []
+  }
+}
