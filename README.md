@@ -1,10 +1,11 @@
 <!-- Kaskad README · English · top-tier repository identity v1 -->
 <!-- Kaskad / editorial README identity 2027 -->
 <div align="center">
-<img src="docs/brand/readme-cover-2027.svg" alt="Kaskad editorial identity cover" width="100%" />
 <h1>Kaskad — Vyunenko Theory K3 Research Corpus</h1>
 <p><strong>Finite base-1000 cascade arithmetic, formal claims and reproducible computational models.</strong></p>
 <p><a href="README.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a></p>
+
+<img src="docs/readme-assets/identity-hero.svg" alt="Kaskad mathematical research identity" width="100%" />
 </div>
 
 ## Overview
@@ -302,3 +303,127 @@ List supported platforms, toolchains and versions. Define compatibility, migrati
 ---
 
 > 千级成流，循序见理。
+
+
+<div align="center">
+<img src="config/assets/kaskad-uct-architecture.svg" alt="Kaskad Unified Cascade Theory architecture" width="100%" />
+</div>
+
+<sub>Research architecture diagram, not an application screenshot. Finite computational checks support finite cases; they do not replace a general proof.</sub>
+
+
+## undefined
+
+This engineering guide defines the operating discipline for this repository. Every capability is described through its owner, contract, state, failure mode and verification path. It distinguishes implementation from proposal, local preview from release evidence, and accepted requests from confirmed outcomes.
+
+### Product boundary
+
+Keep product-domain rules, host responsibilities, native mechanisms, external services and generated artifacts separate. The repository is the authority for its own domain. An integration may delegate execution, but it must not silently redefine ownership or bypass domain validation.
+
+### Canonical information
+
+Use one versioned definition for each public contract. Generated files identify their source and regeneration process. Resolve conflicting documentation by locating the authoritative schema, source module or policy, then update dependent material. Never make a visual preview the source of product truth.
+
+### Input discipline
+
+Treat external data as untrusted. Validate types, ranges, encodings, identifiers, paths, file sizes, record counts and required fields. Make defaults explicit. Reject ambiguous or malformed inputs before state changes, and include enough context in diagnostics to help repair them safely.
+
+### State and transaction model
+
+Separate proposed, accepted, executing, completed and failed states. A request accepted by an API is not proof that the remote operation completed. Give mutable state one owner, define its lifetime, and make retries idempotent where the domain permits.
+
+### Determinism and provenance
+
+Record the source revision, configuration, runtime, platform, relevant options and deterministic seed. Keep external or hardware-dependent observations labelled with their conditions. Preserve provenance for screenshots, generated files, manifests, test fixtures and release artifacts.
+
+### Failure handling
+
+Errors need stable identifiers, precise stage information and a safe recovery path. Preserve partial results and state whether a mutation occurred. Never suppress a failure, silently downgrade a required check or claim success based only on an intermediate response.
+
+### Security and least privilege
+
+Authorize state-changing actions explicitly. Keep inspection separate from mutation, use narrow permissions, validate every target and bound resource usage. Do not execute imported content as part of inspection. Redact secrets and treat hashes as byte identity rather than publisher attestation.
+
+### Performance and resource limits
+
+Use bounded memory, queue sizes, timeouts, retries and output. Measure actual workloads and name the platform. Avoid hidden background execution. Cache only data with explicit freshness rules, and make invalidation visible.
+
+### Testing and observability
+
+Test normal, empty, malformed, boundary, stale, repeated, interrupted and partially completed cases. Keep unit, integration, host and platform checks distinct. Structured diagnostics, audit records and test output should make the result reproducible without exposing secrets.
+
+### Compatibility and release
+
+Version public schemas, formats and ABI. Define migration and fallback behavior. Verify packaged contents, checksums and manifests after build. Claim portability, signing or production readiness only after their dedicated checks pass.
+
+### Documentation, accessibility and visual proof
+
+Document exact setup commands, versions, limitations and evidence links. Interactive surfaces need keyboard access, readable contrast and complete loading, empty, error and success states. A screenshot is a capture of a running product at a known revision; architecture diagrams and concept art are labelled separately.
+
+### Project flow
+
+define the finite base-1000 object → state assumptions and claims → enumerate proof obligations → run exact finite computations → publish evidence with proof status. This path models responsibility and evidence; it does not claim that every optional stage is enabled in every build. Verify exact commands, targets, prerequisites and platform notes before treating a stage as available.
+
+### Operational checklist
+
+Keep the following checks visible for this project:
+
+- **01 · Configuration — finite base-1000 representation.** Validate finite base-1000 representation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **02 · Input bounds — cascade composition.** Validate cascade composition: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **03 · Output contract — assumption registry.** Validate assumption registry: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **04 · Ownership — claim status.** Validate claim status: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **05 · State transition — proof obligation.** Validate proof obligation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **06 · Idempotency — exact integer arithmetic.** Validate exact integer arithmetic: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **07 · Retry policy — finite enumeration.** Validate finite enumeration: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **08 · Resource budget — reference implementation.** Validate reference implementation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **09 · Path handling — independent cross-check.** Validate independent cross-check: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **10 · Encoding — counterexample search.** Validate counterexample search: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **11 · Versioning — boundary conditions.** Validate boundary conditions: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **12 · Compatibility — induction structure.** Validate induction structure: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **13 · Deterministic mode — invariant preservation.** Validate invariant preservation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **14 · Environment — normalization rule.** Validate normalization rule: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **15 · Diagnostics — canonical representation.** Validate canonical representation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **16 · Logging — overflow analysis.** Validate overflow analysis: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **17 · Privacy — domain restrictions.** Validate domain restrictions: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **18 · Authorization — symbolic transformation.** Validate symbolic transformation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **19 · Dependency health — proof dependency.** Validate proof dependency: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **20 · Test isolation — lemma registry.** Validate lemma registry: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **21 · Fixture quality — theorem statement.** Validate theorem statement: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **22 · Failure recovery — conjecture status.** Validate conjecture status: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **23 · Partial results — open problem.** Validate open problem: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **24 · Performance baseline — reproducible experiment.** Validate reproducible experiment: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **25 · Accessibility — seeded computation.** Validate seeded computation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **26 · Localization — result checksum.** Validate result checksum: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **27 · Screenshot provenance — test vector.** Validate test vector: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **28 · Release manifest — property check.** Validate property check: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **29 · Change review — metamorphic check.** Validate metamorphic check: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **30 · Known limitations — round-trip property.** Validate round-trip property: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **31 · Migration — input domain.** Validate input domain: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **32 · Extension point — output invariant.** Validate output invariant: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **33 · Cache validity — complexity note.** Validate complexity note: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **34 · Concurrency — precision statement.** Validate precision statement: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **35 · Shutdown — finite bound.** Validate finite bound: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **36 · Data retention — counterexample record.** Validate counterexample record: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **37 · Export safety — review trail.** Validate review trail: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **38 · Artifact integrity — source manuscript.** Validate source manuscript: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **39 · Documentation drift — notation consistency.** Validate notation consistency: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **40 · Operator feedback — citation provenance.** Validate citation provenance: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **41 · Recovery checkpoint — versioned definition.** Validate versioned definition: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **42 · External adapter — schema compatibility.** Validate schema compatibility: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **43 · Host assumptions — generated appendix.** Validate generated appendix: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **44 · Security report — test fixture.** Validate test fixture: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **45 · Regression evidence — release snapshot.** Validate release snapshot: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **46 · Source provenance — proof review.** Validate proof review: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **47 · Build reproducibility — claim retraction.** Validate claim retraction: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **48 · Package layout — known limitation.** Validate known limitation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+- **49 · Install boundary — reproduction guide.** Validate reproduction guide: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
+
+### Maintenance principle
+
+Keep each boundary explicit: identify its owner, validate its input, define its output and preserve evidence before the next stage begins. A successful earlier stage is never proof that a later stage completed.
+
+---
+
+> “层层有据，数数归真。”
+>
+> Layer by layer, grounded in evidence; number by number, return to truth.
