@@ -1,0 +1,35 @@
+name: Kaskad Reaper Native Provider
+
+on:
+  pull_request:
+    paths:
+      - "src/native/k3/**"
+      - "sdk/reaper/**"
+      - ".github/workflows/kaskad-reaper-native-provider.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/native/k3/**"
+      - "sdk/reaper/**"
+      - ".github/workflows/kaskad-reaper-native-provider.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  provider:
+    name: C11 K3 provider ABI
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure native provider
+        run: cmake -S src/native/k3 -B build/kaskad-provider -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
+      - name: Build K3 and Reaper provider
+        run: cmake --build build/kaskad-provider --config Release --parallel 2 --target kaskad_reaper_provider kaskad-reaper-provider-tests
+      - name: Run provider ABI
+        run: ctest --test-dir build/kaskad-provider --build-config Release --output-on-failure -R "^kaskad-reaper-provider-abi-v1$"
