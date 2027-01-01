@@ -38,3 +38,16 @@ Every dependency references a catalogued asset, IDs and paths are unique, and a 
 ## Evidence scope
 
 Finite boundary fixtures validate these definitions. They do not prove all possible 32-bit states or certify cross-platform runtime determinism without native differential runs.
+
+
+## Bounded event queue invariants
+
+The native HopeYouRise C17 event queue is a bounded transport, not a policy dispatcher. Its current contract uses a 256-record queue and at most 32 inline payload bytes per record.
+
+- Accepted publications have nondecreasing ticks and bus-assigned, strictly increasing sequence IDs.
+- A drain-through-tick returns records in publication order and consumes none of them when the caller's output buffer is too small.
+- Peek/drain output regions must not overlap the bus object or each other; a rejected alias leaves the queue unchanged.
+- Clearing pending records preserves the sequence counter and tick watermarks. A new independent timeline requires a newly initialized bus.
+- The Reaper event-policy layer may sort by priority, but priority is not part of the native C17 `HyrEvent` record.
+
+The native regression suite must remain the executable authority for these cases. This property note is a cross-review invariant, not a substitute for CTest or Zig build evidence.
