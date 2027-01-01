@@ -1,0 +1,37 @@
+name: KASKAD-UCT validation
+
+on:
+  pull_request:
+    paths:
+      - "docs/KASKAD_UNIFIED_THEORY.md"
+      - "docs/KASKAD_UNIFIED_THEORY_REGISTRY.v1.json"
+      - "docs/library-import/2026-12-31/**"
+      - "book/edition.v2.json"
+      - "assets/kaskad-uct-architecture.svg"
+      - "scripts/validate_kaskad_uct.py"
+      - "scripts/build_kaskad_unified_book.py"
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/KASKAD_UNIFIED_THEORY.md"
+      - "docs/KASKAD_UNIFIED_THEORY_REGISTRY.v1.json"
+      - "docs/library-import/2026-12-31/**"
+      - "book/edition.v2.json"
+      - "assets/kaskad-uct-architecture.svg"
+      - "scripts/validate_kaskad_uct.py"
+      - "scripts/build_kaskad_unified_book.py"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate theory registry and source provenance
+        run: python scripts/validate_kaskad_uct.py

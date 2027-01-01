@@ -6,6 +6,18 @@
 
 Kaskad organizes the Vyunenko Theory K3 research program into definitions, formal claims, proof obligations, reference code, and reproducible experiments. It is intended for readers who want to inspect the mathematical model and the exact computational behavior side by side.
 
+## Unified Cascade Theory — KASKAD-UCT
+
+Kaskad is organized around **Unified Cascade Theory (KASKAD-UCT)**: a typed metatheory that connects independently defined mathematical theories through explicit, evidence-bearing bridges. It unifies the corpus without forcing different domains into one artificial axiom system.
+
+- [Unified theory and second-volume manuscript](docs/KASKAD_UNIFIED_THEORY.md)
+- [Machine-readable theory registry](docs/KASKAD_UNIFIED_THEORY_REGISTRY.v1.json)
+- [Architecture diagram](assets/kaskad-uct-architecture.svg)
+- [Mathematical Library — Volume 2](book/edition.v2.json)
+
+The foundational numerical theory remains [Vyunenko Theory K3](docs/VYUNENKO_THEORY.md). Definitions, proofs, finite tests, empirical evidence and implementation status remain separate.
+
+
 ## Research subject
 
 The base positional object is a finite sequence of integer coefficients over radix 1000:

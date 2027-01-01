@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0.0",
+  "theory_id": "KASKAD-UCT-1.0",
+  "canonical_name": "Единая теория Каскада",
+  "english_name": "Unified Cascade Theory",
+  "short_name_ru": "Единая каскадная метатеория",
+  "status": "defined_metatheory; integration and proof coverage are incremental",
+  "repository": "https://github.com/Ivan-VHS/Kaskad",
+  "canonical_document": "docs/KASKAD_UNIFIED_THEORY.md",
+  "book_edition": "book/edition.v2.json",
+  "global_model": {
+    "notation": "K = (T, G, B, C, E, P, nu)",
+    "components": {
+      "T": "family of independently typed formal theories",
+      "G": "typed graph of theories, objects, claims, proofs, implementations and sources",
+      "B": "explicit bridge contracts between theories",
+      "C": "claim registry",
+      "E": "proof, computation, empirical, implementation and review evidence",
+      "P": "provenance, authorship, source and license records",
+      "nu": "version and revision map"
+    }
+  },
+  "meta_axioms": [
+    "UCT-A1 typed entity and operation signatures",
+    "UCT-A2 local theory sovereignty",
+    "UCT-A3 explicit cross-theory bridges",
+    "UCT-A4 no automatic evidence-status promotion",
+    "UCT-A5 admissible composition only",
+    "UCT-A6 complete provenance and dependency traceability",
+    "UCT-A7 orthogonality of evidence classes",
+    "UCT-A8 transitive invalidation of dependants after a source change",
+    "UCT-A9 no assumed conservativity or consistency",
+    "UCT-A10 preservation of source history"
+  ],
+  "theories": [
+    {
+      "id": "KASKAD.CORE",
+      "name": "Kaskad Core / UCT",
+      "role": "metatheory",
+      "scope": "typed theory passports, claims, evidence, bridges, provenance, versions and dependency graph",
+      "canonical_source": "docs/KASKAD_UNIFIED_THEORY.md",
+      "maturity": "defined; registry coverage is incremental"
+    },
+    {
+      "id": "K3",
+      "name": "Vyunenko Theory K3",
+      "role": "core mathematical theory",
+      "scope": "finite positional integer vectors over base 1000, canonical syntax, exact arithmetic, divisibility and induced ultrametric",
+      "canonical_source": "docs/VYUNENKO_THEORY.md",
+      "maturity": "canonical source; individual results retain their own proof and computation statuses"
+    },
+    {
+      "id": "KMM",
+      "name": "Kaskad Mathematical Modules",
+      "role": "domain-contract family",
+      "scope": [
+        "Integer",
+        "Quantity",
+        "Linear",
+        "Statistics",
+        "Signal",
+        "System",
+        "Formal"
+      ],
+      "canonical_source": "docs/KASKAD_3X_UPLIFT_v1.1.md",
+      "maturity": "specified; domain-specific implementation evidence is required"
+    },
+    {
+      "id": "CPDG",
+      "name": "Cascade Predicate Dependency Graph / PCAC",
+      "role": "metadata and dependency theory",
+      "scope": "DigitMeta, NumberMeta, typed graph, predicates, plugin guards, traces and transitive invalidation",
+      "canonical_source": "docs/library-import/2026-12-31/K3_DIGIT_NUMBER_METADATA_CPDG.md",
+      "maturity": "defined; base CPDG and C_mod reported implemented and tested; other plugins remain separately gated"
+    },
+    {
+      "id": "OCS-RN",
+      "name": "Operator-Cohomological Layer and Newton Regulation",
+      "role": "independent differential-geometric theory",
+      "scope": "graded operators, Nijenhuis tensors, differential complexes, cohomology, spectral and singular cases",
+      "canonical_source": "docs/library-import/2026-12-31/KASKAD_OKS_NEWTON_REGULATION_v0.2.md",
+      "maturity": "normative specification; selected results proved, conditional or open as individually recorded"
+    },
+    {
+      "id": "TOPK",
+      "name": "Theory of the Reverse Cursed Root",
+      "role": "independent typed-map theory",
+      "scope": "typed constant maps to singleton result spaces and meta-level collapse schemes",
+      "canonical_source": "docs/library-import/2026-12-31/TOPK_formalnaya_teoriya_v1.md",
+      "maturity": "formal model; constant-map consequences are definitional, absolute self-annihilation is not an internal theorem"
+    },
+    {
+      "id": "SENIOR-FORMULA",
+      "name": "SeniorFormula",
+      "role": "formal research profile",
+      "scope": "parameterized formula families, specialisation, coverage, diversification, quality and conservative extension",
+      "canonical_source": "docs/KASKAD_SENIOR_FORMULA_SPEC_v1.0.md",
+      "maturity": "specification candidate; claims have explicit conditions; not a complete standalone discipline"
+    },
+    {
+      "id": "KASKAD-SIT",
+      "name": "Structural Invariants and Transformations",
+      "role": "independent structural theory",
+      "scope": "typed structural states, directed relations, multiplicity and invariant transformations",
+      "canonical_source": "docs/STRUCTURAL_INVARIANTS_AND_TRANSFORMATIONS.md",
+      "maturity": "separate claim registry and dependency graph; bridges require explicit proof"
+    },
+    {
+      "id": "K3-ETM-25",
+      "name": "K3 Extended Theoretical Models",
+      "role": "research model family",
+      "scope": "25 extended models and a 114-stage validation programme",
+      "canonical_source": "docs/K3_25_EXTENDED_THEORETICAL_MODELS.md",
+      "maturity": "catalogued research programme; model count does not imply theorem completion"
+    },
+    {
+      "id": "K3-OMEGA",
+      "name": "K3-Ω formal extension",
+      "role": "independent formal extension",
+      "scope": "typed extended states and operators, subject to its own signature and claim registry",
+      "canonical_source": "docs/VYUNENKO_OMEGA_FORMAL_SYSTEM.md",
+      "maturity": "separate formal profile; not silently merged into base K3"
+    },
+    {
+      "id": "KFW",
+      "name": "Framework Mathematics",
+      "role": "independent typed framework system",
+      "scope": "frames, works, workframes, morphisms, compositions and hierarchies",
+      "canonical_source": "docs/FRAMEWORK_MATHEMATICS.md",
+      "maturity": "independent system with separate term registry and validator"
+    },
+    {
+      "id": "GAUSS-SEA",
+      "name": "Gauss Sea Theory",
+      "role": "independent mathematical discipline",
+      "scope": "event space, point processes, geometry, topology, spectrum and event memory",
+      "canonical_source": "docs/GAUSS_SEA_THEORY.md",
+      "maturity": "independent theory with its own claim registry and validation"
+    },
+    {
+      "id": "RED-BARREL",
+      "name": "Red Barrel Set Theory",
+      "role": "independent geometric-dynamical model",
+      "scope": "formal geometry and dynamics of the red barrel model",
+      "canonical_source": "docs/RED_BARREL_SET_THEORY.md",
+      "maturity": "independent model; no automatic K3 axiom transfer"
+    },
+    {
+      "id": "SOCIOINFO",
+      "name": "Socioinformational Dynamics and Collective Resilience",
+      "role": "research programme",
+      "scope": "signals, memory, identity, flows, economy and collective networks",
+      "canonical_source": "docs/SOCIOINFORMATIONAL_DYNAMICS_AND_RESILIENCE.md",
+      "maturity": "candidate hypotheses and programme records; not a completed theory"
+    },
+    {
+      "id": "AXIOM",
+      "name": "AXIOM Computational Research Model",
+      "role": "applied computational model",
+      "scope": "uncertainty, admissible domains, precision budgets, lineage and computational evidence",
+      "canonical_source": "docs/AXIOM_COMPUTATIONAL_RESEARCH_MODEL.md",
+      "maturity": "applied model; correctness requires implementation-specific evidence"
+    },
+    {
+      "id": "REAPER-MATH",
+      "name": "Reaper mathematical model",
+      "role": "applied language and compiler model",
+      "scope": "typed semantics, effects, intermediate representations, CFG and compiler transformations",
+      "canonical_source": "docs/REAPER_FLOW_FORMAL_SEMANTICS.md",
+      "maturity": "domain model; verifier coverage is narrower than full compiler correctness"
+    },
+    {
+      "id": "PYTYLIKI-MATH",
+      "name": "Pytyliki mathematical model",
+      "role": "applied computational model",
+      "scope": "exact integer algorithms, finite arrays, resource and measurement constraints",
+      "canonical_source": "docs/PYTYLIKI_TO_K3_MATHEMATICAL_FOUNDATION.md",
+      "maturity": "applied contracts; native implementation and test status must be verified per target"
+    },
+    {
+      "id": "DAK-MATH",
+      "name": "Duck OS / DAK mathematical model",
+      "role": "applied transition-system model",
+      "scope": "kernel states, resources, queues, memory intervals, capabilities and service lifecycle",
+      "canonical_source": "docs/ECOSYSTEM_FULL_FORMALIZATION_ATLAS.md",
+      "maturity": "abstract and applied contracts; no implied hardware certification"
+    },
+    {
+      "id": "OPLAGUE-MATH",
+      "name": "OPlague mathematical model",
+      "role": "applied evidence and device model",
+      "scope": "device identifiers, candidate graphs, provenance, integrity and telemetry",
+      "canonical_source": "docs/ECOSYSTEM_FULL_FORMALIZATION_ATLAS.md",
+      "maturity": "candidate and evidence graphs; a matching identifier is not proof of trust or safety"
+    },
+    {
+      "id": "VENTUSAMPLE-MATH",
+      "name": "VentuSample mathematical model",
+      "role": "applied signal-processing model",
+      "scope": "discrete signals, PCM, DSP features, spectral analysis and offline rendering",
+      "canonical_source": "docs/ECOSYSTEM_FULL_FORMALIZATION_ATLAS.md",
+      "maturity": "offline applied model; realtime guarantees require separate measurements"
+    },
+    {
+      "id": "LEIBNIZ-CROSSWALK",
+      "name": "Kaskad × Leibniz comparative programme",
+      "role": "historical and mathematical crosswalk",
+      "scope": "source-linked comparisons and typed bridges to classical works",
+      "canonical_source": "docs/LEIBNIZ_KASKAD_MATHEMATICAL_SYNTHESIS.md",
+      "maturity": "research programme; original sources and each bridge need independent checking"
+    }
+  ],
+  "evidence_policy": {
+    "proof_is_not_test": true,
+    "test_is_not_implementation_correctness": true,
+    "publication_is_not_truth": true,
+    "internal_review_is_not_independent_review": true,
+    "unknown_is_not_false": true
+  },
+  "source_archive": "docs/library-import/2026-12-31/manifest.json"
+}

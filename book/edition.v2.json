@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "series": "Математическая библиотека Kaskad",
+  "volume": {
+    "id": "KASKAD-UCT-VOL-02",
+    "number": 2,
+    "title": "Каскад. Единая теория взаимосвязанных математических структур",
+    "subtitle": "Типизация, композиция, доказательства и вычислительная реализация",
+    "theory_id": "KASKAD-UCT-1.0",
+    "edition_version": "0.1.0",
+    "status": "editorial-preparation",
+    "language": "ru",
+    "author": "Ivan-VHS",
+    "date": "2026-12-31",
+    "canonical_source": "docs/KASKAD_UNIFIED_THEORY.md",
+    "isbn": null,
+    "doi": null,
+    "public_release_tag": null
+  },
+  "source_policy": {
+    "first_volume_preserved": "book/edition.v1.json",
+    "canonical_source_is_repository": true,
+    "library_snapshot_manifest": "docs/library-import/2026-12-31/manifest.json",
+    "evidence_status_preserved": true
+  },
+  "sources": [
+    {
+      "path": "docs/VYUNENKO_THEORY.md",
+      "role": "core_theory_reference"
+    },
+    {
+      "path": "docs/KASKAD_3X_UPLIFT_v1.1.md",
+      "role": "meta_architecture_and_KMM"
+    },
+    {
+      "path": "docs/KASKAD_SENIOR_FORMULA_SPEC_v1.0.md",
+      "role": "formula_extension_spec"
+    },
+    {
+      "path": "docs/KASKAD_CENTRAL_CONSOLIDATION.md",
+      "role": "repository_consolidation_policy"
+    },
+    {
+      "path": "docs/FORMAL_EPISTEMIC_AND_PROOF_FRAMEWORK.md",
+      "role": "evidence_methodology"
+    },
+    {
+      "path": "docs/ECOSYSTEM_FULL_FORMALIZATION_ATLAS.md",
+      "role": "applied_models"
+    },
+    {
+      "path": "docs/library-import/2026-12-31/",
+      "role": "dated_library_source_snapshots"
+    }
+  ],
+  "build": {
+    "source": "docs/KASKAD_UNIFIED_THEORY.md",
+    "diagram": "assets/kaskad-uct-architecture.svg",
+    "script": "scripts/build_kaskad_unified_book.py",
+    "outputs": [
+      "book/build/KASKAD-UCT-Volume-02.docx",
+      "book/build/KASKAD-UCT-Volume-02.pdf"
+    ],
+    "public_release_enabled": false
+  }
+}
