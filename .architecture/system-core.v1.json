@@ -1,0 +1,156 @@
+{
+  "schema": "ivhs.system-core.v1",
+  "version": "1.0.0",
+  "repository": "Ivan-VHS/Kaskad",
+  "product": "Kaskad",
+  "domain": "mathematical research, exact arithmetic, predicate graphs and bounded formal/computational evidence",
+  "runtime": "Python research core, K3 native parser and Reaper research-workflow contracts",
+  "architecture": {
+    "entrypoint": "composition",
+    "modules": [
+      {
+        "id": "exact-domain",
+        "kind": "mathematical-core",
+        "maturity": "implemented",
+        "sources": [
+          "src/kaskad_k3/core.py",
+          "native-k3/Sources/K3Core/k3_parser.c"
+        ],
+        "tests": [
+          "tests/test_core.py"
+        ],
+        "depends": [],
+        "owns": "K3 domain representation, canonical arithmetic and parsing."
+      },
+      {
+        "id": "predicate-graph",
+        "kind": "computation-core",
+        "maturity": "implemented",
+        "sources": [
+          "src/kaskad_core/predicates.py"
+        ],
+        "tests": [
+          "tests/test_core.py"
+        ],
+        "depends": [
+          "exact-domain"
+        ],
+        "owns": "Validated predicate DAGs and bounded deterministic evaluation."
+      },
+      {
+        "id": "evidence-and-proof-boundary",
+        "kind": "research-governance",
+        "maturity": "partial",
+        "sources": [
+          "docs/KASKAD_MATHEMATICAL_COMPUTATIONAL_CORE.md",
+          "docs/SCIENTIFIC_QUALITY_TAXONOMY_AND_EVIDENCE_STANDARD.md"
+        ],
+        "tests": [
+          "tests/test_core.py"
+        ],
+        "depends": [
+          "exact-domain",
+          "predicate-graph"
+        ],
+        "owns": "Separating computational evidence, formal proof and conjectural claims."
+      },
+      {
+        "id": "research-workflow",
+        "kind": "workflow-core",
+        "maturity": "partial",
+        "sources": [
+          "reaper/research_workflow_core.rpr"
+        ],
+        "tests": [
+          "reaper/test_research_workflow_core.rpr"
+        ],
+        "depends": [
+          "predicate-graph",
+          "evidence-and-proof-boundary"
+        ],
+        "owns": "Research task lineage, reproducible execution and review status."
+      },
+      {
+        "id": "composition",
+        "kind": "composition",
+        "maturity": "implemented",
+        "sources": [
+          "reaper/research_workflow_core.rpr"
+        ],
+        "tests": [
+          "reaper/test_research_workflow_core.rpr"
+        ],
+        "depends": [
+          "research-workflow"
+        ],
+        "owns": "Single research-workbench core over exact domains and evidence."
+      }
+    ],
+    "lifecycle": {
+      "initial": "cold",
+      "states": [
+        "cold",
+        "validating",
+        "ready",
+        "degraded",
+        "stopping",
+        "stopped",
+        "failed"
+      ],
+      "transitions": {
+        "cold": [
+          "validating",
+          "failed"
+        ],
+        "validating": [
+          "ready",
+          "degraded",
+          "failed"
+        ],
+        "ready": [
+          "degraded",
+          "stopping",
+          "failed"
+        ],
+        "degraded": [
+          "ready",
+          "stopping",
+          "failed"
+        ],
+        "failed": [
+          "validating",
+          "stopping"
+        ],
+        "stopping": [
+          "stopped"
+        ],
+        "stopped": []
+      },
+      "readiness_rule": "ready is emitted only after every required dependency has completed its own initialization and verification"
+    }
+  },
+  "invariants": [
+    "Finite computation is evidence about a bounded model, never a proof of a universal mathematical claim by itself.",
+    "Axioms, definitions, theorem statements, proof content, units and epistemic status are immutable unless explicitly changed by a reviewed research revision.",
+    "Arithmetic domains and graph semantics are explicit and incompatible domains are rejected rather than coerced.",
+    "Every computational result retains deterministic inputs, algorithm limits and provenance."
+  ],
+  "boundaries": [
+    "The composition root orchestrates owned modules; it does not duplicate their domain algorithms.",
+    "Cross-repository capabilities are consumed through versioned contracts and explicit adapters, never shared mutable state.",
+    "A declared capability is not evidence of execution, hardware access, safety, or production readiness."
+  ],
+  "migration": {
+    "supersedes": [
+      "docs/ARCHITECTURAL_CONSOLIDATION_100_V1.md",
+      ".vhs/architecture-consolidation-100.v1.json",
+      "docs/K3_FIVE_FUNDAMENTAL_RULES_MATHEMATICAL_COSMOLOGY.md"
+    ],
+    "policy": "The architecture graph is the active source of subsystem ownership and dependency truth. Legacy numeric registers remain historical evidence only; they are not runtime backlogs, completion scores, or independent authorities."
+  },
+  "verification": {
+    "validator": "tools/validate_system_core.py",
+    "command": "python tools/validate_system_core.py",
+    "ci_status": "pending"
+  }
+}
