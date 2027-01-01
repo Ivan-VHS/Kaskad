@@ -2,13 +2,14 @@
   "schema_version": 1,
   "task_id": "2027-01-01-hyr-cinematic-render-graph-v1",
   "repository": "Ivan-VHS/Kaskad",
-  "contribution": "Formalize exact render-resource byte bounds, MSAA multiplication, dependency/barrier ordering and transient-alias lifetime invariants with reproducible reference vectors.",
+  "contribution": "Formalize exact render-resource byte bounds, MSAA multiplication and transient-alias lifetime invariants with reference vectors; repair the missing Reaper submodule URL so CI can check out its pinned commit.",
   "deliverables": [
     "docs/HYR_RENDER_GRAPH_MATHEMATICS_V1.md",
     "config/schemas/hyr-render-graph-math.v1.schema.json",
     "config/examples/hyr-render-graph-reference-vectors.v1.json",
+    ".gitmodules",
     ".portfolio/task.json"
   ],
-  "status": "implemented",
-  "evidence": "Added formula definitions and machine-readable expected vectors for RGBA16F/ RGBA8 surfaces, sample-count multiplication, read/write dependencies and strict interval aliasing. No theorem-prover/property test execution is claimed."
+  "evidence": "Added arithmetic formulas and machine-readable test vectors; mapped the verified Reaper upstream URL for the existing gitlink. Proof/property execution and branch CI rerun remain pending.",
+  "status": "implemented"
 }
