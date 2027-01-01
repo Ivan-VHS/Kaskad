@@ -1,0 +1,51 @@
+{
+  "schema": "ivhs.chatgpt-motion-profile.v1",
+  "profile_version": "1.0.0",
+  "repository": "Ivan-VHS/Kaskad",
+  "product_role": "mathematical_research_visualization",
+  "purpose": "Generate clear educational motion graphics for definitions, arithmetic, theory bridges and computational examples in the Kaskad research corpus.",
+  "handoff": {
+    "generation_surface": "ChatGPT user interface",
+    "invocation": "manual_copy_paste_and_manual_download",
+    "direct_chatgpt_api_assumed": false,
+    "credentials": "none stored in repository"
+  },
+  "motion_outputs": {
+    "gif": "short arithmetic and notation loops (4–10 seconds)",
+    "video": "concept explainers and computational demonstrations (20–90 seconds)"
+  },
+  "visual_direction": {
+    "style": "formal mathematical motion design, clean equation typesetting, precise diagrams, structured proof-tree visual language",
+    "palette": [
+      "midnight graphite",
+      "paper white",
+      "muted gold"
+    ],
+    "continuity_invariants": [
+      "Copy symbols, definitions, assumptions and formulas from canonical repository manuscripts; do not reconstruct uncertain notation from memory.",
+      "Label a visualization as explanatory or computational when it is not a formal proof.",
+      "Finite tests and examples are not evidence of a universal theorem.",
+      "Theory bridges must show their stated assumptions and mapping; do not collapse separate theories into one unsupported axiom system."
+    ],
+    "exclusions": [
+      "invented theorem statements",
+      "altered symbols or coefficients",
+      "false proof diagrams",
+      "unsupported numerical conclusions",
+      "claim that finite computation proves a general theorem",
+      "misleading graph arrows"
+    ]
+  },
+  "quality_gates": [
+    "canonical_reference_attached",
+    "claims_verified_against_source",
+    "typography_and_symbols_exact",
+    "identity_and_layout_stable",
+    "no_flicker_or_unintended_motion",
+    "rights_and_provenance_recorded"
+  ],
+  "integration": {
+    "prompt_pack": "prompts/CHATGPT_GIF_VIDEO_PROMPTS.md",
+    "workflow": "docs/CHATGPT_GIF_VIDEO_WORKFLOW.md"
+  }
+}
