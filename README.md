@@ -10,9 +10,9 @@ Kaskad organizes the Vyunenko Theory K3 research program into definitions, forma
 
 The base positional object is a finite sequence of integer coefficients over radix 1000:
 
-```math
-B = 1000 = 10^3,  N = \sum_{i=0}^{m} a_i B^i
-```
+$
+B = 1000 = 10^3,\quad N = \sum_{i=0}^{m} a_i B^i
+$
 
 The symbol `k` separates adjacent thousand-based positional groups. It is a group separator, not a multiplication sign.
 
