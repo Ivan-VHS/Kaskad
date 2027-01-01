@@ -1,0 +1,80 @@
+{
+  "schema": "ivan-vhs.product-profile.v1",
+  "version": 1,
+  "identity": {
+    "brand": "Ivan-VHS",
+    "product_id": "kaskad",
+    "product_name": "Kaskad Research Workbench",
+    "domain": "mathematical-and-computational-research"
+  },
+  "purpose": "Research environment for exact finite computation, mathematical structure, proof records, numerical experiments and uncertainty analysis.",
+  "runtime_stack": [
+    "Python research desktop",
+    "C/C++ native K3 and predicate cores",
+    "Versioned mathematical and evidence schemas",
+    "Reaper research contracts"
+  ],
+  "visual_contract": {
+    "structure_dark": "#11162A",
+    "editorial_light": "#F4F5FC",
+    "signal_yellow": "#FFE600",
+    "product_accent": "#91A4FF",
+    "material": [
+      "layered surfaces",
+      "glass edge highlights",
+      "controlled translucency",
+      "tactile controls where physically meaningful"
+    ],
+    "layout": [
+      "4px/8px spacing rhythm",
+      "clear information hierarchy",
+      "high-density work areas",
+      "visible focus and keyboard navigation"
+    ],
+    "accessibility": {
+      "body_text_contrast_minimum": "4.5:1",
+      "focus_visible": true,
+      "color_never_only_signal": true,
+      "reduced_motion": true
+    },
+    "motion_ms": {
+      "micro": [
+        80,
+        140
+      ],
+      "panel": [
+        160,
+        240
+      ],
+      "context": [
+        260,
+        380
+      ]
+    },
+    "default_appearance": "dark",
+    "rules": [
+      "Preserve the product's existing palette and default appearance as the canonical visual identity.",
+      "Signal yellow is a shared Ivan-VHS semantic and must not replace the product accent.",
+      "Never recolor measured, diagnostic, waveform, proof or game-state data as brand chrome."
+    ]
+  },
+  "product_focus": [
+    "Proof and computation kept as different evidence classes",
+    "Exact finite operations and reproducible experiments",
+    "Claim ledger, assumptions and counterexamples",
+    "Editorial notebook and positional inspection",
+    "Readable plots with documented provenance"
+  ],
+  "non_negotiable_boundaries": [
+    "A plot is not a proof",
+    "A computed result must record inputs, algorithm, precision and limitations",
+    "Do not promote conjectures to axioms",
+    "Keep domain meaning separate from generic UI semantics"
+  ],
+  "implementation": {
+    "architecture": "Integrate existing subsystems and contracts before adding components. Preserve module boundaries and use adapters only where toolkits differ.",
+    "application_ui": "Native framework owned by the repository. HTML/CSS/JavaScript are not application-runtime UI.",
+    "tests": "Add regression tests at the owning module boundary; distinguish unit, integration, host and hardware evidence.",
+    "portability": "Keep optional platform and vendor accelerators optional; disclose unavailable providers."
+  }
+}
