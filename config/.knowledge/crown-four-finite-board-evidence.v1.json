@@ -1,0 +1,152 @@
+{
+  "schema": "kaskad.crown-four-finite-board-evidence.v1",
+  "subject": "CROWN//FOUR 5x5 mate-in-four reference puzzle",
+  "classification": "finite-reference-evidence",
+  "claim_scope": "This record certifies one authored finite position and move sequence. It is not a general theorem about chess, all 5x5 positions, or all mating nets.",
+  "conventions": {
+    "board_size": 5,
+    "row_origin": "rank-5 at row 0",
+    "column_origin": "file-A at column 0",
+    "index_formula": "index = row * 5 + column",
+    "inverse_formula": [
+      "row = floor(index / 5)",
+      "column = index mod 5"
+    ]
+  },
+  "initial_position": {
+    "dark_king": {
+      "square": "A5",
+      "index": 0
+    },
+    "light_king": {
+      "square": "D5",
+      "index": 3
+    },
+    "light_towers": [
+      {
+        "square": "C4",
+        "index": 7
+      },
+      {
+        "square": "C2",
+        "index": 17
+      }
+    ]
+  },
+  "solution": [
+    {
+      "ply": 1,
+      "side": "light",
+      "from": "C4",
+      "to": "E4",
+      "from_index": 7,
+      "to_index": 9,
+      "reply": {
+        "side": "dark",
+        "from": "A5",
+        "to": "B5",
+        "from_index": 0,
+        "to_index": 1
+      }
+    },
+    {
+      "ply": 2,
+      "side": "light",
+      "from": "C2",
+      "to": "C4",
+      "from_index": 17,
+      "to_index": 7,
+      "reply": {
+        "side": "dark",
+        "from": "B5",
+        "to": "A5",
+        "from_index": 1,
+        "to_index": 0
+      }
+    },
+    {
+      "ply": 3,
+      "side": "light",
+      "from": "C4",
+      "to": "A4",
+      "from_index": 7,
+      "to_index": 5,
+      "check": true,
+      "reply": {
+        "side": "dark",
+        "from": "A5",
+        "to": "B5",
+        "from_index": 0,
+        "to_index": 1
+      }
+    },
+    {
+      "ply": 4,
+      "side": "light",
+      "from": "E4",
+      "to": "B4",
+      "from_index": 9,
+      "to_index": 6,
+      "checkmate": true
+    }
+  ],
+  "terminal_position": {
+    "dark_king": {
+      "square": "B5",
+      "index": 1
+    },
+    "light_king": {
+      "square": "D5",
+      "index": 3
+    },
+    "light_towers": [
+      {
+        "square": "A4",
+        "index": 5
+      },
+      {
+        "square": "B4",
+        "index": 6
+      }
+    ],
+    "checking_piece": {
+      "kind": "tower",
+      "square": "B4",
+      "index": 6,
+      "line": "same file"
+    },
+    "king_escape_analysis": [
+      {
+        "square": "A5",
+        "index": 0,
+        "result": "attacked by tower A4"
+      },
+      {
+        "square": "C5",
+        "index": 2,
+        "result": "controlled by light king D5"
+      },
+      {
+        "square": "A4",
+        "index": 5,
+        "result": "occupied by light tower; defended by tower B4"
+      },
+      {
+        "square": "B4",
+        "index": 6,
+        "result": "occupied by light tower; defended by tower A4"
+      },
+      {
+        "square": "C4",
+        "index": 7,
+        "result": "attacked by tower B4"
+      }
+    ],
+    "dark_legal_moves": 0
+  },
+  "status": {
+    "finite_reference_case": "verified by DAK native rules regression target when that target passes",
+    "generalization": "not claimed",
+    "proof_status": "finite computational certificate; not a formal proof of a general theorem"
+  }
+}
