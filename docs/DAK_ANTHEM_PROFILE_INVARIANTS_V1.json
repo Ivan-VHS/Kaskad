@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "model": "DAK Anthem exact-device support admission",
+  "variables": {
+    "architecture": [
+      "arm64",
+      "x86_64",
+      "riscv64",
+      "other"
+    ],
+    "device_class": [
+      "smartphone",
+      "tablet",
+      "foldable",
+      "rugged_handheld",
+      "mobile_pc",
+      "other_mobile"
+    ],
+    "qualification_status": [
+      "pass",
+      "fail",
+      "unsupported",
+      "unknown"
+    ]
+  },
+  "invariants": [
+    {
+      "id": "ANTHEM-PROFILE-001",
+      "statement": "supported(profile) implies exact non-wildcard hardware identity",
+      "severity": "safety",
+      "missing_identity_means": "reject"
+    },
+    {
+      "id": "ANTHEM-PROFILE-002",
+      "statement": "architecture and device_class are independently declared",
+      "severity": "compatibility",
+      "missing_value_means": "reject"
+    },
+    {
+      "id": "ANTHEM-PROFILE-003",
+      "statement": "supported(profile) implies all mandatory checks are pass for the same profile revision",
+      "severity": "safety",
+      "unknown_check_means": "not-supported"
+    },
+    {
+      "id": "ANTHEM-IMAGE-004",
+      "statement": "installable(image,profile) implies exact architecture and profile binding plus verified signature",
+      "severity": "security",
+      "mismatch_means": "reject"
+    },
+    {
+      "id": "ANTHEM-FALLBACK-005",
+      "statement": "no exact qualified profile implies no installable device image",
+      "severity": "safety",
+      "fallback": "deny"
+    },
+    {
+      "id": "ANTHEM-UPDATE-006",
+      "statement": "update.rollback_index is greater than or equal to the device rollback floor",
+      "severity": "security",
+      "violation_means": "reject"
+    },
+    {
+      "id": "ANTHEM-EVIDENCE-007",
+      "statement": "missing or unknown evidence cannot increase support state",
+      "severity": "evidence",
+      "unknown_means": "not-supported"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "wildcard-model",
+      "mutation": "device.model = *",
+      "expected": "reject"
+    },
+    {
+      "id": "missing-soc-revision",
+      "mutation": "remove device.soc_revision",
+      "expected": "reject"
+    },
+    {
+      "id": "class-drift",
+      "mutation": "reuse smartphone evidence for tablet class",
+      "expected": "reject"
+    },
+    {
+      "id": "cross-profile-image",
+      "mutation": "image.profile_id differs from matched profile",
+      "expected": "reject"
+    }
+  ]
+}
