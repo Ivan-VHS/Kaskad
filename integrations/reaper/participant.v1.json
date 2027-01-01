@@ -1,0 +1,46 @@
+{
+  "schema": "ivan-vhs.reaper-participant.v1",
+  "version": 1,
+  "repository": "Ivan-VHS/Kaskad",
+  "repository_id": "kaskad",
+  "coordinator": "Ivan-VHS/Reaper",
+  "coordinator_entrypoint": "reaper/portfolio_gateway.rpr",
+  "portfolio_registry": "ecosystem/portfolio.v1.json",
+  "protocol": "ivan-vhs.reaper-peer.v1",
+  "adapter_entrypoint": "integrations/reaper/adapter.rpr",
+  "conformance_entrypoint": "integrations/reaper/tests/adapter_conformance.rpr",
+  "role": "K3 finite arithmetic, mathematical definitions, claims and reproducible research",
+  "domain_authority": "This repository remains the authoritative owner of its domain implementation and data.",
+  "state": "contract-only",
+  "discovery_mode": "metadata-only",
+  "execution_enabled": false,
+  "default_effects": "deny",
+  "capabilities": [
+    {
+      "operation": "math.k3.compute",
+      "summary": "Run exact finite K3 arithmetic and model calculations.",
+      "provider": "rpr-research",
+      "required_effects": []
+    },
+    {
+      "operation": "math.claim.validate",
+      "summary": "Validate claim structure, assumptions and proof obligations.",
+      "provider": "rpr-research",
+      "required_effects": []
+    },
+    {
+      "operation": "research.evidence.build",
+      "summary": "Produce reproducible computational evidence with domain bounds.",
+      "provider": "rpr-research",
+      "required_effects": [
+        "artifact.write"
+      ]
+    },
+    {
+      "operation": "math.bridge.inspect",
+      "summary": "Inspect typed bridges between separately defined theories.",
+      "provider": "rpr-research",
+      "required_effects": []
+    }
+  ]
+}
