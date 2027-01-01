@@ -1,0 +1,31 @@
+{
+  "schema": "dak.shell.peer-integration.v1",
+  "version": 1,
+  "repository": "Ivan-VHS/Kaskad",
+  "owner": "Ivan-VHS/Kaskad",
+  "role": "exact-numeric-contract-fixtures",
+  "surface": "Numeric test vectors for token/toolchain adapters",
+  "status": "contract-prepared-adapter-verification-required",
+  "platforms": [
+    "host-independent"
+  ],
+  "capabilities": [
+    "Canonical finite K3 integer fixtures",
+    "Exact signed-int64 parse/format vectors"
+  ],
+  "authority": "read-only fixture consumption",
+  "verification": [
+    "reaper src/reaper/k3_radix_arithmetic.rpr",
+    "reaper src/reaper/k3_radix_arithmetic_tests.rpr"
+  ],
+  "non_goals": [
+    "Finite vectors do not prove a general theorem",
+    "No arbitrary-precision claim"
+  ],
+  "contract_rules": [
+    "Expose only versioned public APIs and bounded outputs.",
+    "Catalogue presence is not proof of executable capability.",
+    "Do not mark runtime adapters verified until named tests pass.",
+    "Preserve the repository product identity and single-owner boundaries."
+  ]
+}
