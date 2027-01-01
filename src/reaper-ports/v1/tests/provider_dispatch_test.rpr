@@ -1,0 +1,20 @@
+import "../provider_dispatch.rpr" as provider
+
+make research_reproducible_result := provider["provider_dispatch"]("research.reproducible", ["src","input","tool","env"])
+assert(research_reproducible_result[0] == "reaper.provider-result.v1" and research_reproducible_result[3] == "ok" and research_reproducible_result[4] == true, "research.reproducible dispatch mismatch")
+make research_claim_status_result := provider["provider_dispatch"]("research.claim_status", [1,0,true,true])
+assert(research_claim_status_result[0] == "reaper.provider-result.v1" and research_claim_status_result[3] == "ok" and research_claim_status_result[4] == "proven-with-evidence", "research.claim_status dispatch mismatch")
+make research_proof_transition_result := provider["provider_dispatch"]("research.proof_transition", ["supported","proven",true,true,true])
+assert(research_proof_transition_result[0] == "reaper.provider-result.v1" and research_proof_transition_result[3] == "ok" and research_proof_transition_result[4] == true, "research.proof_transition dispatch mismatch")
+make research_computation_claim_result := provider["provider_dispatch"]("research.computation_claim", [true,true,true,true])
+assert(research_computation_claim_result[0] == "reaper.provider-result.v1" and research_computation_claim_result[3] == "ok" and research_computation_claim_result[4] == true, "research.computation_claim dispatch mismatch")
+make research_claim_is_proof_result := provider["provider_dispatch"]("research.claim_is_proof", ["finite-support"])
+assert(research_claim_is_proof_result[0] == "reaper.provider-result.v1" and research_claim_is_proof_result[3] == "ok" and research_claim_is_proof_result[4] == false, "research.claim_is_proof dispatch mismatch")
+
+make bad_arity := provider["provider_dispatch"]("research.reproducible", [])
+assert(bad_arity[3] == "error" and bad_arity[4] == "invalid-arity", "argument count must be validated")
+make unknown := provider["provider_dispatch"]("unknown.operation", [])
+assert(unknown[3] == "error" and unknown[4] == "unknown-operation", "unknown operations must fail closed")
+make malformed := provider["provider_dispatch"]("", [])
+assert(malformed[3] == "error" and malformed[4] == "invalid-request", "malformed request must be rejected")
+emit "KASKAD_REAPER_PROVIDER_DISPATCH_V1:PASS"
