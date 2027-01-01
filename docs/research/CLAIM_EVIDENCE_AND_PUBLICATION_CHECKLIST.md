@@ -1,4 +1,6 @@
-# Repository change-plan implementation — wave 1
+> **Authority:** This is a subordinate research workflow specification. Portfolio priority and task status are controlled by KAS-001 through KAS-006 in the sovereign roadmap.
+
+# Claim Evidence and Publication Checklist
 
 **Date:** 2026-12-28  
 **Branch:** `maintenance/plan-wave-1-20261228`  

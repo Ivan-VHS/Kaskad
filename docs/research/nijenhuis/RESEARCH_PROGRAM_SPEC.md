@@ -1,4 +1,6 @@
-# Research roadmap: Nijenhuis geometry and integrable systems
+> **Authority:** This is a paper/research-specific programme specification. Portfolio order and delivery status remain governed by [Kaskad's sovereign roadmap](../../SOVEREIGN-ROADMAP.md). Preserve scientific hypotheses and proof obligations as domain source material.
+
+# Nijenhuis Research Programme Specification
 
 **Status:** proposed research programme; not a list of established results.  
 **Reference date:** 2026-11-28.

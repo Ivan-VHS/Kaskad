@@ -1,10 +1,15 @@
-# Исследовательская дорожная карта Kaskad
+# Kaskad — sovereign roadmap entry point
 
-Эта страница — единая точка навигации по действующим исследовательским планам. Она не создаёт второго независимого плана и не меняет статус математических результатов.
+**Portfolio priority, order and status are governed only by** [the sovereign roadmap](SOVEREIGN-ROADMAP.md).  
+**Canonical source:** [Ivan-VHS/Reaper/SOVEREIGN-ROADMAP.md](https://github.com/Ivan-VHS/Reaper/blob/main/SOVEREIGN-ROADMAP.md)  
+**Repository binding:** [sovereign-roadmap.binding.v1.json](sovereign-roadmap.binding.v1.json)
 
-- [Конструктивная исследовательская дорожная карта](CONSTRUCTIVE_RESEARCH_ROADMAP.md) — направления, этапы и критерии проверки.
-- [Дорожная карта исследовательской платформы](RESEARCH_PLATFORM_ROADMAP.md) — вычислительная инфраструктура как вспомогательная исследовательская область.
-- [Программа расширения Теории Вьюненко](VYUNENKO_EXPANSION_PROGRAM.md) — совместимые и условные направления развития K3.
-- [Шаблон исследовательской записи](RESEARCH_RECORD_TEMPLATE.md) — структура происхождения, предпосылок, доказательств, проверок и открытых вопросов.
+The following documents are domain-specific research specifications and evidence guides, not competing portfolio roadmaps. They may define terminology, mathematical hypotheses, proof obligations, experimental protocols and computational infrastructure requirements, but their priority and implementation status are taken from Kaskad tasks KAS-001 through KAS-004 in the sovereign roadmap.
 
-Статус этапов сверять с [Development Status](DEVELOPMENT_STATUS.md), машиночитаемым [project contract](../project-contract.json) и фактическими результатами CI. Запланированная задача не является реализованной возможностью; конечная вычислительная проверка не заменяет общее доказательство.
+- [Constructive research scope and proof obligations](research/CONSTRUCTIVE_RESEARCH_SCOPE_SPEC.md)
+- [Research platform technical design](research/RESEARCH_PLATFORM_ARCHITECTURE_SPEC.md)
+- [Vyunenko Theory extension programme](VYUNENKO_EXPANSION_PROGRAM.md)
+- [Research record template](RESEARCH_RECORD_TEMPLATE.md)
+- [Development status and evidence](DEVELOPMENT_STATUS.md)
+
+A computation is not a theorem proof. Record assumptions, exact definitions, independent checks, provenance and open questions separately.

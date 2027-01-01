@@ -1,0 +1,188 @@
+{
+  "schema": "ivhs.sovereign-roadmap.binding.v1",
+  "roadmap_id": "ivhs.sovereign-roadmap",
+  "roadmap_version": "2027.1",
+  "canonical": {
+    "repository": "Ivan-VHS/Reaper",
+    "markdown": "SOVEREIGN-ROADMAP.md",
+    "machine_contract": "sovereign-roadmap.v1.json",
+    "url": "https://github.com/Ivan-VHS/Reaper/blob/main/sovereign-roadmap.v1.json"
+  },
+  "repository": {
+    "id": "kaskad",
+    "name": "Kaskad",
+    "full_name": "Ivan-VHS/Kaskad",
+    "role": "Vyunenko Theory K3 mathematical research corpus",
+    "focus": "Finite base-1000 arithmetic, formal definitions, claims, proof obligations and reproducible computation.",
+    "first_work": "KAS-001",
+    "task_ids": [
+      "KAS-001",
+      "KAS-002",
+      "KAS-003",
+      "KAS-004",
+      "KAS-005",
+      "KAS-006",
+      "KAS-007"
+    ]
+  },
+  "constraints": [
+    "Keep proof, computation, experiment and implementation as distinct evidence classes.",
+    "A numeric experiment or passing test does not prove a theorem.",
+    "Preserve exact notation, assumptions, citations and open-problem status.",
+    "Do not turn the research repository into a general runtime or operating system."
+  ],
+  "phase_order": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+  ],
+  "task_source": "canonical.tasks filtered by owner == repository.id",
+  "tasks": [
+    {
+      "id": "KAS-001",
+      "owner": "kaskad",
+      "phase": "S4",
+      "title": "Ratify definitions, assumptions, notation and claim provenance",
+      "dependencies": [],
+      "acceptance": "machine-readable definitions and explicit open/accepted/proved states",
+      "status": "planned",
+      "required_receipts": [
+        "source_commit",
+        "check_run",
+        "artifact_or_test_evidence"
+      ],
+      "risk": "medium"
+    },
+    {
+      "id": "KAS-002",
+      "owner": "kaskad",
+      "phase": "S4",
+      "title": "Verify exact base-1000 arithmetic and canonical reference implementation",
+      "dependencies": [
+        "KAS-001"
+      ],
+      "acceptance": "exact vectors, normalization and independent reference tests",
+      "status": "planned",
+      "required_receipts": [
+        "source_commit",
+        "check_run",
+        "artifact_or_test_evidence"
+      ],
+      "risk": "medium"
+    },
+    {
+      "id": "KAS-003",
+      "owner": "kaskad",
+      "phase": "S4",
+      "title": "Build claim/proof-obligation graph and formal proof workflow",
+      "dependencies": [
+        "KAS-001",
+        "KAS-002"
+      ],
+      "acceptance": "proof status cannot be promoted by numerical experiments",
+      "status": "planned",
+      "required_receipts": [
+        "source_commit",
+        "check_run",
+        "artifact_or_test_evidence"
+      ],
+      "risk": "medium"
+    },
+    {
+      "id": "KAS-004",
+      "owner": "kaskad",
+      "phase": "S6",
+      "title": "Reproduce computational papers and research releases",
+      "dependencies": [
+        "KAS-002",
+        "KAS-003"
+      ],
+      "acceptance": "environment, inputs, code, hashes, citations and open limitations included",
+      "status": "planned",
+      "required_receipts": [
+        "source_commit",
+        "check_run",
+        "artifact_or_test_evidence"
+      ],
+      "risk": "medium"
+    },
+    {
+      "id": "KAS-005",
+      "owner": "kaskad",
+      "phase": "S4",
+      "title": "Operate institute governance, independent review and evidence-led external recognition",
+      "dependencies": [
+        "KAS-001",
+        "KAS-003"
+      ],
+      "acceptance": "the Institute and book series remain distinct; statutes, roles, decision logs, review submissions and external outcomes are versioned; claimed recognition is backed by an independently verifiable record; planned applications are not reported as recognition",
+      "status": "planned",
+      "required_receipts": [
+        "source_commit",
+        "check_run",
+        "artifact_or_test_evidence"
+      ],
+      "risk": "high"
+    },
+    {
+      "id": "KAS-006",
+      "owner": "kaskad",
+      "phase": "S6",
+      "title": "Build and publish the Kaskad book series from canonical research sources",
+      "dependencies": [
+        "KAS-001",
+        "KAS-003",
+        "KAS-005"
+      ],
+      "acceptance": "canonical manuscript, source provenance manifest, editorial review, reproducible PDF/EPUB/HTML artifacts where supported, formula/font/link validation, version tag and archive are produced; preflight is not represented as a public release",
+      "status": "planned",
+      "required_receipts": [
+        "source_commit",
+        "check_run",
+        "artifact_or_test_evidence"
+      ],
+      "risk": "medium"
+    },
+    {
+      "id": "KAS-007",
+      "owner": "kaskad",
+      "phase": "S2",
+      "title": "Enforce and complete the portfolio SVG asset floor in Kaskad",
+      "dependencies": [
+        "RPR-014"
+      ],
+      "acceptance": "Baseline audit: 13 SVG files, 0 below 209920 bytes as of 2027-01-01. all 13 SVG files remain above the floor and pass XML/render/accessibility checks; CI prevents new undersized files. No meaningless padding, invalid XML or visual/functional regressions.",
+      "status": "planned",
+      "required_receipts": [
+        "source_commit",
+        "check_run",
+        "artifact_or_test_evidence"
+      ],
+      "risk": "low"
+    }
+  ],
+  "generated_from": {
+    "repository": "Ivan-VHS/Reaper",
+    "path": "sovereign-roadmap.v1.json",
+    "blob_sha": "fd95fe6060b0b294b42e82d220b257b1d670580a",
+    "branch": "governance/sovereign-roadmap-2027-01-01"
+  },
+  "portfolio_policies": {
+    "svg": {
+      "minimum_bytes": 209920,
+      "minimum_kib": 205,
+      "all_repositories": true,
+      "require_well_formed_xml": true,
+      "preserve_rendering_and_accessibility": true,
+      "forbid_meaningless_padding": true,
+      "baseline": {
+        "total_svg": 13,
+        "below_floor": 0
+      }
+    }
+  }
+}

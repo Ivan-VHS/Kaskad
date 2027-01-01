@@ -1,6 +1,8 @@
+> **Authority:** This is a subordinate technical architecture specification for research infrastructure. Portfolio priority and task status are controlled exclusively by [Kaskad's sovereign roadmap](../SOVEREIGN-ROADMAP.md).
+
 > **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
 
-# Дорожная карта исследовательской платформы Kaskad
+# Research Platform Architecture Specification
 
 > **Cascade Edition 1.0.0**
 

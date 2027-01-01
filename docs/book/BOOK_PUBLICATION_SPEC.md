@@ -1,4 +1,6 @@
-# Поэтапное внедрение Института и Математической библиотеки Kaskad
+> **Authority:** This is the book-series editorial and production specification. Its portfolio priority and status are controlled by Kaskad task KAS-006 in the sovereign roadmap; the Institute and book series remain distinct identities.
+
+# Kaskad Book Series Publication Specification
 
 **Идентификатор:** KASKAD-DUAL-IDENTITY-ROADMAP  
 **Версия:** 1.0.0  

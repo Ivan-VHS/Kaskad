@@ -1,6 +1,8 @@
+> **Authority:** This is a detailed mathematical research specification and evidence guide, not a portfolio roadmap. Its priority, execution order and task state are controlled exclusively by [Kaskad's sovereign roadmap](../SOVEREIGN-ROADMAP.md). The document preserves definitions, assumptions and proof obligations.
+
 > **Edition:** Cascade Edition 1.0.0 — controlled research-documentation edition.
 
-# 50 конструктивных блоков развития Теории Вьюненко K3
+# Constructive Research Scope and Proof Specification
 
 > **Cascade Edition 1.0.0**
 ## Исследовательская карта репозитория Kaskad
