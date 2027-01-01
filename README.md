@@ -366,57 +366,6 @@ define the finite base-1000 object → state assumptions and claims → enumerat
 
 ### Operational checklist
 
-Keep the following checks visible for this project:
-
-- **01 · Configuration — finite base-1000 representation.** Validate finite base-1000 representation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **02 · Input bounds — cascade composition.** Validate cascade composition: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **03 · Output contract — assumption registry.** Validate assumption registry: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **04 · Ownership — claim status.** Validate claim status: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **05 · State transition — proof obligation.** Validate proof obligation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **06 · Idempotency — exact integer arithmetic.** Validate exact integer arithmetic: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **07 · Retry policy — finite enumeration.** Validate finite enumeration: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **08 · Resource budget — reference implementation.** Validate reference implementation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **09 · Path handling — independent cross-check.** Validate independent cross-check: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **10 · Encoding — counterexample search.** Validate counterexample search: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **11 · Versioning — boundary conditions.** Validate boundary conditions: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **12 · Compatibility — induction structure.** Validate induction structure: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **13 · Deterministic mode — invariant preservation.** Validate invariant preservation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **14 · Environment — normalization rule.** Validate normalization rule: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **15 · Diagnostics — canonical representation.** Validate canonical representation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **16 · Logging — overflow analysis.** Validate overflow analysis: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **17 · Privacy — domain restrictions.** Validate domain restrictions: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **18 · Authorization — symbolic transformation.** Validate symbolic transformation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **19 · Dependency health — proof dependency.** Validate proof dependency: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **20 · Test isolation — lemma registry.** Validate lemma registry: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **21 · Fixture quality — theorem statement.** Validate theorem statement: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **22 · Failure recovery — conjecture status.** Validate conjecture status: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **23 · Partial results — open problem.** Validate open problem: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **24 · Performance baseline — reproducible experiment.** Validate reproducible experiment: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **25 · Accessibility — seeded computation.** Validate seeded computation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **26 · Localization — result checksum.** Validate result checksum: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **27 · Screenshot provenance — test vector.** Validate test vector: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **28 · Release manifest — property check.** Validate property check: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **29 · Change review — metamorphic check.** Validate metamorphic check: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **30 · Known limitations — round-trip property.** Validate round-trip property: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **31 · Migration — input domain.** Validate input domain: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **32 · Extension point — output invariant.** Validate output invariant: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **33 · Cache validity — complexity note.** Validate complexity note: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **34 · Concurrency — precision statement.** Validate precision statement: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **35 · Shutdown — finite bound.** Validate finite bound: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **36 · Data retention — counterexample record.** Validate counterexample record: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **37 · Export safety — review trail.** Validate review trail: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **38 · Artifact integrity — source manuscript.** Validate source manuscript: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **39 · Documentation drift — notation consistency.** Validate notation consistency: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **40 · Operator feedback — citation provenance.** Validate citation provenance: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **41 · Recovery checkpoint — versioned definition.** Validate versioned definition: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **42 · External adapter — schema compatibility.** Validate schema compatibility: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **43 · Host assumptions — generated appendix.** Validate generated appendix: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **44 · Security report — test fixture.** Validate test fixture: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **45 · Regression evidence — release snapshot.** Validate release snapshot: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **46 · Source provenance — proof review.** Validate proof review: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **47 · Build reproducibility — claim retraction.** Validate claim retraction: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **48 · Package layout — known limitation.** Validate known limitation: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
-- **49 · Install boundary — reproduction guide.** Validate reproduction guide: its input, owner, output and failure boundary; record the revision and runtime environment, and preserve a reproducible result.
 
 ### Maintenance principle
 
