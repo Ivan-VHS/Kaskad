@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
-  "task_id": "2027-01-01-dak-anthem-mobile-os-platform",
+  "task_id": "2027-01-01-hyr-cinematic-render-graph-v1",
   "repository": "Ivan-VHS/Kaskad",
-  "contribution": "Formalize exact-device identity, architecture/class independence, qualification monotonicity, image/profile binding, signed-update rollback and counterexamples for DAK Anthem support admission.",
+  "contribution": "Formalize exact render-resource byte bounds, MSAA multiplication, dependency/barrier ordering and transient-alias lifetime invariants with reproducible reference vectors.",
   "deliverables": [
-    "docs/DAK_ANTHEM_DEVICE_PROFILE_INVARIANTS_V1.md",
-    "docs/DAK_ANTHEM_PROFILE_INVARIANTS_V1.json",
+    "docs/HYR_RENDER_GRAPH_MATHEMATICS_V1.md",
+    "config/schemas/hyr-render-graph-math.v1.schema.json",
+    "config/examples/hyr-render-graph-reference-vectors.v1.json",
     ".portfolio/task.json"
   ],
-  "evidence": "Profile invariants and machine-readable counterexamples committed to main: document 506267f8a7835d1f4679f3e349b54d770b39e8b4 and JSON f9a6ee145ef9fd0c170fe31ce6db0dbef995a2dd. No theorem prover or property-test execution is claimed.",
-  "status": "implemented"
+  "status": "implemented",
+  "evidence": "Added formula definitions and machine-readable expected vectors for RGBA16F/ RGBA8 surfaces, sample-count multiplication, read/write dependencies and strict interval aliasing. No theorem-prover/property test execution is claimed."
 }
