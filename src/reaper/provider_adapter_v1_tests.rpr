@@ -1,0 +1,5 @@
+import "provider_adapter_v1.rpr" as adapter
+assert(adapter["provider_call"]("research.workspace-admission", ["workspace-demo", true, true]) == "allow-offline-corpus-review")
+assert(adapter["provider_call"]("research.claim-promotion-allowed", []) == false)
+assert(adapter["provider_call"]("unknown.operation", []) == ["ERR", "KASKAD_PROVIDER_UNKNOWN_OPERATION"])
+emit "Kaskad Reaper provider adapter tests: PASS"
