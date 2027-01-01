@@ -41,7 +41,7 @@ Formulate a definition → state assumptions → record a claim → identify pro
 
 ## Quick start
 
-Requirements: Python 3.11+.
+Requirements: the Reaper CLI/runtime for `.rpr` research modules; CMake and a native compiler are optional for native compute providers.
 
 ```bash
 python -m pip install -e ".[test]"
@@ -69,6 +69,13 @@ Definitions, formal proofs, finite computational tests and empirical evidence ar
 - [Documentation index](docs/README.md)
 - [Citation metadata](CITATION.cff)
 - [Authorship and provenance](AUTHORS.md)
+
+
+Formal claims, assumptions, proof obligations and experiment semantics remain source-controlled in Reaper; native kernels may accelerate bounded calculations but cannot redefine the theory.
+
+## Reaper-first architecture
+
+Reaper (`.rpr`) is the canonical language for this repository's application logic, domain rules, workflow orchestration, validation, tests and developer tools. Native components are retained only for the documented platform, ABI, hardware, rendering, media or real-time boundaries. Python is not an accepted target dependency for shipped runtime or first-party tooling; remaining legacy paths are migration work and must be replaced behavior-first with parity evidence. See [Reaper-first architecture](docs/REAPER_FIRST_ARCHITECTURE_V1.md).
 
 ## Maintainer
 
