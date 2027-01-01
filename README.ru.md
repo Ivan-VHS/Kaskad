@@ -1,7 +1,6 @@
 <!-- Kaskad README · Русский · top-tier repository identity v1 -->
 <div align="center">
-<img src="assets/kaskad-uct-architecture.svg" alt="Kaskad Unified Cascade Theory architecture" width="100%" />
-<img src="assets/screenshots/kaskad-live-site.png" alt="Kaskad research site screenshot" width="100%" />
+<img src="config/assets/kaskad-uct-architecture.svg" alt="Kaskad Unified Cascade Theory architecture" width="100%" />
 
 # Kaskad — исследовательский корпус теории K3 Виюненко
 
@@ -61,7 +60,7 @@ Reaper `.rpr` отвечает за исследовательские проц�
 - [Research corpus](docs/)
 - [Reaper research modules](reaper/)
 - [Tests and computational evidence](tests/)
-- [Contributing](CONTRIBUTING.md)
+- [Contributing](docs/CONTRIBUTING.md)
 - [License](LICENSE)
 
 ## Необязательные нативные вычисления
@@ -76,7 +75,7 @@ ctest --test-dir build --output-on-failure
 
 ## Участие и лицензия
 
-Contributions should preserve the distinction between definitions, conjectures, proofs and computational evidence. See [CONTRIBUTING.md](CONTRIBUTING.md) and [LICENSE](LICENSE).
+Contributions should preserve the distinction between definitions, conjectures, proofs and computational evidence. See [CONTRIBUTING.md](docs/CONTRIBUTING.md) and [LICENSE](LICENSE).
 
 ---
 
