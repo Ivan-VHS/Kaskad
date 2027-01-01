@@ -395,7 +395,7 @@ class KaskadWorkbench(tk.Tk):
                   foreground=[("selected", p["accent"])])
         style.configure("TScrollbar", background=p["surfaceRaised"], troughcolor=p["surface"])
         style.configure("TSeparator", background=p["border"])
-        apply_concept_tk(self, style, "chronos")
+        apply_concept_tk(self, style, "glass")
 
     def _build(self) -> None:
         self._palette = _palette_for(self._theme_mode)

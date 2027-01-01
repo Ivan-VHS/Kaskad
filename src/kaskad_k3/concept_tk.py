@@ -14,6 +14,7 @@ _FAMILIES: Final = {
     "neonpulse": {"relief": "ridge", "raised": "raised", "padding": (12, 9), "rowheight": 32, "radius_hint": 9},
     "bioroot": {"relief": "groove", "raised": "raised", "padding": (14, 10), "rowheight": 36, "radius_hint": 18},
     "chronos": {"relief": "flat", "raised": "flat", "padding": (14, 10), "rowheight": 36, "radius_hint": 10},
+    "glass": {"relief": "ridge", "raised": "raised", "padding": (15, 11), "rowheight": 38, "radius_hint": 18},
     "voxel": {"relief": "solid", "raised": "raised", "padding": (12, 9), "rowheight": 36, "radius_hint": 2},
     "origami": {"relief": "raised", "raised": "raised", "padding": (13, 9), "rowheight": 36, "radius_hint": 4},
 }
@@ -29,6 +30,13 @@ def apply_concept_tk(root: tk.Misc, style: ttk.Style, family: str) -> None:
     raised = str(material["raised"])
     padding = material["padding"]
     rowheight = int(material["rowheight"])
+    palette = getattr(root, "_palette", {})
+    if not isinstance(palette, dict):
+        palette = {}
+    surface = str(palette.get("surface", "#17191D"))
+    raised_surface = str(palette.get("surfaceRaised", palette.get("raised", "#232831")))
+    muted = str(palette.get("muted", "#A6ADB7"))
+    accent = str(palette.get("accent", "#D7B65A"))
 
     try:
         root.option_add("*tearOff", False)
@@ -131,6 +139,37 @@ def apply_concept_tk(root: tk.Misc, style: ttk.Style, family: str) -> None:
         style.map(
             "CV.Action.TButton",
             relief=[("pressed", "sunken"), ("!pressed", raised)],
+        )
+        style.configure(
+            "CV.Glass.TFrame",
+            background=raised_surface,
+            borderwidth=1,
+            relief="ridge",
+            padding=(15, 11),
+        )
+        style.configure(
+            "CV.GlassInset.TFrame",
+            background=surface,
+            borderwidth=1,
+            relief="solid",
+            padding=(11, 9),
+        )
+        style.configure(
+            "CV.Glass.Toolbar.TFrame",
+            background=raised_surface,
+            borderwidth=1,
+            relief="raised",
+            padding=(9, 7),
+        )
+        style.configure(
+            "CV.Glass.TLabel",
+            background=raised_surface,
+            foreground=accent,
+        )
+        style.configure(
+            "CV.GlassInset.TLabel",
+            background=surface,
+            foreground=muted,
         )
         style.configure(
             "CV.Instrument.Treeview",
