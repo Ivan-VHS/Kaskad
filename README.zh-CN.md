@@ -41,11 +41,11 @@ KASKAD-UCT 是一种类型化元理论，通过明确且有证据支持的桥接
 
 ## 快速开始
 
-要求 Python 3.11+。
+研究 `.rpr` 模块需要 Reaper CLI/runtime；原生计算工具链按需单独安装。
 
 ```bash
-python -m pip install -e ".[test]"
-python -m pytest
+reaper reaper/k3_radix_arithmetic.rpr
+reaper reaper/k3_radix_arithmetic_tests.rpr
 ```
 
 原生组件可使用 CMake 3.16+ 和兼容的 C/C++ 工具链单独配置：
