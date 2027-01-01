@@ -205,6 +205,61 @@ function compare(beforePath, afterPath, diffPath) {
   };
 }
 
+
+async function capture8k(browser, origin, route) {
+  const viewport = { name: "8k-uhd", width: 2560, height: 1440, fullPage: false };
+  const context = await browser.newContext({
+    viewport: { width: viewport.width, height: viewport.height },
+    deviceScaleFactor: 3,
+    colorScheme: "dark",
+    reducedMotion: "reduce"
+  });
+  const page = await context.newPage();
+  try {
+    await page.goto(origin + route, { waitUntil: "networkidle" });
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise((resolveFrame) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolveFrame)));
+    });
+    const metrics = await page.evaluate(() => ({
+      devicePixelRatio: window.devicePixelRatio,
+      width: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth
+    }));
+    if (metrics.devicePixelRatio !== 3) {
+      throw new Error("The 8k-uhd capture must use devicePixelRatio 3.");
+    }
+    if (metrics.scrollWidth > metrics.width + 1) {
+      throw new Error("The 8k-uhd capture has horizontal overflow.");
+    }
+    const screenshot = path.join(OUT, "candidate-" + slug(route) + "-8k-uhd.png");
+    fs.mkdirSync(OUT, { recursive: true });
+    await page.screenshot({
+      path: screenshot,
+      fullPage: viewport.fullPage !== false,
+      animations: "disabled"
+    });
+    const imageHeader = fs.readFileSync(screenshot);
+    const width = imageHeader.readUInt32BE(16);
+    const height = imageHeader.readUInt32BE(20);
+    if (width !== 7680 || height !== 4320) {
+      throw new Error("Saved 8K screenshot is not exactly 7680x4320 pixels.");
+    }
+    return {
+      passed: true,
+      preset: "8k-uhd",
+      description: "7680x4320 physical screenshot",
+      screenshot,
+      width,
+      height,
+      devicePixelRatio: metrics.devicePixelRatio
+    };
+  } finally {
+    await context.close();
+  }
+}
+
 async function main() {
   const refs = args();
   fs.mkdirSync(OUT, { recursive: true });
@@ -213,6 +268,7 @@ async function main() {
   const afterServer = await serverFor(refs.candidate);
   const browser = await chromium.launch({ headless: true });
   const checks = [];
+  const capture8kResult = await capture8k(browser, afterServer.url, ROUTES[0]);
   try {
     for (const route of ROUTES) {
       for (const viewport of VIEWPORTS) {

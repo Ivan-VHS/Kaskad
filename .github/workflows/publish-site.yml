@@ -1,0 +1,167 @@
+name: Kaskad Research Site and Corpus Release
+
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+    paths:
+      - "site/**"
+      - "docs/**"
+      - "src/**"
+      - "tests/**"
+      - "examples/**"
+      - "README*"
+      - "CMakeLists.txt"
+      - "pyproject.toml"
+      - "CITATION.*"
+      - ".github/workflows/publish-site.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "site/**"
+      - "docs/**"
+      - "src/**"
+      - "tests/**"
+      - "examples/**"
+      - "README*"
+      - "CMakeLists.txt"
+      - "pyproject.toml"
+      - "CITATION.*"
+      - ".github/workflows/publish-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaskad-site-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Complete Kaskad reference CI
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    name: Build research site and source corpus
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    needs: validate
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Assemble static research website
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s site/index.html
+          mkdir -p _site
+          cp -a site/. _site/
+          test -s _site/index.html
+          for asset in styles.css research-editorial-polish.css technical-atlas.css uiux-v2.css utka-noir-yellow.css utka-ui-2027.css visual-unification-2027.css; do
+            test -s "_site/$asset" || {
+              echo "Required Kaskad website asset is missing: $asset" >&2
+              exit 1
+            }
+          done
+      - name: Verify local website asset references
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          root = Path("_site").resolve()
+          missing = []
+
+          class LocalAssets(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if key not in {"href", "src"} or not value:
+                          continue
+                      parsed = urlsplit(value)
+                      if parsed.scheme or parsed.netloc or not parsed.path:
+                          continue
+                      target = (root / unquote(parsed.path.lstrip("/"))).resolve()
+                      if root not in target.parents and target != root:
+                          missing.append((value, "path escapes site root"))
+                      elif not target.exists():
+                          missing.append((value, "file not found"))
+
+          parser = LocalAssets()
+          parser.feed((root / "index.html").read_text(encoding="utf-8"))
+          if missing:
+              for value, reason in missing:
+                  print(f"{value}: {reason}")
+              raise SystemExit("Kaskad site contains unresolved local assets.")
+          print("Kaskad static website assets: PASS")
+          PY
+      - name: Create source research corpus archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          archive="release/Kaskad-Research-Corpus-$GITHUB_REF_NAME.tar.gz"
+          git archive --format=tar --prefix="Kaskad-Research-Corpus-$GITHUB_REF_NAME/" HEAD \
+            README.md README.uk.md README.ru.md README.zh-CN.md \
+            AUTHORS.md CITATION.bib CITATION.cff LICENSE \
+            CMakeLists.txt pyproject.toml docs src tests examples site \
+            | gzip -n -9 > "$archive"
+          test -s "$archive"
+          tar -tzf "$archive" >/dev/null
+          sha256sum "$archive" > "$archive.sha256"
+      - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+      - name: Upload static research website
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - name: Upload verified research corpus release candidate
+        uses: actions/upload-artifact@v7
+        with:
+          name: Kaskad-research-corpus
+          path: release/*
+          if-no-files-found: error
+          retention-days: 90
+
+  deploy:
+    name: Deploy Kaskad research website
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy validated Kaskad site
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+  publish-release:
+    name: Publish verified research corpus
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    uses: Ivan-VHS/Reaper/.github/workflows/reusable-release-bundle.yml@release/reusable-bundle-v1
+    with:
+      artifact_pattern: "Kaskad-research-corpus"
+      release_title: "Kaskad Research Corpus"
+      draft: true
+      prerelease: false
+      platform: "source-corpus-and-static-site"
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+      attestations: write
