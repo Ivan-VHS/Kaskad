@@ -1,0 +1,18 @@
+import "../src/reaper/crown_four_finite_evidence.rpr" as grid
+
+assert(grid["crown_four_index"](0, 0) == 0, "A5 maps to index zero")
+assert(grid["crown_four_index"](0, 4) == 4, "E5 maps to index four")
+assert(grid["crown_four_index"](1, 0) == 5, "A4 maps to index five")
+assert(grid["crown_four_index"](4, 4) == 24, "E1 maps to index twenty-four")
+assert(grid["crown_four_index"](5, 0) == -1, "rows outside the 5x5 board are rejected")
+assert(grid["crown_four_coordinate"](24) == [4, 4], "inverse indexing is exact")
+assert(grid["crown_four_coordinate"](25) == [], "square twenty-five is rejected")
+
+assert(grid["crown_four_same_file_or_rank"](1, 6), "B5 and B4 share a file")
+assert(not grid["crown_four_same_file_or_rank"](1, 3), "B5 and D5 are not rook-aligned")
+assert(grid["crown_four_king_controls"](2, 3), "D5 king controls C5")
+assert(not grid["crown_four_king_controls"](1, 3), "D5 king does not control B5 at distance two")
+assert(grid["crown_four_terminal_certificate_valid"](),
+       "final B-file check and protected adjacent escape squares match the finite certificate")
+
+emit "kaskad-crown-four-finite-evidence:PASS"

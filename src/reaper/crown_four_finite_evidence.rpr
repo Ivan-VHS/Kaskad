@@ -1,0 +1,52 @@
+export make CROWN_FOUR_BOARD_SIZE := 5
+
+export craft crown_four_index(row, column) {
+    when kind(row) != "number" or kind(column) != "number" or
+         row % 1 != 0 or column % 1 != 0 or
+         row < 0 or row >= CROWN_FOUR_BOARD_SIZE or
+         column < 0 or column >= CROWN_FOUR_BOARD_SIZE {
+        yield -1
+    }
+    yield row * CROWN_FOUR_BOARD_SIZE + column
+}
+
+export craft crown_four_coordinate(square) {
+    when kind(square) != "number" or square % 1 != 0 or
+         square < 0 or square >= CROWN_FOUR_BOARD_SIZE * CROWN_FOUR_BOARD_SIZE {
+        yield []
+    }
+    yield [square / CROWN_FOUR_BOARD_SIZE, square % CROWN_FOUR_BOARD_SIZE]
+}
+
+export craft crown_four_same_file_or_rank(first, second) {
+    make a := crown_four_coordinate(first)
+    make b := crown_four_coordinate(second)
+    when size(a) != 2 or size(b) != 2 or first == second {
+        yield false
+    }
+    yield a[0] == b[0] or a[1] == b[1]
+}
+
+export craft crown_four_rook_controls(target, rook) {
+    yield crown_four_same_file_or_rank(target, rook)
+}
+
+export craft crown_four_king_controls(target, king) {
+    make a := crown_four_coordinate(target)
+    make b := crown_four_coordinate(king)
+    when size(a) != 2 or size(b) != 2 {
+        yield false
+    }
+    make row_delta := abs(a[0] - b[0])
+    make column_delta := abs(a[1] - b[1])
+    yield (row_delta <= 1 and column_delta <= 1) and (row_delta + column_delta > 0)
+}
+
+export craft crown_four_terminal_certificate_valid() {
+    yield crown_four_rook_controls(1, 6) and
+          crown_four_rook_controls(0, 5) and
+          crown_four_king_controls(2, 3) and
+          crown_four_rook_controls(7, 6) and
+          crown_four_rook_controls(5, 6) and
+          crown_four_rook_controls(6, 5)
+}
