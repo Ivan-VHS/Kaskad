@@ -24,9 +24,9 @@ The 288-tick repeat applies to the discrete beat/attack/phase schedule only. The
 
 The angular and beat conditions are coupled to a player-controlled orbit; multiplying their marginal fractions is not a measured hit probability.
 
-## Six-seal lower-bound schedule
+## Six-seal timing example
 
-The boss starts with six seals. At most one seal is removed by a single valid phase-locked pulse. An idealized schedule with one successful strike every beat interval requires at least six beat events, i.e. (6 × 48 = 288) ticks (4.8 seconds) after the start of the first beat-aligned schedule. This is an arithmetic lower bound, not a realistic completion-time prediction; orbital alignment, charge/release timing and survival can extend it.
+The boss starts with six seals, and each valid phase-locked pulse removes at most one. Once the first valid strike has landed, five further beat intervals separate the sixth strike: 5 × 48 = 240 ticks (4.0 seconds). If a demonstration schedule deliberately waits for the first full 48-tick boundary after tick zero, the sixth event is at tick 288 (4.8 seconds from tick zero). The simulation also accepts the other beat-window ticks, so 288 ticks is an example schedule, not a universal lower bound or a guaranteed completion time. Orbital alignment, charge/release timing, attack avoidance and survival can extend the encounter.
 
 ## Reproducible finite checks
 
