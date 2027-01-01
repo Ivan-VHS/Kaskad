@@ -1,16 +1,10 @@
 <!-- Kaskad README · 简体中文 · top-tier repository identity v1 -->
+<!-- Kaskad / editorial README identity 2027 -->
 <div align="center">
-<img src="config/assets/kaskad-uct-architecture.svg" alt="Kaskad Unified Cascade Theory architecture" width="100%" />
-
-# Kaskad — Vyunenko Theory K3 研究资料库
-
-**有限的千进制级联算术、形式化命题与可复现计算模型。**
-
-[English](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
-
-<img src="https://img.shields.io/badge/Research-Mathematics-171717?style=for-the-badge" alt="Mathematical research corpus" />
-<img src="https://img.shields.io/badge/Core-Radix%201000-d4af37?style=for-the-badge" alt="Radix 1000" />
-<img src="https://img.shields.io/badge/Method-Proofs%20%7C%20Code%20%7C%20Evidence-171717?style=for-the-badge" alt="Proofs code and evidence" />
+<img src="docs/brand/readme-cover-2027.svg" alt="Kaskad editorial identity cover" width="100%" />
+<h1>Kaskad — Vyunenko Theory K3 研究资料库</h1>
+<p><strong>有限的千进制级联算术、形式化命题与可复现计算模型。</strong></p>
+<p><a href="README.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a></p>
 </div>
 
 ## 项目概览
@@ -80,3 +74,11 @@ Contributions should preserve the distinction between definitions, conjectures, 
 ---
 
 <sub>Maintained by [Ivan-VHS](https://github.com/Ivan-VHS). Mathematical claims are presented with their current proof status; finite computation is not presented as a general proof.</sub>
+
+## 视觉识别与证据
+
+封面是品牌编辑视觉，并非数学图表或实验结果。示意图用于解释定义和关系；计算图表必须注明实现方式、精度、有限定义域、参数和复现种子。有限计算可以反驳某个主张，也可以确认已测试的情形，但即使结果可重复，也不能因此自动成为一般性证明。
+
+---
+
+> 千级成流，循序见理。
