@@ -20,6 +20,15 @@ target_include_directories(kaskad_k3_native PUBLIC
 
 kaskad_apply_warnings(kaskad_k3_native STRICT)
 
+# Reaper C ABI adapter over Kaskad's existing bounded arbitrary-precision K3 core.
+set_target_properties(kaskad_k3_native PROPERTIES POSITION_INDEPENDENT_CODE ON)
+add_library(kaskad_reaper_provider SHARED src/reaper_provider.c)
+target_link_libraries(kaskad_reaper_provider PRIVATE kaskad_k3_native)
+target_include_directories(kaskad_reaper_provider PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_definitions(kaskad_reaper_provider PRIVATE KASKAD_REAPER_PROVIDER_BUILD=1)
+kaskad_apply_warnings(kaskad_reaper_provider STRICT)
+
+
 if(BUILD_TESTING)
     add_executable(kaskad-k3-native-bench tests/bench_k3.c)
     target_link_libraries(kaskad-k3-native-bench PRIVATE kaskad_k3_native)
@@ -29,6 +38,11 @@ if(BUILD_TESTING)
     target_link_libraries(kaskad-k3-native-tests PRIVATE kaskad_k3_native)
     kaskad_apply_warnings(kaskad-k3-native-tests TEST)
     add_test(NAME kaskad-native-k3-v1 COMMAND kaskad-k3-native-tests)
+
+    add_executable(kaskad-reaper-provider-tests tests/test_reaper_provider.c)
+    target_link_libraries(kaskad-reaper-provider-tests PRIVATE kaskad_reaper_provider)
+    kaskad_apply_warnings(kaskad-reaper-provider-tests TEST)
+    add_test(NAME kaskad-reaper-provider-abi-v1 COMMAND kaskad-reaper-provider-tests)
 endif()
 
 # Optional Zig checked multiply-add for the arbitrary-precision K3 core.
