@@ -1,0 +1,18 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://kaskad.dev/schemas/dak.fixed-tick-arithmetic.v1.schema.json",
+  "title":"DAK fixed-tick arithmetic evidence v1",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema","tick_rate_hz","timebase_ns","remainder_range","integer_only","overflow_policy","invariants","vectors"],
+  "properties":{
+    "schema":{"const":"dak.fixed-tick-arithmetic.v1"},
+    "tick_rate_hz":{"const":60},
+    "timebase_ns":{"const":1000000000},
+    "remainder_range":{"type":"array","prefixItems":[{"const":0},{"const":1000000000}],"minItems":2,"maxItems":2},
+    "integer_only":{"const":true},
+    "overflow_policy":{"enum":["checked-reject","checked-defer-backlog"]},
+    "invariants":{"type":"array","minItems":6,"uniqueItems":true,"items":{"type":"string"}},
+    "vectors":{"type":"array","minItems":5,"items":{"type":"object","additionalProperties":false,"required":["elapsed_ns","remainder_in","ticks","remainder_out"],"properties":{"elapsed_ns":{"type":"integer","minimum":0},"remainder_in":{"type":"integer","minimum":0,"maximum":999999999},"ticks":{"type":"integer","minimum":0},"remainder_out":{"type":"integer","minimum":0,"maximum":999999999}}}}
+  }
+}
