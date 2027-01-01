@@ -59,3 +59,38 @@ Run `python growth/search_visibility_audit.py` from the repository root, using `
 5. Review search discovery, reader questions and reproducibility feedback separately from research validity.
 
 **Primary conversion:** A reader navigates from the research overview to a precise definition or result, inspects its proof/evidence status and can reproduce the linked computation.
+
+
+## 2027 research positioning, institutional offer and competitive plan
+
+### Market position
+Position Kaskad as a **formal research corpus and exact reference implementation for the finite base-1000 positional system K3**. Do not position it as a replacement for general-purpose computer algebra systems. The unique asset is a clearly defined numeric representation, exact finite operations, research provenance and reproducible computational experiments.
+
+**Primary audience:** computational mathematicians, number-theory researchers, mathematical software developers, university instructors and research groups evaluating alternative positional representations.
+
+### Competitive frame
+The adjacent ecosystem includes SageMath, Mathematica, Maple and SymPy. These systems provide broad symbolic, numerical and algebraic environments. Kaskad should complement them through a precise K3 representation and reference library, with import/export examples and independently reviewable claims. It should not claim broader symbolic coverage or superior general-purpose mathematics. References: [SageMath](https://www.sagemath.org/), [Maple](https://www.maplesoft.com/products/Maple/), [MATLAB Symbolic Math Toolbox](https://www.mathworks.com/products/symbolic.html), [SymPy](https://www.sympy.org/).
+
+### Institutional and enterprise offer
+- **Open Research:** public definitions, finite arithmetic, reference implementation, examples and citation metadata.
+- **Research Partner:** sponsored implementation studies, reproducibility packages, teaching material and custom computational experiments.
+- **Institutional Support (future):** maintained research releases, reviewed integration adapters, long-term reproducibility snapshots and training for laboratories or university courses.
+
+Do not sell a theorem as proven when the repository records only a conjecture or finite computational evidence. Research review, authorship and external validation must be explicit.
+
+### SaaS fit and revenue model
+Kaskad is not naturally a recurring SaaS application. Keep the mathematical corpus and reference implementation openly inspectable. Potential revenue paths are sponsored research, institutional training, custom integration and paid support. A hosted notebook or computation service may be explored only if researchers demonstrate demand and the service can preserve exact arithmetic, reproducible environments and downloadable provenance.
+
+### SEO and scholarly discovery
+Create a canonical pillar page for the K3 finite base-1000 positional system, with separate pages for the representation, arithmetic operations, examples, algebraic extensions, computational evidence and open proof obligations. Target phrases: base-1000 positional number system, finite positional arithmetic, K3 number representation, exact integer arithmetic, computational number theory. Add stable citation metadata, versioned research releases, clear authorship and links from every claim to its assumptions and evidence. Avoid keyword stuffing and broad claims such as “new universal mathematics”.
+
+### Market activity: first 90 days
+1. **Days 1–30:** publish an accessible introduction, a notation guide and a set of exact worked examples that can be reproduced with the reference implementation.
+2. **Days 31–60:** publish a technical note with explicit definitions and proof obligations; invite independent review from computational mathematics communities and relevant university groups.
+3. **Days 61–90:** release a versioned research snapshot, add reproducibility scripts and host a recorded seminar or technical walkthrough if an external research partner is secured.
+
+### Growth scorecard
+Track citations, independent reproductions, external technical reviews, reproducible experiment runs, issue quality, course/research-group evaluations and contributor expertise. Measure scholarly use separately from GitHub stars, traffic or any future revenue.
+
+### Proof gates
+Every proposition must be labeled as definition, conjecture, proposed claim, proof, reviewed result or computational evidence. Tests support only their tested finite domain; SEO performance or usage does not validate mathematical truth.
