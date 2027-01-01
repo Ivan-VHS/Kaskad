@@ -91,7 +91,7 @@ def test_known_native_and_web_workspaces_keep_their_product_geometry():
         assert "self.aspect(16, 9, 16, 9)" in source
         assert "DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2" in source
 
-    kaskad = ROOT / "desktop" / "kaskad_desktop.py"
+    kaskad = ROOT / "src" / "kaskad_k3" / "workbench_studio.py"
     if kaskad.is_file():
         source = kaskad.read_text(encoding="utf-8")
         assert "self.aspect(16, 9, 16, 9)" in source
@@ -111,7 +111,8 @@ def test_browser_visual_regression_has_physical_8k_capture():
     assert "deviceScaleFactor: 3" in source
     assert "width: 2560" in source
     assert "height: 1440" in source
-    assert "7680x4320 physical screenshot" in source
+    assert "width !== 7680" in source
+    assert "height !== 4320" in source
     assert "imageHeader.readUInt32BE(16)" in source
     assert "imageHeader.readUInt32BE(20)" in source
     assert "Saved 8K screenshot is not exactly 7680x4320 pixels." in source
