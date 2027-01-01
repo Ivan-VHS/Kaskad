@@ -15,12 +15,13 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from datetime import datetime, timezone
-from tkinter import messagebox, simpledialog, ttk
+from tkinter import filedialog, messagebox, simpledialog, ttk
 import tkinter as tk
 
 from .concept_tk import apply_concept_tk
 from .research_ledger import ResearchLedger
 from .research_store import ResearchStoreError, load_ledger, save_ledger
+from .review_frontier import build_review_frontier
 
 from kaskad_k3 import (
     RADIX,
@@ -38,6 +39,66 @@ from kaskad_k3 import (
 _MAX_OPERAND_LENGTH = 120
 _PREFERENCES_VERSION = 2
 _TOKEN_FILE = Path(str(resource_files("kaskad_k3").joinpath("ivhs-color-system-v1.json")))
+CLAIM_REGISTRY_RELATIVE_PATH = Path("docs") / "K3_CLAIM_REGISTRY.json"
+
+
+def _discover_repository_root() -> Path | None:
+    """Find a local Kaskad checkout without network access."""
+    candidates = (
+        Path(__file__).resolve().parents[2],
+        Path.cwd(),
+        Path.cwd().parent,
+    )
+    for candidate in candidates:
+        try:
+            root = candidate.resolve()
+            if (root / CLAIM_REGISTRY_RELATIVE_PATH).is_file():
+                return root
+        except OSError:
+            continue
+    return None
+
+
+def load_claim_registry(path: Path | None = None) -> tuple[dict[str, object], dict[str, object]]:
+    """Load canonical K3 claims and a read-only review frontier.
+
+    The review frontier validates claim IDs and dependency integrity. It is a
+    planning projection only: it never changes evidence statuses or proves a claim.
+    """
+    registry_path = path
+    if registry_path is None:
+        root = _discover_repository_root()
+        if root is None:
+            raise FileNotFoundError(
+                "Kaskad repository not found; select a checkout containing docs/K3_CLAIM_REGISTRY.json."
+            )
+        registry_path = root / CLAIM_REGISTRY_RELATIVE_PATH
+    try:
+        payload = json.loads(Path(registry_path).read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read the Kaskad claim registry: {registry_path}") from exc
+
+    if not isinstance(payload, dict):
+        raise ValueError("Kaskad claim registry root must be an object.")
+    if payload.get("project") != "Kaskad" or payload.get("theory") != "Vyunenko K3":
+        raise ValueError("Claim registry identity does not match Kaskad / Vyunenko K3.")
+    if payload.get("schema_version") != "1.0.0" or payload.get("schema") != "schemas/k3-claim-registry.v1.schema.json":
+        raise ValueError("Kaskad claim registry has an unsupported schema contract.")
+    claims = payload.get("claims")
+    if not isinstance(claims, list) or not claims:
+        raise ValueError("Kaskad claim registry must contain a non-empty claims list.")
+    for index, claim in enumerate(claims):
+        if not isinstance(claim, dict):
+            raise ValueError(f"Claim record {index} must be an object.")
+        for key in ("id", "kind", "statement", "source", "proof_reference", "dependencies", "evidence_status"):
+            if key not in claim:
+                raise ValueError(f"Claim record {index} is missing {key}.")
+    try:
+        frontier = build_review_frontier(payload)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"Kaskad claim dependency graph is invalid: {exc}") from exc
+    return payload, frontier
+
 
 
 @dataclass(frozen=True)
@@ -131,6 +192,7 @@ def _load_preferences() -> dict[str, object]:
         "version": _PREFERENCES_VERSION,
         "theme": "dark",
         "font_size": 10,
+        "repository_root": None,
     }
     try:
         data = json.loads(_ui_preferences_path().read_text(encoding="utf-8"))
@@ -141,6 +203,9 @@ def _load_preferences() -> dict[str, object]:
         font_size = data.get("font_size")
         if isinstance(font_size, int) and not isinstance(font_size, bool) and 9 <= font_size <= 16:
             defaults["font_size"] = font_size
+        repository_root = data.get("repository_root")
+        if isinstance(repository_root, str) and repository_root.strip():
+            defaults["repository_root"] = repository_root
     except (OSError, json.JSONDecodeError, TypeError, ValueError):
         pass
     return defaults
@@ -241,6 +306,16 @@ class KaskadWorkbench(tk.Tk):
             pass
 
         self._preferences = _load_preferences()
+        saved_root = self._preferences.get("repository_root")
+        if isinstance(saved_root, str) and saved_root.strip():
+            candidate_root = Path(saved_root).expanduser()
+            self.repository_root = candidate_root.resolve() if candidate_root.is_dir() else _discover_repository_root()
+        else:
+            self.repository_root = _discover_repository_root()
+        self.claim_registry: dict[str, object] = {}
+        self.claim_frontier: dict[str, object] = {}
+        self.claim_registry_error: str | None = None
+        self._reload_claim_registry()
         self._theme_mode = str(self._preferences["theme"])
         self._font_size = int(self._preferences["font_size"])
         self._palette = _palette_for(self._theme_mode)
@@ -346,12 +421,14 @@ class KaskadWorkbench(tk.Tk):
         theme_label = "Светлая тема" if self._theme_mode == "dark" else "Тёмная тема"
         ttk.Button(header_actions, text=theme_label, command=self._toggle_theme).pack(side="left")
 
-        workspace_tabs = ttk.Notebook(page)
-        workspace_tabs.grid(row=1, column=0, sticky="nsew")
-        arithmetic_page = ttk.Frame(workspace_tabs, style="Page.TFrame", padding=(0, 8, 0, 0))
-        research_page = ttk.Frame(workspace_tabs, style="Page.TFrame", padding=(0, 8, 0, 0))
-        workspace_tabs.add(arithmetic_page, text="Arithmetic")
-        workspace_tabs.add(research_page, text="Research Ledger")
+        self.workspace_tabs = ttk.Notebook(page)
+        self.workspace_tabs.grid(row=1, column=0, sticky="nsew")
+        arithmetic_page = ttk.Frame(self.workspace_tabs, style="Page.TFrame", padding=(0, 8, 0, 0))
+        research_page = ttk.Frame(self.workspace_tabs, style="Page.TFrame", padding=(0, 8, 0, 0))
+        claim_page = ttk.Frame(self.workspace_tabs, style="Page.TFrame", padding=(0, 8, 0, 0))
+        self.workspace_tabs.add(arithmetic_page, text="Arithmetic")
+        self.workspace_tabs.add(research_page, text="Research Ledger")
+        self.workspace_tabs.add(claim_page, text="Claim Registry")
         workspace = ttk.Frame(arithmetic_page, style="Page.TFrame")
         workspace.pack(fill="both", expand=True)
         workspace.columnconfigure(0, weight=3, minsize=270)
@@ -489,6 +566,7 @@ class KaskadWorkbench(tk.Tk):
         ttk.Label(footer, textvariable=self.status_text, style="Muted.TLabel").pack(side="right")
 
         self._build_research_page(research_page)
+        self._build_claim_page(claim_page)
         self._refresh_research_view()
         self._refresh_history()
         self._draw_group_chart()
@@ -579,6 +657,286 @@ class KaskadWorkbench(tk.Tk):
                   "A finite computation is not a proof."),
             style="Muted.TLabel", wraplength=520, justify="left",
         ).grid(row=4, column=0, sticky="ew", pady=(9, 0))
+
+
+    def _reload_claim_registry(self) -> None:
+        self.claim_registry_error = None
+        self.claim_registry = {}
+        self.claim_frontier = {}
+        if self.repository_root is None:
+            self.claim_registry_error = (
+                "Kaskad repository checkout was not found. Select a local checkout containing docs/K3_CLAIM_REGISTRY.json."
+            )
+            return
+        registry_path = self.repository_root / CLAIM_REGISTRY_RELATIVE_PATH
+        try:
+            self.claim_registry, self.claim_frontier = load_claim_registry(registry_path)
+        except (OSError, ValueError, TypeError) as exc:
+            self.claim_registry_error = str(exc)
+
+    def _choose_repository(self) -> None:
+        initial = str(self.repository_root) if self.repository_root else str(Path.home())
+        selected = filedialog.askdirectory(
+            title="Choose the Kaskad repository checkout",
+            initialdir=initial,
+            parent=self,
+        )
+        if not selected:
+            return
+        root = Path(selected).expanduser().resolve()
+        registry_path = root / CLAIM_REGISTRY_RELATIVE_PATH
+        if not registry_path.is_file():
+            messagebox.showerror(
+                "Kaskad repository",
+                f"The selected folder does not contain {CLAIM_REGISTRY_RELATIVE_PATH.as_posix()}.",
+                parent=self,
+            )
+            return
+        try:
+            registry, frontier = load_claim_registry(registry_path)
+        except (OSError, ValueError, TypeError) as exc:
+            messagebox.showerror("Kaskad claim registry", str(exc), parent=self)
+            return
+        self.repository_root = root
+        self.claim_registry = registry
+        self.claim_frontier = frontier
+        self.claim_registry_error = None
+        self._preferences["repository_root"] = str(root)
+        _save_preferences(self._preferences)
+        self._refresh_claim_registry()
+        self.status_text.set("Kaskad repository connected · canonical claims loaded")
+
+    def _build_claim_page(self, parent: ttk.Frame) -> None:
+        parent.columnconfigure(0, weight=3)
+        parent.columnconfigure(1, weight=5)
+        parent.rowconfigure(2, weight=1)
+
+        header = ttk.Frame(parent, style="Page.TFrame")
+        header.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 9))
+        ttk.Label(header, text="CANONICAL K3 CLAIM REGISTRY",
+                  style="Eyebrow.TLabel").pack(side="left")
+        ttk.Button(header, text="Select repository…", command=self._choose_repository).pack(side="right")
+
+        self.claim_registry_summary = tk.StringVar(value="Loading canonical registry…")
+        ttk.Label(parent, textvariable=self.claim_registry_summary,
+                  style="Muted.TLabel").grid(row=1, column=0, columnspan=2, sticky="w", pady=(0, 8))
+
+        registry = ttk.Frame(parent, style="Panel.TFrame", padding=10)
+        registry.grid(row=2, column=0, sticky="nsew", padx=(0, 8))
+        registry.columnconfigure(0, weight=1)
+        registry.rowconfigure(2, weight=1)
+
+        filters = ttk.Frame(registry, style="Panel.TFrame")
+        filters.grid(row=0, column=0, sticky="ew", pady=(0, 8))
+        filters.columnconfigure(0, weight=1)
+        self.claim_query = tk.StringVar()
+        self.claim_kind = tk.StringVar(value="All kinds")
+        self.claim_search_entry = ttk.Entry(filters, textvariable=self.claim_query)
+        self.claim_search_entry.grid(row=0, column=0, sticky="ew", padx=(0, 7))
+        self.claim_search_entry.bind("<Return>", lambda _event: self._refresh_claim_registry())
+        self.claim_kind_box = ttk.Combobox(
+            filters, textvariable=self.claim_kind, state="readonly", width=19,
+        )
+        self.claim_kind_box.grid(row=0, column=1, sticky="ew")
+        self.claim_kind_box.bind("<<ComboboxSelected>>", lambda _event: self._refresh_claim_registry())
+        ttk.Button(registry, text="Filter claims", command=self._refresh_claim_registry).grid(
+            row=1, column=0, sticky="ew", pady=(0, 7))
+
+        self.claim_table = ttk.Treeview(
+            registry, columns=("kind", "status"), show="tree headings", selectmode="browse",
+        )
+        self.claim_table.heading("#0", text="CLAIM ID")
+        self.claim_table.heading("kind", text="KIND")
+        self.claim_table.heading("status", text="EVIDENCE STATUS")
+        self.claim_table.column("#0", width=135, minwidth=100, stretch=False)
+        self.claim_table.column("kind", width=115, minwidth=90, stretch=False)
+        self.claim_table.column("status", width=245, minwidth=150)
+        self.claim_table.grid(row=2, column=0, sticky="nsew")
+        claim_scroll = ttk.Scrollbar(registry, orient="vertical", command=self.claim_table.yview)
+        claim_scroll.grid(row=2, column=1, sticky="ns")
+        self.claim_table.configure(yscrollcommand=claim_scroll.set)
+        self.claim_table.bind("<<TreeviewSelect>>", self._show_claim_selection)
+
+        inspector = ttk.Frame(parent, style="Panel.TFrame", padding=12)
+        inspector.grid(row=2, column=1, sticky="nsew", padx=(8, 0))
+        inspector.columnconfigure(0, weight=1)
+        inspector.rowconfigure(2, weight=1)
+        ttk.Label(inspector, text="CLAIM INSPECTOR", style="Eyebrow.TLabel").grid(
+            row=0, column=0, sticky="w")
+        self.claim_title = tk.StringVar(value="Select a claim")
+        ttk.Label(inspector, textvariable=self.claim_title, style="PanelTitle.TLabel",
+                  wraplength=650).grid(row=1, column=0, sticky="ew", pady=(5, 8))
+        self.claim_detail = tk.Text(
+            inspector, wrap="word", relief="flat", borderwidth=0,
+            background=self._palette["surfaceRaised"], foreground=self._palette["text"],
+            insertbackground=self._palette["accent"], padx=12, pady=10,
+            font=("Segoe UI", max(9, self._font_size)),
+        )
+        self.claim_detail.grid(row=2, column=0, sticky="nsew")
+        claim_detail_scroll = ttk.Scrollbar(inspector, orient="vertical", command=self.claim_detail.yview)
+        claim_detail_scroll.grid(row=2, column=1, sticky="ns")
+        self.claim_detail.configure(yscrollcommand=claim_detail_scroll.set, state="disabled")
+        self.claim_source_button = ttk.Button(
+            inspector, text="Open canonical source", command=self._open_claim_source,
+        )
+        self.claim_source_button.grid(row=3, column=0, sticky="w", pady=(9, 0))
+        self.selected_claim_id: str | None = None
+        self._refresh_claim_registry()
+
+    def _refresh_claim_registry(self) -> None:
+        if not hasattr(self, "claim_table"):
+            return
+        for item in self.claim_table.get_children():
+            self.claim_table.delete(item)
+        registry_claims = self.claim_registry.get("claims", [])
+        if self.claim_registry_error or not isinstance(registry_claims, list):
+            self.claim_kind_box.configure(values=("All kinds",))
+            self.claim_kind.set("All kinds")
+            self.claim_registry_summary.set(
+                "Registry unavailable · " + (self.claim_registry_error or "Invalid registry data.")
+            )
+            self.claim_title.set("Kaskad checkout not connected")
+            self._set_claim_detail(
+                self.claim_registry_error or
+                "Select a local Kaskad checkout to inspect its canonical claim registry."
+            )
+            self.selected_claim_id = None
+            return
+
+        kinds = sorted({str(claim.get("kind", "")) for claim in registry_claims if claim.get("kind")})
+        kind_values = ["All kinds", *kinds]
+        self.claim_kind_box.configure(values=kind_values)
+        if self.claim_kind.get() not in kind_values:
+            self.claim_kind.set("All kinds")
+
+        query = self.claim_query.get().strip().casefold()
+        selected_kind = self.claim_kind.get()
+        for claim in registry_claims:
+            kind = str(claim.get("kind", ""))
+            if selected_kind != "All kinds" and kind != selected_kind:
+                continue
+            searchable = " ".join(str(claim.get(key, "")) for key in (
+                "id", "kind", "statement", "source", "proof_reference",
+                "evidence_status", "independent_review", "dependencies",
+            )).casefold()
+            if query and query not in searchable:
+                continue
+            claim_id = str(claim["id"])
+            self.claim_table.insert(
+                "", "end", iid=claim_id, text=claim_id,
+                values=(kind, claim.get("evidence_status", "unknown")),
+            )
+
+        frontier = self.claim_frontier
+        ready = len(frontier.get("frontier", [])) if isinstance(frontier, dict) else 0
+        blocked = len(frontier.get("blocked", [])) if isinstance(frontier, dict) else 0
+        self.claim_registry_summary.set(
+            f"{len(registry_claims)} canonical claims · {ready} review-ready · "
+            f"{blocked} dependency-blocked · read-only source projection"
+        )
+
+    def _show_claim_selection(self, _event: object = None) -> None:
+        selection = self.claim_table.selection()
+        if not selection:
+            return
+        claim_id = selection[0]
+        claims = self.claim_registry.get("claims", [])
+        claim = next((item for item in claims if item.get("id") == claim_id), None)
+        if claim is None:
+            return
+        self.selected_claim_id = claim_id
+        self.claim_title.set(f"{claim_id} · {claim.get('kind', 'claim')}")
+        scope = claim.get("scope")
+        lines = [
+            f"ID: {claim_id}",
+            f"Kind: {claim.get('kind', 'not specified')}",
+            f"Evidence status: {claim.get('evidence_status', 'not specified')}",
+            f"Independent review: {claim.get('independent_review', 'not recorded')}",
+            "",
+            "STATEMENT",
+            str(claim.get("statement", "")),
+            "",
+            "SOURCE",
+            str(claim.get("source", "")),
+            "",
+            "PROOF / REFERENCE",
+            str(claim.get("proof_reference", "")),
+            "",
+            "DEPENDENCIES",
+            ", ".join(claim.get("dependencies", [])) or "None recorded",
+        ]
+        if isinstance(scope, dict):
+            lines.extend(("", "SCOPE"))
+            lines.append(f"Domain: {scope.get('domain', '')}")
+            lines.append("Assumptions:")
+            lines.extend(f"  • {item}" for item in scope.get("assumptions", []))
+            lines.append(f"Boundary: {scope.get('boundary', '')}")
+        for key in ("machine_check_scope", "classical_context", "verification_note", "witness"):
+            if claim.get(key):
+                lines.extend(("", key.replace("_", " ").upper(), str(claim[key])))
+        lines.extend((
+            "",
+            "EPISTEMIC BOUNDARY",
+            "This view reproduces the registry status. Finite computation, UI display and CI checks do not prove a general theorem or upgrade its status.",
+        ))
+        self._set_claim_detail("\n".join(lines))
+
+    def _set_claim_detail(self, value: str) -> None:
+        if not hasattr(self, "claim_detail"):
+            return
+        self.claim_detail.configure(state="normal")
+        self.claim_detail.delete("1.0", "end")
+        self.claim_detail.insert("1.0", value)
+        self.claim_detail.configure(state="disabled")
+
+    def _open_claim_source(self) -> None:
+        if not self.selected_claim_id or self.repository_root is None:
+            return
+        claims = self.claim_registry.get("claims", [])
+        claim = next((item for item in claims if item.get("id") == self.selected_claim_id), None)
+        if claim is None:
+            return
+        source_ref = claim.get("source")
+        if not isinstance(source_ref, str) or not source_ref.strip():
+            messagebox.showinfo("Claim source", "This claim has no source path recorded.", parent=self)
+            return
+        root = self.repository_root.resolve()
+        candidate = (root / source_ref).resolve()
+        try:
+            candidate.relative_to(root)
+        except ValueError:
+            messagebox.showerror("Claim source", "The source path escapes the selected Kaskad checkout.", parent=self)
+            return
+        if not candidate.is_file() or candidate.suffix.lower() not in {".md", ".txt", ".json", ".tex", ".bib", ".csv"}:
+            messagebox.showerror("Claim source", f"Source file is missing or unsupported: {source_ref}", parent=self)
+            return
+        try:
+            content = candidate.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            messagebox.showerror("Claim source", f"Cannot read {source_ref}: {exc}", parent=self)
+            return
+
+        dialog = tk.Toplevel(self)
+        dialog.title(f"Kaskad source · {source_ref}")
+        dialog.geometry("960x720")
+        dialog.transient(self)
+        dialog.columnconfigure(0, weight=1)
+        dialog.rowconfigure(1, weight=1)
+        ttk.Label(dialog, text=source_ref, padding=10).grid(row=0, column=0, sticky="ew")
+        viewer = tk.Text(
+            dialog, wrap="word", relief="flat", borderwidth=0,
+            background=self._palette["surface"], foreground=self._palette["text"],
+            padx=16, pady=14, font=("Cascadia Mono", max(9, self._font_size - 1)),
+        )
+        viewer.grid(row=1, column=0, sticky="nsew")
+        viewer.insert("1.0", content)
+        viewer.configure(state="disabled")
+        scroll = ttk.Scrollbar(dialog, orient="vertical", command=viewer.yview)
+        scroll.grid(row=1, column=1, sticky="ns")
+        viewer.configure(yscrollcommand=scroll.set)
+        ttk.Button(dialog, text="Close", command=dialog.destroy).grid(
+            row=2, column=0, sticky="e", padx=10, pady=10)
+        dialog.grab_set()
 
     def _research_form(self, title: str, fields: tuple[tuple[str, str], ...],
                        multiline: tuple[str, ...] = ()) -> dict[str, str] | None:
@@ -1033,4 +1391,8 @@ def main() -> int:
     return 0
 
 
-__all__ = ["K3WorkbenchResult", "KaskadWorkbench", "evaluate_k3_operation", "main"]
+__all__ = ["K3WorkbenchResult", "KaskadWorkbench", "evaluate_k3_operation", "load_claim_registry", "main"]
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

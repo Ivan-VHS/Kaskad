@@ -6,8 +6,12 @@ set(CMAKE_C_EXTENSIONS OFF)
 add_library(kaskad_plot_engine STATIC src/plot_engine.c include/plot_engine.h)
 target_include_directories(kaskad_plot_engine PUBLIC include)
 
-add_library(kaskad_k3_native STATIC ../k3/src/k3.c ../k3/include/kaskad/k3.h)
-target_include_directories(kaskad_k3_native PUBLIC ../k3/include)
+# Reuse the root K3 target when Studio is part of the repository build.
+# A focused standalone Studio build still creates the same canonical library.
+if(NOT TARGET kaskad_k3_native)
+  add_library(kaskad_k3_native STATIC ../k3/src/k3.c ../k3/include/kaskad/k3.h)
+  target_include_directories(kaskad_k3_native PUBLIC ../k3/include)
+endif()
 
 add_library(kaskad_studio_k3_workspace STATIC
     src/k3_workspace.c
