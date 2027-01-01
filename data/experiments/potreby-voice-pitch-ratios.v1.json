@@ -1,0 +1,36 @@
+{
+  "schema": "ivhs.kaskad.pitch-ratio-fixture.v1",
+  "formula": "2^(semitones/12)",
+  "reference_frequency_hz": 440,
+  "fixtures": [
+    {
+      "semitones": -12,
+      "factor": 0.5
+    },
+    {
+      "semitones": -3,
+      "factor": 0.8408964152537145
+    },
+    {
+      "semitones": 0,
+      "factor": 1
+    },
+    {
+      "semitones": 4,
+      "factor": 1.2599210498948732
+    },
+    {
+      "semitones": 12,
+      "factor": 2
+    }
+  ],
+  "precision": {
+    "stored_factor": "IEEE-754 binary64 decimal round-trip",
+    "source_for_both_profiles": "same mono recording",
+    "repeated_resampling": false
+  },
+  "channel_invariant": {
+    "layout": "dual_mono",
+    "left_equals_right": true
+  }
+}
