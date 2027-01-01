@@ -1,0 +1,34 @@
+# Reaper operation router over the repository's existing domain functions.
+# The adapter is executable policy dispatch; it does not itself perform host side effects.
+import "research_evidence.rpr" as evidence
+
+export make PROVIDER_ID := "kaskad.local"
+export make PROVIDER_RESULT_SCHEMA := "reaper.provider-result.v1"
+export make PROVIDER_ADAPTER_STATE := "partial"
+
+export craft provider_dispatch(operation, arguments) {
+    when kind(operation) != "text" or size(operation) == 0 or kind(arguments) != "list" {
+        yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, "invalid", "error", "invalid-request"]
+    }
+    when operation == "research.reproducible" {
+        when size(arguments) != 4 { yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "error", "invalid-arity"] }
+        yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "ok", evidence["evidence_record_reproducible"](arguments[0], arguments[1], arguments[2], arguments[3])]
+    }
+    when operation == "research.claim_status" {
+        when size(arguments) != 4 { yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "error", "invalid-arity"] }
+        yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "ok", evidence["claim_status"](arguments[0], arguments[1], arguments[2], arguments[3])]
+    }
+    when operation == "research.proof_transition" {
+        when size(arguments) != 5 { yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "error", "invalid-arity"] }
+        yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "ok", evidence["proof_transition_allowed"](arguments[0], arguments[1], arguments[2], arguments[3], arguments[4])]
+    }
+    when operation == "research.computation_claim" {
+        when size(arguments) != 4 { yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "error", "invalid-arity"] }
+        yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "ok", evidence["computation_claim_allowed"](arguments[0], arguments[1], arguments[2], arguments[3])]
+    }
+    when operation == "research.claim_is_proof" {
+        when size(arguments) != 1 { yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "error", "invalid-arity"] }
+        yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "ok", evidence["claim_label_is_proof"](arguments[0])]
+    }
+    yield [PROVIDER_RESULT_SCHEMA, PROVIDER_ID, operation, "error", "unknown-operation"]
+}
