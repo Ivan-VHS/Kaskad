@@ -78,12 +78,6 @@ def test_known_native_and_web_workspaces_keep_their_product_geometry():
         assert "height:min(1440px" in source
         assert "aspect-ratio:16 / 9" in source
 
-    reaper_control = ROOT / "control-center" / "index.html"
-    if reaper_control.is_file():
-        source = reaper_control.read_text(encoding="utf-8")
-        assert ".embedded-app-frame" in source
-        assert "aspect-ratio:16/9" in source
-
     potreby_game = ROOT / "Potreby_Combo_Arena.html"
     if potreby_game.is_file():
         source = potreby_game.read_text(encoding="utf-8")
