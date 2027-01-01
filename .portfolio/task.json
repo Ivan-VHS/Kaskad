@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "task_id": "2027-01-01-hyr-engine-consolidation",
+  "task_id": "2027-01-01-hyr-zig-native-profile",
   "repository": "Ivan-VHS/Kaskad",
-  "contribution": "Specify exact Q16.16 rational representation, overflow and rounding obligations, reference-oracle evidence and finite property tests for engine numeric contracts.",
+  "contribution": "Specify exact Q16.16 arithmetic, rounding, overflow and AABB invariants for cross-checking the C17 and Zig conformance implementations.",
   "deliverables": [
-    "docs/07-applied-models/HYR_Q16_16_REPRODUCIBLE_NUMERIC_PROFILE_V1.md"
+    "docs/HYR_ZIG_Q16_16_PROPERTY_PROFILE_V1.md"
   ],
-  "evidence": "GitHub artifact commit 8016b944f5081042d5ba4a1dd06bd2daff3c80c3 created docs/07-applied-models/HYR_Q16_16_REPRODUCIBLE_NUMERIC_PROFILE_V1.md on the repository default branch; task manifest is updated separately. Local task CI and the global portfolio gate have not yet been observed.",
+  "evidence": "GitHub commit 5415b68dc4aef8b35a04cf618db876302493f51f adds docs/HYR_ZIG_Q16_16_PROPERTY_PROFILE_V1.md on the repository default branch. This repository-specific artifact is in place; cross-repository Zig CI and final package verification remain pending.",
   "status": "implemented"
 }
