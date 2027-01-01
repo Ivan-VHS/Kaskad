@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "task_id": "2027-01-01-hyr-zig-native-profile",
+  "task_id": "2027-01-01-hyr-replay-zig-foundation",
   "repository": "Ivan-VHS/Kaskad",
-  "contribution": "Specify exact Q16.16 arithmetic, rounding, overflow and AABB invariants for cross-checking the C17 and Zig conformance implementations.",
+  "contribution": "Specify the exact HYR replay byte arithmetic, little-endian integer encoding, signed-axis conversion, CRC32 parameters, ordering invariants and finite property-test vectors.",
   "deliverables": [
-    "docs/HYR_ZIG_Q16_16_PROPERTY_PROFILE_V1.md"
+    "docs/HYR_REPLAY_FORMAT_ARITHMETIC_PROFILE_V1.md"
   ],
-  "evidence": "GitHub commit 5415b68dc4aef8b35a04cf618db876302493f51f adds docs/HYR_ZIG_Q16_16_PROPERTY_PROFILE_V1.md on the repository default branch. This repository-specific artifact is in place; cross-repository Zig CI and final package verification remain pending.",
+  "evidence": "Artifact commit c0867241781c0735fc46be069f6996cf9033a760 adds docs/HYR_REPLAY_FORMAT_ARITHMETIC_PROFILE_V1.md on feat/hyr-replay-foundation-2027-01-01. This repository-specific contribution is implemented; repository-specific validation and the Reaper portfolio gate remain pending.",
   "status": "implemented"
 }
