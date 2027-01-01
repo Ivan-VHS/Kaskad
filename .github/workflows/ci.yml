@@ -18,12 +18,13 @@ concurrency:
 
 jobs:
   test:
-    name: Python ${{ matrix.python-version }}
-    runs-on: ubuntu-latest
+    name: Python ${{ matrix.python-version }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest, windows-latest, macos-15]
         python-version: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["3.11", "3.12", "3.13", "3.14"]' || '["3.12"]') }}
     steps:
       - name: Check out repository
@@ -67,3 +68,21 @@ jobs:
         run: |
           python -m reaper tests/research_visual_shell_contract.rpr | tee shell-contract.txt
           grep -qx "KASKAD_RESEARCH_REAPER_SHELL:PASS" shell-contract.txt
+
+  native-cmake:
+    name: Native C11/C++ build / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15]
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@v7
+      - name: Configure native targets
+        run: cmake -S . -B build -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
+      - name: Build native targets
+        run: cmake --build build --config Release --parallel 2
+      - name: Run native conformance tests
+        run: ctest --test-dir build -C Release --output-on-failure --no-tests=error
