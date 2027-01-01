@@ -1,0 +1,60 @@
+# Exact arithmetic invariants for Rift Warden's six-strike boss progression.
+# No floating-point values or probabilistic approximations are admitted.
+
+export craft rift_math_integer_between(value, minimum, maximum) {
+    when kind(value) != "number" or value % 1 != 0 { yield false }
+    yield value >= minimum and value <= maximum
+}
+
+export craft rift_math_damage(raw, armor, phase_percent, combo_percent) {
+    when not rift_math_integer_between(raw, 0, 1000000) or
+         not rift_math_integer_between(armor, 0, 10000) or
+         not rift_math_integer_between(phase_percent, 1, 300) or
+         not rift_math_integer_between(combo_percent, 1, 300) { yield 0 }
+    make mitigated := (raw * 100) // (100 + armor)
+    make phased := (mitigated * phase_percent) // 100
+    yield (phased * combo_percent) // 100
+}
+
+export craft rift_math_phase(hull) {
+    when hull <= 180 { yield 3 }
+    when hull <= 480 { yield 2 }
+    when hull <= 900 { yield 1 }
+    yield 0
+}
+
+export craft rift_math_parry_window(delta_ms) {
+    when not rift_math_integer_between(delta_ms, 0, 360) { yield "miss" }
+    when delta_ms <= 110 { yield "perfect" }
+    when delta_ms <= 240 { yield "normal" }
+    yield "late"
+}
+
+export craft rift_math_six_strike_vector() {
+    # [damage, boss_hull_after_hit, phase_after_hit]
+    yield [
+        [160, 1040, 0],
+        [168, 872, 1],
+        [220, 652, 1],
+        [230, 422, 2],
+        [288, 134, 3],
+        [350, 0, 3]
+    ]
+}
+
+export craft rift_math_six_strike_valid(vector) {
+    when kind(vector) != "list" or size(vector) != 6 { yield false }
+    vary previous_hull := 1200
+    vary index := 0
+    each strike in vector {
+        when kind(strike) != "list" or size(strike) != 3 { yield false }
+        when not rift_math_integer_between(strike[0], 1, 1000) or
+             not rift_math_integer_between(strike[1], 0, previous_hull) or
+             not rift_math_integer_between(strike[2], 0, 3) { yield false }
+        when previous_hull - strike[0] != strike[1] { yield false }
+        when strike[2] != rift_math_phase(strike[1]) { yield false }
+        change previous_hull := strike[1]
+        change index := index + 1
+    }
+    yield previous_hull == 0 and index == 6
+}
