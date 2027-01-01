@@ -1,0 +1,39 @@
+{
+  "schema": "ivan-vhs.reaper-portfolio-peer.v1",
+  "version": "1.0.0",
+  "repository": {
+    "id": "kaskad",
+    "full_name": "Ivan-VHS/Kaskad"
+  },
+  "reaper": {
+    "repository": "Ivan-VHS/Reaper",
+    "fabric_schema": "ivan-vhs.reaper-portfolio-fabric.v1",
+    "registry_revision": "81f9a3b8688e337fe5cdfa9fec817692ab048cd4"
+  },
+  "role": "Mathematical research corpus, exact finite arithmetic, formal claims, proof obligations and reproducible computational evidence.",
+  "authority": "Kaskad owns mathematical definitions, manuscripts, claim status and proof obligations; Reaper validates and orchestrates declared computations.",
+  "exports": [
+    "kaskad.research-evidence.v1"
+  ],
+  "imports": [
+    "reaper.project-context.v1",
+    "reaper.research-validation-request.v1"
+  ],
+  "routes": [
+    "hub-context-kaskad",
+    "hub-export-kaskad-research-evidence",
+    "hub-special-kaskad-research-validation-request"
+  ],
+  "guardrails": [
+    "Finite tests and computed examples are not general mathematical proofs.",
+    "Definitions, conjectures, proofs and empirical evidence remain distinct.",
+    "Reaper preserves source provenance and claim status."
+  ],
+  "verification": {
+    "files": [
+      "README.md"
+    ],
+    "validator": "scripts/validate_portfolio_fabric.py",
+    "mode": "contract-only"
+  }
+}
