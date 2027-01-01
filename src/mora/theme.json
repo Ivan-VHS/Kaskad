@@ -2,7 +2,7 @@
   "schema": "mora.theme.v1",
   "name": "MORA",
   "version": 3,
-  "designManifest": "Future Dirty Swag & Uptown Bounce 2026",
+  "designManifest": "KASKAD / Jade Atlas 2027 — evidence-first research workspace",
   "palettes": {
     "dark": {
       "page": "#0B0C0E",
@@ -62,12 +62,12 @@
     }
   },
   "material": {
-    "style": "smoked-walnut-brushed-metal-dense-glass",
-    "surfaceOpacity": 0.94,
+    "style": "matte-forest-paper-copper",
+    "surfaceOpacity": 0.98,
     "elevatedOpacity": 0.98,
-    "backdropBlurPx": 14,
+    "backdropBlurPx": 8,
     "backdropSaturationPercent": 115,
-    "borderOpacity": 0.24,
+    "borderOpacity": 0.34,
     "bevel": {
       "topHighlight": "#FFFFFF18",
       "bottomShadow": "#00000065",
@@ -97,31 +97,21 @@
   "interaction": {
     "minimumTargetPx": 44,
     "focusRingPx": 2,
-    "keyboardFocusOffsetPx": 3,
-    "pressedOffsetPx": 1
+    "keyboardFocusOffsetPx": 3
   },
   "motion": {
-    "fastMs": 90,
-    "standardMs": 150,
-    "spatialMs": 210,
+    "fastMs": 120,
+    "standardMs": 180,
+    "spatialMs": 240,
     "reducedMotionMs": 0,
-    "ecoVisualsMaxMs": 80,
-    "spring": {
-      "stiffness": 420,
-      "damping": 32,
-      "mass": 1,
-      "maximumDurationMs": 280
-    },
-    "curves": {
-      "uptown": "cubic-bezier(0.22, 1.2, 0.36, 1)",
-      "settle": "cubic-bezier(0.2, 0.72, 0.2, 1)"
-    }
+    "ecoVisualsMaxMs": 80
   },
   "typography": {
     "ui": "Inter",
-    "display": "Georgia",
+    "display": "Literata",
     "code": "JetBrains Mono",
-    "fallback": "Georgia, Segoe UI, system-ui"
+    "fallback": "Inter, Noto Sans, Segoe UI, sans-serif",
+    "cjk": "Noto Sans SC, Noto Sans JP, Noto Sans KR, sans-serif"
   },
   "defaultPalette": "dark"
 }

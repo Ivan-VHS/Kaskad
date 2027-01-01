@@ -281,3 +281,25 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Kaskad / Jade Atlas — evidence console refinement 2027. */
+:root {
+  --page:#0B1714; --page-raised:#10201B; --surface:#14251F; --surface-raised:#1D3028;
+  --surface-active:#294238; --ink:#F2EEDF; --ink-soft:#D7D0C1; --muted:#B5C0B2;
+  --dim:#8FA293; --line:#344B40; --line-strong:#4A6657;
+  --yellow:#A9C88F; --yellow-hover:#C6D9B0; --yellow-soft:rgba(169,200,143,.12);
+  --success:#83C49A; --warning:#D7A34A; --danger:#D77C72;
+  --mono:"IBM Plex Mono","Cascadia Code",Consolas,monospace;
+  --ui:Inter,"Noto Sans","Segoe UI",Arial,sans-serif;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:16px;
+}
+body{background:radial-gradient(ellipse at 80% 0%,rgba(169,200,143,.08),transparent 34rem),#0B1714}
+.bar{background:rgba(11,23,20,.94);border-bottom-color:var(--line);backdrop-filter:blur(10px)}
+.hero::before{background:radial-gradient(ellipse at 72% 10%,rgba(169,200,143,.08),transparent 56%)}
+:where(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #D7A34A;outline-offset:3px}
+.buttons a{min-height:44px;border-radius:8px}
+.primary{background:#A9C88F;color:#152016}
+.primary:hover{background:#C0D8A9}
+.secondary:hover{border-color:#D7A34A!important;color:#F2EEDF}
+.card,.snapshot,.panel,aside{box-shadow:0 10px 28px rgba(0,0,0,.18);border-color:var(--line)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
