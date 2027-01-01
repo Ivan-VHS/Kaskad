@@ -1,16 +1,10 @@
 <!-- Kaskad README · English · top-tier repository identity v1 -->
+<!-- Kaskad / editorial README identity 2027 -->
 <div align="center">
-<img src="config/assets/kaskad-uct-architecture.svg" alt="Kaskad Unified Cascade Theory architecture" width="100%" />
-
-# Kaskad — Vyunenko Theory K3 Research Corpus
-
-**Finite base-1000 cascade arithmetic, formal claims and reproducible computational models.**
-
-[English](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
-
-<img src="https://img.shields.io/badge/Research-Mathematics-171717?style=for-the-badge" alt="Mathematical research corpus" />
-<img src="https://img.shields.io/badge/Core-Radix%201000-d4af37?style=for-the-badge" alt="Radix 1000" />
-<img src="https://img.shields.io/badge/Method-Proofs%20%7C%20Code%20%7C%20Evidence-171717?style=for-the-badge" alt="Proofs code and evidence" />
+<img src="docs/brand/readme-cover-2027.svg" alt="Kaskad editorial identity cover" width="100%" />
+<h1>Kaskad — Vyunenko Theory K3 Research Corpus</h1>
+<p><strong>Finite base-1000 cascade arithmetic, formal claims and reproducible computational models.</strong></p>
+<p><a href="README.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a></p>
 </div>
 
 ## Overview
@@ -80,3 +74,11 @@ Contributions should preserve the distinction between definitions, conjectures, 
 ---
 
 <sub>Maintained by [Ivan-VHS](https://github.com/Ivan-VHS). Mathematical claims are presented with their current proof status; finite computation is not presented as a general proof.</sub>
+
+## Visual identity and evidence
+
+The cover is an editorial identity asset; it is not a mathematical plot or an experimental result. Diagrams explain definitions and relationships, while computational figures must name the implementation, precision, finite domain, parameters and reproducibility seed. A finite computation can falsify a proposed claim or confirm tested cases, but it does not become a general proof merely because the output is repeatable.
+
+---
+
+> 千级成流，循序见理。
