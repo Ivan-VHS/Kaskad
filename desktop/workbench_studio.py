@@ -276,22 +276,22 @@ class KaskadWorkbench(tk.Tk):
         style.configure("Result.TLabel", background=p["surfaceRaised"], foreground=p["accent"],
                         font=("Cascadia Mono", self._font_size + 8, "bold"))
         style.configure("TButton", background=p["surfaceRaised"], foreground=p["text"],
-                        bordercolor=p["border"], padding=(13, 9), focusthickness=2, focuscolor=p["accent"])
+                        bordercolor=p["border"], padding=(13, 13), focusthickness=2, focuscolor=p["accent"])
         style.map("TButton",
                   background=[("disabled", p["surface"]), ("pressed", p["accentHover"]), ("active", p["surfaceActive"])],
                   foreground=[("disabled", p["textMuted"]), ("active", p["text"])])
         style.configure("Accent.TButton", background=p["accent"], foreground="#080808",
-                        bordercolor=p["accent"], font=("Segoe UI Semibold", self._font_size), padding=(15, 10))
+                        bordercolor=p["accent"], font=("Segoe UI Semibold", self._font_size), padding=(15, 14))
         style.map("Accent.TButton", background=[("pressed", p["accentHover"]), ("active", p["accentHover"])],
                   foreground=[("disabled", p["textMuted"])])
         style.configure("TEntry", fieldbackground=p["input"], foreground=p["text"],
-                        insertcolor=p["accent"], bordercolor=p["border"], padding=(11, 9))
+                        insertcolor=p["accent"], bordercolor=p["border"], padding=(12, 12))
         style.configure("TCombobox", fieldbackground=p["input"], background=p["surfaceRaised"],
-                        foreground=p["text"], arrowcolor=p["accent"], padding=(10, 8))
+                        foreground=p["text"], arrowcolor=p["accent"], padding=(11, 11))
         style.map("TCombobox", fieldbackground=[("readonly", p["input"])],
                   foreground=[("readonly", p["text"])])
         style.configure("Treeview", background=p["surface"], fieldbackground=p["surface"],
-                        foreground=p["text"], bordercolor=p["border"], rowheight=30,
+                        foreground=p["text"], bordercolor=p["border"], rowheight=40,
                         font=("Cascadia Mono", max(9, self._font_size - 1)))
         style.configure("Treeview.Heading", background=p["surfaceRaised"], foreground=p["textSecondary"],
                         relief="flat", padding=(9, 8), font=("Segoe UI Semibold", max(8, self._font_size - 1)))
