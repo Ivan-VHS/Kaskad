@@ -15,7 +15,8 @@ export craft crown_four_coordinate(square) {
          square < 0 or square >= CROWN_FOUR_BOARD_SIZE * CROWN_FOUR_BOARD_SIZE {
         yield []
     }
-    yield [square / CROWN_FOUR_BOARD_SIZE, square % CROWN_FOUR_BOARD_SIZE]
+    yield [(square - (square % CROWN_FOUR_BOARD_SIZE)) / CROWN_FOUR_BOARD_SIZE,
+           square % CROWN_FOUR_BOARD_SIZE]
 }
 
 export craft crown_four_same_file_or_rank(first, second) {
