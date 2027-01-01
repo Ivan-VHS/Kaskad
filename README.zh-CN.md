@@ -1,43 +1,54 @@
-# Kaskad — Vyunenko Theory K3 数学研究资料库
+<div align="center">
+<img src="assets/kaskad-uct-architecture.svg" alt="Kaskad Unified Cascade Theory architecture" width="100%" />
 
-> 研究有限 base-1000 级联数、相关算术运算及计算模型的数学研究仓库与参考实现。
+# Kaskad — Vyunenko Theory K3 研究资料库
 
-[English (US)](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · **简体中文**
+**以 1000 为基数的有限级联算术、形式化命题与可复现计算模型。**
 
-Kaskad 将 Vyunenko Theory K3 研究计划整理为结构化资料库，包含定义、形式化命题、证明义务、参考代码和可复现实验。该仓库面向希望同时检查数学模型与精确计算行为的研究者和开发者。
+[English](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
-## 研究主题
+<img src="https://img.shields.io/badge/Research-mathematics-171717?style=for-the-badge" alt="数学研究" />
+<img src="https://img.shields.io/badge/Core-radix_1000-f0c94a?style=for-the-badge" alt="基数 1000" />
+<img src="https://img.shields.io/badge/Methods-proofs%20%7C%20code%20%7C%20evidence-171717?style=for-the-badge" alt="证明、代码与证据" />
+<img src="https://img.shields.io/badge/README-4_languages-f0c94a?style=for-the-badge" alt="四种语言" />
+</div>
 
-基础位置对象是一个以 1000 为基数的有限整数系数序列：
+Kaskad 将 Vyunenko Theory K3 研究计划整理为定义、形式化命题、证明义务、参考实现和可复现实验。读者可以并行检查数学模型及其计算行为。
 
-$
-B = 1000 = 10^3,\quad N = \sum_{i=0}^{m} a_i B^i
-$
+## Unified Cascade Theory — KASKAD-UCT
 
-符号 `k` 用于分隔相邻的千进制位置组。它是分组分隔符，不是乘号。
+KASKAD-UCT 是一种类型化元理论，通过明确且有证据支持的桥接关系连接独立定义的数学理论。它统一研究资料库，但不会将不同领域强行压缩为人为的单一公理系统。
 
-## 仓库内容
+- **基础：**以 1000 为基数的有限级联数及其算术。
+- **形式结构：**定义、假设、定理、证明义务与开放问题。
+- **计算证据：**参考代码、精确有限测试与可复现实验。
+- **理论桥接：**不同数学领域之间的类型化关系。
+- **研究库：**版本化手稿、注册表和机器可读元数据。
 
-- 包含定义、假设、命题和证明义务的结构化研究资料库。
-- 精确有限算术与 Python 参考实现。
-- 代数、数论、组合、概率和拓扑方向的扩展研究。
-- 原生 C11/C++ 组件与研究工作台工具。
-- 可复现计算实验、测试、示例和引用元数据。
+## 研究对象
 
-## 证据与数学状态
+对于基数 B = 1000，有限级联数表示为：
 
-Kaskad 明确区分定义、猜想、拟议命题、证明、经审查的结果和计算证据。测试通过或有限计算只支持已验证的范围，本身不能证明无条件的一般定理。每项研究主张都应结合其假设和证明材料进行评估。
+`N = Σ(aᵢ × 1000ⁱ)`
+
+符号 **k** 用于分隔相邻的千进制位置组；它是组分隔符，而不是乘号。
+
+## 研究流程
+
+定义对象 → 记录假设 → 提出命题 → 列出证明义务 → 检验有限情况 → 发布证据与状态。
+
+<img src="assets/screenshots/kaskad-live-site.png" alt="Kaskad 研究网站截图" width="100%" />
 
 ## 快速开始
 
-需要 Python 3.11 或更新版本。
+要求 Python 3.11+。
 
 ```bash
 python -m pip install -e ".[test]"
 python -m pytest
 ```
 
-仓库还包含基于 CMake 的原生组件。构建已配置的原生目标需要 CMake 3.16+ 和兼容的 C/C++ 工具链：
+原生组件可使用 CMake 3.16+ 和兼容的 C/C++ 工具链单独配置：
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -45,18 +56,20 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-## 研究文档与引用
+## 证据规范
 
-- [Vyunenko Theory K3](docs/VYUNENKO_THEORY.md)
-- [Minkowski Factory 应用模型](docs/07-applied-models/MINKOWSKI_FACTORY_MODEL_V1.md)
+定义、形式证明、有限计算测试和经验数据属于不同类型的支持。有限测试通过并不构成一般定理的证明；每项命题都应关联当前证明状态和未解决义务。
+
+## 文档
+
+- [统一理论与第二卷手稿](docs/KASKAD_UNIFIED_THEORY.md)
+- [机器可读理论注册表](docs/KASKAD_UNIFIED_THEORY_REGISTRY.v1.json)
+- [Vyunenko Theory K3 基础理论](docs/VYUNENKO_THEORY.md)
+- [应用模型](docs/07-applied-models/)
 - [文档索引](docs/README.md)
-- [引用元数据](CITATION.cff) · [BibTeX](CITATION.bib)
+- [引用元数据](CITATION.cff)
 - [作者与来源记录](AUTHORS.md)
 
-## 贡献与许可证
+## 项目维护者
 
-请参阅 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [LICENSE](LICENSE)。请保持原创研究、已确立的数学结果、引用材料和计算示例之间的区别。
-
-## 搜索关键词
-
-Vyunenko Theory K3 · base-1000 数制 · 有限级联数 · 精确算术 · 位置记数系统 · 数学研究资料库 · Python 参考实现 · C11 计算数学
+[ Ivan-VHS ](https://github.com/Ivan-VHS) · [许可证](LICENSE)
