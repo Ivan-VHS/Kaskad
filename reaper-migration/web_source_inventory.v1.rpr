@@ -1,0 +1,81 @@
+# Reaper source inventory for Kaskad. Inventory only; no conversion or parity is claimed.
+make REAPER_WEB_SOURCE_INVENTORY_SCHEMA := "reaper.web.source-inventory.v1"
+make REAPER_WEB_SOURCE_RECORD_SCHEMA := "reaper.web.source-record.v1"
+make REPOSITORY_FULL_NAME := "Ivan-VHS/Kaskad"
+make REPOSITORY_ROLE := "Mathematical research and matrix workbench"
+make SOURCE_RECORDS := [
+    ["reaper.web.source-record.v1", ".github/scripts/browser-visual-regression.mjs", "javascript", "5a02d40020efdbf27ab8e406a610906994a21c1a", "reaper-migration/sources/.github/scripts/browser-visual-regression.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", ".github/scripts/pno-independent-review.mjs", "javascript", "c97c7c9ccc6f819e3f22c9590c63350338e43ed8", "reaper-migration/sources/.github/scripts/pno-independent-review.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", ".github/scripts/pno-independent-review.test.mjs", "javascript", "f069756ecab7c668a4296fa3fa324526c8ede0cc", "reaper-migration/sources/.github/scripts/pno-independent-review.test.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "PROJECT_ATLAS.html", "html", "da0827b1c2bfa65deadcb3e5c9699f92c187ab29", "reaper-migration/sources/PROJECT_ATLAS.html.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "assets/identity/tokens.css", "css", "0fc83aefca9a5234e45695a687854c678b5a3846", "reaper-migration/sources/assets/identity/tokens.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "control-center/app.js", "javascript", "c01627c7e5087737d7e072d1df8803beb7341dcb", "reaper-migration/sources/control-center/app.js.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "control-center/index.html", "html", "1b30896fced112aa8f9e008c1e482ad15daf8780", "reaper-migration/sources/control-center/index.html.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "control-center/quality-2027.css", "css", "b64687312e017eaf9c4d371369367444dd8fd157", "reaper-migration/sources/control-center/quality-2027.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "control-center/styles.css", "css", "9cfa743fd1d4af79e3d2c1ecc8b7667bc3180c6d", "reaper-migration/sources/control-center/styles.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/complete-surface-v1.css", "css", "1ccdb74f61b0b773a0f82a15f676ad0648e72cf3", "reaper-migration/sources/design-system/complete-surface-v1.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/concept-polish-2027.css", "css", "a130ff427f598732e8a7efd4bd00458be4123893", "reaper-migration/sources/design-system/concept-polish-2027.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/concept-refresh.v1.css", "css", "9836f012f10e60ebd2cd62c939c7124f011d5550", "reaper-migration/sources/design-system/concept-refresh.v1.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/concept-visual-system.v1.css", "css", "0a1ab4ddac3468cede1cb37d12ff1cbe0136723e", "reaper-migration/sources/design-system/concept-visual-system.v1.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/duck-yellow-2027.css", "css", "59faf2db281ea982ecdfd95762a65b9c85983014", "reaper-migration/sources/design-system/duck-yellow-2027.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/future-luminous-functionalism-v1.css", "css", "07e3f3d396703c36c5bdb7d3b8be7cdd2a410989", "reaper-migration/sources/design-system/future-luminous-functionalism-v1.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/ivhs-chromatic-shell-v1.css", "css", "e2303eb2a2378aa71e58b4064c4ff2722eb24a2b", "reaper-migration/sources/design-system/ivhs-chromatic-shell-v1.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/ivhs-color-system-v1.css", "css", "24586d821a2f0a5629236afa55247e186bfb3b71", "reaper-migration/sources/design-system/ivhs-color-system-v1.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/ivhs-concept-2027.css", "css", "432d40bc4bc31b035de549ba78ce4b5f663444e3", "reaper-migration/sources/design-system/ivhs-concept-2027.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/ivhs-concept-surface.v2.css", "css", "b34fffc7138ad32fc5e22123f563ec7919ba9176", "reaper-migration/sources/design-system/ivhs-concept-surface.v2.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/mini-apps-figma-native-v2.css", "css", "0cd3957d5ab5bbf93adca3af1d5e436dddbc9d59", "reaper-migration/sources/design-system/mini-apps-figma-native-v2.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/portfolio-polish-2027.css", "css", "d4b7ef198d8e35af39fc55f32bc94981550561f8", "reaper-migration/sources/design-system/portfolio-polish-2027.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/product-palette.v2.css", "css", "5afecabb57f3daa0926bab490c1872c3a04b5063", "reaper-migration/sources/design-system/product-palette.v2.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/sovereign-depth.v2.css", "css", "8821ed2e0d6617a266497940df1b592d4d3a00a7", "reaper-migration/sources/design-system/sovereign-depth.v2.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/sovereign-theme.css", "css", "f3894a0b4bff6e78fec91d95525598bc4ea1b491", "reaper-migration/sources/design-system/sovereign-theme.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/sovereign/sovereign.css", "css", "efd0520fd5285d18ace16119aca996cf714fffb7", "reaper-migration/sources/design-system/sovereign/sovereign.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/typography-v1.css", "css", "cd28669401725389351472cb86d3b1ed85b07867", "reaper-migration/sources/design-system/typography-v1.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/ui-resolution-layout-v2.css", "css", "e71e4483824ce1b0efae46cfa7d2a0ab6717a5bd", "reaper-migration/sources/design-system/ui-resolution-layout-v2.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/utka-noir-yellow.v1.css", "css", "7bbc51fa5e33f0c5f0b5329b2b121d7ca176297d", "reaper-migration/sources/design-system/utka-noir-yellow.v1.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "design-system/utka-ui-2027-layer.css", "css", "07ed97f057dd414adbd354df37253dd485f88d0b", "reaper-migration/sources/design-system/utka-ui-2027-layer.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "mini-apps/index.html", "html", "4249454caea5153f9303dee218e7b091c9135344", "reaper-migration/sources/mini-apps/index.html.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "mini-apps/research-workbench.html", "html", "7409c418b0a67b46fc1568d83dff7c8c40220fa4", "reaper-migration/sources/mini-apps/research-workbench.html.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "product-site/guides/alternatives.html", "html", "e63819f18e1ac32d34b6c855ef172155807a9847", "reaper-migration/sources/product-site/guides/alternatives.html.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "product-site/guides/enterprise-evaluation.html", "html", "90477944faf71f6f3d066ed71102c33807843039", "reaper-migration/sources/product-site/guides/enterprise-evaluation.html.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "product-site/guides/quick-start.html", "html", "3326490b3179d233fd02ed36cce66d6e91dbfe0a", "reaper-migration/sources/product-site/guides/quick-start.html.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "product-site/index.html", "html", "333d53ec847953e76585aece01ef8686d1833fa1", "reaper-migration/sources/product-site/index.html.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "product-site/site.css", "css", "35198bdca1763b49fb8c62690e657b570a0c48e3", "reaper-migration/sources/product-site/site.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/check-math-rendering.mjs", "javascript", "a8e2e9d111b57c3b5aac0dafb9578c97bfa54d79", "reaper-migration/sources/scripts/check-math-rendering.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/generate-k3-claim-dependency-graph.mjs", "javascript", "20dfe064228cd04ec72abf60647a215914ef737c", "reaper-migration/sources/scripts/generate-k3-claim-dependency-graph.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/generate-structural-claim-dependency-graph.mjs", "javascript", "695bf3696ba2556107745f49a3ee21fed341e72e", "reaper-migration/sources/scripts/generate-structural-claim-dependency-graph.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/sync-vyunenko-docs.mjs", "javascript", "34cd726ef7d40affe298fe63e99c956d456394c1", "reaper-migration/sources/scripts/sync-vyunenko-docs.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/sync_vyunenko_docs.mjs", "javascript", "32117d13824bafa9d98bfd113fdbebc8b8f01389", "reaper-migration/sources/scripts/sync_vyunenko_docs.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/validate-book-edition.mjs", "javascript", "46a0ca79e807ceb58248fce9232465615f1c32ce", "reaper-migration/sources/scripts/validate-book-edition.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/validate-foundation.mjs", "javascript", "48778819d544b13517ac9f8242bae09fce814215", "reaper-migration/sources/scripts/validate-foundation.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/validate-framework-mathematics.mjs", "javascript", "83e740504f0979e84b4e30e3a3dc342277aa51b2", "reaper-migration/sources/scripts/validate-framework-mathematics.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/validate-gauss-sea.mjs", "javascript", "ff71cc9e64639f7d78cab8521ecd17272dc0a5d0", "reaper-migration/sources/scripts/validate-gauss-sea.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/validate-integer-multiplicity-evidence.mjs", "javascript", "931e5e053d7edcdc8e2cc5a24d5dd1082d6531c7", "reaper-migration/sources/scripts/validate-integer-multiplicity-evidence.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/validate-k3-contract.mjs", "javascript", "cbbe25e228140ad09d27b04a43a8680d34790bbf", "reaper-migration/sources/scripts/validate-k3-contract.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/validate-kaskad-konyaev-crosswalk.mjs", "javascript", "31d2f20c98f3f731774efe7734a0b3a31df44a03", "reaper-migration/sources/scripts/validate-kaskad-konyaev-crosswalk.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/validate-leibniz-kaskad-crosswalk.mjs", "javascript", "9de346e98ae818958d0a8be4aab12776ceb4fe7b", "reaper-migration/sources/scripts/validate-leibniz-kaskad-crosswalk.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/validate-omega-framework.mjs", "javascript", "93854adc295c442d4d226130de4229fa7b6835f7", "reaper-migration/sources/scripts/validate-omega-framework.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/validate-scientific-review-gate.mjs", "javascript", "f84876e35d17bb7bde135220f7538909366aae1f", "reaper-migration/sources/scripts/validate-scientific-review-gate.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/validate-structural-claims.mjs", "javascript", "25eb01e1fefe15ecad618f1f8a3a9f68cfa62405", "reaper-migration/sources/scripts/validate-structural-claims.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "scripts/validate_book_edition.mjs", "javascript", "27ce5d4c7d79a6d4ec94e7fa60e1f59f233e27e3", "reaper-migration/sources/scripts/validate_book_edition.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "site/index.html", "html", "da3d85ac42860b882aa76057d210e760b1045aea", "reaper-migration/sources/site/index.html.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "site/research-editorial-polish.css", "css", "0967be4deb853d767fc6050bf3499ea5dc7aea3c", "reaper-migration/sources/site/research-editorial-polish.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "site/styles.css", "css", "42926cf7107c5c37504cbdefe0b23b9c173a0769", "reaper-migration/sources/site/styles.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "site/technical-atlas.css", "css", "e31f1e760c8a866bf2f234dd6e90e27f667d8cd8", "reaper-migration/sources/site/technical-atlas.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "site/uiux-v2.css", "css", "2ecebfc77687b2244cd69561f21a5974402f70b7", "reaper-migration/sources/site/uiux-v2.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "site/utka-noir-yellow.css", "css", "7bbc51fa5e33f0c5f0b5329b2b121d7ca176297d", "reaper-migration/sources/site/utka-noir-yellow.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "site/utka-ui-2027.css", "css", "bdde6e79e42c9872481476be7cdf4e6c763f8f9f", "reaper-migration/sources/site/utka-ui-2027.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "site/visual-unification-2027.css", "css", "afa5f43a667641772a335e43a25717085d5d1311", "reaper-migration/sources/site/visual-unification-2027.css.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "tests/framework-mathematics.test.mjs", "javascript", "e59ae8fa20830ab2efee0aefb409618991e7b32c", "reaper-migration/sources/tests/framework-mathematics.test.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "tests/ivan-vhs-ecosystem-mesh-peer.test.mjs", "javascript", "81a1affb2fa1d1e4e38ecc30b4d77b428038005b", "reaper-migration/sources/tests/ivan-vhs-ecosystem-mesh-peer.test.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "tools/validate_continuity_doctrine.mjs", "javascript", "6d9bc68137ff687f96461cb44e1b5e9d0f1eb0e3", "reaper-migration/sources/tools/validate_continuity_doctrine.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "tools/validate_ivan_vhs_mesh_peer.mjs", "javascript", "1af88eec30fa7d4399788ccb19f82c5ce7cc9358", "reaper-migration/sources/tools/validate_ivan_vhs_mesh_peer.mjs.rpr", "inventory", []],
+    ["reaper.web.source-record.v1", "ui/2027/index.html", "html", "b245d79ed3602af3f9adf0a004adbf97eee69d09", "reaper-migration/sources/ui/2027/index.html.rpr", "inventory", []]
+]
+
+export craft inspect_web_source_inventory() {
+    yield [REAPER_WEB_SOURCE_INVENTORY_SCHEMA, REPOSITORY_FULL_NAME, REPOSITORY_ROLE, SOURCE_RECORDS]
+}
+
+export craft web_source_count() {
+    yield size(SOURCE_RECORDS)
+}
