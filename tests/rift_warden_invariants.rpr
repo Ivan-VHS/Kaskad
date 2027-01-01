@@ -1,0 +1,16 @@
+import "../reaper/rift_warden/invariants.rpr" as inv
+
+assert(inv["rift_math_damage"](200, 25, 100, 100) == 160, "base integer damage is stable")
+assert(inv["rift_math_damage"](200, 25, 125, 110) == 220, "phase/combo integer damage is stable")
+assert(inv["rift_math_phase"](900) == 1, "phase boundary is inclusive at 75 percent")
+assert(inv["rift_math_phase"](480) == 2, "phase boundary is inclusive at 40 percent")
+assert(inv["rift_math_phase"](180) == 3, "phase boundary is inclusive at 15 percent")
+assert(inv["rift_math_parry_window"](110) == "perfect", "perfect boundary is inclusive")
+assert(inv["rift_math_parry_window"](111) == "normal", "normal begins on the next millisecond")
+assert(inv["rift_math_parry_window"](240) == "normal", "normal boundary is inclusive")
+assert(inv["rift_math_parry_window"](241) == "late", "late begins on the next millisecond")
+assert(inv["rift_math_parry_window"](361) == "miss", "values after the window miss")
+make six := inv["rift_math_six_strike_vector"]()
+assert(inv["rift_math_six_strike_valid"](six), "canonical six-strike arithmetic closes boss hull")
+assert(not inv["rift_math_six_strike_valid"](six[0:5]), "truncated strike chain is rejected")
+emit "RIFT_WARDEN_KASKAD_ARITHMETIC:PASS"
