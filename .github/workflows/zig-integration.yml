@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 jobs:
-  src/zig:
+  zig_integration:
     name: Zig 0.17.1 / format, tests, config/archive
     runs-on: ubuntu-latest
     steps:
@@ -27,13 +27,13 @@ jobs:
           version: 0.17.1
       - name: Format
         working-directory: src/zig
-        run: src/zig fmt --check build.zig src/root.zig
+        run: zig fmt --check build.zig src/root.zig
       - name: Unit tests
         working-directory: src/zig
-        run: src/zig build test --summary all
+        run: zig build test --summary all
       - name: Build static library
         working-directory: src/zig
-        run: src/zig build --summary all
+        run: zig build --summary all
       - name: Configure the src/native K3 host with Zig enabled
         run: cmake -S src/native/k3 -B build-zig -DKASKAD_ENABLE_ZIG_NATIVE_ABI=ON
       - name: Build K3 core and Zig ABI test
