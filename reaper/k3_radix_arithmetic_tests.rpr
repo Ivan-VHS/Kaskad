@@ -71,4 +71,15 @@ assert(is_err(try_call(k3["k3_parse"], "01")),
 assert(is_err(try_call(k3["k3_parse"], "1k0")),
     "explicit zero low group requires terminal separator")
 
+vary oversized_coefficients := []
+vary oversized_index := 0
+loop while oversized_index <= k3["K3_MAX_DEPTH"] {
+    change oversized_coefficients := push(oversized_coefficients, 0)
+    change oversized_index := oversized_index + 1
+}
+assert(is_err(try_call(k3["k3_evaluate_coefficients"], oversized_coefficients)),
+    "coefficient evaluation rejects work beyond the declared depth")
+assert(is_err(try_call(k3["k3_shift_coefficients"], [1], k3["K3_MAX_DEPTH"])),
+    "coefficient shifting cannot allocate beyond the declared depth")
+
 emit "KASKAD_REAPER_K3_ARITHMETIC_V1:PASS"
