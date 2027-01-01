@@ -12,5 +12,5 @@ assert(inv["rift_math_parry_window"](241) == "late", "late begins on the next mi
 assert(inv["rift_math_parry_window"](361) == "miss", "values after the window miss")
 make six := inv["rift_math_six_strike_vector"]()
 assert(inv["rift_math_six_strike_valid"](six), "canonical six-strike arithmetic closes boss hull")
-assert(not inv["rift_math_six_strike_valid"](six[0:5]), "truncated strike chain is rejected")
+assert(not inv["rift_math_six_strike_valid"]([six[0], six[1], six[2], six[3], six[4]]), "truncated strike chain is rejected")
 emit "RIFT_WARDEN_KASKAD_ARITHMETIC:PASS"
