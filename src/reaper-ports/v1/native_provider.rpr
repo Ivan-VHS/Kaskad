@@ -1,0 +1,38 @@
+# Reaper native provider for Kaskad's experimental C11 K3 core.
+# Build: cmake -S src/native/k3 -B build/kaskad-provider -DBUILD_TESTING=ON
+# Supply an explicit trusted shared-library path; FFI is opt-in.
+
+export craft provider_open(library_path) {
+    make library := ffi_open(library_path)
+    make abi_check := ffi_bind(library, "kaskad_reaper_provider_abi_compatible_v1", "u32", "u32")
+    make word_valid := ffi_bind(library, "kaskad_reaper_k3_word_valid_v1", "i32", "cstr")
+    make compare := ffi_bind(library, "kaskad_reaper_k3_compare_v1", "i32", "cstr,cstr")
+    make depth := ffi_bind(library, "kaskad_reaper_k3_depth_v1", "i64", "cstr")
+    when abi_check(1) != 1 {
+        ffi_close(library)
+        yield ["ERR", "KASKAD-REAPER-ABI-0001", "Kaskad provider ABI v1 is unavailable"]
+    }
+    yield ["OK", library, word_valid, compare, depth]
+}
+
+export craft provider_call(provider, operation, arguments) {
+    when kind(arguments) != "list" { yield ["ERR", "KASKAD-REAPER-ABI-0002", "arguments must be a list"] }
+    when operation == "k3.word_valid" {
+        when size(arguments) != 1 { yield ["ERR", "KASKAD-REAPER-ABI-0003", "k3.word_valid expects 1 argument"] }
+        yield ["OK", provider[2](arguments[0])]
+    }
+    when operation == "k3.compare" {
+        when size(arguments) != 2 { yield ["ERR", "KASKAD-REAPER-ABI-0004", "k3.compare expects 2 arguments"] }
+        yield ["OK", provider[3](arguments[0], arguments[1])]
+    }
+    when operation == "k3.depth" {
+        when size(arguments) != 1 { yield ["ERR", "KASKAD-REAPER-ABI-0005", "k3.depth expects 1 argument"] }
+        yield ["OK", provider[4](arguments[0])]
+    }
+    yield ["ERR", "KASKAD-REAPER-ABI-0006", "unknown Kaskad provider operation"]
+}
+
+export craft provider_close(provider) {
+    ffi_close(provider[1])
+    yield ["OK"]
+}
