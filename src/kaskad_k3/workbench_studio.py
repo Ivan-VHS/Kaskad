@@ -19,6 +19,7 @@ from tkinter import filedialog, messagebox, simpledialog, ttk
 import tkinter as tk
 
 from .concept_tk import apply_concept_tk
+from .lab_views import KaskadMathLabs
 from .research_ledger import ResearchLedger
 from .research_store import ResearchStoreError, load_ledger, save_ledger
 from .review_frontier import build_review_frontier
