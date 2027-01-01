@@ -42,8 +42,8 @@ N = Σ(aᵢ × 1000ⁱ)
 Для исследовательских модулей `.rpr` требуется CLI/runtime Reaper. CMake 3.16+ и совместимый нативный компилятор необязательны и нужны только для нативных вычислительных провайдеров.
 
 ```bash
-reaper reaper/k3_radix_arithmetic.rpr
-reaper reaper/k3_radix_arithmetic_tests.rpr
+reaper src/reaper/k3_radix_arithmetic.rpr
+reaper src/reaper/k3_radix_arithmetic_tests.rpr
 ```
 
 ## Дисциплина доказательств
@@ -58,8 +58,8 @@ Reaper `.rpr` отвечает за исследовательские проц�
 
 - [Unified theory and second-volume manuscript](docs/KASKAD_UNIFIED_THEORY.md)
 - [Research corpus](docs/)
-- [Reaper research modules](reaper/)
-- [Tests and computational evidence](tests/)
+- [Reaper research modules](src/reaper/)
+- [Tests and computational evidence](src/reaper/k3_radix_arithmetic_tests.rpr)
 - [Contributing](docs/CONTRIBUTING.md)
 - [License](LICENSE)
 
