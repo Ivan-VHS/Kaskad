@@ -1,7 +1,6 @@
 <!-- Kaskad README · 简体中文 · top-tier repository identity v1 -->
 <div align="center">
-<img src="assets/kaskad-uct-architecture.svg" alt="Kaskad Unified Cascade Theory architecture" width="100%" />
-<img src="assets/screenshots/kaskad-live-site.png" alt="Kaskad research site screenshot" width="100%" />
+<img src="config/assets/kaskad-uct-architecture.svg" alt="Kaskad Unified Cascade Theory architecture" width="100%" />
 
 # Kaskad — Vyunenko Theory K3 研究资料库
 
@@ -61,7 +60,7 @@ Reaper `.rpr` 负责研究工作流、验证与可复现执行。数学定义、
 - [Research corpus](docs/)
 - [Reaper research modules](reaper/)
 - [Tests and computational evidence](tests/)
-- [Contributing](CONTRIBUTING.md)
+- [Contributing](docs/CONTRIBUTING.md)
 - [License](LICENSE)
 
 ## 可选原生计算
@@ -76,7 +75,7 @@ ctest --test-dir build --output-on-failure
 
 ## 参与贡献与许可
 
-Contributions should preserve the distinction between definitions, conjectures, proofs and computational evidence. See [CONTRIBUTING.md](CONTRIBUTING.md) and [LICENSE](LICENSE).
+Contributions should preserve the distinction between definitions, conjectures, proofs and computational evidence. See [CONTRIBUTING.md](docs/CONTRIBUTING.md) and [LICENSE](LICENSE).
 
 ---
 
