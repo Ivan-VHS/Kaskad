@@ -1,12 +1,12 @@
 # Kaskad — Sovereign Roadmap 2027.1
 
-**Локальный срез единого портфельного плана, не самостоятельная дорожная карта.**  
+**Локальный срез единого портфельного плана; не самостоятельная дорожная карта.**  
 Канонический источник: [Reaper / SOVEREIGN-ROADMAP.md](https://github.com/Ivan-VHS/Reaper/blob/main/SOVEREIGN-ROADMAP.md)  
 Машинный реестр: [sovereign-roadmap.v1.json](https://github.com/Ivan-VHS/Reaper/blob/main/sovereign-roadmap.v1.json)  
 Локальная привязка: [sovereign-roadmap.binding.v1.json](sovereign-roadmap.binding.v1.json)  
-Репозиторий: Ivan-VHS/Kaskad · SHA источника `cb5c60fa3ab946dc2e64e5469577fb77295b810a`
+Репозиторий: Ivan-VHS/Kaskad · SHA источника `c34b5f187a8f27f731089bf490698934e52e8b80`
 
-## Роль и ограничения
+## Роль и границы
 
 **Vyunenko Theory K3 mathematical research corpus**  
 Finite base-1000 arithmetic, formal definitions, claims, proof obligations and reproducible computation.
@@ -16,9 +16,9 @@ Finite base-1000 arithmetic, formal definitions, claims, proof obligations and r
 - Preserve exact notation, assumptions, citations and open-problem status.
 - Do not turn the research repository into a general runtime or operating system.
 
-## Общая очередность
+## Единый порядок фаз
 
-S0 инвентаризация → S1 Reaper semantics/toolchain → S2 безопасная автоматизация → S3 OS/hardware → S4 research/workbenches → S5 engine/game → S6 release/independent verification.
+S0 — инвентаризация → S1 — Reaper semantics/toolchain → S2 — безопасная автоматизация и SVG quality gate → S3 — OS/hardware evidence → S4 — research/workbenches → S5 — game engine/game → S6 — releases/independent verification.
 
 ## Задачи владельца
 
@@ -52,6 +52,6 @@ S0 инвентаризация → S1 Reaper semantics/toolchain → S2 без�
 **Зависимости:** KAS-001, KAS-003, KAS-005  
 **Приёмка:** canonical manuscript, source provenance manifest, editorial review, reproducible PDF/EPUB/HTML artifacts where supported, formula/font/link validation, version tag and archive are produced; preflight is not represented as a public release
 
-## Правило завершения
+## Завершение
 
-Статус verified требует реализации на точном commit, свежих успешных обязательных checks и artifact/test evidence с SHA-256. Пропуск, неизвестность или устаревшее подтверждение блокируют продвижение. Менять приоритеты, зависимости и объём можно только в каноническом реестре Reaper.
+verified требует реализации на точном commit, свежих обязательных checks и artifact/test evidence с SHA-256. Отсутствующие, пропущенные или устаревшие проверки не считаются PASS. Приоритеты, зависимости и статус меняются только в каноническом реестре Reaper.
