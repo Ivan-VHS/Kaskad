@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
-  "task_id": "2027-01-01-dak-anthem-mobile-os-platform",
+  "task_id": "2027-01-01-rift-warden-reaper-dak",
   "repository": "Ivan-VHS/Kaskad",
-  "contribution": "Formalize exact-device identity, architecture/class independence, qualification monotonicity, image/profile binding, signed-update rollback and counterexamples for DAK Anthem support admission.",
+  "contribution": "Add an independent Reaper exact-arithmetic reference for Rift Warden armor, phase scaling, parry boundaries and the six-strike boss health progression.",
   "deliverables": [
-    "docs/DAK_ANTHEM_DEVICE_PROFILE_INVARIANTS_V1.md",
-    "docs/DAK_ANTHEM_PROFILE_INVARIANTS_V1.json",
+    "reaper/rift_warden/invariants.rpr",
+    "tests/rift_warden_invariants.rpr",
+    "docs/RIFT_WARDEN_COMBAT_ARITHMETIC_V1.md",
     ".portfolio/task.json"
   ],
-  "evidence": "Profile invariants and machine-readable counterexamples committed to main: document 506267f8a7835d1f4679f3e349b54d770b39e8b4 and JSON f9a6ee145ef9fd0c170fe31ce6db0dbef995a2dd. No theorem prover or property-test execution is claimed.",
+  "evidence": "Exact integer combat invariants, a six-strike progression fixture and arithmetic documentation are committed on feat/rift-warden-reaper-2027-01-01. The six-hit values are arithmetic fixtures, not runtime or benchmark evidence; Reaper VM execution remains pending.",
   "status": "implemented"
 }
