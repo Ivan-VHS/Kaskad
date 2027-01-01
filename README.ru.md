@@ -1,16 +1,10 @@
 <!-- Kaskad README · Русский · top-tier repository identity v1 -->
+<!-- Kaskad / editorial README identity 2027 -->
 <div align="center">
-<img src="config/assets/kaskad-uct-architecture.svg" alt="Kaskad Unified Cascade Theory architecture" width="100%" />
-
-# Kaskad — исследовательский корпус теории K3 Виюненко
-
-**Конечная каскадная арифметика с основанием 1000, формальные утверждения и воспроизводимые вычислительные модели.**
-
-[English](README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
-
-<img src="https://img.shields.io/badge/Research-Mathematics-171717?style=for-the-badge" alt="Mathematical research corpus" />
-<img src="https://img.shields.io/badge/Core-Radix%201000-d4af37?style=for-the-badge" alt="Radix 1000" />
-<img src="https://img.shields.io/badge/Method-Proofs%20%7C%20Code%20%7C%20Evidence-171717?style=for-the-badge" alt="Proofs code and evidence" />
+<img src="docs/brand/readme-cover-2027.svg" alt="Kaskad editorial identity cover" width="100%" />
+<h1>Kaskad — исследовательский корпус теории K3 Виюненко</h1>
+<p><strong>Конечная каскадная арифметика с основанием 1000, формальные утверждения и воспроизводимые вычислительные модели.</strong></p>
+<p><a href="README.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a></p>
 </div>
 
 ## Обзор
@@ -80,3 +74,11 @@ Contributions should preserve the distinction between definitions, conjectures, 
 ---
 
 <sub>Maintained by [Ivan-VHS](https://github.com/Ivan-VHS). Mathematical claims are presented with their current proof status; finite computation is not presented as a general proof.</sub>
+
+## Визуальная айдентика и доказательства
+
+Обложка — редакционный элемент айдентики, а не математический график или результат эксперимента. Схемы объясняют определения и связи, а вычислительные изображения должны указывать реализацию, точность, конечную область, параметры и seed воспроизводимости. Конечное вычисление может опровергнуть гипотезу или подтвердить проверенные случаи, но повторяемый результат сам по себе не становится общим доказательством.
+
+---
+
+> 千级成流，循序见理。
