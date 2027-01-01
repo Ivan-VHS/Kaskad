@@ -1,0 +1,89 @@
+{
+  "schema": "reaper.repository-provider.v1",
+  "version": 1,
+  "repository": "Ivan-VHS/Kaskad",
+  "repository_id": "kaskad",
+  "owner_role": "exact-mathematics-and-research",
+  "authoritative_runtime": "Kaskad exact-arithmetic core, formal research corpus and reproducible experiment tools",
+  "native_authority_boundary": "Kaskad retains mathematical definitions, proof/counterexample records and research provenance. A finite computation never becomes a theorem by passing a test.",
+  "provider_abi": {
+    "name": "ReaperRepositoryProviderV1",
+    "abi_version": 1,
+    "contract_version": 1
+  },
+  "dispatch": {
+    "register": "reaper_repository_provider_register_v1",
+    "call": "reaper_repository_call_v1",
+    "unregister": "reaper_repository_provider_unregister_v1"
+  },
+  "capabilities": [
+    "base1000-cascade-arithmetic",
+    "exact-rational-computation",
+    "formal-definitions",
+    "proof-obligations",
+    "counterexample-catalogue",
+    "reproducible-experiments",
+    "research-publication"
+  ],
+  "operations": [
+    {
+      "id": "math.exact.evaluate",
+      "required_effects": [
+        "research.compute"
+      ],
+      "max_payload_bytes": 32768
+    },
+    {
+      "id": "math.cascade.transform",
+      "required_effects": [
+        "research.compute"
+      ],
+      "max_payload_bytes": 32768
+    },
+    {
+      "id": "research.claim.validate",
+      "required_effects": [
+        "state.read",
+        "research.compute"
+      ],
+      "max_payload_bytes": 32768
+    },
+    {
+      "id": "research.proof.link",
+      "required_effects": [
+        "state.write"
+      ],
+      "max_payload_bytes": 32768
+    },
+    {
+      "id": "research.counterexample.record",
+      "required_effects": [
+        "state.write"
+      ],
+      "max_payload_bytes": 32768
+    },
+    {
+      "id": "research.experiment.run",
+      "required_effects": [
+        "research.compute"
+      ],
+      "max_payload_bytes": 32768
+    },
+    {
+      "id": "research.artifact.publish",
+      "required_effects": [
+        "state.write"
+      ],
+      "max_payload_bytes": 32768
+    }
+  ],
+  "provider_state": "contract_only",
+  "runtime_registration": "not_registered",
+  "safety": {
+    "effects_are_allowlists_not_grants": true,
+    "explicit_grant_required": true,
+    "imported_source_is_never_auto_executed": true,
+    "provider_callback_is_trusted_native_code": true,
+    "owner_approval_required_for_mutation": true
+  }
+}
