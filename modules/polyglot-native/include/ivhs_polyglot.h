@@ -29,6 +29,7 @@ extern "C" {
 #define IVHS_POLYGLOT_ABI_VERSION 1u
 #define IVHS_POLYGLOT_MODULE_MAGIC 0x49564853u
 #define IVHS_POLYGLOT_PLUGIN_SYMBOL "ivhs_polyglot_plugin_v1"
+#define IVHS_POLYGLOT_SHA256_LENGTH 64u
 #define IVHS_POLYGLOT_ERROR_CAPACITY 192u
 
 typedef int32_t ivhs_status;
@@ -120,6 +121,7 @@ IVHS_API ivhs_context *ivhs_context_create(ivhs_error *error);
 IVHS_API void ivhs_context_destroy(ivhs_context *context);
 IVHS_API ivhs_status ivhs_register_module(ivhs_context *context, const ivhs_module *module, ivhs_error *error);
 IVHS_API ivhs_status ivhs_load_module(ivhs_context *context, const char *library_path, ivhs_error *error);
+IVHS_API ivhs_status ivhs_load_module_pinned(ivhs_context *context, const char *absolute_library_path, const char *expected_sha256, ivhs_error *error);
 IVHS_API ivhs_status ivhs_unload_module(ivhs_context *context, const char *module_name, ivhs_error *error);
 IVHS_API ivhs_status ivhs_call(
     ivhs_context *context,

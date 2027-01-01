@@ -1,5 +1,9 @@
 #include "ivhs_polyglot.h"
 #include <stdio.h>
+#include <string.h>
+#if defined(IVHS_POLYGLOT_TEST_WITH_REAPER_LOADER)
+#include "reaper/sha256.h"
+#endif
 #if defined(IVHS_POLYGLOT_BUILD_PLUGIN)
 #include <limits.h>
 static ivhs_status multiply(void *state,const ivhs_value *a,size_t n,ivhs_value *out,ivhs_error *e)
@@ -29,19 +33,45 @@ static ivhs_status add(void *state,const ivhs_value *a,size_t n,ivhs_value *out,
 static const ivhs_function functions[]={{"add",2,2,add}};
 static const ivhs_module module={IVHS_POLYGLOT_MODULE_MAGIC,IVHS_POLYGLOT_ABI_VERSION,
  (uint32_t)sizeof(ivhs_module),0,"ivhs.test.math",NULL,1,functions,NULL};
+#if defined(IVHS_POLYGLOT_TEST_WITH_REAPER_LOADER)
+static int file_sha256(const char *path, char output[65])
+{
+ FILE *file=fopen(path,"rb"); ReaperSha256Context digest; unsigned char buffer[8192];
+ size_t count; unsigned char bytes[32];
+ if (file==NULL) return 0;
+ reaper_sha256_init(&digest);
+ while ((count=fread(buffer,1u,sizeof(buffer),file))!=0u) {
+  if (!reaper_sha256_update(&digest,buffer,count)) { fclose(file); return 0; }
+ }
+ if (ferror(file)) { fclose(file); return 0; }
+ fclose(file); reaper_sha256_final(&digest,bytes); reaper_sha256_hex(bytes,output);
+ return 1;
+}
+#endif
+
 int main(int argc,char **argv)
 {
  ivhs_error error; ivhs_context *ctx; ivhs_value args[2],out; ivhs_status status;
+ char digest[65]={0};
  if (argc!=2) return 2;
  ctx=ivhs_context_create(&error); if (!ctx) return 3;
  status=ivhs_register_module(ctx,&module,&error);
  args[0].kind=IVHS_VALUE_I64; args[0].flags=0; args[0].as.i64=19;
  args[1].kind=IVHS_VALUE_I64; args[1].flags=0; args[1].as.i64=23;
  if (status!=IVHS_STATUS_OK || ivhs_call(ctx,"ivhs.test.math","add",args,2,&out,&error)!=IVHS_STATUS_OK || out.as.i64!=42) return 4;
- if (ivhs_load_module(ctx,argv[1],&error)!=IVHS_STATUS_OK) return 5;
- if (ivhs_call(ctx,"ivhs.example.math","multiply",args,2,&out,&error)!=IVHS_STATUS_OK || out.as.i64!=437) return 6;
- if (ivhs_call(ctx,"ivhs.example.math","multiply",args,1,&out,&error)!=IVHS_STATUS_ARITY_MISMATCH) return 7;
- if (ivhs_unload_module(ctx,"ivhs.example.math",&error)!=IVHS_STATUS_OK) return 8;
+#if defined(IVHS_POLYGLOT_TEST_WITH_REAPER_LOADER)
+ if (!file_sha256(argv[1],digest)) return 5;
+ if (ivhs_load_module(ctx,argv[1],&error)!=IVHS_STATUS_LIBRARY_FAILURE) return 6;
+ if (strstr(error.message,"Unpinned")==NULL) return 7;
+ if (ivhs_load_module_pinned(ctx,argv[1],"0000000000000000000000000000000000000000000000000000000000000000",&error)!=IVHS_STATUS_LIBRARY_FAILURE) return 8;
+ if (ivhs_load_module_pinned(ctx,argv[1],digest,&error)!=IVHS_STATUS_OK) return 9;
+ if (ivhs_call(ctx,"ivhs.example.math","multiply",args,2,&out,&error)!=IVHS_STATUS_OK || out.as.i64!=437) return 10;
+ if (ivhs_call(ctx,"ivhs.example.math","multiply",args,1,&out,&error)!=IVHS_STATUS_ARITY_MISMATCH) return 11;
+ if (ivhs_unload_module(ctx,"ivhs.example.math",&error)!=IVHS_STATUS_OK) return 12;
+#else
+ if (ivhs_load_module_pinned(ctx,argv[1],"0000000000000000000000000000000000000000000000000000000000000000",&error)!=IVHS_STATUS_LIBRARY_FAILURE) return 11;
+ if (strstr(error.message,"disabled")==NULL) return 12;
+#endif
  ivhs_context_destroy(ctx); puts("polyglot-native: all tests passed"); return 0;
 }
 #endif
