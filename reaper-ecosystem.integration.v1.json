@@ -1,0 +1,52 @@
+{
+  "schema": "reaper.ecosystem.integration.v1",
+  "version": "1.0.0",
+  "updated_at": "2026-12-30",
+  "toolchain": {
+    "repository": "Ivan-VHS/Reaper",
+    "path": "ecosystem/Reaper",
+    "pinned_commit": "feb5293fcedcd3c987ce2ec32b7ffb8259902f6e",
+    "source_extension": ".rpr",
+    "flow_operator": "::",
+    "minimum_python": "3.10",
+    "install": "cd ecosystem/Reaper && python -m pip install --no-deps -e .",
+    "check": "cd ecosystem/Reaper && python -m reaper --check tests/repository_fabric_v1.rpr",
+    "conformance": "cd ecosystem/Reaper && python -m reaper tests/repository_fabric_v1.rpr",
+    "checkout_mode": "git-submodule"
+  },
+  "integration_model": "canonical-reaper-source-with-versioned-domain-adapters",
+  "project": {
+    "id": "kaskad",
+    "role": "Mathematical research, exact finite K3 positional arithmetic, formal claims and computational evidence",
+    "namespaces": [
+      "std.math.k3",
+      "std.math.exact"
+    ],
+    "adapter_state": "contract-only",
+    "native_boundaries": [
+      "Exact K3 reference package and native research utilities",
+      "Mathematical proofs, book text and source-attributed research artifacts"
+    ],
+    "reaper_targets": [
+      "K3 parsing, formatting and finite arithmetic orchestration",
+      "exact rational and bounded computation tools",
+      "typed definition, assumption, counterexample and evidence records"
+    ],
+    "constraints": [
+      "preserve K3 radix 1000 and canonical zero/group formatting",
+      "exact finite arithmetic must not silently degrade to floating point",
+      "distinguish exploratory computation, verified finite calculation and formal proof",
+      "Markdown, LaTeX and proof prose remain content unless they contain executable logic"
+    ]
+  },
+  "migration": {
+    "target": "repository-owned executable validators, arithmetic tools, evidence workflows, tests and automation authored in Reaper .rpr",
+    "method": "vertical slices with exhaustive finite domains, exact-arithmetic fixtures, counterexamples and differential reference checks",
+    "legacy_retirement": "blocked until all evidence gates pass",
+    "third_party": "retain third-party code and licenses; do not copy or rewrite it"
+  },
+  "effects": {
+    "default": "pure",
+    "computation": "bounded deterministic computation; file or process access requires explicit capability"
+  }
+}
