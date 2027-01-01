@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "task_id": "2027-01-01-hyr-replay-zig-foundation",
+  "task_id": "2027-01-01-hyr-zig-native-profile",
   "repository": "Ivan-VHS/Kaskad",
   "contribution": "Add deterministic Q16.16 editor-transform boundary vectors for C# double-to-fixed conversion and C17 transform payload validation, including signed extrema and half-away-from-zero rounding.",
   "deliverables": [
     "docs/HYR_ZIG_Q16_16_PROPERTY_PROFILE_V1.md",
     "docs/HYR_EDITOR_Q16_16_TRANSFORM_VECTORS_V1.csv"
   ],
-  "evidence": "Artifact commit c0867241781c0735fc46be069f6996cf9033a760 adds docs/HYR_REPLAY_FORMAT_ARITHMETIC_PROFILE_V1.md on feat/hyr-replay-foundation-2027-01-01. This repository-specific contribution is implemented; repository-specific validation and the Reaper portfolio gate remain pending.",
+  "evidence": "The numeric profile and CSV transform vectors are present on the default branch. This record is aligned to Reaper's canonical 2027-01-01-hyr-zig-native-profile task; mathematical generalization beyond the delivered finite vectors is not claimed.",
   "status": "implemented"
 }
