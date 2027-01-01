@@ -1,0 +1,23 @@
+{
+  "schema": "kaskad.dak-layout-vectors.v1",
+  "integer_domain": "uint64",
+  "header_size": 96,
+  "alignment": 8,
+  "manifest_max": 1048576,
+  "payload_max": 536870912,
+  "valid_manifest_sizes": [
+    1,
+    8,
+    9,
+    1024,
+    1048576
+  ],
+  "invalid_cases": [
+    "manifest_size_zero",
+    "manifest_size_above_limit",
+    "uint64_addition_overflow",
+    "payload_size_above_limit",
+    "payload_end_not_equal_file_size"
+  ],
+  "invariant": "payload_offset = ((96 + manifest_size + 7) // 8) * 8"
+}
