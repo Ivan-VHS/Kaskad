@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "project": "Kaskad",
+  "creative_focus": "Create mathematically faithful explanatory diagrams, animated derivations, research lecture clips and supporting narration for the K3 research corpus. Preserve definitions, notation, assumptions and proof status exactly.",
+  "modalities": {
+    "image": {
+      "min_long_edge_px": 1600,
+      "preferred_formats": [
+        "png",
+        "svg"
+      ],
+      "preferred_quality": "max for formal diagrams",
+      "alpha_policy": "preserve layers when useful"
+    },
+    "gif": {
+      "min_frames": 8,
+      "max_frames": 16,
+      "min_short_edge_px": 600,
+      "frame_duration_ms": 120,
+      "loop_policy": "only use loops for recurring operations, not as proof evidence"
+    },
+    "video": {
+      "min_width_px": 1920,
+      "min_height_px": 1080,
+      "min_fps": 24,
+      "preferred_video_codecs": [
+        "h264",
+        "prores"
+      ],
+      "require_audio": false,
+      "inspect_with": "ffprobe"
+    },
+    "audio": {
+      "min_sample_rate_hz": 48000,
+      "min_channels": 2,
+      "min_bit_depth": 24,
+      "preferred_format": "wav",
+      "peak_ceiling_dbfs": -1,
+      "scope": "research narration and restrained instrumental accompaniment"
+    }
+  },
+  "provider_capabilities": {
+    "image": "GPT Image 2.6 can create visual explanations; precise mathematical notation should be typeset or rendered from source rather than trusted to text-in-image generation.",
+    "gif": "GPT Image 2.6 can produce GIFs up to 16 frames; use source-derived frame sequences for exact arithmetic or proof steps.",
+    "video": "Sora Web/App and API were discontinued in 2026; use local deterministic animation/rendering or a configured external provider.",
+    "audio": "ChatGPT Work sound generation is interactive, not a public API; use for narration and instrumental support, not as a source of mathematical truth."
+  },
+  "modality_directions": {
+    "image": "Use only declared notation, values, assumptions and definitions from source. Render equations and labels with deterministic typesetting. Never let the image model invent a theorem or numerical value.",
+    "gif": "Animate exact finite examples and explicitly labeled operations. Each frame must preserve the mathematical state and use source-derived values.",
+    "video": "Show assumptions first, then derivation steps and proof obligations. Label illustrative numerical experiments as finite examples, not general proof.",
+    "audio": "Narration must read symbols and units unambiguously. Use calm pacing and avoid music that competes with technical explanation."
+  },
+  "project_guardrails": [
+    "A generated figure or animation is not a proof and does not change theorem status.",
+    "All mathematical values and notation must be sourced from versioned research text or executable reference outputs.",
+    "Keep definitions, formal proofs, finite computational checks and empirical evidence distinct."
+  ],
+  "privacy": {
+    "default": "local-first",
+    "upload": "only explicitly authorized manuscripts or assets",
+    "secrets": "never commit provider credentials"
+  }
+}
