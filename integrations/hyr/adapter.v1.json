@@ -1,0 +1,41 @@
+{
+  "schema": "hope-you-rise.ecosystem-adapter.v1",
+  "version": 1,
+  "product": "HopeYouRise",
+  "repository": "Ivan-VHS/Kaskad",
+  "role": "deterministic-numeric-oracle-and-property-test-evidence",
+  "status": "contract-only",
+  "capabilities": [
+    "fixed-point-reference-arithmetic",
+    "deterministic-replay-cross-checks",
+    "path-planner-property-tests",
+    "counterexample-reporting"
+  ],
+  "consumes": [
+    "Versioned HYR state and action vectors",
+    "GOAP precondition and effect test cases",
+    "Navigation grids and expected route invariants"
+  ],
+  "produces": [
+    "Independent reference results",
+    "Bounded property-test evidence",
+    "Minimal counterexample fixtures"
+  ],
+  "authority_boundary": {
+    "world_authority": "none",
+    "can_mutate_hyr_world": false,
+    "can_execute_model_output": false,
+    "device_access": "none",
+    "network_access": false
+  },
+  "implementation": [
+    "README.md",
+    "research/continuity/claims.v1.json",
+    "scripts/validate-structural-claims.mjs",
+    "tests/"
+  ],
+  "verification": [
+    "python -m pytest",
+    "Run native CMake/CTest targets where enabled and record the exact fixture domain"
+  ]
+}
