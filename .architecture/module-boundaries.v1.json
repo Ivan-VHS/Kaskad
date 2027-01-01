@@ -130,6 +130,26 @@
         "counterexample-atlas"
       ],
       "acceptance_gate": "Publication and review status remain separate from proof status; every edition traces to canonical sources."
+    },
+    {
+      "id": "minkowski-family-lab",
+      "system_id": "KSK-07",
+      "paths": [
+        "docs/07-applied-models/MINKOWSKI_FACTORY_MODEL_V1.md",
+        "docs/07-applied-models/MINKOWSKI_FACTORY_COMPLETION_V2.md",
+        "src/kaskad_k3/minkowski_factory.py",
+        "schemas/minkowski_factory_request.v1.schema.json",
+        "tests/test_minkowski_factory.py",
+        "tests/reaper/minkowski_factory_baseline.rpr"
+      ],
+      "role": "Exact-rational applied analysis of bounded symmetric quadratic-form families, attainable sign spectra and inertia; Reaper remains owner of the baseline Minkowski interval builtin.",
+      "maturity": "partial",
+      "depends_on": [
+        "foundation-book",
+        "finite-lab",
+        "review-frontier"
+      ],
+      "acceptance_gate": "Exact rational inputs, symmetric-matrix and dimension validation, reproducible unit tests, explicit Reaper baseline fixture, no changes to K3 axioms, and no automatic promotion of computational evidence to theorem status."
     }
   ],
   "dependency_rules": [

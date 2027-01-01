@@ -31,6 +31,15 @@ from .core import (
 
 from .arithmetic import modular_inverse_radix_power
 
+from .minkowski_factory import (
+    AffineQuadraticFamily,
+    DiagonalMetricBox,
+    MinkowskiFactoryError,
+    SignSpectrum,
+    inertia_signature,
+    minkowski_interval_exact,
+)
+
 from .terminal import (
     TerminalIntegralError,
     render_terminal_integral,
@@ -82,6 +91,12 @@ __all__ = [
     "build_review_frontier",
     "build_proof_frontier",
     "modular_inverse_radix_power",
+    "AffineQuadraticFamily",
+    "DiagonalMetricBox",
+    "MinkowskiFactoryError",
+    "SignSpectrum",
+    "inertia_signature",
+    "minkowski_interval_exact",
     "build_research_workspace",
     "K3BatchError",
     "MAX_BATCH_OPERATIONS",

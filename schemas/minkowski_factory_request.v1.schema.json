@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Ivan-VHS/Kaskad/blob/main/schemas/minkowski_factory_request.v1.schema.json",
+  "title": "Kaskad Minkowski Factory family request",
+  "description": "Exact-rational request contract for the Minkowski Factory applied extension. Symmetry and matching dimensions are validated by the runtime.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["schema", "kind", "base", "directions", "bounds", "vector"],
+      "properties": {
+        "schema": { "const": "kaskad.minkowski-factory.request.v1" },
+        "kind": { "const": "affine_quadratic_family" },
+        "base": { "$ref": "#/$defs/matrix" },
+        "directions": { "type": "array", "items": { "$ref": "#/$defs/matrix" } },
+        "bounds": { "type": "array", "items": { "$ref": "#/$defs/interval" } },
+        "vector": { "$ref": "#/$defs/vector" }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["schema", "kind", "coefficient_bounds", "vector"],
+      "properties": {
+        "schema": { "const": "kaskad.minkowski-factory.request.v1" },
+        "kind": { "const": "diagonal_metric_box" },
+        "coefficient_bounds": {
+          "type": "array", "minItems": 1, "maxItems": 64,
+          "items": { "$ref": "#/$defs/interval" }
+        },
+        "vector": { "$ref": "#/$defs/vector" }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["schema", "kind", "matrix"],
+      "properties": {
+        "schema": { "const": "kaskad.minkowski-factory.request.v1" },
+        "kind": { "const": "concrete_inertia" },
+        "matrix": { "$ref": "#/$defs/matrix" }
+      },
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "rational": {
+      "description": "An exact integer or rational string; floating-point JSON numbers are forbidden.",
+      "oneOf": [
+        { "type": "integer" },
+        { "type": "string", "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$" }
+      ]
+    },
+    "vector": {
+      "type": "array", "minItems": 1, "maxItems": 64,
+      "items": { "$ref": "#/$defs/rational" }
+    },
+    "row": {
+      "type": "array", "minItems": 1, "maxItems": 64,
+      "items": { "$ref": "#/$defs/rational" }
+    },
+    "matrix": {
+      "type": "array", "minItems": 1, "maxItems": 64,
+      "items": { "$ref": "#/$defs/row" }
+    },
+    "interval": {
+      "type": "array",
+      "prefixItems": [
+        { "$ref": "#/$defs/rational" },
+        { "$ref": "#/$defs/rational" }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

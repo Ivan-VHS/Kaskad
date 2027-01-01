@@ -55,3 +55,17 @@
 ## 5. Эпистемическая дисциплина
 
 Математический статус, вычислительный статус, реализационная полнота и внешняя научная рецепция — независимые координаты. Изменение кода или CI не меняет статус доказательства автоматически. Любой вывод должен быть привязан к версии источника, процедуре, входным данным и выполненным проверкам.
+
+
+## 6. Minkowski Factory v2 — incomplete metric families
+
+| Object | Mathematical source | Reference implementation | Checks / contract | Boundary |
+|---|---|---|---|---|
+| Exact baseline interval | Minkowski Factory v1, signature (+---) | `minkowski_interval_exact` in `src/kaskad_k3/minkowski_factory.py`; Reaper owns the language built-in | `tests/test_minkowski_factory.py`, `tests/reaper/minkowski_factory_baseline.rpr` | Rational reference and fixture; Reaper host fixture is not claimed as run until CI evidence exists |
+| Affine metric-family range | Minkowski Factory v2, §3 | `AffineQuadraticFamily.quadratic_range` | Exact endpoint formula, rational test cases | Closed rectangular parameter boxes only |
+| Attainable sign set | Minkowski Factory v2, §2–3 | `SignSpectrum`, `sign_spectrum` | Six connected-box sign patterns and continuity boundary tests | `?` is a marker over a set, not a fourth numerical sign |
+| Concrete inertia | Classical Sylvester inertia; v2 §4 | `inertia_signature` | Exact rational congruence elimination tests | One concrete symmetric matrix per call |
+| Family signature spectrum | v2 §4 | `DiagonalMetricBox.signature_spectrum` | Dynamic-programming tests through dimension 32 | Exact for independent diagonal coefficient intervals only |
+| Request validation | `schemas/minkowski_factory_request.v1.schema.json` | Runtime validation in the module | JSON shape contract plus symmetry/dimension checks | JSON Schema does not itself prove matrix symmetry or cross-field dimension equality |
+
+Focused local test command: `python -m unittest discover -s tests -p 'test_minkowski_factory.py' -v`. The passing test run is implementation evidence only. It does not prove the general statements, establish independent review, or establish scientific novelty.
