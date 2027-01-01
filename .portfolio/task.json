@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "task_id": "2027-01-01-portfolio-roadmap-auto-realization",
+  "repository": "Ivan-VHS/Kaskad",
+  "contribution": "Define a research-specific roadmap preserving canonical theory sources, local theory sovereignty, typed bridges, proof obligations, evidence classes and provenance.",
+  "deliverables": [
+    "docs/PORTFOLIO_ROADMAP_2027.md",
+    ".portfolio/task.json"
+  ],
+  "evidence": "Roadmap committed on feat/portfolio-roadmap-auto-realization-2027-01-01 at dcea3104ac7f9bc84a5149ab654df25b14fb2870. The task record is part of the same branch; local CI and remote main/global portfolio verification remain pending.",
+  "status": "implemented"
+}
