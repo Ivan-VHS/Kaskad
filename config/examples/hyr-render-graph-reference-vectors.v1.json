@@ -1,0 +1,65 @@
+{
+  "schema": "hyr.render-graph-math.v1",
+  "format_bytes": {
+    "rgba8": 4,
+    "rgba16f": 8,
+    "r32f": 4,
+    "d24s8": 4
+  },
+  "surface_vectors": [
+    {
+      "id": "rgba16f-1080p-1x",
+      "width": 1920,
+      "height": 1080,
+      "format": "rgba16f",
+      "samples": 1,
+      "expected_bytes": 16588800
+    },
+    {
+      "id": "rgba16f-1080p-4x",
+      "width": 1920,
+      "height": 1080,
+      "format": "rgba16f",
+      "samples": 4,
+      "expected_bytes": 66355200
+    },
+    {
+      "id": "rgba8-720p-1x",
+      "width": 1280,
+      "height": 720,
+      "format": "rgba8",
+      "samples": 1,
+      "expected_bytes": 3686400
+    },
+    {
+      "id": "rgba16f-4k-1x",
+      "width": 3840,
+      "height": 2160,
+      "format": "rgba16f",
+      "samples": 1,
+      "expected_bytes": 66355200
+    }
+  ],
+  "invariants": [
+    {
+      "id": "surface-bytes",
+      "statement": "byte_count = width * height * bytes_per_pixel * sample_count",
+      "predicate": "all multiplications are checked before publishing the result"
+    },
+    {
+      "id": "alias-non-overlap",
+      "statement": "resource A may reuse resource B alias slot only when A.last_order < B.first_order or B.last_order < A.first_order",
+      "predicate": "strictly disjoint inclusive live intervals"
+    },
+    {
+      "id": "read-after-write",
+      "statement": "a read must be ordered after an initialized import or a writer",
+      "predicate": "writer precedes reader in topological order"
+    },
+    {
+      "id": "cycle-rejection",
+      "statement": "the dependency graph must be acyclic",
+      "predicate": "every Kahn iteration selects one node or returns cycle"
+    }
+  ]
+}
