@@ -172,22 +172,31 @@ class K3PositionDepthTests(unittest.TestCase):
                     k3_depth(value)  # type: ignore[arg-type]
 
 
-class K3FiniteBudgetTests(unittest.TestCase):
-    def test_coefficient_vectors_and_words_obey_group_limit(self):
-        with self.assertRaisesRegex(ValueError, "coefficient vector exceeds"):
-            evaluate_coefficients(iter([0] * (MAX_GROUPS + 1)))
-        with self.assertRaisesRegex(K3SyntaxError, "group input limit"):
-            parse_k3("1k" * MAX_GROUPS + "1")
-        with self.assertRaisesRegex(K3SyntaxError, "group input limit"):
-            parse_k3("1k" * (MAX_GROUPS - 1) + "1k")
+class K3UnboundedReferenceTests(unittest.TestCase):
+    def test_reference_operations_remain_exact_beyond_native_group_capacity(self):
+        # The fixed-size C adapter has 4096 groups; the Python reference is
+        # deliberately unbounded over finite Python integers.
+        depth = 4097
+        value = 1000 ** (depth - 1) + 123
+        word = format_k3(value)
 
-    def test_radix_power_and_materialization_helpers_are_bounded(self):
-        with self.assertRaisesRegex(ValueError, "depth must be between"):
-            residue(123, MAX_GROUPS + 1)
-        with self.assertRaisesRegex(ValueError, "count must be between"):
-            low_groups(123, MAX_GROUPS + 1)
-        with self.assertRaisesRegex(ValueError, "shifted vector"):
-            core.shift_coefficients((1,), MAX_GROUPS)
+        self.assertEqual(k3_depth(value), depth)
+        self.assertEqual(parse_k3(word), value)
+        self.assertEqual(format_k3(parse_k3(word)), word)
+        self.assertEqual(residue(value, depth), value)
+        self.assertEqual(len(low_groups(value, depth)), depth)
+        self.assertEqual(len(tuple(iter_low_groups(value, depth))), depth)
+        self.assertEqual(len(core.shift_coefficients((1,), depth - 1)), depth)
+        self.assertEqual(evaluate_coefficients(iter([0] * depth)), 0)
+
+    def test_unbounded_reference_parsers_keep_their_existing_modes(self):
+        depth = 4097
+        canonical = "1k" * (depth - 1) + "1"
+        self.assertGreater(parse_k3(canonical), 0)
+        padded = "1k" * (depth - 1) + "001"
+        self.assertGreater(syntax.parse_k3_pad(padded), 0)
+        raw = "1k" * (depth - 1) + "1"
+        self.assertEqual(len(syntax.parse_k3_raw(raw)), depth)
 
 
 class K3NormalizationTests(unittest.TestCase):
