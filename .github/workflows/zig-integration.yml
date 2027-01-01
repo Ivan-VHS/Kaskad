@@ -3,22 +3,22 @@ name: Zig integration
 on:
   pull_request:
     paths:
-      - "zig/**"
-      - "native/k3/**"
+      - "src/zig/**"
+      - "src/native/k3/**"
       - ".github/workflows/zig-integration.yml"
   push:
     branches: [main]
     paths:
-      - "zig/**"
-      - "native/k3/**"
+      - "src/zig/**"
+      - "src/native/k3/**"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  zig:
-    name: Zig 0.17.1 / format, tests, archive
+  src/zig:
+    name: Zig 0.17.1 / format, tests, config/archive
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,16 +26,16 @@ jobs:
         with:
           version: 0.17.1
       - name: Format
-        working-directory: zig
-        run: zig fmt --check build.zig src/root.zig
+        working-directory: src/zig
+        run: src/zig fmt --check build.zig src/root.zig
       - name: Unit tests
-        working-directory: zig
-        run: zig build test --summary all
+        working-directory: src/zig
+        run: src/zig build test --summary all
       - name: Build static library
-        working-directory: zig
-        run: zig build --summary all
-      - name: Configure the native K3 host with Zig enabled
-        run: cmake -S native/k3 -B build-zig -DKASKAD_ENABLE_ZIG_NATIVE_ABI=ON
+        working-directory: src/zig
+        run: src/zig build --summary all
+      - name: Configure the src/native K3 host with Zig enabled
+        run: cmake -S src/native/k3 -B build-zig -DKASKAD_ENABLE_ZIG_NATIVE_ABI=ON
       - name: Build K3 core and Zig ABI test
         run: cmake --build build-zig --target kaskad-k3-zig-abi-tests --parallel 2
       - name: Run K3 C ABI integration test

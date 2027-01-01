@@ -6,9 +6,9 @@ on:
       - "src/kaskad_k3/minkowski_factory.rpr"
       - "src/kaskad_k3/__init__.rpr"
       - "tests/test_minkowski_factory.rpr"
-      - "schemas/minkowski_factory_request.v1.schema.json"
-      - "platform/manifest.v1.json"
-      - ".architecture/module-boundaries.v1.json"
+      - "config/schemas/minkowski_factory_request.v1.schema.json"
+      - "src/platform/manifest.v1.json"
+      - "config/.architecture/module-boundaries.v1.json"
       - ".github/workflows/minkowski-factory-v2.yml"
   workflow_dispatch:
 
@@ -49,9 +49,9 @@ jobs:
           from pathlib import Path
 
           paths = (
-              "schemas/minkowski_factory_request.v1.schema.json",
-              "platform/manifest.v1.json",
-              ".architecture/module-boundaries.v1.json",
+              "config/schemas/minkowski_factory_request.v1.schema.json",
+              "src/platform/manifest.v1.json",
+              "config/.architecture/module-boundaries.v1.json",
           )
           for path in paths:
               with Path(path).open(encoding="utf-8") as stream:

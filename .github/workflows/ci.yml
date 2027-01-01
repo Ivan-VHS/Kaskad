@@ -59,11 +59,11 @@ jobs:
         run: python -m pip install "https://codeload.github.com/Ivan-VHS/Reaper/tar.gz/829f318fea5c40f202c4a4e929e417c4d1dbd07b"
       - name: Validate Reaper shell module and fixture
         run: |
-          python -m reaper --check research/visual_shell_contract.rpr
-          python -m reaper --check tests/research_visual_shell_contract.rpr
+          python -m src/reaper --check docs/research/visual_shell_contract.rpr
+          python -m src/reaper --check tests/research_visual_shell_contract.rpr
       - name: Execute Reaper shell fixture
         run: |
-          python -m reaper tests/research_visual_shell_contract.rpr | tee shell-contract.txt
+          python -m src/reaper tests/research_visual_shell_contract.rpr | tee shell-contract.txt
           grep -qx "KASKAD_RESEARCH_REAPER_SHELL:PASS" shell-contract.txt
 
   native-cmake:
@@ -77,9 +77,9 @@ jobs:
     steps:
       - name: Check out exact source
         uses: actions/checkout@v7
-      - name: Configure native targets
+      - name: Configure src/native targets
         run: cmake -S . -B build -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
-      - name: Build native targets
+      - name: Build src/native targets
         run: cmake --build build --config Release --parallel 2
-      - name: Run native conformance tests
+      - name: Run src/native conformance tests
         run: ctest --test-dir build -C Release --output-on-failure --no-tests=error

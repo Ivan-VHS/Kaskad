@@ -130,7 +130,7 @@ jobs:
                 { id: latestPr.node_id, method: "SQUASH" }
               );
 
-              const labelName = fastLane.label || "vhs:auto-merge";
+              const labelName = fastLane.label || "src/vhs:auto-merge";
               try {
                 await github.rest.issues.getLabel({ owner, repo, name: labelName });
               } catch {

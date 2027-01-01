@@ -5,27 +5,27 @@ on:
     branches: ["main"]
     tags: ["v*"]
     paths:
-      - "site/**"
+      - "docs/site/**"
       - "docs/**"
       - "src/**"
       - "tests/**"
-      - "examples/**"
+      - "config/examples/**"
       - "README*"
-      - "CMakeLists.txt"
-      - "pyproject.toml"
+      - "scripts/CMakeLists.txt"
+      - "scripts/pyproject.toml"
       - "CITATION.*"
       - ".github/workflows/publish-site.yml"
   pull_request:
     branches: ["main"]
     paths:
-      - "site/**"
+      - "docs/site/**"
       - "docs/**"
       - "src/**"
       - "tests/**"
-      - "examples/**"
+      - "config/examples/**"
       - "README*"
-      - "CMakeLists.txt"
-      - "pyproject.toml"
+      - "scripts/CMakeLists.txt"
+      - "scripts/pyproject.toml"
       - "CITATION.*"
       - ".github/workflows/publish-site.yml"
   workflow_dispatch:
@@ -43,7 +43,7 @@ jobs:
     uses: ./.github/workflows/ci.yml
 
   build:
-    name: Build research site and source corpus
+    name: Build docs/research docs/site and source corpus
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     needs: validate
@@ -55,13 +55,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Assemble static research website
+      - name: Assemble static docs/research website
         shell: bash
         run: |
           set -euo pipefail
-          test -s site/index.html
+          test -s docs/site/index.html
           mkdir -p _site
-          cp -a site/. _site/
+          cp -a docs/site/. _site/
           test -s _site/index.html
           for asset in styles.css research-editorial-polish.css technical-atlas.css uiux-v2.css utka-noir-yellow.css utka-ui-2027.css visual-unification-2027.css; do
             test -s "_site/$asset" || {
@@ -91,7 +91,7 @@ jobs:
                           continue
                       target = (root / unquote(parsed.path.lstrip("/"))).resolve()
                       if root not in target.parents and target != root:
-                          missing.append((value, "path escapes site root"))
+                          missing.append((value, "path escapes docs/site root"))
                       elif not target.exists():
                           missing.append((value, "file not found"))
 
@@ -100,32 +100,32 @@ jobs:
           if missing:
               for value, reason in missing:
                   print(f"{value}: {reason}")
-              raise SystemExit("Kaskad site contains unresolved local assets.")
-          print("Kaskad static website assets: PASS")
+              raise SystemExit("Kaskad docs/site contains unresolved local assets.")
+          print("Kaskad static website config/assets: PASS")
           PY
-      - name: Create source research corpus archive
+      - name: Create source docs/research corpus config/archive
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p release
           archive="release/Kaskad-Research-Corpus-$GITHUB_REF_NAME.tar.gz"
-          git archive --format=tar --prefix="Kaskad-Research-Corpus-$GITHUB_REF_NAME/" HEAD \
-            README.md README.uk.md README.ru.md README.zh-CN.md \
-            AUTHORS.md CITATION.bib CITATION.cff LICENSE \
-            CMakeLists.txt pyproject.toml docs src tests examples site \
-            | gzip -n -9 > "$archive"
-          test -s "$archive"
-          tar -tzf "$archive" >/dev/null
-          sha256sum "$archive" > "$archive.sha256"
+          git config/archive --format=tar --prefix="Kaskad-Research-Corpus-$GITHUB_REF_NAME/" HEAD \
+            README.md docs/README.uk.md docs/README.ru.md docs/README.zh-CN.md \
+            docs/AUTHORS.md config/CITATION.bib config/CITATION.cff LICENSE \
+            scripts/CMakeLists.txt scripts/pyproject.toml docs src tests config/examples docs/site \
+            | gzip -n -9 > "$config/archive"
+          test -s "$config/archive"
+          tar -tzf "$config/archive" >/dev/null
+          sha256sum "$config/archive" > "$archive.sha256"
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v6
-      - name: Upload static research website
+      - name: Upload static docs/research website
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
-      - name: Upload verified research corpus release candidate
+      - name: Upload verified docs/research corpus release candidate
         uses: actions/upload-artifact@v7
         with:
           name: Kaskad-research-corpus
@@ -134,7 +134,7 @@ jobs:
           retention-days: 90
 
   deploy:
-    name: Deploy Kaskad research website
+    name: Deploy Kaskad docs/research website
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     environment:
       name: github-pages
@@ -145,12 +145,12 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - name: Deploy validated Kaskad site
+      - name: Deploy validated Kaskad docs/site
         id: deployment
         uses: actions/deploy-pages@v5
 
   publish-release:
-    name: Publish verified research corpus
+    name: Publish verified docs/research corpus
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     uses: Ivan-VHS/Reaper/.github/workflows/reusable-release-bundle.yml@release/reusable-bundle-v1
@@ -159,7 +159,7 @@ jobs:
       release_title: "Kaskad Research Corpus"
       draft: true
       prerelease: false
-      platform: "source-corpus-and-static-site"
+      src/platform: "source-corpus-and-static-site"
     permissions:
       actions: read
       contents: write

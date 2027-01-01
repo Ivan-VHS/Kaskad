@@ -80,3 +80,18 @@ Reaper (`.rpr`) is the canonical language for this repository's application logi
 ## Maintainer
 
 [ Ivan-VHS ](https://github.com/Ivan-VHS) · [License](LICENSE)
+
+<!-- REPO_LAYOUT_START -->
+## Repository Structure
+
+| Path | Description |
+| :--- | :--- |
+| `src/` | Source code, core runtime, modules, apps, and platform components (25 moved) |
+| `tests/` | Tests, conformance suites, benchmarks, audits, and verification evidence (1 moved) |
+| `docs/` | Documentation, translations, architecture specs, sites, and licenses (52 moved) |
+| `scripts/` | Build manifests, automation scripts, packaging, deploy, and release tooling (11 moved) |
+| `config/` | Configuration files, dotfiles, contracts, schemas, policies, assets, and layout map (`config/LAYOUT_MAP.json`) (49 moved) |
+| `.github/` | GitHub Actions workflows and repository automation |
+
+> Full path mapping from the previous layout is recorded in [`config/LAYOUT_MAP.json`](config/LAYOUT_MAP.json).
+<!-- REPO_LAYOUT_END -->

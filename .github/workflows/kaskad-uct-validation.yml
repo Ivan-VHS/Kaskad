@@ -6,8 +6,8 @@ on:
       - "docs/KASKAD_UNIFIED_THEORY.md"
       - "docs/KASKAD_UNIFIED_THEORY_REGISTRY.v1.json"
       - "docs/library-import/2026-12-31/**"
-      - "book/edition.v2.json"
-      - "assets/kaskad-uct-architecture.svg"
+      - "src/book/edition.v2.json"
+      - "config/assets/kaskad-uct-architecture.svg"
       - "scripts/validate_kaskad_uct.rpr"
       - "scripts/build_kaskad_unified_book.rpr"
   push:
@@ -17,8 +17,8 @@ on:
       - "docs/KASKAD_UNIFIED_THEORY.md"
       - "docs/KASKAD_UNIFIED_THEORY_REGISTRY.v1.json"
       - "docs/library-import/2026-12-31/**"
-      - "book/edition.v2.json"
-      - "assets/kaskad-uct-architecture.svg"
+      - "src/book/edition.v2.json"
+      - "config/assets/kaskad-uct-architecture.svg"
       - "scripts/validate_kaskad_uct.rpr"
       - "scripts/build_kaskad_unified_book.rpr"
 

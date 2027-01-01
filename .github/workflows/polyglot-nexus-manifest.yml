@@ -3,13 +3,13 @@ name: Polyglot Nexus project manifest
 on:
   pull_request:
     paths:
-      - "polyglot-nexus/project.v1.json"
-      - "polyglot-nexus/**"
+      - "src/polyglot-nexus/project.v1.json"
+      - "src/polyglot-nexus/**"
       - ".github/workflows/polyglot-nexus-manifest.yml"
   push:
     paths:
-      - "polyglot-nexus/project.v1.json"
-      - "polyglot-nexus/**"
+      - "src/polyglot-nexus/project.v1.json"
+      - "src/polyglot-nexus/**"
       - ".github/workflows/polyglot-nexus-manifest.yml"
   workflow_dispatch:
 
@@ -29,7 +29,7 @@ jobs:
           import json
           from pathlib import Path
 
-          path = Path("polyglot-nexus/project.v1.json")
+          path = Path("src/polyglot-nexus/project.v1.json")
           data = json.loads(path.read_text(encoding="utf-8"))
           assert data.get("schema") == "polyglot-nexus.project.v1"
           assert data.get("version") == 1
