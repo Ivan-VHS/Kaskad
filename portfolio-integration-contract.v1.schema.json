@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Ivan-VHS/Kaskad/portfolio-integration-contract.v1.schema.json",
+  "title": "Kaskad typed research and evidence provenance record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "repository",
+    "theory_id",
+    "claim_id",
+    "claim_type",
+    "assumptions",
+    "evidence_class",
+    "source_ref",
+    "artifact_digest",
+    "review_state"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "kaskad.claim-evidence/v1"
+    },
+    "repository": {
+      "const": "Ivan-VHS/Kaskad"
+    },
+    "theory_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_type": {
+      "enum": [
+        "definition",
+        "conjecture",
+        "lemma",
+        "theorem",
+        "corollary",
+        "empirical_claim",
+        "implementation_claim"
+      ]
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence_class": {
+      "enum": [
+        "formal_proof",
+        "finite_computation",
+        "empirical_observation",
+        "implementation_test",
+        "literature_reference"
+      ]
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40,64}$"
+    },
+    "bridge_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "review_state": {
+      "enum": [
+        "unreviewed",
+        "in_review",
+        "accepted",
+        "rejected",
+        "superseded"
+      ]
+    }
+  },
+  "description": "Evidence class and review state remain explicit. Finite computation must never be promoted automatically to formal proof."
+}
