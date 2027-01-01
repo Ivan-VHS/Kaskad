@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Ivan-VHS/Kaskad/docs/portfolio/evidence-state-invariants.v1.schema.json",
+  "title": "Kaskad Portfolio Evidence State Invariants v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "repository",
+    "state_model",
+    "invariants",
+    "truth_table"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 80
+    },
+    "repository": {
+      "const": "Ivan-VHS/Kaskad"
+    },
+    "state_model": {
+      "const": [
+        "specified",
+        "planned",
+        "implemented",
+        "verified"
+      ]
+    },
+    "invariants": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "statement",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 20
+          },
+          "kind": {
+            "enum": [
+              "implication",
+              "exclusion",
+              "identity",
+              "monotonicity"
+            ]
+          }
+        }
+      }
+    },
+    "truth_table": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "local_checks_passed",
+          "global_gate_passed",
+          "admissible"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "specified",
+              "planned",
+              "implemented",
+              "verified"
+            ]
+          },
+          "local_checks_passed": {
+            "type": "boolean"
+          },
+          "global_gate_passed": {
+            "type": "boolean"
+          },
+          "admissible": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}
