@@ -92,6 +92,8 @@ export craft k3_parse(word) {
     make groups := split(explicit, "k")
     assert(size(groups) > 0,
         "K3-SYN-E009: K3 word must contain at least one group")
+    assert(size(groups) <= K3_MAX_DEPTH,
+        "K3-E009: K3 word exceeds the 1024-group parsing limit")
 
     vary total := 0
     vary index := 0
@@ -227,6 +229,8 @@ export craft k3_low_groups(value, count) {
 export craft k3_evaluate_coefficients(coefficients) {
     assert(kind(coefficients) == "list",
         "K3-E004: coefficients must be a list")
+    assert(size(coefficients) <= K3_MAX_DEPTH,
+        "K3-E010: coefficient vector exceeds the 1024-item work limit")
     vary total := 0
     vary place := 1
     each coefficient in coefficients {
@@ -243,6 +247,9 @@ export craft k3_shift_coefficients(coefficients, positions) {
     make count := k3_integer(positions, "positions")
     assert(count >= 0 and count <= K3_MAX_DEPTH,
         "K3-E006: positions must be in 0..1024")
+    assert(size(coefficients) <= K3_MAX_DEPTH and
+        count <= K3_MAX_DEPTH - size(coefficients),
+        "K3-E011: shifted coefficient vector exceeds the 1024-item work limit")
     vary result := []
     vary index := 0
     loop while index < count {
