@@ -1,0 +1,38 @@
+# Reaper local provider adapter v1: Kaskad research integrity and evidence adapter
+# This facade dispatches only to existing Kaskad functions.
+import "research_workflow_core.rpr" as native
+
+export craft provider_descriptor() {
+    yield {
+        "schema": "vhs.local-provider.v1",
+        "provider_id": "kaskad",
+        "repository": "Ivan-VHS/Kaskad",
+        "adapter_abi": "reaper-polyglot-adapter.v1",
+        "transport": "reaper-provider-framed-json.v1",
+        "qualification_status": "pending_native_execution",
+        "operations": [{"id":"research.workspace-admission","function_id":"workspace_review_decision","argument_count":3,"effect":"research.workspace.inspect","capability":"research.read"},{"id":"research.integrity-report","function_id":"research_integrity_report","argument_count":3,"effect":"research.evidence.inspect","capability":"research.read"},{"id":"research.computation-record-decision","function_id":"computation_record_decision","argument_count":1,"effect":"research.record.validate","capability":"research.read"},{"id":"research.claim-promotion-allowed","function_id":"computation_can_promote_claim","argument_count":0,"effect":"research.claim.inspect","capability":"research.read"}]
+    }
+}
+
+export craft provider_call(operation, args) {
+    when kind(operation) != "text" or kind(args) != "list" {
+        yield ["ERR", "KASKAD_PROVIDER_INVALID_ARGUMENTS"]
+    }
+    when operation == "research.workspace-admission" {
+        when size(args) != 3 { yield ["ERR", "KASKAD_PROVIDER_ARGUMENT_COUNT"] }
+        yield native["workspace_review_decision"](args[0], args[1], args[2])
+    }
+    when operation == "research.integrity-report" {
+        when size(args) != 3 { yield ["ERR", "KASKAD_PROVIDER_ARGUMENT_COUNT"] }
+        yield native["research_integrity_report"](args[0], args[1], args[2])
+    }
+    when operation == "research.computation-record-decision" {
+        when size(args) != 1 { yield ["ERR", "KASKAD_PROVIDER_ARGUMENT_COUNT"] }
+        yield native["computation_record_decision"](args[0])
+    }
+    when operation == "research.claim-promotion-allowed" {
+        when size(args) != 0 { yield ["ERR", "KASKAD_PROVIDER_ARGUMENT_COUNT"] }
+        yield native["computation_can_promote_claim"]()
+    }
+    yield ["ERR", "KASKAD_PROVIDER_UNKNOWN_OPERATION"]
+}
